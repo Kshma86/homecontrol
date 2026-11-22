@@ -1,0 +1,10 @@
+{
+  "infra/backend/admin_service.py": "041b3dffc7abe94ff92a78a2a65203725b8c811471dd5f4b65ddbaa8ef9c2b20",
+  "infra/backend/app.py": "93d51e1717e4ccc24c1fbed00883b296be1c9fbba6f4fc334a313fb255690670",
+  "infra/backend/tests/test_opening_sensors.py": "b6a4481c568ff097186795c8bf8cc3647803b4552e0c02496f2ff74caedb635e",
+  "infra/frontend/src/useOpeningSensors.js": "4578496fa82228b5ba6bf015a196c41fcc15f82ced2c338672d4ba28554e0109",
+  "infra/frontend/src/features/home/HomeDashboard.jsx": "e87751d013030d6c643c4eedc444a901d6e108ca168c62984cd1305035e1eedf",
+  "infra/frontend/src/features/statistics/HcStatistics.jsx": "20010d8daaefa530c4beb82bc04ba21a5bc0a28bf863d2e3053903c919c51fe8",
+  "infra/frontend/tests/opening-sensors.test.mjs": "ae6ec8ff03e5cdc2486ecce6bf53dadc32e0c0148556d06b0ee14302842a7000",
+  "infra/frontend/tests/helpers/api-hooks-harness.mjs": "2c289a3d27f117f145a74a1d3a2e1e73eb6e1a6e85b104c590f5387c68582437"
+}

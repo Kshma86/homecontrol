@@ -5,6 +5,7 @@ import json
 import math
 import threading
 import time
+import uuid
 from contextlib import contextmanager
 from datetime import datetime
 from typing import Any, Callable, Dict, Optional, Tuple
@@ -14,6 +15,15 @@ from urllib.request import urlopen
 
 from irrigation_utils import reaction_current_active, text_upper, validate_schedule_time
 from irrigation_recovery import IrrigationSessionRecovery
+from irrigation_request_confirmation import request_sample_reason, sample_epoch_reason
+from irrigation_config import validate_nano_value
+from irrigation_season import read_nano_season
+from irrigation_control import read_nano_control
+from irrigation_solar import read_solar, read_nano_pump
+from irrigation_solar_policy import read_solar_policy, validate_settings as validate_solar_policy
+from irrigation_protection import read_nano_protection
+from irrigation_rain import read_rain, rain_history
+from irrigation_rain_contract import validate_rain_config
 
 
 IRRIGATION_MOISTURE_TOPICS = (
@@ -373,26 +383,16 @@ class IrrigationService:
             """
         )
 
-    def manual_valve_scheduler_guard(self):
-        row = self.fetch_one(
-            """
-            select s.ts, s.v_text
-            from hc.entity_state s
-            join hc.entity e on e.id = s.entity_id
-            where e.topic_base = 'homecontrol/tele/irrigation/esp-irrigation-1'
-              and s.key = 'manual_valve_state'
-            order by s.ts desc
-            limit 1
-            """
-        )
-        state = self.normalize_text(row["v_text"] if row else "", "UNKNOWN").upper()
-        blocked = any(part in state for part in ("OPEN", "OPENING", "BETWEEN", "MOVING"))
-        if "CLOSED" in state:
-            blocked = False
+    def manual_valve_scheduler_guard(self, live=None):
+        # A historical DB CLOSED row cannot authorize a new physical opening.
+        physical = self.live_valve_state(live=live)
+        state = physical.get("manual_valve") or "UNKNOWN"
+        observation = (physical.get("observations") or {}).get("manual_valve") or {}
         return {
-            "blocked": blocked,
+            "blocked": state != "CLOSED",
             "state": state,
-            "ts": row["ts"] if row else None,
+            "ts": observation.get("timestamp"),
+            "reason": None if state == "CLOSED" else "fresh_closed_manual_valve_required",
         }
 
     def fetch_schedules(self):
@@ -507,9 +507,11 @@ class IrrigationService:
     def _text_upper(self, value: Any) -> str:
         return text_upper(value)
 
-    def live_valve_state(self, after_monotonic: Optional[float] = None):
-        live = self.mqtt_snapshot()
+    def live_valve_state(self, after_monotonic: Optional[float] = None, *, client_request_id=None, expected_argument=None, live=None):
+        live = self.mqtt_snapshot() if live is None else live
         topics = live.get("topics") or {}
+        modern_status = (topics.get("esp_nano_status") or {}).get("json")
+        modern_protocol = isinstance(modern_status, dict) and modern_status.get("request_protocol") == 3
         now = time.monotonic()
         candidates = []
         sources = {}
@@ -551,7 +553,14 @@ class IrrigationService:
             elif timestamp is None:
                 reason = "unknown_receipt_time"
             fresh = reason is None if item else None
-            if reason is None and after_monotonic is not None and sample_time_lower <= after_monotonic:
+            modern = modern_protocol
+            if reason is None and isinstance(payload, dict) and payload.get("state_valid") is False:
+                reason = "invalidated_sample"
+            if reason is None:
+                reason = sample_epoch_reason(live, payload)
+            if reason is None and client_request_id and modern:
+                reason = request_sample_reason(live, payload, client_request_id, expected_argument)
+            elif reason is None and after_monotonic is not None and sample_time_lower <= after_monotonic:
                 reason = "sample_not_proven_after_command"
             evidence = {
                 "source": name,
@@ -571,6 +580,10 @@ class IrrigationService:
                 "retain": item.get("retain"),
                 "connection_generation": item.get("connection_generation"),
                 "usable": reason is None,
+                "gateway_boot_id": payload.get("gateway_boot_id") if isinstance(payload, dict) else None,
+                "nano_boot_id": payload.get("nano_boot_id") if isinstance(payload, dict) else None,
+                "sample_request_session": payload.get("sample_request_session") if isinstance(payload, dict) else None,
+                "sample_request_id": payload.get("sample_request_id") if isinstance(payload, dict) else None,
                 "rejected_reason": reason,
             }
             sources[name] = evidence
@@ -633,6 +646,8 @@ class IrrigationService:
                 "receipt_valid": online_receipt_valid,
             },
             "freshness_basis": "nano_sample_age_plus_mqtt_elapsed",
+            "client_request_id": client_request_id,
+            "confirmation_basis": "accepted_request_and_bound_sample" if client_request_id and modern_protocol else "sample_after_publish_time",
             "tele_fresh": sources["pump_metrics"]["fresh"],
             "status_fresh": sources["esp_nano_status"]["fresh"],
             "after_monotonic": after_monotonic,
@@ -685,6 +700,10 @@ class IrrigationService:
     def publish_open_with_confirmation(self, open_payload: Dict[str, Any], *, stop_generation=None) -> Tuple[bool, str, Dict[str, Any]]:
         source = str(open_payload.get("source") or "")
         capability = "manual_watering" if source in {"homecontrol-admin", "admin", "manual"} else "scheduled_watering"
+        if capability == 'scheduled_watering':
+            season = read_nano_season(self.mqtt_snapshot())
+            if not season['verified'] or season['profile'] != 'summer':
+                return False, 'Nano saved Summer is not confirmed', {'attempts': [], 'blocked_by': 'nano_season'}
         if not self.capability_allowed(capability):
             return False, "irrigation controls disabled by active seasonal profile", {
                 "attempts": [],
@@ -704,10 +723,13 @@ class IrrigationService:
                 if self._open_cancelled(generation):
                     return self._cancelled_open(details)
                 command_started = time.monotonic()
-                ok, message = self.publish_mqtt(self.command_topics()["valve"], open_payload)
+                client_request_id = uuid.uuid4().hex
+                attempt_payload = {**open_payload, "request_id": client_request_id}
+                ok, message = self.publish_mqtt(self.command_topics()["valve"], attempt_payload)
             attempt_info = {
                 "attempt": attempt,
                 "command_started_monotonic": command_started,
+                "client_request_id": client_request_id,
                 "publish_ok": ok,
                 "publish_message": message,
             }
@@ -721,7 +743,7 @@ class IrrigationService:
             if self._open_cancelled(generation):
                 details["attempts"].append(attempt_info)
                 return self._cancelled_open(details)
-            reaction_state = self.live_valve_state(after_monotonic=command_started)
+            reaction_state = self.live_valve_state(after_monotonic=command_started, client_request_id=client_request_id, expected_argument="OPEN")
             attempt_info["reaction_state"] = reaction_state
             if self._open_cancelled(generation):
                 details["attempts"].append(attempt_info)
@@ -744,7 +766,7 @@ class IrrigationService:
             if self._open_cancelled(generation):
                 details["attempts"].append(attempt_info)
                 return self._cancelled_open(details)
-            open_state = self.live_valve_state(after_monotonic=command_started)
+            open_state = self.live_valve_state(after_monotonic=command_started, client_request_id=client_request_id, expected_argument="OPEN")
             attempt_info["open_state"] = open_state
             details["attempts"].append(attempt_info)
             if self._open_cancelled(generation):
@@ -780,10 +802,13 @@ class IrrigationService:
         for attempt in range(1, attempts + 1):
             with self._valve_publish_lock:
                 command_started = time.monotonic()
-                ok, message = self.publish_mqtt(self.command_topics()["valve"], stop_payload)
+                client_request_id = uuid.uuid4().hex
+                attempt_payload = {**stop_payload, "request_id": client_request_id}
+                ok, message = self.publish_mqtt(self.command_topics()["valve"], attempt_payload)
             attempt_info = {
                 "attempt": attempt,
                 "command_started_monotonic": command_started,
+                "client_request_id": client_request_id,
                 "publish_ok": ok,
                 "publish_message": message,
             }
@@ -794,7 +819,7 @@ class IrrigationService:
 
             if reaction_delay:
                 time.sleep(reaction_delay)
-            reaction_state = self.live_valve_state(after_monotonic=command_started)
+            reaction_state = self.live_valve_state(after_monotonic=command_started, client_request_id=client_request_id, expected_argument="CLOSE")
             attempt_info["reaction_state"] = reaction_state
             if reaction_state["motor_closed"]:
                 details["attempts"].append(attempt_info)
@@ -811,7 +836,7 @@ class IrrigationService:
             remaining_delay = closed_delay - reaction_delay
             if remaining_delay > 0:
                 time.sleep(remaining_delay)
-            closed_state = self.live_valve_state(after_monotonic=command_started)
+            closed_state = self.live_valve_state(after_monotonic=command_started, client_request_id=client_request_id, expected_argument="CLOSE")
             attempt_info["closed_state"] = closed_state
             details["attempts"].append(attempt_info)
 
@@ -1049,6 +1074,22 @@ class IrrigationService:
 
     def command(self, data: Dict[str, Any]):
         name = self.normalize_text(data.get("name"))
+        if name == 'solar_policy_get':
+            request_id = uuid.uuid4().hex
+            ok, message = self.publish_mqtt(self.command_topics()['system'], {'cmd': name, 'request_id': request_id})
+            self.invalidate_snapshot()
+            return {'ok': ok, 'message': message, 'request_id': request_id, 'stage': 'sent' if ok else 'publish_failed'}, 200 if ok else 502
+        if name in ('rain_get','rain_config','rain_new_segment'):
+            try:
+                fields=validate_rain_config(data) if name=='rain_config' else {}
+            except ValueError as error:
+                return {'ok':False,'error':str(error)},400
+            request_id=uuid.uuid4().hex
+            channel='config' if name=='rain_config' else 'system'
+            payload={'cmd':'rain_set' if name=='rain_config' else name,'request_id':request_id,**fields}
+            ok,message=self.publish_mqtt(self.command_topics()[channel],payload)
+            self.invalidate_snapshot()
+            return {'ok':ok,'message':message,'request_id':request_id,'stage':'sent' if ok else 'publish_failed'},200 if ok else 502
         commands = {
             "valve_close": ("valve", {"cmd": "set", "value": "close"}),
             "valve_stop": ("valve", {"cmd": "set", "value": "stop"}),
@@ -1067,10 +1108,29 @@ class IrrigationService:
             "nano_save": ("config", {"cmd": "nano_save"}),
             "nano_load": ("config", {"cmd": "nano_load"}),
             "nano_defaults": ("config", {"cmd": "nano_reset_defaults"}),
+            "season_get": ("system", {"cmd": "season_get"}),
+            "nano_watchdog_test": ("system", {"cmd": "nano_watchdog_test", "confirm": "WATCHDOG_TEST"}),
         }
         if name not in commands:
             return {"ok": False, "error": "unknown command"}, 400
-        if name in {"pump_on", "mode_auto", "mode_manual", "valve_home"} and not self.capability_allowed("maintenance_controls"):
+        if name == "nano_watchdog_test":
+            if data.get("confirm") != "WATCHDOG_TEST":
+                return {"ok": False, "error": "explicit WATCHDOG_TEST confirmation required"}, 400
+            season = read_nano_season(self.mqtt_snapshot())
+            if not season['verified'] or season['profile'] != 'winter':
+                return {"ok": False, "error": "fresh saved Nano Winter required"}, 423
+        if name in {"mode_auto", "mode_manual"}:
+            result = self.request_mode(name.removeprefix("mode_"))
+            return result, 200 if result["ok"] else 502
+        if name == "pump_on":
+            mode = read_nano_control(self.mqtt_snapshot())
+            if not mode['verified'] or mode['selected_mode'] != 'manual':
+                return {"ok": False, "error": "Fresh saved Nano Manual required", "blocked_by": "nano_mode"}, 423
+            protection = read_nano_protection(self.mqtt_snapshot())
+            if protection['known'] and protection['pump_overheat']:
+                return {"ok": False, "error": "Nano FET overheat protection is active", "blocked_by": "pump_overheat"}, 423
+        winter_valve_home = name == "valve_home" and self.active_season_profile().get("profile") == "winter" and self.capability_allowed("manual_watering")
+        if name in {"pump_on", "valve_home"} and not winter_valve_home and not self.capability_allowed("maintenance_controls"):
             return {
                 "ok": False,
                 "error": "irrigation controls disabled by active seasonal profile",
@@ -1087,59 +1147,108 @@ class IrrigationService:
             }, 200 if ok else 502
 
         topic_key, payload = commands[name]
+        config_request_id = uuid.uuid4().hex if topic_key == "config" else None
+        if config_request_id:
+            payload = {**payload, "request_id": config_request_id}
         if name == "valve_stop":
             with self._valve_stop_request(), self._valve_publish_lock:
                 ok, message = self.publish_mqtt(self.command_topics()[topic_key], payload)
         else:
             ok, message = self.publish_mqtt(self.command_topics()[topic_key], payload)
         self.invalidate_snapshot()
-        return {"ok": ok, "message": message, "context": self.context_meta("irrigation")}, 200 if ok else 502
+        response = {"ok": ok, "message": message, "context": self.context_meta("irrigation")}
+        if config_request_id:
+            response.update(request_id=config_request_id, stage="sent" if ok else "publish_failed")
+        return response, 200 if ok else 502
 
     def nano_config(self, data: Dict[str, Any]):
         key = self.normalize_text(data.get("key"))
-        value = self.normalize_text(data.get("value"))
         if not key:
             return {"ok": False, "error": "missing key"}, 400
-        ok, message = self.publish_mqtt(self.command_topics()["config"], {"cmd": "nano_set", "key": key, "value": value})
+        try:
+            value = validate_nano_value(key, data.get("value"))
+        except ValueError as error:
+            return {"ok": False, "error": str(error)}, 400
+        request_id = uuid.uuid4().hex
+        ok, message = self.publish_mqtt(self.command_topics()["config"], {"cmd": "nano_set", "key": key, "value": value, "request_id": request_id})
         self.invalidate_snapshot()
-        return {"ok": ok, "message": message, "context": self.context_meta("irrigation")}, 200 if ok else 502
+        return {"ok": ok, "message": message, "request_id": request_id, "stage": "sent" if ok else "publish_failed", "context": self.context_meta("irrigation")}, 200 if ok else 502
+
+    def request_season(self, profile):
+        if profile not in ('winter', 'summer'):
+            raise ValueError('profile must be summer or winter')
+        request_id = uuid.uuid4().hex
+        ok, message = self.publish_mqtt(self.command_topics()['system'],
+            {'cmd': 'season_' + profile, 'request_id': request_id})
+        response = {'ok': False, 'request_id': request_id, 'requested_profile': profile,
+                    'stage': 'unknown', 'message': message}
+        if not ok:
+            return {**response, 'stage': 'publish_failed'}
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            live = self.mqtt_snapshot()
+            observed = read_nano_season(live)
+            operation = observed.get('operation') or {}
+            if operation.get('client_request_id') == request_id:
+                if (observed['verified'] and observed['profile'] == profile and
+                        operation.get('phase') == 'confirmed' and operation.get('target') == profile.upper()):
+                    self.invalidate_snapshot()
+                    return {**response, 'ok': True, 'stage': 'confirmed', 'nano_season': observed}
+                if operation.get('phase') in ('rejected', 'unknown', 'readback_mismatch'):
+                    return {**response, 'stage': operation['phase'], 'nano_season': observed}
+            ack_item = (live.get('topics') or {}).get('cmd_ack') or {}
+            ack = ack_item.get('json') or {}
+            if isinstance(ack, dict) and ack.get('client_request_id') == request_id and ack.get('stage') == 'rejected':
+                return {**response, 'stage': 'rejected', 'message': ack.get('message')}
+            time.sleep(0.1)
+        self.invalidate_snapshot()
+        return {**response, 'message': 'Nano saved season was not confirmed; request a fresh readback'}
+
+    def request_mode(self, mode):
+        if mode not in ('auto', 'manual'):
+            raise ValueError('mode must be auto or manual')
+        request_id = uuid.uuid4().hex
+        ok, message = self.publish_mqtt(self.command_topics()['mode'],
+            {'cmd': 'set', 'value': mode, 'request_id': request_id})
+        response = {'ok': False, 'request_id': request_id, 'requested_mode': mode,
+                    'stage': 'unknown', 'message': message}
+        if not ok:
+            return {**response, 'stage': 'publish_failed'}
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            live = self.mqtt_snapshot()
+            observed = read_nano_control(live)
+            operation = observed.get('operation') or {}
+            if operation.get('client_request_id') == request_id:
+                if (observed['verified'] and observed['selected_mode'] == mode and
+                        operation.get('phase') == 'confirmed' and operation.get('target') == mode):
+                    self.invalidate_snapshot()
+                    return {**response, 'ok': True, 'stage': 'confirmed', 'nano_control': observed}
+                if operation.get('phase') in ('rejected', 'unknown', 'readback_mismatch', 'superseded'):
+                    return {**response, 'stage': operation['phase'], 'nano_control': observed}
+            ack = ((live.get('topics') or {}).get('cmd_ack') or {}).get('json') or {}
+            if (isinstance(ack, dict) and ack.get('client_request_id') == request_id and
+                    ack.get('stage') in ('rejected', 'unknown', 'superseded')):
+                return {**response, 'stage': ack['stage'], 'message': ack.get('message')}
+            time.sleep(0.1)
+        self.invalidate_snapshot()
+        return {**response, 'message': 'Nano saved mode was not confirmed; request a fresh readback'}
 
     def fetch_solar_pump_config(self):
         self.ensure_pilot_schema()
         return self.fetch_one("select * from hc.irrigation_solar_pump_config where id = 1")
 
     def update_solar_pump_config(self, data: Dict[str, Any]):
-        self.ensure_pilot_schema()
-        row = self.execute_one(
-            """
-            update hc.irrigation_solar_pump_config
-            set enabled = %s,
-                batch_minutes = %s,
-                cooldown_minutes = %s,
-                min_charge_current_a = %s,
-                min_pv_voltage_v = %s,
-                min_battery_voltage_v = %s,
-                stop_battery_voltage_v = %s,
-                max_telemetry_age_seconds = %s,
-                updated_at = now()
-            where id = 1
-            returning *
-            """,
-            (
-                bool(data.get("enabled", False)),
-                max(1, min(self.to_int(data.get("batch_minutes"), 5), 60)),
-                max(0, min(self.to_int(data.get("cooldown_minutes"), 10), 240)),
-                self.to_float(data.get("max_charge_current_a"), data.get("min_charge_current_a", 0.8)),
-                self.to_float(data.get("min_pv_voltage_v"), 15),
-                self.to_float(data.get("min_battery_voltage_v"), 12.2),
-                self.to_float(data.get("stop_battery_voltage_v"), 11.8),
-                max(10, min(self.to_int(data.get("max_telemetry_age_seconds"), 180), 3600)),
-            ),
-        )
-        self.api_cache_delete_prefix("irrigation_statistics")
+        if not read_solar_policy(self.mqtt_snapshot())['known']:
+            return {'ok': False, 'error': 'Fresh ESP solar policy readback required (ESP 2.8-S10b or newer)', 'blocked_by': 'solar_policy_unknown'}, 409
+        try:
+            settings = validate_solar_policy(data)
+        except ValueError as error:
+            return {'ok': False, 'error': str(error)}, 400
+        request_id = uuid.uuid4().hex
+        ok, message = self.publish_mqtt(self.command_topics()['config'], {'cmd': 'solar_policy_set', 'request_id': request_id, **settings})
         self.invalidate_snapshot()
-        self.invalidate_context("irrigation", "irrigation_statistics")
-        return {"ok": True, "config": row, "context": self.context_meta("irrigation", "irrigation_statistics")}, 200
+        return {'ok': ok, 'message': message, 'request_id': request_id, 'stage': 'sent' if ok else 'publish_failed'}, 200 if ok else 502
 
     def _live_topic_payload(self, name: str):
         item = (self.mqtt_snapshot().get("topics") or {}).get(name) or {}
@@ -1147,98 +1256,34 @@ class IrrigationService:
         return payload if isinstance(payload, dict) else {}, item if isinstance(item, dict) else {}
 
     def pump_current_live_snapshot(self):
-        metrics, metrics_item = self._live_topic_payload("pump_metrics")
-        current_value = metrics.get("current_a") if metrics.get("current_a") is not None else metrics.get("pump_current_a")
-        current = self.to_float(current_value) if current_value is not None else None
-        voltage_value = metrics.get("voltage_12v")
-        temp_value = metrics.get("temp_c")
-        age_value = metrics_item.get("age_sec") if metrics_item else None
-        source_received_at = metrics_item.get("timestamp") if metrics_item else None
-        sample_time = datetime.fromtimestamp(float(source_received_at)).astimezone() if source_received_at is not None else datetime.now().astimezone()
+        physical = read_nano_pump(self.mqtt_snapshot())
+        timestamp = physical.get("current_timestamp")
         return {
-            "type": "irrigation_pump_current",
-            "ok": current is not None,
-            "ts": sample_time.isoformat(timespec="milliseconds"),
-            "server_ts": time.time(),
-            "source_received_at_epoch": self.to_float(source_received_at) if source_received_at is not None else None,
-            "pump_current_a": current,
-            "max_pump_current_a": current,
-            "pump": self.to_int(metrics.get("pump"), 0) if metrics.get("pump") is not None else None,
-            "voltage_12v": self.to_float(voltage_value) if voltage_value is not None else None,
-            "temp_c": self.to_float(temp_value) if temp_value is not None else None,
-            "valve": self.normalize_text(metrics.get("valve")),
-            "manual_valve": self.normalize_text(metrics.get("manual_valve")),
-            "age_sec": self.to_float(age_value) if age_value is not None else None,
-            "topic": metrics_item.get("topic") if isinstance(metrics_item, dict) else None,
+            "type": "irrigation_pump_current", "ok": physical['current_a'] is not None,
+            "ts": datetime.fromtimestamp(timestamp).astimezone().isoformat(timespec="milliseconds") if timestamp is not None else None,
+            "server_ts": time.time(), "source_received_at_epoch": physical['current_received_at_epoch'],
+            "pump_current_a": physical['current_a'], "max_pump_current_a": physical['current_a'],
+            "pump": int(physical['pump_running']) if physical['known'] else None,
+            "voltage_12v": physical['voltage_12v'], "temp_c": physical['temp_c'],
+            "valve": physical['valve'], "manual_valve": physical['manual_valve'],
+            "age_sec": physical['current_age_sec'], "topic": physical.get('current_source'),
         }
 
-    def solar_pump_live_snapshot(self):
-        solar, solar_item = self._live_topic_payload("solar")
-        nano, nano_item = self._live_topic_payload("esp_nano_status")
-        metrics, metrics_item = self._live_topic_payload("pump_metrics")
-        tank, tank_item = self._live_topic_payload("tank_level")
-
-        def first_float(*values):
-            for value in values:
-                if value is None:
-                    continue
-                parsed = self.to_float(value)
-                if parsed is not None:
-                    return parsed
-            return None
-
-        def first_text(*values):
-            for value in values:
-                text = self.normalize_text(value)
-                if text:
-                    return text
-            return ""
-
-        def first_bool(*values):
-            for value in values:
-                if value is None:
-                    continue
-                if isinstance(value, bool):
-                    return value
-                text = str(value).strip().upper()
-                if text in {"1", "ON", "TRUE", "HIGH", "ACTIVE", "YES"}:
-                    return True
-                if text in {"0", "OFF", "FALSE", "LOW", "INACTIVE", "NO"}:
-                    return False
-            return None
-
-        pump_raw = first_text(metrics.get("pump"), nano.get("pump"), metrics.get("pump_running"), nano.get("pump_running")).upper()
-        pump_running = pump_raw in {"1", "ON", "TRUE", "RUNNING", "FILLING"}
-        mode = first_text(nano.get("mode"), nano.get("current_mode"), metrics.get("mode")).upper()
-        low_signal = first_bool(nano.get("low"), tank.get("low"), metrics.get("low"), nano.get("low_signal"), tank.get("low_signal"))
-        high_signal = first_bool(nano.get("high"), tank.get("high"), metrics.get("high"), nano.get("high_signal"), tank.get("high_signal"))
-        battery_voltage = first_float(solar.get("battery_voltage"), solar.get("battery_voltage_v"), metrics.get("voltage_12v"))
-        charge_current = first_float(solar.get("charge_current"), solar.get("charge_current_a"))
-        pv_voltage = first_float(solar.get("pv_voltage"), solar.get("pv_voltage_v"))
-        pv_current = first_float(solar.get("pv_current"), solar.get("pv_current_a"))
-        ages = [
-            self.to_float(solar_item.get("age_sec")) if solar_item else None,
-            self.to_float(nano_item.get("age_sec")) if nano_item else None,
-            self.to_float(metrics_item.get("age_sec")) if metrics_item else None,
-            self.to_float(tank_item.get("age_sec")) if tank_item else None,
-        ]
-        age_sec = min([age for age in ages if age is not None], default=None)
+    def solar_pump_live_snapshot(self, live=None):
+        live = self.mqtt_snapshot() if live is None else live
+        solar, pump, mode = read_solar(live), read_nano_pump(live), read_nano_control(live)
         return {
-            "mode": mode or None,
-            "remote_mode": "REMOTE" in mode,
-            "pump_running": pump_running,
-            "low_signal": low_signal,
-            "high_signal": high_signal,
-            "tank_full_stop": low_signal is True and high_signal is True,
-            "battery_voltage_v": battery_voltage,
-            "charge_current_a": charge_current,
-            "pv_voltage_v": pv_voltage,
-            "pv_current_a": pv_current,
-            "telemetry_age_sec": age_sec,
-            "solar_age_sec": self.to_float(solar_item.get("age_sec")) if solar_item else None,
-            "nano_age_sec": self.to_float(nano_item.get("age_sec")) if nano_item else None,
-            "pump_age_sec": self.to_float(metrics_item.get("age_sec")) if metrics_item else None,
-            "tank_age_sec": self.to_float(tank_item.get("age_sec")) if tank_item else None,
+            "mode": mode['selected_mode'].upper() if mode['verified'] else None,
+            "owner": mode.get('owner') if mode['verified'] else None,
+            "remote_mode": mode['verified'] and mode['selected_mode'] == 'manual',
+            "pump_running": pump['pump_running'], "pump_state_known": pump['known'],
+            "low_signal": pump['low'], "high_signal": pump['high'],
+            "tank_full_stop": pump['high'],
+            "battery_voltage_v": solar['battery_voltage'], "nano_battery_voltage_v": pump['voltage_12v'],
+            "charge_current_a": solar['charge_current'], "pv_voltage_v": solar['pv_voltage'], "pv_current_a": solar['pv_current'],
+            "telemetry_age_sec": pump['age_sec'], "pump_age_sec": pump['age_sec'],
+            "nano_age_sec": pump['age_sec'], "solar_age_sec": solar['age_sec'],
+            "solar": solar,
         }
 
     def solar_pump_completed_minutes_today(self):
@@ -1315,162 +1360,36 @@ class IrrigationService:
             """
         )
 
-    def evaluate_solar_pump_scheduler(self):
-        self.ensure_pilot_schema()
-        config = self.fetch_solar_pump_config() or {}
-        config_payload = self.solar_pump_config_payload(config)
-        live = self.solar_pump_live_snapshot()
-        completed = self.solar_pump_completed_minutes_today()
-        running = self.active_solar_pump_run()
-        reasons = []
-        state = "ready"
-
-        if not config.get("enabled"):
-            state = "disabled"
-            reasons.append("Solar pump scheduler is disabled.")
-        if running:
-            state = "running"
-            reasons.append("A solar pump batch is already running.")
-        if live.get("pump_running") and not running:
-            state = "waiting_pump"
-            reasons.append("Pump is already running outside the solar scheduler.")
-        if live.get("tank_full_stop"):
-            if state == "ready":
-                state = "waiting_tank_full"
-            reasons.append("Tank L and H sensors are both active; pump must stay off.")
-        age = live.get("telemetry_age_sec")
-        max_age = self.to_float(config.get("max_telemetry_age_seconds"), 180) if config else 180
-        if age is None or age > max_age:
-            if state == "ready":
-                state = "waiting_telemetry"
-            reasons.append("Solar/Nano telemetry is missing or stale.")
-        pv_voltage = live.get("pv_voltage_v")
-        battery = live.get("battery_voltage_v")
-        charge = live.get("charge_current_a")
-        max_charge = self.to_float(config.get("min_charge_current_a"), 0.8)
-        if charge is None:
-            if state == "ready":
-                state = "waiting_charge"
-            reasons.append("Charge current telemetry is missing.")
-        elif charge > max_charge:
-            if state == "ready":
-                state = "waiting_battery_full"
-            reasons.append(f"Charge current is still above the full-battery threshold ({charge:.2f} A > {max_charge:.2f} A).")
-        if pv_voltage is None or pv_voltage < self.to_float(config.get("min_pv_voltage_v"), 15):
-            if state == "ready":
-                state = "waiting_sun"
-            reasons.append("PV voltage is below the sunny-window threshold.")
-        if battery is None or battery < self.to_float(config.get("min_battery_voltage_v"), 12.2):
-            if state == "ready":
-                state = "waiting_battery"
-            reasons.append("Battery voltage is below the start threshold.")
-        latest = self.fetch_one(
-            """
-            select stopped_at
-            from hc.irrigation_solar_pump_run
-            where stopped_at is not null
-            order by stopped_at desc
-            limit 1
-            """
-        )
-        if latest and latest.get("stopped_at") and config:
-            cooldown = self.to_int(config.get("cooldown_minutes"), 10)
-            cooldown_row = self.fetch_one(
-                """
-                select extract(epoch from (now() - %s::timestamptz)) / 60.0 as age_min
-                """,
-                (latest["stopped_at"],),
-            )
-            cooldown_age = self.to_float(cooldown_row.get("age_min")) if cooldown_row else None
-            if cooldown_age is not None and cooldown_age < cooldown:
-                if state == "ready":
-                    state = "cooldown"
-                reasons.append(f"Cooling down after the last pump run ({cooldown_age:.1f}/{cooldown} min).")
-
-        can_start = bool(config and config.get("enabled") and not running and state == "ready")
-        batch = self.to_int(config.get("batch_minutes"), 5) if config else 5
-        decision = {
-            "state": state,
-            "can_start": can_start,
-            "reason": " ".join(reasons) if reasons else "Sunny window is available; pump can run.",
-            "completed_minutes_today": round(completed, 1),
-            "next_batch_minutes": batch,
-            "live": live,
-            "config": config_payload,
-            "active_run": self.solar_pump_run_payload(running),
+    def solar_pump_live_decision(self, snapshot):
+        live = self.solar_pump_live_snapshot(snapshot)
+        solar = live['solar']
+        policy = read_solar_policy(snapshot)
+        return {
+            "policy": policy,
+            "state": policy['reason'] if policy['known'] else ("measurement_only" if solar['valid'] else "solar_unavailable"),
+            "can_start": False,
+            "reason": policy['reason'] if policy['known'] else "Fresh ESP policy readback unavailable",
+            "owner": "esp", "solar_rule_enabled": policy['settings']['enabled'] if policy['known'] else False,
+            "next_batch_minutes": None, "live": live,
         }
-        return decision
+
+    def evaluate_solar_pump_scheduler(self):
+        return {
+            **self.solar_pump_live_decision(self.mqtt_snapshot()),
+            "completed_minutes_today": round(self.solar_pump_completed_minutes_today(), 1),
+            "config": self.solar_pump_config_payload(self.fetch_solar_pump_config() or {}),
+            "active_run": self.solar_pump_run_payload(self.active_solar_pump_run()),
+        }
 
     def start_solar_pump_batch(self, decision: Dict[str, Any]):
-        if not self.capability_allowed("solar_pump_automation"):
-            return False, "irrigation controls disabled by active seasonal profile"
-        config = decision.get("config") or {}
-        minutes = max(1, min(self.to_int(decision.get("next_batch_minutes"), 5), 60))
-        payload = {
-            "cmd": "set",
-            "value": "on",
-            "source": "solar_pump_scheduler",
-            "duration_minutes": minutes,
-            "reason": decision.get("reason"),
-        }
-        ok, message = self.publish_mqtt(self.command_topics()["pump"], payload)
-        if not ok:
-            return False, message
-        self.execute_one(
-            """
-            insert into hc.irrigation_solar_pump_run (planned_stop_at, status, start_payload)
-            values (now() + (%s::text || ' minutes')::interval, 'running', %s::jsonb)
-            returning id
-            """,
-            (minutes, json.dumps({**payload, "decision": decision, "cooldown_minutes": config.get("cooldown_minutes")})),
-        )
-        self.api_cache_delete_prefix("irrigation_statistics")
-        self.invalidate_context("irrigation", "irrigation_statistics")
-        return True, message
+        return False, "HC solar batch control is retired; use Nano/ESP Auto"
 
     def stop_solar_pump_batch(self, run_id: int, reason: str):
-        payload = {"cmd": "set", "value": "off", "source": "solar_pump_scheduler", "reason": reason}
-        ok, message = self.publish_mqtt(self.command_topics()["pump"], payload)
-        self.execute_one(
-            """
-            update hc.irrigation_solar_pump_run
-            set status = %s,
-                stopped_at = now(),
-                stop_payload = %s::jsonb,
-                error = %s
-            where id = %s and status = 'running'
-            returning id
-            """,
-            ("completed" if ok else "stop_failed", json.dumps({**payload, "message": message}), None if ok else message, run_id),
-        )
-        self.api_cache_delete_prefix("irrigation_statistics")
-        self.invalidate_context("irrigation", "irrigation_statistics")
-        return ok, message
+        return False, "HC solar batch control is retired; use explicit pump OFF for a manual stop"
 
     def solar_pump_scheduler_tick(self):
-        self.ensure_pilot_schema()
-        running = self.active_solar_pump_run()
-        if running:
-            live = self.solar_pump_live_snapshot()
-            config = self.fetch_solar_pump_config()
-            battery = live.get("battery_voltage_v")
-            stop_battery = self.to_float(config.get("stop_battery_voltage_v"), 11.8) if config else 11.8
-            if live.get("tank_full_stop"):
-                ok, message = self.stop_solar_pump_batch(int(running["id"]), "tank_full")
-                print(f"[SOLAR PUMP] tank-full stop run={running['id']} ok={ok} message={message}", flush=True)
-            elif running.get("planned_stop_at") and running["planned_stop_at"] <= datetime.now(running["planned_stop_at"].tzinfo):
-                ok, message = self.stop_solar_pump_batch(int(running["id"]), "batch_complete")
-                print(f"[SOLAR PUMP] stop run={running['id']} ok={ok} message={message}", flush=True)
-            elif battery is not None and battery < stop_battery:
-                ok, message = self.stop_solar_pump_batch(int(running["id"]), "battery_low")
-                print(f"[SOLAR PUMP] safety stop run={running['id']} ok={ok} message={message}", flush=True)
-            return
-
-        decision = self.evaluate_solar_pump_scheduler()
-        if not decision.get("can_start"):
-            return
-        ok, message = self.start_solar_pump_batch(decision)
-        print(f"[SOLAR PUMP] start ok={ok} message={message} duration={decision.get('next_batch_minutes')}", flush=True)
+        # S10: no HC batch ON/OFF; local Nano protections remain authoritative.
+        return None
 
     def update_schedule(self, schedule_id: int, data: Dict[str, Any]):
         try:
@@ -2464,8 +2383,26 @@ class IrrigationService:
         return {"ok": True, "weather": row, "context": self.context_meta("irrigation_pilot", "weather")}, 200
 
     def snapshot(self, force: bool = False):
-        return self._read_cache.cached_payload(
+        data = self._read_cache.cached_payload(
             "snapshot", self.snapshot_ttl, self.build_snapshot, force=force)
+        return self.refresh_live_snapshot(data)
+
+    def refresh_live_snapshot(self, data):
+        # Use one monitor snapshot for every live-derived field. No DB reads,
+        # actuator calls or cache mutation here. Ages/epochs are preserved;
+        # disconnected or expired receipts must become unknown, not stay fresh
+        # for the history cache's TTL.
+        live = self.mqtt_snapshot()
+        data["live"] = live
+        data["rain"] = {**data.get("rain", {}), "live": read_rain(live)}
+        data["scheduler_guard"] = self.manual_valve_scheduler_guard(live)
+        scheduler = data.get("solar_pump_scheduler", {})
+        data["solar_pump_scheduler"] = {
+            **scheduler, "decision": {
+                **scheduler.get("decision", {}), **self.solar_pump_live_decision(live),
+            },
+        }
+        return data
 
     def build_snapshot(self):
         self.ensure_summary_schema()
@@ -2559,6 +2496,7 @@ class IrrigationService:
             "manual_max_minutes": self.manual_max_minutes,
             "season_profile": self.active_season_profile(),
             "live": self.mqtt_snapshot(),
+            "rain": {"live":read_rain(self.mqtt_snapshot()),"history":rain_history(self.fetch_all)},
             "latest": latest,
             "soil_moisture_24h": soil_moisture_24h,
             "sessions": sessions,

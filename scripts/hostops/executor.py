@@ -149,10 +149,13 @@ class DockerCapabilities:
 
 
 class Executor:
-    def __init__(self,docker,backup):
+    def __init__(self,docker,backup,shutdown=None):
         self.docker=docker;self.backup=backup
+        from host_shutdown import ShutdownCapabilities
+        self.shutdown=shutdown if shutdown is not None else ShutdownCapabilities()
 
     def dispatch(self,op,args):
+        if op=='shutdown':return self.shutdown.dispatch(args)
         if op!='backup':return self.docker.dispatch(op,args)
         if set(args)!={'method','values'} or not isinstance(args['values'],list):
             raise ValueError('Invalid backup capability')

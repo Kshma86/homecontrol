@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "images": {
+    "homecontrol-ingest": "sha256:364acedd96e4af670b5fd18020cd2da9afd56bfd4a09a8830302281c21edaaae",
+    "homecontrol-postgres": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787",
+    "homecontrol-mqtt": "sha256:888af343ab81912c1f4a88cda46c687a2ce607ed3732754c36d8b8879d17a8b4"
+  },
+  "label": "hc.reaudit=20261104-33eac59e76",
+  "production_changed": false,
+  "network": "none; own broker namespace",
+  "log": "tests.log"
+}

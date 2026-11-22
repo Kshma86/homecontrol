@@ -4,6 +4,9 @@ import { api, usePolledContext } from "../../apiClient";
 import { dateText, optionLabel, shortValue, textValue, unitValue } from "../../formatters";
 import { Card, IconButton, Table } from "../../uiPrimitives";
 import { dndMatch, roomCleanPlan, shortPath, timeAfterMinutes, timeText, waitForX10CommandResult } from "./x10Runtime";
+import { x10MapOverlays } from "./x10Map";
+import X10Consumables from "./X10Consumables";
+import { acknowledgeX10Consumable } from "./x10Maintenance";
 import { dayMaskFor, parseSegmentList, weeklyScheduleSignature, x10DayOptions, x10ModeOptions, x10SuctionOptions, x10WaterOptions, x10WeeklyDraftFromState } from "./x10Options";
 
 export default function XiaomiX10({ setToast }) {
@@ -121,6 +124,23 @@ export default function XiaomiX10({ setToast }) {
     } catch (err) {
       setToast(err.message);
     } finally {
+      setBusy("");
+    }
+  }
+
+  async function acknowledgeConsumable(consumable) {
+    if (busy) return false;
+    setBusy("reset_consumable");
+    try {
+      const { current, result } = await acknowledgeX10Consumable(api, consumable);
+      setState(current);
+      setToast(result.message);
+      return result.status === "verified";
+    } catch (err) {
+      setToast(err.message);
+      return false;
+    } finally {
+      loadX10(true);
       setBusy("");
     }
   }
@@ -444,10 +464,6 @@ export default function XiaomiX10({ setToast }) {
     ...parseSegmentList(quickClean.segment_text),
   ])];
   const robotPosition = state?.robot_position;
-  const robotPositionPx = Number(state?.robot_position_px?.map_id) === Number(robotMapId)
-    ? state.robot_position_px
-    : null;
-  const dockPositionPx = state?.dock_position_px;
   const mapScale = 4;
   const mapHeader = (liveMapFresh && liveMap?.header) || state?.map?.current?.header || {};
   const mapWidth = Number(mapHeader?.width);
@@ -460,7 +476,9 @@ export default function XiaomiX10({ setToast }) {
     return { left: Number(position.x) * mapScale, top: Number(position.y) * mapScale };
   };
   const useLiveMap = liveMapFresh;
-  const displayedRooms = useLiveMap && Array.isArray(liveMap?.rooms) ? liveMap.rooms : rooms;
+  const { robot: robotPositionPx, dock: dockPositionPx, rooms: displayedRooms } = x10MapOverlays(
+    state, robotMapId, mapHeader, useLiveMap, rooms,
+  );
   const displayedMapUrl = useLiveMap ? state.robot_live_png_url : state?.map?.current_png_url;
   const displayedMapVersion = useLiveMap
     ? (liveMap?.robot_time || liveMap?.ts || 0)
@@ -648,6 +666,8 @@ export default function XiaomiX10({ setToast }) {
           </div>
         </article>
 
+        <X10Consumables data={state?.consumables} nowMs={nowMs} busy={Boolean(busy)}
+          online={bridgeOnline} onAcknowledge={acknowledgeConsumable} />
       </section>
 
       <section className="grid">

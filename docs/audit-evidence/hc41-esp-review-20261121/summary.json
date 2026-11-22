@@ -1,0 +1,16 @@
+{
+  "finding": "HC-41",
+  "status": "in_progress",
+  "date": "2026-11-21",
+  "esp_firmware_source": "2.9.1-S13a",
+  "esp_source_authentication": "anonymous_1883",
+  "hc_backend_and_ingest_authentication": "required_1884",
+  "live_esp_diagnostic_is_stale": true,
+  "live_firmware_verified": false,
+  "credentials_tests": 18,
+  "broker_acl_checks": 16,
+  "failures": 0,
+  "production_changed": false,
+  "firmware_changed": false,
+  "physical_stop_verified": false
+}

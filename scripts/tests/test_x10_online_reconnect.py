@@ -25,4 +25,13 @@ class OnlineTests(unittest.TestCase):
   self.assertEqual(c.retained['test/bridge/online'],'1')
  def test_refused_connection_never_announces_online(self):
   s,c=self.functions();s['on_connect'](c,None,None,5);self.assertEqual(c.attempts,[])
+ def test_reconnect_republishes_consumables_cached_before_connack(self):
+  s,c=self.functions();sample={'items':{'sensors':{'percent':0,'hours':0}},'sampled_at':123}
+  s['publish']('consumables',sample);self.assertNotIn('test/consumables',c.retained)
+  c.connected=True;s['on_connect'](c,None,None,0)
+  self.assertEqual(json.loads(c.retained['test/consumables']),sample)
+ def test_reconnect_republishes_correlated_reset_results(self):
+  s,c=self.functions();result={'request-test-123':{'request_id':'request-test-123','status':'verified'}}
+  s['publish']('consumables/reset_results',result);c.connected=True;s['on_connect'](c,None,None,0)
+  self.assertEqual(json.loads(c.retained['test/consumables/reset_results']),result)
 if __name__=='__main__':unittest.main(verbosity=2)

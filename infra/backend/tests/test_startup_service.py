@@ -70,6 +70,25 @@ class StartupServiceTest(unittest.TestCase):
             service.ensure_started()
         self.assertNotIn("scheduler", [call.kwargs["name"] for call in thread.call_args_list])
 
+    def test_peripheral_supervision_starts_once_even_with_scheduler_disabled(self):
+        service = self.service([], safety_worker_enabled=False)
+        with patch('startup_service.threading.Thread') as thread, patch.object(service, 'peripheral_monitor_start') as monitor:
+            service.ensure_started()
+            service.ensure_started()
+        self.assertEqual([c.kwargs['name'] for c in thread.call_args_list].count('peripheral-health'), 1)
+        monitor.assert_called_once()
+        self.assertIn('peripheral-health', service._required_workers())
+
+    def test_peripheral_worker_retries_after_error_without_stopping_other_workers(self):
+        service = self.service([], safety_worker_enabled=False)
+        with patch.object(service, 'peripheral_health_tick', side_effect=[TimeoutError('DB offline'), None]) as tick:
+            with patch.object(service._stop, 'wait', side_effect=[False, None]) as wait:
+                wait.side_effect = lambda seconds: service._stop.set() if tick.call_count == 2 else None
+                with contextlib.redirect_stdout(io.StringIO()):
+                    service._peripheral_health_loop()
+        self.assertEqual(tick.call_count, 2)
+        self.assertEqual(service._progress['peripheral-health']['error'], '')
+
     def test_safety_tick_runs_stop_checks_first_without_scheduler_work(self):
         calls = []
         service = self.service(calls, safety_worker_enabled=True)

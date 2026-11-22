@@ -12,6 +12,29 @@ def noop(*args, **kwargs):
 
 
 class PowerWallServiceTest(unittest.TestCase):
+    def test_energy_refresh_bypasses_server_cache_and_preserves_meter_divisor(self):
+        from unittest.mock import Mock, patch
+        service=self.service()
+        service.cached_api_payload=Mock(return_value={'cached':True})
+        with patch('energy_history_service.EnergyHistoryService') as factory:
+            factory.return_value.build.return_value={'fresh':True}
+            self.assertEqual(service.energy_history_payload(refresh=True),{'fresh':True})
+            service.cached_api_payload.assert_not_called()
+            self.assertEqual(factory.call_args.kwargs['power_divisors'],{1:10.0})
+            self.assertEqual(service.energy_history_payload(),{'cached':True})
+            self.assertEqual(service.cached_api_payload.call_args.args[:2],('power_wall_energy_history',30))
+
+    def test_day_window_has_a_separate_cache_and_passes_the_window_to_builder(self):
+        from unittest.mock import Mock, patch
+        service=self.service()
+        service.cached_api_payload=Mock(side_effect=lambda key,ttl,build:build())
+        with patch('energy_history_service.EnergyHistoryService') as factory:
+            service.energy_history_payload(window='day')
+            self.assertEqual(service.cached_api_payload.call_args.args[:2],('power_wall_energy_history:day',30))
+            factory.return_value.build.assert_called_once_with(window='day')
+        with self.assertRaises(ValueError):
+            service.energy_history_payload(window='unknown')
+
     def service(self):
         return PowerWallService(
             fetch_all=noop,

@@ -57,6 +57,10 @@ def register_context_routes(
     def context_section(section: str):
         force = request.args.get("force", "").strip().lower() in {"1", "true", "yes", "on"}
         payload = get_context_service().section(section, force=force)
+        if payload.get("error") == "read_model_changed_during_build":
+            response = jsonify(json_ready(payload))
+            response.headers["Retry-After"] = "1"
+            return response, 503
         return jsonify(json_ready(payload)), 200 if payload.get("ok") else 404
 
     @app.get("/api/context/ai/summary")
@@ -681,6 +685,20 @@ def register_energy_routes(
     def power_wall_state():
         return jsonify(json_ready(get_context_service().section("power_wall")))
 
+    @app.get("/api/power-wall/energy-history")
+    def power_wall_energy_history():
+        service = get_power_wall_service()
+        window = request.args.get("window", "rolling")
+        if window not in ("rolling", "day"):
+            return jsonify({"ok": False, "error": "window must be rolling or day"}), 400
+        options = {"window": window} if window == "day" else {}
+        if request.args.get("refresh") == "1":
+            options["refresh"] = True
+        payload = service.energy_history_payload(**options)
+        response = jsonify(json_ready(payload))
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
     @app.get("/api/power-wall/history")
     def power_wall_history():
         try:
@@ -813,7 +831,9 @@ def register_admin_routes(
             result = get_season_profile_service().activate(domain, str(data.get("profile") or ""))
         except ValueError as exc:
             return jsonify({"ok": False, "error": str(exc)}), 400
-        return jsonify(json_ready(result))
+        if not result.get('ok'):
+            result['error'] = 'A Nano tartós évszakbeállítása nem igazolt; a HC profil és a Nano állapota eltérhet.'
+        return jsonify(json_ready(result)), 200 if result.get('ok') else 503
 
     @app.get("/api/admin/parameters")
     def admin_parameters():
@@ -860,6 +880,28 @@ def register_admin_routes(
         except RuntimeError as exc:
             return jsonify({"ok": False, "error": str(exc)}), 503
         return jsonify({"ok": True, "job": job})
+
+    @app.route("/api/admin/shutdown", methods=["GET", "POST", "DELETE"])
+    def admin_host_shutdown():
+        from host_operations_client import HostOperationsClient
+        args = {'action': 'status'}
+        if request.method != 'GET':
+            # Only JSON requests from the HC origin may change the host schedule.
+            origin = request.headers.get('Origin')
+            if origin and origin.rstrip('/') != request.host_url.rstrip('/'):
+                return jsonify(ok=False, error='Idegen weboldalról nem kérhető leállítás.'), 403
+            body = request.get_json(silent=True) if request.is_json else None
+            expected = {'local_at', 'confirm'} if request.method == 'POST' else {'schedule_id', 'confirm'}
+            if type(body) is not dict or set(body) != expected:
+                return jsonify(ok=False, error='Érvénytelen leállítási kérés.'), 400
+            args = {**body, 'action': 'schedule' if request.method == 'POST' else 'cancel'}
+        try:
+            result = HostOperationsClient().call('shutdown', timeout=25, **args)
+        except ValueError as exc:
+            return jsonify(ok=False, error=str(exc)), 400
+        except (RuntimeError, TimeoutError) as exc:
+            return jsonify(ok=False, error=str(exc)), 503
+        return jsonify(ok=True, **result)
 
     @app.get("/api/process-bindings")
     def process_bindings():

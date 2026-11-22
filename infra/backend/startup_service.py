@@ -69,6 +69,9 @@ class StartupService:
         summary_poll_seconds: float = 5,
         owner_path=None,
         shutdown_resources: Callable[[float], None] = lambda timeout: None,
+        peripheral_health_tick: Callable[[], None] = lambda: None,
+        peripheral_monitor_start: Callable[[], None] = lambda: None,
+        p1_monitor_start: Callable[[], None] = lambda: None,
     ):
         self.bootstrap = bootstrap
         self.scheduler_poll_seconds = scheduler_poll_seconds
@@ -99,6 +102,9 @@ class StartupService:
         self.summary_refresh = summary_refresh
         self.summary_poll_seconds = summary_poll_seconds
         self.shutdown_resources = shutdown_resources
+        self.peripheral_health_tick = peripheral_health_tick
+        self.peripheral_monitor_start = peripheral_monitor_start
+        self.p1_monitor_start = p1_monitor_start
         self._owner = ProcessOwner(owner_path) if owner_path else None
         self._stop = threading.Event()
         self._threads = {}
@@ -131,6 +137,9 @@ class StartupService:
         self._start_monitor_once("x10-monitor", self.x10_monitor_start)
         self._start_monitor_once("climate-monitor", self.climate_monitor_start)
         self._start_monitor_once("mower-monitor", self.mower_monitor_start)
+        self._start_monitor_once("peripheral-monitor", self.peripheral_monitor_start)
+        self._start_monitor_once("p1-monitor", self.p1_monitor_start)
+        self._start_once("peripheral-health", self._peripheral_health_loop)
         if self.context_refresh_enabled:
             self._start_once("context-refresh", self._context_refresh_loop)
 
@@ -240,6 +249,11 @@ class StartupService:
             self._cycle('context-refresh', self.context_refresh)
             self._stop.wait(max(2, self.context_refresh_seconds))
 
+    def _peripheral_health_loop(self):
+        while not self._stop.is_set():
+            self._cycle('peripheral-health', self.peripheral_health_tick)
+            self._stop.wait(5)
+
     def _summary_loop(self):
         while not self._stop.is_set():
             self._cycle('summary-refresh', self.summary_refresh)
@@ -250,7 +264,8 @@ class StartupService:
         intervals = {'scheduler': self.scheduler_poll_seconds, 'irrigation-safety': self.scheduler_poll_seconds,
                      'summary-refresh': self.summary_poll_seconds, 'openweather-poll': self.weather_poll_seconds,
                      'power-wall-guard': self.power_wall_guard_seconds,
-                     'combustion-safety': self.combustion_safety_poll_seconds, 'context-refresh': self.context_refresh_seconds}
+                     'combustion-safety': self.combustion_safety_poll_seconds, 'context-refresh': self.context_refresh_seconds,
+                     'peripheral-health': 5}
         workers = []
         with self._lock:
             for name, interval in intervals.items():
@@ -293,7 +308,8 @@ class StartupService:
 
     def _required_workers(self):
         required = {'summary-refresh', 'openweather-poll', 'power-wall-guard', 'combustion-safety',
-                    'mqtt-monitor', 'x10-monitor', 'climate-monitor', 'mower-monitor'}
+                    'mqtt-monitor', 'x10-monitor', 'climate-monitor', 'mower-monitor',
+                    'peripheral-monitor', 'peripheral-health', 'p1-monitor'}
         if self.safety_worker_enabled:
             required.update(('irrigation-safety', 'scheduler'))
         if self.context_refresh_enabled:

@@ -14,7 +14,7 @@ ZIGBEE_RADIO_ONLINE_MAX_AGE_HOURS = 6
 
 
 class AdminService:
-    CONTEXT_SECTIONS = ("power_wall", "tuya", "irrigation", "climate", "home_statistics")
+    CONTEXT_SECTIONS = ("power_wall", "tuya", "irrigation", "climate", "home_statistics", "opening_sensors")
 
     PARAMETER_DESCRIPTIONS = {
         "mqtt_host": "Az MQTT broker hálózati neve vagy címe.",
@@ -42,6 +42,7 @@ class AdminService:
         ("frontend.home.climate_refresh_ms", 5000, "A Home klímaállapotának frissítési ideje."),
         ("frontend.home.power_wall_refresh_ms", 10000, "A Home Power Wall állapotának frissítési ideje."),
         ("frontend.home.scheduler_refresh_ms", 15000, "A Home scheduler-összefoglalójának frissítési ideje."),
+        ("frontend.opening_sensors.refresh_ms", 5000, "A nyílászárók aktuális állapotának frissítési ideje a Home és Statistics nézetben."),
         ("frontend.home.solar_refresh_ms", 30000, "A Home napelemes adatainak frissítési ideje."),
         ("frontend.solar.refresh_ms", 30000, "A Solar lap frissítési ideje."),
         ("frontend.robot.refresh_ms", 3000, "Az X10 lap robotállapotának frissítési ideje."),
@@ -677,6 +678,65 @@ class AdminService:
         self.invalidate_context(*self.CONTEXT_SECTIONS)
         return {"ok": True, "device": device, "entity": entity, "context": self.context_meta(*self.CONTEXT_SECTIONS)}, 200
 
+    def opening_sensors_payload(self):
+        """Current contact states only; no history aggregation or device polling."""
+        self.ensure_opening_schema()
+        opening_rows = self.fetch_all(
+            """
+            select
+              e.id as entity_id,
+              e.name as entity_name,
+              d.name as device_name,
+              d.location,
+              coalesce(osp.opening_type, 'window') as opening_type,
+              osp.room_position,
+              osp.opening_label,
+              coalesce(osp.has_mosquito_net, false) as has_mosquito_net,
+              coalesce(osp.rain_alert_enabled, false) as rain_alert_enabled,
+              coalesce(osp.climate_relevant, false) as climate_relevant,
+              coalesce(osp.extractor_air_role, 'none') as extractor_air_role,
+              contact.v_bool as contact,
+              contact.ts as contact_ts,
+              battery.v_num as battery,
+              battery.ts as battery_ts,
+              battery_low.v_bool as battery_low,
+              linkquality.v_num as linkquality,
+              greatest(
+                coalesce(contact.ts, 'epoch'::timestamptz),
+                coalesce(battery.ts, 'epoch'::timestamptz),
+                coalesce(battery_low.ts, 'epoch'::timestamptz),
+                coalesce(linkquality.ts, 'epoch'::timestamptz)
+              ) as latest_ts
+            from hc.entity e
+            join hc.device d on d.id = e.device_id
+            join hc.entity_metric em on em.entity_id = e.id and em.metric_key = 'contact' and em.is_enabled = true
+            left join hc.opening_sensor_policy osp on osp.entity_id = e.id
+            left join hc.entity_state contact on contact.entity_id = e.id and contact.key = 'contact'
+            left join hc.entity_state battery on battery.entity_id = e.id and battery.key = 'battery'
+            left join hc.entity_state battery_low on battery_low.entity_id = e.id and battery_low.key = 'battery_low'
+            left join hc.entity_state linkquality on linkquality.entity_id = e.id and linkquality.key = 'linkquality'
+            where e.is_active = true
+              and d.is_active = true
+            order by d.location nulls last, osp.room_position nulls last, e.name
+            """
+        )
+        rain_sensor = self.latest_rain_sensor_snapshot()
+        rain_sensor_wet = rain_sensor.get("is_wet") is True
+        opening_rows = [
+            {
+                **row,
+                "rain_alert_active": (
+                    bool(row.get("rain_alert_enabled"))
+                    and row.get("contact") is False
+                    and rain_sensor_wet
+                ),
+                "rain_sensor_wet": rain_sensor.get("is_wet"),
+                "rain_sensor_ts": rain_sensor.get("ts"),
+            }
+            for row in opening_rows
+        ]
+        return {"ok": True, "opening_sensors": opening_rows, "rain_sensor": rain_sensor}
+
     def homecontrol_statistics_payload(self, range_key: str = "24h", hours: Any = None):
         self.ensure_opening_schema()
         self.ensure_temperature_schema()
@@ -773,46 +833,9 @@ class AdminService:
             )
 
         sensors.sort(key=lambda item: item["entity_name"])
-        opening_rows = self.fetch_all(
-            """
-            select
-              e.id as entity_id,
-              e.name as entity_name,
-              d.name as device_name,
-              d.location,
-              coalesce(osp.opening_type, 'window') as opening_type,
-              osp.room_position,
-              osp.opening_label,
-              coalesce(osp.has_mosquito_net, false) as has_mosquito_net,
-              coalesce(osp.rain_alert_enabled, false) as rain_alert_enabled,
-              coalesce(osp.climate_relevant, false) as climate_relevant,
-              coalesce(osp.extractor_air_role, 'none') as extractor_air_role,
-              contact.v_bool as contact,
-              contact.ts as contact_ts,
-              battery.v_num as battery,
-              battery.ts as battery_ts,
-              battery_low.v_bool as battery_low,
-              linkquality.v_num as linkquality,
-              greatest(
-                coalesce(contact.ts, 'epoch'::timestamptz),
-                coalesce(battery.ts, 'epoch'::timestamptz),
-                coalesce(battery_low.ts, 'epoch'::timestamptz),
-                coalesce(linkquality.ts, 'epoch'::timestamptz)
-              ) as latest_ts
-            from hc.entity e
-            join hc.device d on d.id = e.device_id
-            join hc.entity_metric em on em.entity_id = e.id and em.metric_key = 'contact' and em.is_enabled = true
-            left join hc.opening_sensor_policy osp on osp.entity_id = e.id
-            left join hc.entity_state contact on contact.entity_id = e.id and contact.key = 'contact'
-            left join hc.entity_state battery on battery.entity_id = e.id and battery.key = 'battery'
-            left join hc.entity_state battery_low on battery_low.entity_id = e.id and battery_low.key = 'battery_low'
-            left join hc.entity_state linkquality on linkquality.entity_id = e.id and linkquality.key = 'linkquality'
-            where e.is_active = true
-              and d.is_active = true
-            order by d.location nulls last, osp.room_position nulls last, e.name
-            """
-        )
-        rain_sensor = self.latest_rain_sensor_snapshot()
+        opening_payload = self.opening_sensors_payload()
+        opening_rows = opening_payload["opening_sensors"]
+        rain_sensor = opening_payload["rain_sensor"]
         co_sensor = self.fetch_one(
             """
             select
@@ -855,20 +878,6 @@ class AdminService:
                 **co_sensor,
                 **self.zigbee_radio_status("0xa4c1386ab8457e91"),
             }
-        rain_sensor_wet = rain_sensor.get("is_wet") is True
-        opening_rows = [
-            {
-                **row,
-                "rain_alert_active": (
-                    bool(row.get("rain_alert_enabled"))
-                    and row.get("contact") is False
-                    and rain_sensor_wet
-                ),
-                "rain_sensor_wet": rain_sensor.get("is_wet"),
-                "rain_sensor_ts": rain_sensor.get("ts"),
-            }
-            for row in opening_rows
-        ]
         opening_events = self.fetch_all(
             f"""
             with contact_rows as (

@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from tests import test_irrigation_service as irrigation_fixtures
 from tests import test_startup_service as startup_fixtures
+from tests import test_irrigation_season as season_fixtures
 
 
 class IrrigationStopPriorityTest(unittest.TestCase):
@@ -13,6 +14,8 @@ class IrrigationStopPriorityTest(unittest.TestCase):
 
     def fixture(self, **overrides):
         service = irrigation_fixtures.IrrigationServiceTest().service(**overrides)
+        # Stop concurrency is exercised after satisfying the existing S06 Summer prerequisite.
+        service.mqtt_snapshot = lambda: season_fixtures.live_season("summer")
         published = []
         closed = threading.Event()
 

@@ -1,0 +1,39 @@
+{
+  "review_date": "2026-11-08",
+  "base_regression_date": "2026-11-04",
+  "release": "hc-containers-20261103-r23",
+  "counts": {
+    "unit": 818,
+    "ownership": 2,
+    "deployed_policy": 19,
+    "postgres": 198,
+    "frontend": 114,
+    "bridges": 54,
+    "ingest_unit": 52,
+    "x10": 33,
+    "mdns": 19,
+    "growatt": 18,
+    "ingest_postgres": 15,
+    "release_audit": 101,
+    "release_f10": 16,
+    "release_container_update": 26
+  },
+  "successful_test_executions": 1485,
+  "unique_test_claim": false,
+  "policy_profile_overlap": 19,
+  "frontend_build": "passed_offline",
+  "new_reproduction_cases": 3,
+  "new_reproduction_cases_counted_as_unit_tests": false,
+  "production_mutated": false,
+  "original_findings": 48,
+  "original_fixes_confirmed_with_stated_scope": 46,
+  "original_open": [
+    "HC-41",
+    "HC-43"
+  ],
+  "new_findings": [
+    "RA-01",
+    "RA-02"
+  ],
+  "earlier_release_harness_errors": "Missing public release fixtures and tmpfs xattr support; final source-identical rerun all 143 passed."
+}

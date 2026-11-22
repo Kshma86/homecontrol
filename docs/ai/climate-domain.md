@@ -180,6 +180,23 @@ V2 climate execution:
 
 ## Combustion command delivery (HC-05)
 
+2026-11-09 restart/drift follow-up: the worker now drives the bound indicator
+OFF in idle/unknown/disabled states even if its in-memory `indicator_on` starts
+false. Later fresh ON feedback reopens OFF correction. For continuous red,
+validated newer brightness/xy-colour mismatches also trigger correction.
+Continuous red retains priority and durable latch rules are unchanged.
+
+A late-returning indicator may reopen an exhausted delivery episode only after
+300 additional seconds beyond the last retry deadline AND a valid, fresh,
+non-retained mismatch newer than its last attempt, with confirmed radio presence.
+Time passing, radio presence, malformed data and retained data alone cannot
+rearm delivery. This applies to the indicator only; extractor shutdown retry
+budgets and policy are unchanged. A finite manual preview while the guard is
+disabled retains control until its deadline, after which OFF is reconciled.
+The periodic peripheral worker refreshes supported mains readback separately.
+See `docs/peripheral-health-20261109.md`; the local-root installer was applied
+and live backend readiness and observed indicator OFF were verified.
+
 The supplementary combustion guard separates command attempts, publisher
 success and later device observations. Extractor OFF and indicator commands
 use at most `COMBUSTION_COMMAND_MAX_ATTEMPTS` attempts (default 3), spaced by

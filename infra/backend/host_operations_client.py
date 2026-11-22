@@ -9,7 +9,7 @@ from urllib.parse import urlsplit, parse_qs
 
 REQUEST_LIMIT = 65536
 RESPONSE_LIMIT = 4 * 1024 * 1024
-OPERATIONS = frozenset(('containers', 'stats', 'logs', 'restart', 'version', 'images', 'backup', 'job'))
+OPERATIONS = frozenset(('containers', 'stats', 'logs', 'restart', 'version', 'images', 'backup', 'job', 'shutdown'))
 
 
 class HostOperationsUnavailable(RuntimeError):

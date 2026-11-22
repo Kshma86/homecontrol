@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Activity, BatteryCharging, Bell, CalendarDays, ChevronRight, Clock, Compass, Droplets, Gauge, Home, Play, Power, Radio, RefreshCw, Save, Square, Thermometer, Wind, Zap } from "lucide-react";
 import { api, usePolledContext } from "../../apiClient";
+import { useOpeningSensors } from "../../useOpeningSensors";
 import { findYardSensor, selectedProcessDevice } from "../../entityHelpers";
 import { climateFanOptions, climateModeOptions } from "../climate/climateOptions";
 import { climateDraftFromState } from "../climate/climateState";
@@ -15,7 +16,6 @@ import { tuyaValueText } from "../tuya/tuyaMetrics";
 import {
   climateUserStatus,
   firstTimestamp,
-  homeSensorSnapshot,
   irrigationUserStatus,
   metersPerSecondToKmh,
   nextActiveSchedule,
@@ -1197,7 +1197,6 @@ function HomeIrrigationFeedbackCard({ pilotState, pilotError = "", irrigation })
 function HomeSensorGrid({ irrigation, weather, localSensors = [], mobileExtras = null }) {
   const { data: pilotState, error: pilotError } = usePolledContext("/api/context/irrigation_pilot", { intervalMs: 60000 });
 
-  const irrigationSensors = homeSensorSnapshot(irrigation);
   const latestWeather = weather?.latest || {};
   const weatherRows = weather?.history_24h || [];
   const weatherRowsKmh = weatherRows.map((row) => ({
@@ -1220,17 +1219,17 @@ function HomeSensorGrid({ irrigation, weather, localSensors = [], mobileExtras =
     <section className="home-sensor-grid">
       <HomeSensorCard
         title="Yard Temperature"
-        value={yardTemperature ?? irrigationSensors.temperature.value}
+        value={yardTemperature}
         unit="C"
         digits={1}
         icon={Thermometer}
         tone="blue"
-        meta={yardTemperature !== null ? `local sensor | ${dateText(yardTs)}` : irrigationSensors.temperature.row ? `fallback | ${dateText(irrigationSensors.temperature.row.ts)}` : "no yard temperature sample"}
+        meta={yardTemperature !== null ? `local sensor | ${dateText(yardTs)}` : "no recent yard temperature sample"}
         rows={yardRows}
         valueKey="temperature"
         secondary={{
           label: "Humidity",
-          value: yardHumidity ?? irrigationSensors.humidity.value,
+          value: yardHumidity,
           unit: "%",
           digits: 0,
           icon: Droplets,
@@ -1480,7 +1479,7 @@ function useHomeWeather() {
   });
   const stats = statsPayload || {};
   const localSensors = stats.temp_humidity_sensors || [];
-  const openingSensors = stats.opening_sensors || [];
+  const { sensors: openingSensors } = useOpeningSensors(stats.opening_sensors || []);
 
   return { weather, localSensors, openingSensors, coSensor: stats.co_sensor || null };
 }

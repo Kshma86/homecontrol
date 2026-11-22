@@ -1,0 +1,76 @@
+{
+  "observed_at": "2026-11-21T19:39:13.350002+00:00",
+  "results": [
+    {
+      "network": "homecontrol_default",
+      "checks": [
+        {
+          "address": "172.19.0.9",
+          "port": 1883,
+          "tcp_reachable": false,
+          "expected_reachable": false,
+          "passed": true,
+          "error_type": "TimeoutError"
+        },
+        {
+          "address": "172.19.0.9",
+          "port": 1884,
+          "tcp_reachable": true,
+          "expected_reachable": true,
+          "passed": true,
+          "error_type": null
+        },
+        {
+          "address": "192.168.1.133",
+          "port": 1883,
+          "tcp_reachable": true,
+          "expected_reachable": false,
+          "passed": false,
+          "error_type": null
+        }
+      ]
+    },
+    {
+      "network": "host",
+      "checks": [
+        {
+          "address": "127.0.0.1",
+          "port": 1883,
+          "tcp_reachable": true,
+          "expected_reachable": false,
+          "passed": false,
+          "error_type": null
+        },
+        {
+          "address": "192.168.1.133",
+          "port": 1883,
+          "tcp_reachable": false,
+          "expected_reachable": false,
+          "passed": true,
+          "error_type": "TimeoutError"
+        },
+        {
+          "address": "::1",
+          "port": 1883,
+          "tcp_reachable": false,
+          "expected_reachable": false,
+          "passed": true,
+          "error_type": "TimeoutError"
+        },
+        {
+          "address": "127.0.0.1",
+          "port": 1884,
+          "tcp_reachable": true,
+          "expected_reachable": true,
+          "passed": true,
+          "error_type": null
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "checks": 7,
+  "external_lan_probe": false,
+  "root_firewall_dump": false,
+  "mqtt_published": false
+}

@@ -1,0 +1,17 @@
+{
+  "scripts/restore_secrets_bundle.sh": "4cea3f878730b6825ace8bb93ccebf5a1607afaf9eea09613c0e980deadaa7e5",
+  "scripts/restore_archive.py": "39052ea99bf6eea995f073c7d2cc125a53a41a50ff578bc5fa21da605ce42cb8",
+  "infra/backend/backup_restore.py": "9a46f3de46aa95308893df7e46a913fda0899b117b9155632ef8b9dea4c7e921",
+  "infra/backend/backup_documentation.py": "7ae2d3ffc78e1c4c16f27b8a139dad6300a1726f1bf09e3f9673e30285375bba",
+  "infra/backend/system_status_service.py": "b77a2255f10e97adc62e71d917c8c80808e4f739e9b3158679ec034acc19a9d0",
+  "infra/backend/app.py": "0a7e698fdcffeb918c277b600c55c360a5bb0c2c80af712e1318d44ffa1bb68b",
+  "scripts/tests/test_secret_restore.py": "facdbec0466c8b2ba79b74e3e75111e054b32e3d1e8db012f06614fdb5262783",
+  "scripts/tests/secret_restore_apply_lab.py": "9fdf679e6c6abcfed3061684fcfb2fa9cb58710477b69ffa9f443eb74d033beb",
+  "infra/backend/tests/test_backup_documentation.py": "edb80b49336138ff1402d4e177b958f7844033d213a24796038c0c45f38b4bb3",
+  "secrets/README.md": "cdc9daa60efbeef47ceb221ff9ae09b442064ad50ca34d97f0a245102bd38891",
+  "docs/backup-restore-runbook.md": "ed43cfebf5811df76d78efee11391f6a8d77eeba63a3e6eeab1b680fec3a239e",
+  "docs/reaudit-fixes-20261108.md": "486a5079bf2b234a42b52203ef9be45b55b45d183acfad8e797736ed50e4af3e",
+  "HC_REFACTOR_REAUDIT_20261108.md": "6e30e8b436148b4a989806cbc18461859f6343844fd7676383eed5b6724af909",
+  "AUDIT_REPAIR.md": "1911d00bd64bb91fbeb07c437599447f15f2357318a22647a73e661d828b758b",
+  "HC_REFACTOR_AUDIT.md": "51b28cca083f7ebe1ceba65d5ded3761af0a4ad9a309764f51dc1b0b0f3f25e2"
+}

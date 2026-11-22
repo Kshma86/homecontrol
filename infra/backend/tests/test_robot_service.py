@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import Mock
 from pathlib import Path
 import sys
 import tempfile
@@ -73,6 +74,33 @@ class RobotServiceTest(unittest.TestCase):
         self.assertEqual(payload["robot_state"], 8)
         self.assertEqual(payload["robot_state_text"], "charging")
         self.assertEqual(payload["battery"], 82)
+
+    def test_state_payload_exposes_consumables_without_losing_zero_or_sample_time(self):
+        consumables = {"items": {"sensors": {"percent": 0, "hours": 0}}, "sampled_at": 123,
+                       "error": "read_failed", "last_attempt_at": 234}
+        payload = self.service({"consumables": consumables}).state_payload()
+        self.assertEqual(payload["consumables"], consumables)
+
+    def test_state_payload_handles_bridge_without_consumables(self):
+        self.assertEqual(self.service({}).state_payload()["consumables"], {})
+
+    def test_reset_requires_a_supported_target_and_correlated_request_before_publish(self):
+        service=self.service({})
+        service.publish_mqtt=Mock(return_value=(True,'published'))
+        for payload in (None,[],{}, {'consumable':'bag','request_id':'request-test-123'},
+                        {'consumable':'filter','request_id':'x'},
+                        {'consumable':'filter','request_id':'request-test-123','siid':15}):
+            with self.subTest(payload=payload),self.assertRaises(ValueError):
+                service.command({'command':'reset_consumable','payload':payload})
+        service.publish_mqtt.assert_not_called()
+        for target in ('filter','main_brush','side_brush','sensors'):
+            payload={'consumable':target,'request_id':'request-test-123'}
+            self.assertTrue(service.command({'command':'reset_consumable','payload':payload})['ok'])
+            service.publish_mqtt.assert_called_with('homecontrol/xiaomi_x10/command/reset_consumable',payload)
+
+    def test_reset_results_are_exposed_without_losing_request_identity(self):
+        results={'request-test-123':{'consumable':'filter','status':'verified','request_id':'request-test-123'}}
+        self.assertEqual(self.service({'consumables/reset_results':results}).state_payload()['consumable_reset_results'],results)
 
     def test_state_payload_uses_latest_capture_status_when_mqtt_telemetry_is_empty(self):
         with tempfile.TemporaryDirectory() as tmp:

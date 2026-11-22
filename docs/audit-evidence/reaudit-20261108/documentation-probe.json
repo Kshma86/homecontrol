@@ -1,0 +1,19 @@
+{
+  "documentation_snapshot_synthetic_dependencies": true,
+  "backup_summary": "A Backup modul a HC mentéseket, Gitea verziókövetést, AI HDD-re írt restic snapshotokat, restore próbákat és visszaállítási guardokat fogja össze. A cél nem csak az, hogy legyen mentés, hanem hogy látható és bizonyítható legyen: a mentés olvasható, visszahozható és biztonságosan használható.",
+  "backup_responsibilities": [
+    "Kézi és napi helyi tar.gz archívumot készít PostgreSQL dumpból, konfigurációkból, scriptekből, Home Assistant állományokból és Docker metaadatokból.",
+    "Gitea-ba szinkronizálja a kézzel szerkesztett konfigurációkat, automatizmusokat, scripteket és compose fájlokat titkok és runtime adatok nélkül.",
+    "Restic-kel titkosított, deduplikált snapshotot készít az AI szerver /mnt/hc-backup HDD-jére.",
+    "Kezeli az alvó AI szerver esetét: napi mentésnél best-effort, heti mentésnél kötelező wake/wait/backup.",
+    "Havi restic checkkel és nem romboló restore smoke testtel ellenőrzi, hogy a mentések olvashatók.",
+    "A Backup tabon listázza az archívumokat, mutatja az aktivitást, és staging restore/compare felületet ad."
+  ],
+  "ai_hdd_in_payload": true,
+  "router_ftp_in_payload": false,
+  "deployed_policy": {
+    "version": 1,
+    "profile": "ai-offline",
+    "backup_profile": "router-ftp"
+  }
+}

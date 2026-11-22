@@ -193,7 +193,7 @@ class ConnectionCleanupTest(unittest.TestCase):
         main=next(n for n in ast.parse(Path(ingest.__file__).read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='main')
         report=next(n for n in main.body if isinstance(n,ast.FunctionDef) and n.name=='report_status')
         logger=Mock()
-        namespace={**vars(ingest),'worker':SimpleNamespace(status=lambda:{}),'contact_drops':0,'process_start_ticks':'fixture','log_limited':logger}
+        namespace={**vars(ingest),'worker':SimpleNamespace(status=lambda:{}),'contact_drops':0,'process_start_ticks':'fixture','log_limited':logger,'p1_recording':{'enabled':False}}
         exec(compile(ast.Module(body=[report],type_ignores=[]),'actual-status-closure','exec'),namespace)
         with patch.object(Path,'write_text',side_effect=OSError('fixture disk full')),patch('builtins.print'):
             namespace['report_status']()

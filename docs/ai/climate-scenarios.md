@@ -100,6 +100,14 @@ Expected:
 
 ## Suggested Tests
 
+- After controller restart with the extractor idle, OFF is issued to the
+  indicator even when the process never sent ON. Fresh later ON drift is corrected.
+- Continuous red repairs valid later colour or brightness drift.
+- A lamp returning after startup retries needs both a cooldown and a newer valid
+  live mismatch for a fresh bounded correction. Stale, retained or malformed
+  feedback does not rearm it; extractor shutdown retains its existing budget.
+- A disabled guard's finite manual preview completes before automatic OFF cleanup.
+
 - Command validation rejects bad enum values.
 - Empty command becomes refresh.
 - Power command triggers auto power-wall sync only on successful publish.

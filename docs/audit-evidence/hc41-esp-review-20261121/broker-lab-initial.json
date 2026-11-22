@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "checks": 5,
+  "passed": [
+    "esp_telemetry_publish",
+    "ingest_rain_receive",
+    "backend_telemetry_receive",
+    "esp_availability_publish",
+    "backend_retained_availability_receive"
+  ],
+  "returncode": 1,
+  "image": "sha256:888af343ab81912c1f4a88cda46c687a2ce607ed3732754c36d8b8879d17a8b4",
+  "network": "none",
+  "production_changed": false,
+  "credentials": "synthetic_only"
+}

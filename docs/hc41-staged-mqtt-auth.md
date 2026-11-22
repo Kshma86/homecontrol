@@ -1,6 +1,136 @@
 # HC-41 – fokozatos MQTT-hitelesítés, átmeneti öntöző ESP-kivétellel
 
-**Aktuális állapot, 2026-10-31: a HC-kliensek hitelesítése éles.**
+**2026-11-21 – az ESP névtelen kivétele megszűnt, HC-41 a vezérlőbusz
+hatókörében lezárva, dokumentált P1-kivétellel.** Az S14 és a final broker
+éles; friss adatfolyam, tényleges belépési/ACL-tiltások, retained/reconnect,
+hét hálózati MQTT-útvonal és korrelált OFF-visszajelzés igazolt.
+[Végleges lezárás és korlátok](hc41-closure-20261121.md).
+Az alábbi előkészítési és köztes státuszok történetiek.
+
+## S14 átállási csomag elkészült – 2026. november 21.
+
+**20:26 CET: S14 feltöltve a felhasználó által, friss hitelesített kapcsolat ellenőrizve.**
+Az ESP/Nano-adatok, HC health/DB/MQTT, a futó HC-kliensek visszakapcsolódása és
+a P1-adatút rendben. Stage aktív; a final helyi sudo-futtatása és felügyelt
+átvétele még hátravan. [Élő bizonyíték](audit-evidence/hc41-esp-s14-20261121/s14-live-20261121T192628/checks.json).
+
+**20:19 CET: stage éles, a felhasználó helyi sudo-futtatása után ellenőrizve.**
+Brokerfájl-egyezés, HC/ESP visszakapcsolódás és az új jelszó CONNECT-próbája
+sikeres; hibás jelszó tiltva. A privát S14 feltöltése és a final átvétel még
+hátravan. [Aktuális átadás](hc41-esp-s14-deployment.md).
+
+**A lentebbi, aznapi forrásvizsgálatot követően az ESP MQTT-hitelesítése is
+elkészült: 2.9.2-S14.** Privát, jelszóval kitöltött, egyben feltölthető `.ino`,
+célfordítás, az élő brokerkonfigurációt megőrző stage/final telepítő,
+ellenőrzött S13a rollback és visszaolvasott titkosított provisioning-mentés kész.
+154 firmware host PASS, 32 Python-teszt és 24 izolált brokerpróba sikeres.
+Az ESP bekapcsolása után friss S13a/Nano-adat érkezett; az S14 még nincs feltöltve.
+**Élesítés és felügyelt átvétel hátravan, HC-41 nincs lezárva.** A helyi sudo
+jelszót kér. A P1 névtelen, külön névtérbe zárt kivétele korábbi felhasználói
+kérés szerint megmarad és a lezárásnál külön feltüntetendő.
+[Aktuális fájl, pontos élesítési sorrend és lezárási feltételek](hc41-esp-s14-deployment.md).
+
+## Átállás előtti ellenőrzés 2026. november 21.
+
+**HC-41 továbbra is folyamatban. Az ESP MQTT-jelszavas átállása a vizsgált
+forrásban még nincs megvalósítva.** Az eszközazonosítás, a parancsazonosítók
+és a jelszavas OTA már léteznek, de ezek nem adnak MQTT-belépési jogosultságot.
+Az [eredeti audit](../HC_REFACTOR_AUDIT.md) és a november 8-i újraaudit
+HC-41 megállapításának maradványa ezért továbbra is fennáll.
+
+### ESP és HC összevetése
+
+| Ellenőrzött rész | Állapot |
+| --- | --- |
+| ESP-forrás | [`esp/esp.ino`](../firmware/irrigation/esp/esp.ino), `2.9.1-S13a`, `NODE_ID=esp-irrigation-1`; kliensazonosító eszköznév + MAC-utótag. |
+| MQTT CONNECT | A `connectMQTT()` a PubSubClient felhasználónév/jelszó helyén két `nullptr` értéket ad át; cél `192.168.1.133:1883`. Ez névtelen belépés. |
+| OTA | Az ESP jelszavas ArduinoOTA-hozzáférése külön csatorna; a jelszó nem kerül az ellenőrzés kimeneteibe. |
+| Éles 1883 | `allow_anonymous true`; külön legacy ACL. Saját ESP telemetry/status írás és saját command olvasás engedélyezett, névtelen command-publish nem. |
+| Éles 1884 | `allow_anonymous false`; password file és felhasználónkénti ACL. A Docker portpublikálása csak `127.0.0.1:1884`, ezért az ESP LAN-elérését külön kell kialakítani. |
+| HC backend és ingest | `MQTT_AUTH_REQUIRED=1`, port 1884, külön `hc_backend` és `hc_ingest` identitás. Az éles ACL-ben külön ESP-user még nincs. |
+| Utolsó ESP-diagnosztika | A HC-nál tárolt verzió `2.9.1-S13a`, Nano `0.14-S11`, de az adat november 19. 19:27 CET körüli, közel 48 órás. A solar/rain/nano_status adatok is ugyanilyen régiek. |
+| Pillanatnyi kapcsolat | A HC saját MQTT-kapcsolata él; a broker IPv4 TCP-táblájában az ellenőrzéskor nem volt aktív 1883-as klienskapcsolat. Friss, futó ESP-firmware-azonosítás ebből a körből nincs. |
+
+A topicok név- és irányegyezése megfelelő a jelenlegi legacy működéshez:
+
+| Topicirány | ESP | HC |
+| --- | --- | --- |
+| `homecontrol/tele/irrigation/esp-irrigation-1/#` | Írás: solar, rain, diag, nano_status, nano_event, nano_cfg, pump_metrics. | Backend olvas; az ingest a pump_metrics, solar és rain adatokat dolgozza fel. |
+| `homecontrol/stat/irrigation/esp-irrigation-1/#` | Availability/LWT és cmd_ack írás. | Backend olvas; az ingest az availability állapotot is olvassa. |
+| `homecontrol/cmd/irrigation/esp-irrigation-1/#` | Olvasás: system, config, mode, pump, valve. | Backend és az engedélyezett dashboard-identitás írhat. |
+
+A teljes hálózati elérhetőség és a root nftables-szabályok új átvétele nem
+része ennek az olvasási körnek. Az aktuális brokernek egy további, dedikált
+**1882-es ADA P1 listenere** is van, névtelen hozzáféréssel és a
+`homecontrol/tele/p1/ada-1/` névtérre szűkített ACL-lel. Ezt az ESP-átállás
+során meg kell őrizni; a broker összes kliensének hitelesítése az ESP
+átállítása után sem lenne automatikusan igazolt.
+
+### Elvégzett HC-forrásjavítás
+
+A [`prepare_mqtt_access.py`](../scripts/prepare_mqtt_access.py) új,
+**külön kérhető** `--prepare-esp-identity` kapcsolója privát jelöltcsomagba
+létrehozza a `hc_esp_irrigation` identitást. Ennek kizárólag a kiválasztott
+ESP telemetry/status topicjaira van írási, command topicjaira olvasási joga.
+Más eszközre, Zigbee-ra vagy parancsküldésre nincs írási joga.
+Az `esp-identity.json` a jelszófájl helyét és a szükséges átállást rögzíti;
+a jelszó nincs beleírva a JSON-ba vagy a parancs összesítő kimenetébe.
+
+A generátor ingest-ACL-jéből hiányzó esőmérő-olvasási jogot is pótoltuk.
+Az éles ACL már tartalmazza ezt a jogot; a javítás azt előzi meg, hogy egy
+későbbi újragenerálás elveszítse a már működő esőadat-útvonalat.
+
+A kapcsoló **előkészítés**, nem élesítés: nem módosít firmware-t,
+portpublikálást vagy tűzfalat, és nem szünteti meg a legacy listenert.
+A generátor alapértelmezett, meglévő kliensátállási módja megmarad.
+A jelölt nem a teljes aktuális brokerkonfiguráció helyettesítője; az élő
+ADA P1 listener és az azóta hozzáadott ACL-ek külön megőrzendők.
+
+Új privát jelöltcsomag előállítása, meglévő csomag felülírása nélkül:
+
+```bash
+python3 scripts/prepare_mqtt_access.py \
+  --output /tmp/hc41-esp-private-candidate \
+  --device esp-irrigation-1 --esp-ip 192.168.1.179 \
+  --prepare-esp-identity
+```
+
+A cím korábbi megerősítése nem helyettesít friss eszközellenőrzést; az
+`--esp-ip-confirmed` csak tényleges új ellenőrzés után adható meg.
+A privát csomagot és jelszófájljait nem szabad Gitbe másolni.
+
+### Ellenőrzés és lezárási feltételek
+
+**18 sikeres Python-teszt és 16 sikeres, izolált brokerellenőrzés.** Az utóbbi
+az élesével azonos Mosquitto-image-et használta, hálózat nélkül, szintetikus
+jelszavakkal: saját telemetria, ingest-esőadat, backend-olvasás, retained
+availability, backendparancs/ESP-parancsfogadás és két klienssession sikeres;
+a névtelen belépés, hibás jelszó, ESP-command-publish, más eszközre/Zigbee-ra
+írás és legacy command-publish elutasítva. A parancsátviteli próba a brokerig
+és a tesztfeliratkozóig terjed, nem fizikai szelep- vagy pumpanyugta.
+
+A korai laborkörök a feliratkozási szinkronizálás és a MQTT 5-ös CLI
+kilépési kódjának értékelése miatt álltak meg. A végső tiltási ellenőrzés az
+explicit protokollhibát is megköveteli; a nulla CLI-kilépési kódnál a broker
+`Denied PUBLISH` naplója is szükséges. Ezeket a próbákat nem számoltuk
+sikeres ellenőrzésként újra hozzá a végső darabszámhoz.
+
+[ESP-forráskivonat](audit-evidence/hc41-esp-review-20261121/esp-source.json),
+[éles, titokmentes állapot](audit-evidence/hc41-esp-review-20261121/live-state.json),
+[tesztösszesítés](audit-evidence/hc41-esp-review-20261121/summary.json),
+[brokerlabor](audit-evidence/hc41-esp-review-20261121/broker-lab.json).
+Az eredeti audit, a firmware és az éles konfiguráció változatlan.
+
+A lezáráshoz az ESP-nek a külön identitással kell kapcsolódnia egy számára
+elérhető, hitelesített listenerre, névtelen visszaesés nélkül. Ezután friss
+eszközadatokkal ellenőrizendő a belépés/tiltás, LWT, reconnect, retained-kezelés
+és a felügyelt STOP/visszajelzés. A legacy listener és hálózati kivétel csak
+az átadás után vezethető ki. A firmware-hitelesítés megvalósítása és az
+éles átvétel továbbra is hátravan.
+
+## Történeti átállási bejegyzések
+
+**Állapot 2026-10-31-én: a HC-kliensek hitelesítése éles.**
 Az ESP 192.168.1.179-en a jóváhagyott legacy kivétel; HC-41 folyamatban marad.
 PC dashboard/Explorer reconnect még ellenőrizendő.
 [Éles átadás](../backups/deployments/hc-access-20261030-r10/DEPLOYMENT.md).

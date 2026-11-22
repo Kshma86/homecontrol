@@ -1,0 +1,104 @@
+{
+  "client_review_date": "2026-11-08",
+  "container_identity_changes": [],
+  "protected_file_changes": [],
+  "containers": [
+    {
+      "name": "homecontrol-proxy",
+      "image": "sha256:d8175ab35f2f8abc06b9fb95a4c5ec094e68298b831422560c8f9e0961718d4c",
+      "status": "running",
+      "health": null
+    },
+    {
+      "name": "homecontrol-frontend",
+      "image": "sha256:1020fdf040f4c5ef6147035ce2fdd568f53753fbf83f220fa7643a32b58e5371",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-backend",
+      "image": "sha256:da4255922044845049bb012dee0e622c6f3fad7618a8bb17b92b8be9d3f8efc6",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-tuya-poller",
+      "image": "sha256:b207f58fb332f648fdac4a36aee716eb30a805833d88c368ee3a3d77f51ce948",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-xiaomi-x10",
+      "image": "sha256:d4bc7cf25eba0b3486e290510d8566ec30906b9857d974612749fd97f16000c5",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-gree-climate",
+      "image": "sha256:b1bfd18e7d2ec86cfc356b6c5b4bc387ae3f7e2f3aaa373048e89753861d7372",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-ingest",
+      "image": "sha256:364acedd96e4af670b5fd18020cd2da9afd56bfd4a09a8830302281c21edaaae",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-ha-growatt-poller",
+      "image": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-ai-server",
+      "image": "sha256:435b57e72ecc4237f41610662019d3c43a81fc0c5569d978a2555d545cfb3257",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-mdns",
+      "image": "sha256:c4d332a22f652674428f790ad9b9ab9be3905b18cf56fcd6604f93a73421ce15",
+      "status": "running",
+      "health": null
+    },
+    {
+      "name": "zigbee2mqtt",
+      "image": "sha256:215d23be0de496fe927ca75f298e306054da41914529cfe5d68a2a3b618e990e",
+      "status": "running",
+      "health": null
+    },
+    {
+      "name": "homecontrol-mqtt",
+      "image": "sha256:888af343ab81912c1f4a88cda46c687a2ce607ed3732754c36d8b8879d17a8b4",
+      "status": "running",
+      "health": null
+    },
+    {
+      "name": "homeassistant",
+      "image": "sha256:422d416cb27deba90b680a044ee83f695a6bd9dfa219ab54e55eb86b94d590d0",
+      "status": "running",
+      "health": null
+    },
+    {
+      "name": "homecontrol-pgbouncer",
+      "image": "sha256:121f33add3b5a9281429bd0562ee014630bd2bbc9848072cd5db8c138cb33c20",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-postgres",
+      "image": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "homecontrol-adminer",
+      "image": "sha256:19f38bc71f743beb2ad28bf31dfeb352deb19eb167692d250a66cda40b25de93",
+      "status": "exited",
+      "health": null
+    }
+  ],
+  "audit_resources": []
+}

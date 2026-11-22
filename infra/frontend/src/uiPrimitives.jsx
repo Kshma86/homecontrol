@@ -1,16 +1,16 @@
 import React from "react";
 import { Activity } from "lucide-react";
 
-export function Card({ title, value, meta, tone = "", icon: Icon = Activity, className = "" }) {
+export function Card({ title, value, meta, tone = "", icon: Icon = Activity, className = "", children, hideMeta = false, ...props }) {
   const displayValue = value === 0 ? "0" : value || "-";
   return (
-    <article className={`card ${tone} ${className}`.trim()}>
+    <article {...props} className={`card ${tone} ${className}`.trim()}>
       <div className="card-title">
         <Icon size={16} aria-hidden="true" />
         <h2>{title}</h2>
       </div>
-      <strong>{displayValue}</strong>
-      <span>{meta || "-"}</span>
+      {children ?? <strong>{displayValue}</strong>}
+      {!hideMeta && <span>{meta || "-"}</span>}
     </article>
   );
 }

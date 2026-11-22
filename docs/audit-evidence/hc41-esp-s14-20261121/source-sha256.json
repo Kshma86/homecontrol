@@ -1,0 +1,23 @@
+{
+  "scripts/prepare_esp_mqtt.py": "8e28d3ecaeb14a2af05c654abf7b9b978478d65449e71e91f7d1beab5e862297",
+  "scripts/activate_esp_mqtt.py": "615435706f322fd3e07348f1935ccbfb332dc176c0c612922082dc0ef319dce3",
+  "scripts/seal_esp_mqtt.py": "3f793b8a2d10fe5432d255bfb69cbc38cc28feaba83770b0acefae5c7385d556",
+  "scripts/backup_esp_mqtt.py": "e98aac37c1fa2143d65db4c91ad9244baa2f3d60c550217045b2eb4af8bca9d3",
+  "scripts/test_esp_mqtt_broker.py": "6ede8c8762a3241d08c3bd3f787c7b14729f0e6396c9f14059f7b337a6d18f7d",
+  "infra/backend/tests/test_esp_mqtt_migration.py": "c1b90b07b4f3b224e9f60e88578cd87c9b62dba1dc531c248136fa80cbc80a22",
+  "firmware/irrigation/esp/esp.ino": "2340ea974cdbc5955616a6ccc27d28866a3b23bf22fd4bf3285634b99b2d3660",
+  "firmware/irrigation/nano/nano.ino": "4af452ec2ede534e01dbedab5a805377111a9bec6caf7dd91b19b0c3d2f0923b",
+  "firmware/irrigation/tests/stubs/PubSubClient.h": "204b444c8ef100624778f6aef63440e6740f8447edb8fb7ed7207318d7aa89eb",
+  "firmware/irrigation/tests/esp_ota.cpp": "d43ef6baf4c4a7ffb978b3e4dfa24c8838164f4d7806c4ffe1a809cf9f4c8167",
+  "firmware/irrigation/tests/mqtt_auth.cpp": "7ff246d67d14f1d617fdb535240fb24575663966c43ec9058d110db96008b1e2",
+  "firmware/irrigation/tests/run_stop_tests.py": "d28381270e4437f618f9161ed10b5cb7c129599a7cdb0c4eb137b397df84b24c",
+  "firmware/irrigation/README.md": "e9df3ad43a202c42f09fa92cbd7af1c54365b4bbac5647cad5c2f1739e412dfd",
+  "firmware/irrigation/HIBALISTA.md": "c16a3d56045c7648a62d787cc664c45bc4d3d900d633955defb339de20ecb361",
+  "secrets/manifest.txt": "f0b785cf7207c6ffc318915320fe2f621df8b4b4f7897c818b738402e22591eb",
+  "docs/hc41-staged-mqtt-auth.md": "b46122a768aadfbd6826e52e995ea4e54214583e0591d590254fb07e659ec426",
+  "docs/hc41-esp-s14-deployment.md": "057b97ea295a7cdcb2b3def21e929da1fd7d061811d8b7cbe795924fbec2c6ca",
+  "HC_REFACTOR_AUDIT.md": "51b28cca083f7ebe1ceba65d5ded3761af0a4ad9a309764f51dc1b0b0f3f25e2",
+  "AUDIT_REPAIR.md": "152cf01c58bac15896035048d3b1af2263e99893f6e09ed3bb521f6181128653",
+  "docs/hc41-closure-20261121.md": "f71ffdeee1acc048138bbfcb0b73f2ed98816136c8a7cfd47a8876197f8c7f38",
+  "HC_REFACTOR_REAUDIT_20261108.md": "934ea2c347adc4311d43510b6198112265077d78047d3650ed328a4cb0800c32"
+}

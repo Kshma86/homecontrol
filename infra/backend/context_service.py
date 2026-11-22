@@ -40,6 +40,7 @@ class ContextService:
         statistics_ttl: float = 60.0,
         invalidators: Optional[Dict[str, Callable[[], Any]]] = None,
         section_ttls: Optional[Dict[str, float]] = None,
+        live_projectors: Optional[Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]]] = None,
     ):
         self.builders = builders
         self.realtime_ttl = max(1.0, float(realtime_ttl))
@@ -47,6 +48,7 @@ class ContextService:
         self._cache = ReadModelCache()
         self._invalidators = invalidators or {}
         self._section_ttls = section_ttls or {}
+        self._live_projectors = live_projectors or {}
 
     def snapshot(self, sections: Optional[Iterable[str]] = None, force: bool = False, trace: Optional[list] = None) -> Dict[str, Any]:
         requested = list(self.builders.keys() if sections is None else sections)
@@ -144,6 +146,18 @@ class ContextService:
                                  "build_ms": round((time.perf_counter() - started) * 1000, 1),
                                  "ttl_sec": ttl}}
             hit = False
+        # The cache owns the slower DB read model. Opted-in sections replace
+        # all observation-derived fields on this private copy on EVERY read,
+        # including cache hits and disconnects (which have no MQTT message).
+        projector = self._live_projectors.get(name)
+        if projector is not None and data.get("ok") is not False:
+            meta = dict(data["_context"])
+            try:
+                data = projector(data)
+                data["_context"] = {**meta, "live_built_at": _utc_now()}
+            except Exception as exc:
+                # Never fall back to the cached live state on projection error.
+                data = {"ok": False, "error": str(exc), "section": name, "_context": meta}
         meta = data["_context"]
         _append_trace(trace, {
             "section": name,
@@ -157,6 +171,14 @@ class ContextService:
             "error": data.get("error"),
         })
         return data
+
+    def observe(self, section: str):
+        if section in self._live_projectors:
+            # Live fields are read from their monitor, not from this cache.
+            # DB history retains its configured TTL; explicit command and
+            # invalidate-all calls still invalidate in-flight builds normally.
+            return {"ok": True, "section": section, "invalidated": False}
+        return self.invalidate(section)
 
     def invalidate(self, section: Optional[str] = None) -> Dict[str, Any]:
         # Dependencies only invalidate memory. Keep both layers atomic to new

@@ -160,26 +160,15 @@ class IrrigationServiceTest(unittest.TestCase):
         self.assertEqual([row["level_percent"] for row in cleaned], [60, 100, 100])
 
     def test_pump_current_live_snapshot_maps_mqtt_payload(self):
-        service = self.service(
-            mqtt_snapshot=lambda: {
-                "topics": {
-                    "pump_metrics": {
-                        "age_sec": 1,
-                        "topic": "homecontrol/tele/irrigation/esp-irrigation-1/pump_metrics",
-                        "json": {
-                            "current_a": "1.23",
-                            "pump": "1",
-                            "voltage_12v": "13.4",
-                            "temp_c": "29.8",
-                            "valve": "OPEN",
-                            "manual_valve": "CLOSED",
-                        },
-                    }
-                }
-            }
-        )
+        from unittest.mock import patch
+        from test_irrigation_solar import solar_live
+        data = solar_live(now=1000)
+        data['topics']['esp_nano_status']['json']['pump']=1
+        data['topics']['pump_metrics']['json'].update(current_a=1.23, pump=1, voltage_12v=13.4, temp_c=29.8, valve='OPEN', manual_valve='CLOSED')
+        service = self.service(mqtt_snapshot=lambda: data)
 
-        payload = service.pump_current_live_snapshot()
+        with patch("irrigation_solar.time.time", return_value=1000):
+            payload = service.pump_current_live_snapshot()
 
         self.assertTrue(payload["ok"])
         self.assertEqual(payload["type"], "irrigation_pump_current")

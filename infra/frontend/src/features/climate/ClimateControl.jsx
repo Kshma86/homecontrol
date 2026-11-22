@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Activity, BatteryCharging, CalendarDays, Clock, Gauge, Lightbulb, Plus, Power, RefreshCw, Save, Square, Thermometer, Trash2, Wind, Zap } from "lucide-react";
 import { api, usePolledContext } from "../../apiClient";
-import { StatBarChart, TimeLineChart } from "../../chartPrimitives";
+import { useOpeningSensors } from "../../useOpeningSensors";
+import { StatBarChart, StatBarChartPanel, TimeLineChart } from "../../chartPrimitives";
 import { findYardSensor } from "../../entityHelpers";
 import { dateText, displayEntityName, metricNumber, optionLabel, shortValue, unitValue } from "../../formatters";
 import { SensorRangeSwitch, SensorSnapshotTable } from "../../houseSensors";
@@ -544,13 +545,10 @@ function ClimatePowerCharts() {
         {loading && !history ? <div className="chart-empty">Loading...</div> : <TimeLineChart rows={powerRows} valueKey="power_w" unit="W" digits={0} color="blue" />}
       </article>
 
-      <article className="panel">
-        <div className="panel-head">
-          <h2>Daily Climate Use / 30d</h2>
-          <span>{unitValue(summary.today_energy_kwh, "kWh", 2)} today</span>
-        </div>
-        {loading && !history ? <div className="chart-empty">Loading...</div> : <StatBarChart rows={dailyRows} valueKey="energy_kwh" unit="kWh" digits={2} color="green" />}
-      </article>
+      <StatBarChartPanel title="Daily Climate Use / 30d" summary={`${unitValue(summary.today_energy_kwh, "kWh", 2)} today`}
+        rows={dailyRows} valueKey="energy_kwh" unit="kWh">
+        {loading && !history ? <div className="chart-empty">Loading...</div> : null}
+      </StatBarChartPanel>
 
       <article className="panel">
         <div className="panel-head">
@@ -804,17 +802,17 @@ function ClimateSensorSnapshot() {
   });
 
   const sensors = stats?.temp_humidity_sensors || [];
-  const openingSensors = stats?.opening_sensors || [];
+  const { sensors: openingSensors, error: openingError, refresh: refreshOpenings } = useOpeningSensors(stats?.opening_sensors || []);
 
   return (
     <section className="panel">
       <div className="panel-head">
         <div>
           <h2>Sensor Snapshot</h2>
-          <span>{error || `${sensors.length} temp/humidity sensors | ${stats?.range || chartRange}`}</span>
+          <span>{openingError || error || `${sensors.length} temp/humidity sensors | ${stats?.range || chartRange}`}</span>
         </div>
         <SensorRangeSwitch value={chartRange} onChange={setChartRange} />
-        <IconButton icon={RefreshCw} onClick={() => loadStats()} disabled={loading}>{loading ? "Refreshing" : "Refresh"}</IconButton>
+        <IconButton icon={RefreshCw} onClick={() => { refreshOpenings(); loadStats(); }} disabled={loading}>{loading ? "Refreshing" : "Refresh"}</IconButton>
       </div>
       <SensorSnapshotTable sensors={sensors} openingSensors={openingSensors} />
     </section>

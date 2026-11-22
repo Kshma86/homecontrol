@@ -1,0 +1,192 @@
+{
+  "observed_at": "2026-11-21T19:26:29.413118+00:00",
+  "api_ok": true,
+  "hc_mqtt_connected": true,
+  "connection_generation": 2,
+  "topics": {
+    "esp_diag": {
+      "timestamp": 1795289188.6450088,
+      "age_seconds": 0.42,
+      "retain": false,
+      "connection_generation": 2,
+      "data": {
+        "firmware_version": "2.9.2-S14",
+        "boot_id": "2f383254",
+        "mqtt_auth": "username_password",
+        "mqtt_port": 1883,
+        "nano_firmware_version": "0.14-S11",
+        "ota_ready": true,
+        "nano_cmd_timeout_count": 0,
+        "nano_cmd_retry_count": 0,
+        "nano_cmd_fail_count": 0,
+        "uptime_sec": 83,
+        "mqtt_publish_fail_count": 0
+      }
+    },
+    "esp_nano_status": {
+      "timestamp": 1795289188.1261322,
+      "age_seconds": 0.94,
+      "retain": false,
+      "connection_generation": 2,
+      "data": {
+        "firmware_version": "0.14-S11",
+        "gateway_boot_id": "2f383254",
+        "nano_boot_id": 25,
+        "online": true,
+        "serial_healthy": true,
+        "state_valid": true,
+        "pump": 0,
+        "control": {
+          "age_sec": 7,
+          "block_reason": "winter",
+          "esp_permit": true,
+          "generation": 19,
+          "known": true,
+          "lease_remaining_ms": 108168,
+          "link_proof_seen": true,
+          "operation": {
+            "client_request_id": "",
+            "phase": "",
+            "request_id": 0,
+            "target": ""
+          },
+          "owner": "manual",
+          "persistence_verified": true,
+          "selected_mode": "manual",
+          "stored_mode": "manual",
+          "supported": true,
+          "timeout_ms": 120000
+        },
+        "season": {
+          "age_sec": 7,
+          "generation": 19,
+          "known": true,
+          "operation": {
+            "client_request_id": "",
+            "phase": "",
+            "request_id": 0,
+            "target": ""
+          },
+          "persistence_verified": true,
+          "profile": "winter",
+          "stored_profile": "winter"
+        },
+        "protection": {
+          "age_sec": 7,
+          "known": true,
+          "pump_fault_code": 0,
+          "pump_overheat": false,
+          "supported": true,
+          "temperature_age_ms": 357,
+          "temperature_warning": 0,
+          "valve_drive": 0,
+          "valve_fault_code": 206
+        }
+      }
+    },
+    "solar": {
+      "timestamp": 1795289188.551231,
+      "age_seconds": 0.51,
+      "retain": false,
+      "connection_generation": 2,
+      "data": {
+        "gateway_boot_id": "2f383254",
+        "sample_id": 9
+      }
+    },
+    "rain": {
+      "timestamp": 1795289181.0379393,
+      "age_seconds": 8.03,
+      "retain": false,
+      "connection_generation": 2,
+      "data": {
+        "gateway_boot_id": "2f383254",
+        "enabled": true,
+        "sample_id": 8
+      }
+    },
+    "pump_metrics": {
+      "timestamp": 1795289178.2430744,
+      "age_seconds": 10.82,
+      "retain": false,
+      "connection_generation": 2,
+      "data": {
+        "gateway_boot_id": "2f383254",
+        "nano_boot_id": 25,
+        "state_valid": true,
+        "pump": 0
+      }
+    },
+    "availability": {
+      "present_in_this_context": false
+    }
+  },
+  "esp_broker_connections": [
+    "1795288240: New client connected from 192.168.1.179:61171 as esp-irrigation-1-db34e3ec (p4, c1, k30).",
+    "1795288789: New client connected from 192.168.1.179:61173 as esp-irrigation-1-db34e3ec (p4, c1, k30).",
+    "1795289110: New client connected from 192.168.1.179:53547 as esp-irrigation-1-db34e3ec (p4, c1, k30, u'hc_esp_irrigation')."
+  ],
+  "services": [
+    {
+      "Names": "homecontrol-frontend",
+      "Status": "Up 58 minutes (healthy)"
+    },
+    {
+      "Names": "homecontrol-backend",
+      "Status": "Up 4 days (healthy)"
+    },
+    {
+      "Names": "homecontrol-ingest",
+      "Status": "Up 5 days (healthy)"
+    },
+    {
+      "Names": "homecontrol-mqtt",
+      "Status": "Up 6 minutes"
+    },
+    {
+      "Names": "homecontrol-xiaomi-x10",
+      "Status": "Up 2 days (healthy)"
+    },
+    {
+      "Names": "homecontrol-proxy",
+      "Status": "Up 8 days"
+    },
+    {
+      "Names": "homecontrol-tuya-poller",
+      "Status": "Up 8 days (healthy)"
+    },
+    {
+      "Names": "homecontrol-gree-climate",
+      "Status": "Up 8 days (healthy)"
+    },
+    {
+      "Names": "homecontrol-ha-growatt-poller",
+      "Status": "Up 8 days (healthy)"
+    },
+    {
+      "Names": "homecontrol-ai-server",
+      "Status": "Up 8 days (healthy)"
+    },
+    {
+      "Names": "homecontrol-mdns",
+      "Status": "Up 8 days"
+    },
+    {
+      "Names": "zigbee2mqtt",
+      "Status": "Up 6 days"
+    },
+    {
+      "Names": "homeassistant",
+      "Status": "Up 8 days"
+    },
+    {
+      "Names": "homecontrol-pgbouncer",
+      "Status": "Up 8 days (healthy)"
+    },
+    {
+      "Names": "homecontrol-postgres",
+      "Status": "Up 8 days (healthy)"
+    }
+  ],
+  "mqtt_published": false
+}

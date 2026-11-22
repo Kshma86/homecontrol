@@ -27,7 +27,10 @@ class CombustionSafetyDeliveryTest(unittest.TestCase):
     def publisher(self, *outcomes):
         results = iter(outcomes)
         def send(topic, payload):
-            self.published.append((topic, payload))
+            self.all_published.append((topic, payload.copy()))
+            if 'state' not in payload:
+                return True, 'setup accepted'
+            self.published.append((topic, {k: v for k, v in payload.items() if k not in ('effect', 'transition')}))
             result = next(results)
             if isinstance(result, Exception):
                 raise result
@@ -44,6 +47,69 @@ class CombustionSafetyDeliveryTest(unittest.TestCase):
         self.service._shutdown(self.snapshot)
         self.assertTrue(self.service.shutdown_sent)
         self.assertFalse(self.service.shutdown_command.status()['observed'])
+
+    def test_restart_idle_lamp_is_reconciled_without_remembered_on(self):
+        self.snapshot['level'] = 'idle'
+        self.assertFalse(self.service.indicator_on)
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertEqual(self.published, [('zigbee/light/set', {'state': 'OFF'})])
+        self.advance(1)
+        self.sample(2, 'switch_state', False)
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertTrue(self.service.indicator_command.status()['observed'])
+        self.advance(1)
+        self.sample(2, 'switch_state', True)
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertEqual(len(self.published), 2)
+
+    def test_continuous_red_repairs_later_color_and_brightness_drift(self):
+        for key, wrong in (('color', {'x': .1, 'y': .1}), ('brightness', 20)):
+            self.service._indicator(self.snapshot, self.wall)
+            payload = self.service.indicator_command.payload
+            self.advance(1)
+            for prop, value in {'switch_state': True, 'brightness': payload['brightness'], 'color': payload['color']}.items():
+                self.sample(2, prop, value)
+            self.service._indicator(self.snapshot, self.wall)
+            self.assertTrue(self.service.indicator_command.status()['observed'])
+            self.advance(1)
+            self.sample(2, key, wrong)
+            before = len(self.published)
+            self.service._indicator(self.snapshot, self.wall)
+            self.assertEqual(len(self.published), before+1)
+
+    def test_late_returning_lamp_requires_cooldown_and_new_live_mismatch(self):
+        self.snapshot['level'] = 'idle'
+        for _ in range(3):
+            self.service._indicator(self.snapshot, self.wall)
+            self.advance(10)
+        self.assertTrue(self.service.indicator_command.status()['requires_attention'])
+        self.sample(2, 'switch_state', True)
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertEqual(len(self.published), 3)
+        self.advance(301)
+        # Old feedback has expired; time passing alone cannot rearm.
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertEqual(len(self.published), 3)
+        self.sample(2, 'switch_state', True, retained=True)
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertEqual(len(self.published), 3)
+        self.sample(2, 'switch_state', 'ON')
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertEqual(len(self.published), 3)
+        self.sample(2, 'switch_state', True)
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertEqual(len(self.published), 4)
+        self.assertEqual(self.service.indicator_command.attempts, 1)
+
+    def test_disabled_preview_keeps_control_until_finite_deadline(self):
+        self.snapshot['level'] = 'disabled'
+        self.snapshot.update(danger=False, latched=False)
+        self.service.preview_until = self.mono + 10
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertEqual(self.published, [])
+        self.advance(11)
+        self.service._indicator(self.snapshot, self.wall)
+        self.assertEqual(self.published, [('zigbee/light/set', {'state': 'OFF'})])
 
     def test_accepted_but_unobserved_shutdown_retries_and_exhausts(self):
         self.publisher(True, True, False)
@@ -73,6 +139,7 @@ class CombustionSafetyDeliveryTest(unittest.TestCase):
         self.service._shutdown(self.snapshot)
         self.advance(1)
         self.sample(1, 'power', 0)
+        self.sample(1, 'switch_state', False)
         self.service._shutdown(self.snapshot)
         self.assertTrue(self.service.shutdown_command.status()['observed'])
         self.advance(30)
@@ -105,6 +172,7 @@ class CombustionSafetyDeliveryTest(unittest.TestCase):
         self.service._shutdown(self.snapshot)
         self.assertFalse(self.service.shutdown_command.status()['observed'])
         self.sample(1, 'power_w', 0)
+        self.sample(1, 'switch_state', False)
         self.service._shutdown(self.snapshot)
         self.assertTrue(self.service.shutdown_command.status()['observed'])
 
@@ -119,10 +187,7 @@ class CombustionSafetyDeliveryTest(unittest.TestCase):
         self.service._shutdown(self.snapshot)
         self.assertEqual(len(self.published), 3)
 
-    def test_already_inactive_fan_and_disabled_policy_do_not_publish(self):
-        self.snapshot['fan_active'] = False
-        self.service._shutdown(self.snapshot)
-        self.snapshot['fan_active'] = True
+    def test_disabled_policy_does_not_publish(self):
         for key in ('enabled', 'auto_shutdown'):
             self.snapshot['config'][key] = False
             self.service._shutdown(self.snapshot)
@@ -185,6 +250,7 @@ class CombustionSafetyDeliveryTest(unittest.TestCase):
             self.service._shutdown(self.snapshot)
             self.advance(10)
         self.sample(1, 'power', 0)
+        self.sample(1, 'switch_state', False)
         self.service._shutdown(self.snapshot)
         status = self.service.shutdown_command.status()
         self.assertTrue(status['observed'])
@@ -218,6 +284,8 @@ class CombustionSafetyDeliveryTest(unittest.TestCase):
         self.assertEqual([p['state'] for _, p in self.published], ['ON', 'OFF', 'ON'])
 
     def test_off_preview_failure_does_not_clear_indicator(self):
+        self.config['enabled'] = False
+        self.service.tick()
         self.service.indicator_on = True
         self.publisher(False)
         self.assertFalse(self.service.preview_indicator('off')['ok'])

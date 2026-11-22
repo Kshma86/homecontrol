@@ -90,7 +90,8 @@ class BackendSettings:
     combustion_command_retry_seconds: float = env_float("COMBUSTION_COMMAND_RETRY_SECONDS", 10)
     combustion_command_max_attempts: int = env_int("COMBUSTION_COMMAND_MAX_ATTEMPTS", 3)
     combustion_observation_max_age_seconds: float = env_float("COMBUSTION_OBSERVATION_MAX_AGE_SECONDS", 60)
-    combustion_input_max_age_seconds: float = env_float("COMBUSTION_INPUT_MAX_AGE_SECONDS", 300)
+    # Five-minute device reports plus a bounded transport/DB jitter margin.
+    combustion_input_max_age_seconds: float = env_float("COMBUSTION_INPUT_MAX_AGE_SECONDS", 315)
     combustion_snapshot_max_age_seconds: float = env_float("COMBUSTION_SNAPSHOT_MAX_AGE_SECONDS", 5)
     stop_confirm_attempts: int = env_int("IRRIGATION_STOP_CONFIRM_ATTEMPTS", 3)
     stop_reaction_delay_seconds: int = env_int("IRRIGATION_STOP_REACTION_DELAY_SECONDS", 5)

@@ -1,0 +1,152 @@
+{
+  "observed_at": "2026-11-21T19:36:33.643780+00:00",
+  "evidence": "docs/audit-evidence/hc41-esp-s14-20261121/final-live-20261121T193632",
+  "final_broker_files_match": true,
+  "broker_started_at": "2026-11-21T19:29:55.049728934Z",
+  "final_gate": {
+    "firmware": "2.9.2-S14",
+    "boot_id": "2f383254",
+    "nano_boot_id": 25,
+    "fresh_authenticated_idle": true,
+    "physical_stop_verified": false
+  },
+  "api_ok": true,
+  "mqtt_connected": true,
+  "connection_generation": 3,
+  "topics": {
+    "esp_diag": {
+      "topic": "homecontrol/tele/irrigation/esp-irrigation-1/diag",
+      "timestamp": 1795289790.1374004,
+      "age_seconds": 3.32,
+      "retain": false,
+      "connection_generation": 3,
+      "data": {
+        "firmware_version": "2.9.2-S14",
+        "boot_id": "2f383254",
+        "mqtt_auth": "username_password",
+        "mqtt_port": 1883,
+        "nano_firmware_version": "0.14-S11",
+        "ota_ready": true,
+        "nano_cmd_timeout_count": 0,
+        "nano_cmd_retry_count": 0,
+        "nano_cmd_fail_count": 0,
+        "uptime_sec": 684,
+        "mqtt_publish_fail_count": 0
+      }
+    },
+    "esp_nano_status": {
+      "topic": "homecontrol/tele/irrigation/esp-irrigation-1/nano_status",
+      "timestamp": 1795289790.7421014,
+      "age_seconds": 2.72,
+      "retain": false,
+      "connection_generation": 3,
+      "data": {
+        "firmware_version": "0.14-S11",
+        "gateway_boot_id": "2f383254",
+        "nano_boot_id": 25,
+        "online": true,
+        "serial_healthy": true,
+        "state_valid": true,
+        "pump": 0,
+        "control": {
+          "age_sec": 7,
+          "block_reason": "winter",
+          "esp_permit": true,
+          "generation": 19,
+          "known": true,
+          "lease_remaining_ms": 108524,
+          "link_proof_seen": true,
+          "operation": {
+            "client_request_id": "",
+            "phase": "",
+            "request_id": 0,
+            "target": ""
+          },
+          "owner": "manual",
+          "persistence_verified": true,
+          "selected_mode": "manual",
+          "stored_mode": "manual",
+          "supported": true,
+          "timeout_ms": 120000
+        },
+        "season": {
+          "age_sec": 7,
+          "generation": 19,
+          "known": true,
+          "operation": {
+            "client_request_id": "",
+            "phase": "",
+            "request_id": 0,
+            "target": ""
+          },
+          "persistence_verified": true,
+          "profile": "winter",
+          "stored_profile": "winter"
+        },
+        "protection": {
+          "age_sec": 7,
+          "known": true,
+          "pump_fault_code": 0,
+          "pump_overheat": false,
+          "supported": true,
+          "temperature_age_ms": 2080,
+          "temperature_warning": 0,
+          "valve_drive": 0,
+          "valve_fault_code": 206
+        }
+      }
+    },
+    "pump_metrics": {
+      "topic": "homecontrol/tele/irrigation/esp-irrigation-1/pump_metrics",
+      "timestamp": 1795289792.719934,
+      "age_seconds": 0.74,
+      "retain": false,
+      "connection_generation": 3,
+      "data": {
+        "gateway_boot_id": "2f383254",
+        "nano_boot_id": 25,
+        "state_valid": true,
+        "pump": 0
+      }
+    },
+    "rain": {
+      "topic": "homecontrol/tele/irrigation/esp-irrigation-1/rain",
+      "timestamp": 1795289790.6929355,
+      "age_seconds": 2.77,
+      "retain": false,
+      "connection_generation": 3,
+      "data": {
+        "gateway_boot_id": "2f383254",
+        "enabled": true,
+        "sample_id": 69
+      }
+    },
+    "solar": {
+      "topic": "homecontrol/tele/irrigation/esp-irrigation-1/solar",
+      "timestamp": 1795289784.0257654,
+      "age_seconds": 9.44,
+      "retain": false,
+      "connection_generation": 3,
+      "data": {
+        "gateway_boot_id": "2f383254",
+        "sample_id": 67
+      }
+    }
+  },
+  "esp_connections": [
+    "1795289399: New client connected from 192.168.1.179:53549 as esp-irrigation-1-db34e3ec (p4, c1, k30, u'hc_esp_irrigation')."
+  ],
+  "authenticated_users_since_final": [
+    "hc_backend",
+    "hc_climate",
+    "hc_esp_irrigation",
+    "hc_growatt",
+    "hc_ingest",
+    "hc_tuya",
+    "hc_x10",
+    "hc_zigbee2mqtt",
+    "kshmagm@gmail.com"
+  ],
+  "mqtt_published": false,
+  "physical_stop_verified": false
+}

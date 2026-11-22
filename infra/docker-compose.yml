@@ -68,7 +68,7 @@
         }
       },
       "entrypoint": null,
-      "image": "sha256:da4255922044845049bb012dee0e622c6f3fad7618a8bb17b92b8be9d3f8efc6",
+      "image": "sha256:1c2c63128a8f3083b5abe1e7c7d067c9abd7213c33f3c523e1e1c27005a25e0b",
       "logging": {
         "driver": "json-file",
         "options": {
@@ -207,7 +207,7 @@
         }
       },
       "entrypoint": null,
-      "image": "sha256:1020fdf040f4c5ef6147035ce2fdd568f53753fbf83f220fa7643a32b58e5371",
+      "image": "sha256:17983acd0e863e11138504cad0c8e4ac4351c042044657d12f925cb1efe34836",
       "logging": {
         "driver": "json-file",
         "options": {
@@ -245,7 +245,7 @@
         }
       },
       "entrypoint": null,
-      "image": "sha256:364acedd96e4af670b5fd18020cd2da9afd56bfd4a09a8830302281c21edaaae",
+      "image": "sha256:0029423a6407d1bfd139b0a98e48c6bf26416ed994c400310a1a0a4f3a9a5112",
       "logging": {
         "driver": "json-file",
         "options": {
@@ -273,7 +273,10 @@
           "target": "/run/secrets/hc-mqtt.password",
           "read_only": true
         }
-      ]
+      ],
+      "environment": {
+        "P1_RECORDING_ENABLED": "1"
+      }
     },
     "homecontrol-gree-climate": {
       "command": null,
@@ -412,7 +415,7 @@
         }
       },
       "entrypoint": null,
-      "image": "sha256:d4bc7cf25eba0b3486e290510d8566ec30906b9857d974612749fd97f16000c5",
+      "image": "sha256:5f639a814c7462226fb40ded139d834afe228d0521a3e3ea7b6a12d3cdf978c8",
       "logging": {
         "driver": "json-file",
         "options": {
@@ -498,6 +501,12 @@
           "target": 1884,
           "published": "1884",
           "host_ip": "127.0.0.1",
+          "protocol": "tcp"
+        },
+        {
+          "target": 1882,
+          "published": "1882",
+          "host_ip": "192.168.1.133",
           "protocol": "tcp"
         }
       ],

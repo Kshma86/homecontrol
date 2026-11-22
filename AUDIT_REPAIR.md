@@ -1,5 +1,83 @@
 # HC audit – javítási nyilvántartás
 
+**REPAIR-100 — HC-41 éles átvétel és lezárás, dokumentált P1-kivétellel (2026-11-21).**
+**HC-41: Ellenőrzött / lezárt az MQTT-vezérlőbusz és az ESP legacy-kivétel
+hatókörében.** Final konfiguráció éles, kilenc brokerfájl egyezik;
+ESP 2.9.2-S14 külön jelszóval visszakapcsolódott. Tíz éles auth/ACL/retained
+ellenőrzés és hét MQTT-szintű host/Docker/IPv6 útvonalpróba sikeres.
+Egyetlen, a már álló pumpának küldött OFF-ra a Nano korrelált nyugtát és
+ugyanahhoz a kéréshez kötött pumpa 0 utóállapotot adott. Új timeout/retry/
+küldési hiba nincs, boot és mentett Manual/Winter megmaradt; adatfolyamok,
+health/DB/MQTT és P1 élnek. A kifejezett korábbi kérés szerinti névtelen,
+leválasztott ADA P1 mérési kivétel megmarad; mérési forráshitelesítést nem
+állítunk rá. Fizikai, terheléses STOP és másik LAN-gépről végzett penetrációs
+próba nem történt. A 206-os csapáramhiba és az S13 fizikai feladatai megmaradnak.
+A HC-43-at ez a kör nem vizsgálta újra. Eredeti audit változatlan.
+[Lezárási hatókör és bizonyítékok](docs/hc41-closure-20261121.md).
+
+**REPAIR-099 — ESP S14 MQTT-hitelesítés és teljes átállási csomag kész (2026-11-21).**
+**Utókövetés, 20:26 CET: S14 feltöltve és élőben ellenőrizve.** A broker
+hitelesített ESP-belépést igazol, friss ESP/Nano-adatok és egészséges HC
+health/DB/MQTT; a futó bridge-ek és Zigbee visszakapcsolódtak, P1-adatút él.
+Az új boot parancs-timeout/retry/küldési hibaszámlálói 0. Stage aktív, final
+alkalmazás helyi sudo-val hátravan. Fizikai STOP-próba nem történt, a 206-os
+csapáramhiba megmarad, **HC-41 továbbra is folyamatban**.
+**Utókövetés, 20:19 CET: a felhasználó a stage fázist élesítette.** Az élő
+kilenc brokerfájl egyezik, HC/ESP/Nano visszakapcsolódás és friss állapot
+igazolt. Csak CONNECT/DISCONNECT próbán az új ESP-jelszó elfogadva, a hibás
+jelszó tiltva; a legacy átmenet megmaradt. S14-feltöltés és final/élő átvétel
+még hátravan. Az alábbi előkészítési eredmények történetiek.
+Az ESP `2.9.2-S14` saját felhasználónév/jelszó használatával kapcsolódik;
+hiányos beállításnál és elutasítás után nincs névtelen visszaesés. Privát,
+kitöltött, egyben feltölthető `.ino` és ESP32-bináris készült. A HC telepítő
+az élő konfigurációból készített stage/final állapotot alkalmazza az 1883-as
+porton, új LAN-port nélkül; megőrzi a belső kliensek és a P1 beállításait.
+Driftvédelem, közös backup-lock, írás előtti nyugta és rollback van.
+154 host PASS, 32 Python-teszt és 24 offline brokerpróba sikeres; valódi
+tesztkliens-LWT, retained/reconnect és STOP-üzenet átvitel is ellenőrizve.
+S13a rollback és 33 fájlos age-mentés tényleges visszaolvasással igazolt.
+A felhasználó bekapcsolta az ESP-t: friss S13a/Nano 0.14-S11, Manual/Winter,
+pumpa 0/csapmotor 0 adat érkezett. Az S14 feltöltése, a helyi sudo-t igénylő
+éles alkalmazás és a felügyelt átvétel még hátravan. **HC-41 folyamatban.**
+A P1 névtelen mérési kivétel kifejezett korábbi felhasználói kérés szerint
+megmarad; ezt a későbbi lezárás nem rejtheti el. Az eredeti audit és az éles
+broker változatlan; fizikai parancsot, firmware-feltöltést nem végeztünk.
+[Átadási csomag és pontos parancsok](docs/hc41-esp-s14-deployment.md),
+[bizonyítékok](docs/audit-evidence/hc41-esp-s14-20261121/README.md).
+
+**REPAIR-098 — ESP MQTT-hitelesítés és HC-egyezés ellenőrzése (2026-11-21).**
+**HC-41 folyamatban marad.** A jelenlegi `2.9.1-S13a` ESP-forrás az 1883-as
+listenerre két null hitelesítési adattal csatlakozik; az egyedi kliensazonosító
+és a jelszavas OTA elkészült, a MQTT-jelszavas belépés még nem. Az éles broker
+1883-on továbbra is legacy névtelen ACL-t használ, az 1884-es hitelesített
+port csak loopbackre publikált; külön ESP-user nincs. Az éles backend és
+ingest hitelesítése aktív. Az ESP-től a HC-nál tárolt legutóbbi adatok közel
+48 órásak, az ellenőrzéskor nincs aktív IPv4 legacy-klienskapcsolat; friss
+futófirmware-azonosítást ezért nem állítunk.
+A HC előkészítőjében külön kérhető ESP-identitás és szűk, saját topicokra
+korlátozott ACL készült; az ingest-ACL generátor hiányzó rain joga pótolva.
+18 Python-teszt és 16 izolált brokerellenőrzés sikeres. Az eredeti audit,
+a firmware és az éles konfiguráció változatlan; nincs broker-/eszközrestart
+vagy éles parancspublikálás. A működő ADA P1 listener és jogai az ESP
+későbbi átállásakor megőrzendők.
+[Friss összevetés és lezárási feltételek](docs/hc41-staged-mqtt-auth.md),
+[gépi bizonyíték](docs/audit-evidence/hc41-esp-review-20261121/summary.json).
+
+**REPAIR-097 — az újraaudit RA-01/02 eltérései a munkafában javítva (2026-11-08).**
+A kézi secret-restore a teljes age-visszafejtés után közös előellenőrzést és
+naplózott, 0600 módú visszaállítást használ; előállapot és explicit rollback
+van, apply esetén a közös backup-lockkal. A még létre sem jött szülőkönyvtár
+recovery-hibája is javítva. A felületi mentési súgó a tényleges policy/settings
+alapján külön router-ftp, ai-sftp és local-only profilt ad; a runbook és az
+elavult r18 összesítés rendezve. **149 sikeres tesztvégrehajtás, 0 failure,
+0 error, 0 skip**, benne négy eldobható tmpfs-es apply/rollback/lock próba.
+**Nincs új éles kiadás:** az aktív r23 és az eredeti 46 Ellenőrzött / HC-41,
+HC-43 Folyamatban státusz megmaradt. Az újraaudit történeti eredményeihez
+utókövetési hivatkozás került; az eredeti audit változatlan.
+[Javítások és korlátok](docs/reaudit-fixes-20261108.md),
+[új bizonyítékok](docs/audit-evidence/reaudit-fixes-20261108/README.md).
+
+
 **REPAIR-096 – a konténerfrissítések sikeresen lezárva (2026-11-03).**
 Aktív **hc-containers-20261103-r23**; végállapot
 `container_updates_backup_restore_verified`. Mind a 12 tervezett image éles.
@@ -462,15 +540,18 @@ A fázisok az audit F. fejezetére hivatkoznak, nem végrehajtott munkát jelöl
 
 **Kezdő összesítés:** 48 nyitott; 0 folyamatban; 0 javított; 0 ellenőrzött; 0 halasztott. Éles bevezetés nem történt.
 
-**Aktuális összesítés:** 0 nyitott; 2 folyamatban (HC-41/43); 0 javítva – ellenőrzésre vár;
-46 ellenőrzött; 0 halasztott. HC-23 REPAIR-067 kódjavítása ellenőrzött, még nem éles. HC-15/16/20/24/26 kódja ellenőrzött, de még nem éles
-(REPAIR-062–066).
-HC-12/32 és az elkészült HC-23/43 részjavítások
-élesek; aktív az r18 (REPAIR-061). Az r10 korábbi HC-35/36 + HC-41/44 javításait
-az aktív kiadás megőrzi (REPAIR-049); az ESP legacy kivétel miatt
-HC-41 folyamatban. HC-11/33/34 és 062 élesítése REPAIR-039; HC-10 és
-HC-13/14/21/22/40 r8 élesítése REPAIR-035. HC-45 KVM REPAIR-046, aktuális r16 teljes hostrestore REPAIR-060. HC-31 fizikai AI-próbáját a szoftveres ellenőrzés nem
-helyettesíti. Más auditpont besorolása ebben a javításban nem módosult.
+**Aktuális összesítés — 2026-11-08:** az eredeti 48 tételből 46 ellenőrzött,
+HC-41 és HC-43 folyamatban. Az aktív kiadás **hc-containers-20261103-r23**
+(REPAIR-096); az r18/nem éles állapotot leíró korábbi összesítés elavult.
+Az [újraaudit](HC_REFACTOR_REAUDIT_20261108.md) az ellenőrzés hatókörét és
+korlátait külön rögzíti. A friss teljes r23 hostrestore és a fizikai eszközpróbák
+nem tekinthetők elvégzettnek.
+
+Az új RA-01/02 eltérések külön követendők, nem részei az eredeti 48-as számnak.
+A [2026-11-08-i javítási kör](docs/reaudit-fixes-20261108.md) a kézi
+secret-restore és a profilfüggő súgó munkafabeli javítását dokumentálja;
+a lezárt r23 runtime nem frissült. HC-41 ESP-hitelesítési átállása és HC-43
+gyártói csomagjavításai továbbra is külön lezárási feltételek.
 
 
 ## Végrehajtási támpontok
@@ -3051,7 +3132,7 @@ is 13 szolgáltatás érintett, köztük PostgreSQL, rövid DB/API-kieséssel.
 A felhasználó engedélyezte a közös HC-35/36 + HC-41/44 élesítést.
 A lezárt csomag integritása, a korábbi image/környezet és 11 endpoint egyezése
 újra ellenőrzött. 16 éles konténer és 37 védett hostfájl változatlan;
-HTTP200 health, DB/MQTT rendben. Új auditpontot nem javítottunk.
+HTTP 200 health, DB/MQTT rendben. Új auditpontot nem javítottunk.
 
 Friss helyi teljes mentés készült: `homecontrol_2026-10-31_15-04-42_75a83052bbed4203ba4afee69bcdd15f.tar.gz`,
 134 787 588 byte, SHA256 `eb20a8b808cd0944230358adc70e84a47d201ecdce316978461a049f560555ec`.
@@ -3079,7 +3160,7 @@ telepítő: deploy/success=true, konténerindulás 15:12:43–15:13:05 CET.
 fut, 0 restart. Backend/frontend együtt, DB-migráció nincs. Más auditpontot nem
 javítottunk automatikusan. A korábbi kit/mentések megmaradtak.
 
-**Utóellenőrzés:** HTTP200 DB/MQTT, egészséges PG/PgBouncer/ingest;
+**Utóellenőrzés:** HTTP 200 DB/MQTT, egészséges PG/PgBouncer/ingest;
 UID10001/read-only/socket nélküli backend szerződés 0 probléma,
 engedélyezett root inventory működik. Guard/hostops active/success,
 12 generált unit/drop-in pontos egyezés, timerek/watcherek aktívak.
@@ -3087,9 +3168,9 @@ engedélyezett root inventory működik. Guard/hostops active/success,
 HC-kliensek saját MQTT-identitáson, ESP .179 legacy kivételen reconnect;
 1884 anonymous CONNACK5, hostról a legacy MQTT-kapcsolat tiltása megfigyelt,
 hitelesített Zigbee online. Nft-táblák közvetlen rootkiolvasása nem történt.
-ESP/Nano STATUS/TELE friss (18s/0s), pumpa0/szelepek CLOSED, téli profil,
+ESP/Nano STATUS/TELE friss (18s/0s), pumpa 0/szelepek CLOSED, téli profil,
 AI-offline megmaradt. Safety idle/latch=false, nincs értékelési hiba.
-Fizikai parancs/ACK nem volt. Frontend/proxy és proxyn át API HTTP200.
+Fizikai parancs/ACK nem volt. Frontend/proxy és proxyn át API HTTP 200.
 Ingest új mérésmentés igazolt; induláskor 71 db_unavailable üzenet eldobva,
 a számláló utána stabil, db_failure0. Ez a jóváhagyott kiesési politika.
 Eredeti audit/safety-forrás és 3 nem érintett konténer változatlan.
@@ -3193,7 +3274,7 @@ célzott teszt ehhez a változatlan kódhoz tartozik; fájlhash-egyezés újra e
 A csomagban nincs auth/session/token/jelszó vagy CAPTCHA-kép.
 
 Éles új session mentése igazolt (16:04:25 CET), privát korábbi másolat megmaradt.
-Xiaomi HTTP200/code0, 3 mentett térkép újrarenderelve (16:05:13 CET),
+Xiaomi HTTP 200/code0, 3 mentett térkép újrarenderelve (16:05:13 CET),
 DB/MQTT health rendben. Nincs restart/robotmozgatás; aktív takarítás közbeni
 live-map próba még külön kell, korábbi retained hiba önmagában nem friss próba.
 A webes folyamat és a HC-44/admin/session/titokmentési függőségek feljegyezve;
@@ -3416,7 +3497,7 @@ az eredeti audit hash-e változatlan. [Parancsok és korlátok](backups/releases
 Xiaomi-munkamenetes térképletöltés 6062 bájt, robotparancs nélkül. Mind a nyolc
 új image fut, healthy, restart0; mind a többi konténer ID/image változatlan.
 Backend live/workers/ready és DB/MQTT sikeres, nincs hiányzó/stalled/unready
-worker, frontend HTTP200. Tuya/Gree/X10/Growatt helyi worker ready/MQTT-connected,
+worker, frontend HTTP 200. Tuya/Gree/X10/Growatt helyi worker ready/MQTT-connected,
 friss sikerrel. 690 telepített forráshash egyezik. Hostops és MQTT guard aktív,
 a korábbi időzítők helyreálltak. Öntözés winter: vezérlések tiltva, mérésnaplózás
 engedélyezett. CO/füst API idle, latched=false, danger=false, kiértékelési hiba nincs;
@@ -3478,7 +3559,7 @@ nem változott, eredeti audit hash-e változatlan.
 `5ab8c7e900ac2b53e2d286ba11752b9e30d9c70465b204947475a199ca27ec95`.
 Ez az aktív r13 runtime és a 25 image-es cache integrált helyi mentését igazolja;
 nem új teljes VM-/fizikai visszaállítási próba. A mentés utáni readiness, X10 online,
-nyolc healthy/restart0 alkalmazás és frontend HTTP200 ismét sikeres. Nano online,
+nyolc healthy/restart0 alkalmazás és frontend HTTP 200 ismét sikeres. Nano online,
 friss STATUS/TELE-mintákkal. Bizonyíték: `evidence/post-backup.json` és
 `evidence/live-acceptance.json`. Fizikai STOP/OFF/takarítás alatti élőtérkép még felügyelt feladat.
 
@@ -3716,7 +3797,7 @@ SHA-256 és külön PG-restore. Csak sikeres bizonyítás után indulhatnak a ti
 **REPAIR-061 éles átvétel — 2026-11-02.** A felhasználó helyi sudo-val
 sikeresen élesítette az r18-at. Teljes védett HA-konfiguráció és konzisztens
 DB-másolat offline előpróbája sikeres, a sorok megmaradtak. Éles hitelesített
-HA API HTTP200, 64 korábban elérhető Growatt-entitás megmaradt; PostgreSQL16,
+HA API HTTP 200, 64 korábban elérhető Growatt-entitás megmaradt; PostgreSQL16,
 kolláció 2.41/2.41. A heti futás `86b8ed71e4104b3a8eb909ae86e8ea91` completed/0;
 6373 checksum, Git push, routeres visszaolvasás és külön PG-restore sikeres.
 Snapshot `16cce464df928667d89eb16065c72eebd6c9e02a25867a0aff2037f7660488cb`,
@@ -3724,7 +3805,7 @@ Git `09c74d093a4276e8d5cb90b4fe454055b09010fb`.
 
 Független, csak olvasó utóellenőrzés: 736 csomag-/runtime-forráshash és a
 lezárt bizonyítékok egyeznek; 15 komponens a várt image-en, 10 healthcheck
-healthy, restart0; backend live/ready/workers és frontend/proxy HTTP200 jó.
+healthy, restart0; backend live/ready/workers és frontend/proxy HTTP 200 jó.
 Mind az 5 hosttimer aktív/engedélyezett, hostops/MQTT guard aktív, systemd-hiba
 nincs. Az AI letiltva, ESP-kivétel megmaradt. A lezárt csomagot és az eredeti
 auditot nem módosítottuk. A teljes friss r18 vendéggépes restore/reboot és a

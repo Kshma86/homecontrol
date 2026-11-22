@@ -159,20 +159,27 @@ export function StatNormalizedMultiLineChart({ rows = [], series = [], height = 
   );
 }
 
-export function StatBarChart({ rows = [], valueKey, unit = "", digits = 1, color = "accent" }) {
+export function StatBarChartPanel({ title, summary, children, ...chartProps }) {
+  return <article className="panel chart-panel consumption-chart-panel">
+    <div className="panel-head"><h2>{title}</h2><span>{summary}</span></div>
+    {children ?? <StatBarChart digits={2} color="green" maxBarWidth={13.6} {...chartProps} />}
+  </article>;
+}
+
+export function StatBarChart({ rows = [], valueKey, unit = "", digits = 1, color = "accent", labelFormatter, renderTooltip, preserveMissing = false, maxBarWidth = 34 }) {
   const [hover, setHover] = useState(null);
   const values = rows
     .slice()
     .reverse()
     .map((row) => ({ ...row, value: metricNumber(row, valueKey) }))
-    .filter((row) => row.value !== null);
+    .filter((row) => preserveMissing || row.value !== null);
   const width = 720;
   const height = 250;
   const pad = { top: 18, right: 18, bottom: 34, left: 44 };
   if (!values.length) return <div className="chart-empty">No data</div>;
-  const max = Math.max(...values.map((row) => row.value), 1);
+  const max = Math.max(...values.map((row) => row.value ?? 0), 1);
   const slot = (width - pad.left - pad.right) / values.length;
-  const barWidth = Math.max(8, Math.min(34, slot * 0.62));
+  const barWidth = Math.max(8, Math.min(maxBarWidth, slot * 0.62));
   const barCenter = (index) => pad.left + index * slot + slot / 2;
 
   function handleMove(event) {
@@ -187,19 +194,20 @@ export function StatBarChart({ rows = [], valueKey, unit = "", digits = 1, color
 
   return (
     <div className="chart-box">
-      <svg className={`bar-chart ${color}`} viewBox={`0 0 ${width} ${height}`} role="img" onMouseMove={handleMove} onMouseLeave={() => setHover(null)}>
+      <svg className={`bar-chart ${color}`} viewBox={`0 0 ${width} ${height}`} role="img" onMouseMove={handleMove} onMouseLeave={() => setHover(null)} onPointerDown={renderTooltip ? handleMove : undefined}>
         <line x1={pad.left} y1={pad.top} x2={pad.left} y2={height - pad.bottom} />
         <line x1={pad.left} y1={height - pad.bottom} x2={width - pad.right} y2={height - pad.bottom} />
         <text x={8} y={pad.top + 4}>{unitValue(max, unit, digits)}</text>
         {values.map((row, index) => {
-          const barHeight = (row.value / max) * (height - pad.top - pad.bottom);
+          const barHeight = ((row.value ?? 0) / max) * (height - pad.top - pad.bottom);
           const x = pad.left + index * slot + (slot - barWidth) / 2;
           const y = height - pad.bottom - barHeight;
           const isActive = hover?.index === index;
           return (
             <g key={`${row.day || index}-${valueKey}`}>
-              <rect className={isActive ? "active" : ""} x={x.toFixed(1)} y={y.toFixed(1)} width={barWidth.toFixed(1)} height={barHeight.toFixed(1)} rx="3" />
-              {index % Math.ceil(values.length / 7 || 1) === 0 && <text x={(x - 4).toFixed(1)} y={height - 10}>{dayLabel(row.day)}</text>}
+              {row.title && <title>{row.title}</title>}
+              {row.value !== null && <rect className={[isActive && "active", row.estimated && "estimated"].filter(Boolean).join(" ")} x={x.toFixed(1)} y={y.toFixed(1)} width={barWidth.toFixed(1)} height={barHeight.toFixed(1)} rx="3" />}
+              {index % Math.ceil(values.length / 7 || 1) === 0 && <text x={labelFormatter ? barCenter(index).toFixed(1) : (x - 4).toFixed(1)} y={height - 10} textAnchor={labelFormatter ? "middle" : undefined}>{labelFormatter ? labelFormatter(row) : dayLabel(row.day)}</text>}
             </g>
           );
         })}
@@ -212,13 +220,16 @@ export function StatBarChart({ rows = [], valueKey, unit = "", digits = 1, color
             y={pad.top}
             width={slot.toFixed(1)}
             height={height - pad.top - pad.bottom}
+            tabIndex={row.title ? 0 : undefined}
+            aria-label={row.title || undefined}
+            onFocus={row.title ? () => setHover({ ...row, index, cursorX: barCenter(index) }) : undefined}
+            onBlur={row.title ? () => setHover(null) : undefined}
           />
         ))}
       </svg>
       {hover && (
         <div className="chart-tooltip pinned">
-          <strong>{unitValue(hover.value, unit, digits)}</strong>
-          <span>{dayLabel(hover.day)}</span>
+          {renderTooltip ? renderTooltip(hover) : <><strong>{unitValue(hover.value, unit, digits)}</strong><span>{dayLabel(hover.day)}</span></>}
         </div>
       )}
     </div>

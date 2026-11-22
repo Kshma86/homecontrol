@@ -1,0 +1,9 @@
+{
+  "scripts/prepare_mqtt_access.py": "1fc7aabcbc737f9b36653a2e9fd3e84414bd45bfd9290fa835f1876655f5b340",
+  "infra/backend/tests/test_mqtt_credentials.py": "defb5c07b4be0d59cd09736895b20cd14b7b422d75e9c9799bcc9421a0952489",
+  "docs/hc41-staged-mqtt-auth.md": "c9f31c4edffbe8459a7ef6355c17f778189950c9fb34f3978889fae5b7beadec",
+  "AUDIT_REPAIR.md": "1b387d4a64c4ac4d3bb7141ca46385784d2495ca5a45d78a6ea11a93cde61ecb",
+  "HC_REFACTOR_AUDIT.md": "51b28cca083f7ebe1ceba65d5ded3761af0a4ad9a309764f51dc1b0b0f3f25e2",
+  "firmware/irrigation/esp/esp.ino": "7a7f025c61371780482d8aa25aab9ba8c0297e8671f102408533a3b18549cf77",
+  "firmware/irrigation/.build/user/libraries/PubSubClient/src/PubSubClient.h": "376ddb9ecda5816dfeff344f8742253d487adc16272455ebe2dfa4c071cdd348"
+}

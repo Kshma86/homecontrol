@@ -366,7 +366,7 @@ class CombustionSafetyStateTest(unittest.TestCase):
             for key in self.states[entity]: self.sample_ts[entity,key] = self.wall
         self.sample_ts[1,'power'] = self.wall
         for opening in self.openings: opening['ts'] = self.wall
-        self.advance(301)
+        self.advance(self.service.input_max_age_seconds+1)
         result = self.service.tick()
         self.assertTrue(result['input_health']['co'])
         self.assertTrue(result['input_health']['smoke'])
@@ -397,7 +397,7 @@ class CombustionSafetyStateTest(unittest.TestCase):
         self.wall += 10000
         self.assertFalse(self.service.tick()['fan_active'])
         self.mono += 4
-        self.sample_ts[1, 'power'] = self.wall-301
+        self.sample_ts[1, 'power'] = self.wall-self.service.input_max_age_seconds-1
         self.assertIsNone(self.service.tick()['fan_active'])
         self.sample_ts.clear()
         self.advance(1)

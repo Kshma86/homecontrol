@@ -1,0 +1,422 @@
+{
+  "robot_state": 13,
+  "charge_status": 1,
+  "robot_position": {
+    "angle": 359,
+    "map_id": 3,
+    "map_name": "Földszint",
+    "ts": 1794399740,
+    "x": 474,
+    "y": -53
+  },
+  "robot_position_px": {
+    "angle": 359,
+    "map_id": 3,
+    "map_name": "Földszint",
+    "ts": 1794399740,
+    "x": 86.48,
+    "y": 151.94
+  },
+  "dock_position": {
+    "angle": 179,
+    "map_id": 3,
+    "map_name": "Földszint",
+    "ts": 1794399740,
+    "x": 474,
+    "y": -53
+  },
+  "dock_position_px": {
+    "angle": 179,
+    "map_id": 3,
+    "map_name": "Földszint",
+    "ts": 1794399740,
+    "x": 86.48,
+    "y": 151.94
+  },
+  "robot_live_map": {
+    "available": true,
+    "frame_id": 362,
+    "has_path": true,
+    "header": {
+      "dock_angle": 179,
+      "dock_x": 474,
+      "dock_y": -52,
+      "frame_id": 362,
+      "frame_type": 73,
+      "grid_size": 50,
+      "height": 253,
+      "left": -5700,
+      "map_id": 3,
+      "raw_size": 27850,
+      "robot_angle": 0,
+      "robot_x": 474,
+      "robot_y": -52,
+      "top": -7800,
+      "width": 174
+    },
+    "lag_sec": 1.7,
+    "live_header": {
+      "dock_angle": 179,
+      "dock_x": 474,
+      "dock_y": -52,
+      "frame_id": 362,
+      "frame_type": 73,
+      "grid_size": 50,
+      "height": 239,
+      "left": -3650,
+      "map_id": 3,
+      "raw_size": 27850,
+      "robot_angle": 0,
+      "robot_x": 474,
+      "robot_y": -52,
+      "top": -7450,
+      "width": 91
+    },
+    "live_map_id": 3,
+    "map_id": 3,
+    "map_name": "Földszint",
+    "meta_keys": [
+      "RobotBreakPointEnable",
+      "RobotMultiMapEnable",
+      "alignment_dx_cells",
+      "alignment_dy_cells",
+      "alignment_x_px",
+      "alignment_y_px",
+      "backhome_fail_times",
+      "bt",
+      "canvas_height_cells",
+      "canvas_shift_x_cells",
+      "canvas_shift_y_cells",
+      "canvas_width_cells",
+      "carpet_level",
+      "carpet_press_times",
+      "cf",
+      "clean_finish_remain_electricity",
+      "cleanset",
+      "cp",
+      "customeClean",
+      "ds",
+      "flip_live",
+      "fsm",
+      "iscleanlog",
+      "map_used_times",
+      "mooClean",
+      "motion_action_statistics",
+      "mra",
+      "mtid",
+      "multi_map_cnt",
+      "nar",
+      "oc",
+      "rels",
+      "ris",
+      "rism",
+      "robot_finemop_switch",
+      "rooms",
+      "sa",
+      "slam_map_size",
+      "smd",
+      "standalone_live_canvas",
+      "timestamp_ms",
+      "tr",
+      "ulmm",
+      "wt"
+    ],
+    "object_name": "8196851706/1066912539/0",
+    "obstacle_count": 0,
+    "robot_time": 1794318936879,
+    "robot_x": 474,
+    "robot_y": -52,
+    "rooms": [
+      {
+        "center_px": {
+          "x": 68.93,
+          "y": 40.66
+        },
+        "name": "Konyha",
+        "neighbors": [
+          2,
+          3
+        ],
+        "room_id": "48001097077",
+        "segment_id": 4,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 17.03,
+          "y": 70.79
+        },
+        "name": "WC",
+        "neighbors": [
+          2
+        ],
+        "room_id": "48001097078",
+        "segment_id": 7,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 30.12,
+          "y": 47.37
+        },
+        "name": "Fürdőszoba",
+        "neighbors": [
+          2,
+          4
+        ],
+        "room_id": "48001097076",
+        "segment_id": 3,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 58.63,
+          "y": 196.08
+        },
+        "name": "Nappali",
+        "neighbors": [
+          2,
+          5
+        ],
+        "room_id": "48001097074",
+        "segment_id": 1,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 50.35,
+          "y": 114.9
+        },
+        "name": "Előszoba",
+        "neighbors": [
+          1,
+          3,
+          4,
+          7
+        ],
+        "room_id": "48001097075",
+        "segment_id": 2,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 23.36,
+          "y": 191.46
+        },
+        "name": "room_5",
+        "neighbors": [
+          1
+        ],
+        "room_id": null,
+        "segment_id": 5,
+        "type": null
+      }
+    ],
+    "ts": 1794318938
+  },
+  "map": {
+    "current": {
+      "angle": "0",
+      "decoded": "/app/x10_maps/0_Földszint.decoded",
+      "header": {
+        "dock_angle": 179,
+        "dock_x": 474,
+        "dock_y": -53,
+        "frame_id": 0,
+        "frame_type": 73,
+        "grid_size": 50,
+        "height": 247,
+        "left": -3850,
+        "map_id": 3,
+        "raw_size": 25015,
+        "robot_angle": 0,
+        "robot_x": 0,
+        "robot_y": 0,
+        "top": -7650,
+        "width": 99
+      },
+      "id_from_json": 0,
+      "is_current": true,
+      "meta_keys": [
+        "pointinfo",
+        "seg_inf",
+        "vw"
+      ],
+      "name": "Földszint",
+      "png": "/app/x10_maps/0_Földszint.png",
+      "rooms": [
+        {
+          "center_px": {
+            "x": 68.93,
+            "y": 40.66
+          },
+          "name": "S29ueWhh",
+          "neighbors": [
+            2,
+            3
+          ],
+          "roomID": "48001097077",
+          "segment_id": 4,
+          "type": 0
+        },
+        {
+          "center_px": {
+            "x": 17.03,
+            "y": 70.79
+          },
+          "name": "V0M=",
+          "neighbors": [
+            2
+          ],
+          "roomID": "48001097078",
+          "segment_id": 7,
+          "type": 0
+        },
+        {
+          "center_px": {
+            "x": 30.12,
+            "y": 47.37
+          },
+          "name": "RsO8cmTFkXN6b2Jh",
+          "neighbors": [
+            2,
+            4
+          ],
+          "roomID": "48001097076",
+          "segment_id": 3,
+          "type": 0
+        },
+        {
+          "center_px": {
+            "x": 58.63,
+            "y": 196.08
+          },
+          "name": "TmFwcGFsaQ==",
+          "neighbors": [
+            2,
+            5
+          ],
+          "roomID": "48001097074",
+          "segment_id": 1,
+          "type": 0
+        },
+        {
+          "center_px": {
+            "x": 50.35,
+            "y": 114.9
+          },
+          "name": "RWzFkXN6b2Jh",
+          "neighbors": [
+            1,
+            3,
+            4,
+            7
+          ],
+          "roomID": "48001097075",
+          "segment_id": 2,
+          "type": 0
+        },
+        {
+          "center_px": {
+            "x": 23.36,
+            "y": 191.46
+          },
+          "name": null,
+          "neighbors": [
+            1
+          ],
+          "roomID": null,
+          "segment_id": 5,
+          "type": null
+        }
+      ]
+    },
+    "current_id": 3,
+    "rooms": [
+      {
+        "center_px": {
+          "x": 68.93,
+          "y": 40.66
+        },
+        "name": "Konyha",
+        "neighbors": [
+          2,
+          3
+        ],
+        "room_id": "48001097077",
+        "segment_id": 4,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 17.03,
+          "y": 70.79
+        },
+        "name": "WC",
+        "neighbors": [
+          2
+        ],
+        "room_id": "48001097078",
+        "segment_id": 7,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 30.12,
+          "y": 47.37
+        },
+        "name": "Fürdőszoba",
+        "neighbors": [
+          2,
+          4
+        ],
+        "room_id": "48001097076",
+        "segment_id": 3,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 58.63,
+          "y": 196.08
+        },
+        "name": "Nappali",
+        "neighbors": [
+          2,
+          5
+        ],
+        "room_id": "48001097074",
+        "segment_id": 1,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 50.35,
+          "y": 114.9
+        },
+        "name": "Előszoba",
+        "neighbors": [
+          1,
+          3,
+          4,
+          7
+        ],
+        "room_id": "48001097075",
+        "segment_id": 2,
+        "type": 0
+      },
+      {
+        "center_px": {
+          "x": 23.36,
+          "y": 191.46
+        },
+        "name": "room_5",
+        "neighbors": [
+          1
+        ],
+        "room_id": null,
+        "segment_id": 5,
+        "type": null
+      }
+    ]
+  }
+}

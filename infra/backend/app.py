@@ -42,9 +42,18 @@ from context_service import ContextService
 from db_runtime import DatabaseRuntime
 from sql_lab_database import SqlLabDatabase
 from energy_device_service import EnergyDeviceService
+from utility_service import UtilityService
+from utility_routes import register_utility_routes
+from ada_p1_service import AdaP1Service, register_ada_p1_routes
+from p1_recording_service import P1RecordingService, register_p1_recording_routes
+from p1_phase_service import P1PhaseService, register_p1_phase_routes
+from electricity_saldo_service import ElectricitySaldoService, register_electricity_saldo_routes
 from irrigation_service import IrrigationService
 from irrigation_admission import IrrigationSessionAdmission
-from mqtt_monitor_service import BaseTopicMonitorState, IrrigationMqttMonitorState, MqttClientService
+from mqtt_monitor_service import BaseTopicMonitorState, IrrigationMqttMonitorState, MqttClientService, TopicMonitorState
+from peripheral_health_service import PeripheralHealthService
+from radiator_monitor_service import RadiatorMonitorService
+from radiator_manual_service import RadiatorManualService, ManualCommandError
 from mower_service import MowerService
 from mower_v3_service import MowerV3Service
 from mower_service_read import MowerServiceRead, register_mower_service_read
@@ -206,6 +215,12 @@ _ai_node_service = None
 _ai_node_service_lock = threading.Lock()
 _startup_service = None
 _startup_service_lock = threading.Lock()
+_peripheral_health_service = None
+_peripheral_health_service_lock = threading.Lock()
+_radiator_monitor_service = None
+_radiator_monitor_service_lock = threading.Lock()
+_radiator_manual_service = None
+_radiator_manual_service_lock = threading.Lock()
 _schema_service = None
 _schema_service_lock = threading.Lock()
 _ai_chat_audit_service = None
@@ -254,6 +269,13 @@ mower_monitor = BaseTopicMonitorState(
     thread_name="mower-mqtt-monitor",
     max_raw_messages=180,
     observe_topic=lambda topic: get_command_service().observe_mqtt_topic(topic),
+)
+peripheral_monitor = TopicMonitorState(
+    MQTT_HOST, MQTT_PORT, client_id="hc-peripheral-health",
+    thread_name="peripheral-mqtt-monitor",
+    subscriptions=lambda: ["zigbee/bridge/state", "zigbee/bridge/devices"],
+    relative_topic=lambda topic: topic.removeprefix("zigbee/bridge/"),
+    max_raw_messages=2,
 )
 
 
@@ -487,7 +509,8 @@ def check_mqtt(timeout_s: float = 2.0) -> bool:
 def publish_mqtt(topic: str, payload: Any, qos: int = 0, retain: bool = False) -> Tuple[bool, str]:
     if topic == f"{CLIMATE_BASE_TOPIC}/command" and isinstance(payload, dict):
         return get_climate_window_guard().command(topic, payload, qos=qos, retain=retain)
-    return get_mqtt_client_service().publish(topic, payload, qos=qos, retain=retain)
+    return get_combustion_safety_service().command(topic, payload,
+        lambda: get_mqtt_client_service().publish(topic, payload, qos=qos, retain=retain), retain=retain)
 
 
 _climate_window_guard = None
@@ -546,6 +569,7 @@ def get_season_profile_service():
             execute_one=execute_one,
             execute_sql=execute_sql,
             invalidate_context=invalidate_context_sections,
+            apply_irrigation_profile=lambda profile: get_irrigation_service().request_season(profile),
         )
     return _season_profile_service
 
@@ -574,6 +598,7 @@ def get_system_status_service():
             latest_backup_info=latest_backup_info,
             safety_worker_enabled=SAFETY_WORKER_ENABLED,
             worker_status=backend_worker_status,
+            backup_settings=lambda: get_backup_service().settings(),
         )
     return _system_status_service
 
@@ -728,7 +753,7 @@ def get_combustion_safety_service():
                     fetch_all=fetch_all,
                     fetch_one=fetch_one,
                     execute_one=execute_one,
-                    publish_mqtt=publish_mqtt,
+                    publish_mqtt=lambda topic, payload: get_mqtt_client_service().publish(topic, payload),
                     binding_entity_id=lambda key: get_process_binding_service().selected_entity_id(key),
                     zigbee_radio_status=get_admin_service().zigbee_radio_status,
                     command_retry_seconds=SETTINGS.combustion_command_retry_seconds,
@@ -893,6 +918,7 @@ def context_builders():
         "performance": lambda: get_system_status_service().performance_snapshot(),
         "server_power": lambda: get_energy_device_service().server_power_history_payload(),
         "home_statistics": lambda: get_admin_service().homecontrol_statistics_payload(),
+        "opening_sensors": lambda: get_admin_service().opening_sensors_payload(),
         "ai_chat_audit": lambda: ai_chat_audit_summary_payload(),
         "backup": lambda: get_backup_service().payload(),
     }
@@ -939,7 +965,8 @@ def get_context_service():
                 realtime_ttl=HC_CONTEXT_REALTIME_TTL,
                 statistics_ttl=HC_CONTEXT_STATISTICS_TTL,
                 invalidators=context_invalidators(),
-                section_ttls={"irrigation": IRRIGATION_SNAPSHOT_CACHE_TTL},
+                section_ttls={"irrigation": IRRIGATION_SNAPSHOT_CACHE_TTL, "opening_sensors": 2.0},
+                live_projectors={"irrigation": lambda data: get_irrigation_service().refresh_live_snapshot(data)},
             )
         return _context_service
 
@@ -973,6 +1000,86 @@ def get_ai_node_service():
                 coordinator=AiPowerCoordinator(get_backup_service().backup_root),
             )
         return _ai_node_service
+
+
+register_utility_routes(app, get_service=lambda: UtilityService(lambda: db_conn(dict_row)), json_ready=json_ready)
+p1_service = AdaP1Service(MQTT_HOST, MQTT_PORT)
+register_ada_p1_routes(app, p1_service)
+register_p1_recording_routes(app, get_service=lambda: P1RecordingService(lambda: db_conn(dict_row)))
+
+
+def p1_phase_payload(period, refresh=False):
+    build = lambda: P1PhaseService(fetch_all).snapshot(period)
+    return build() if refresh else cached_api_payload('p1_phase_usage:' + period, 30, build)
+
+
+register_p1_phase_routes(app, get_payload=p1_phase_payload)
+
+
+def electricity_saldo_payload(refresh=False):
+    build = lambda: ElectricitySaldoService(lambda: db_conn(dict_row)).snapshot()
+    return build() if refresh else cached_api_payload('electricity_saldo', 30, build)
+
+
+register_electricity_saldo_routes(app, get_payload=electricity_saldo_payload)
+
+
+def get_radiator_monitor_service():
+    global _radiator_monitor_service
+    with _radiator_monitor_service_lock:
+        if _radiator_monitor_service is None:
+            _radiator_monitor_service = RadiatorMonitorService(
+                fetch_all, fetch_one, execute_one, get_admin_service().zigbee_radio_status)
+        return _radiator_monitor_service
+
+
+@app.get("/api/admin/radiator-monitor")
+def radiator_monitor():
+    state = get_radiator_monitor_service().state_payload()
+    state['manual_control'] = get_radiator_manual_service().state_payload()
+    return jsonify(json_ready(state))
+
+
+def get_radiator_manual_service():
+    global _radiator_manual_service
+    with _radiator_manual_service_lock:
+        if _radiator_manual_service is None:
+            _radiator_manual_service = RadiatorManualService(fetch_all, fetch_one, execute_one, publish_mqtt)
+        return _radiator_manual_service
+
+
+@app.post("/api/admin/radiator-monitor/command")
+def radiator_manual_command():
+    try:
+        command = get_radiator_manual_service().submit(request.get_json(silent=True))
+        return jsonify(json_ready({'ok': True, 'command': command}))
+    except ManualCommandError as exc:
+        return jsonify(ok=False, error=str(exc)), exc.status
+    except Exception:
+        app.logger.exception('Radiator manual command outcome uncertain')
+        return jsonify(ok=False, error='A parancs eredménye nem igazolt. Ellenőrizd a visszajelzést; nincs automatikus újraküldés.'), 503
+
+
+def peripheral_supervision_tick():
+    return run_guarded_callbacks('PERIPHERALS', (
+        ('health', lambda: get_peripheral_health_service().tick()),
+        ('radiator monitor', lambda: get_radiator_monitor_service().tick()),
+        ('radiator manual feedback', lambda: get_radiator_manual_service().tick()),
+    ))
+
+
+def get_peripheral_health_service():
+    global _peripheral_health_service
+    with _peripheral_health_service_lock:
+        if _peripheral_health_service is None:
+            _peripheral_health_service = PeripheralHealthService(
+                fetch_all, publish_mqtt, peripheral_monitor, get_admin_service().zigbee_radio_status)
+        return _peripheral_health_service
+
+
+@app.get("/api/peripherals/health")
+def peripheral_health():
+    return jsonify(json_ready(get_peripheral_health_service().state_payload()))
 
 
 def get_startup_service():
@@ -1021,12 +1128,18 @@ def get_startup_service():
                 summary_refresh=lambda: get_irrigation_service().refresh_daily_summaries(),
                 owner_path="/tmp/homecontrol-backend-workers.lock",
                 shutdown_resources=shutdown_backend_resources,
+                peripheral_health_tick=peripheral_supervision_tick,
+                peripheral_monitor_start=peripheral_monitor.start,
+                p1_monitor_start=p1_service.start,
             )
         return _startup_service
 
 
 def backend_worker_status():
     status = get_startup_service().status()
+    service = globals().get('_peripheral_health_service')
+    if service is not None:
+        status['peripherals'] = service.state_payload()
     node = globals().get('_ai_node_service')
     if node is not None:
         status['workers'].append(node.worker_status())

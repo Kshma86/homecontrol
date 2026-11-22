@@ -1,0 +1,19 @@
+{
+  "tests": 144,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "modules": [
+    "tests.test_backup_restore_contract",
+    "tests.test_backup_restore_http",
+    "tests.test_backup_runner",
+    "tests.test_backup_units",
+    "tests.test_backup_service_payloads",
+    "tests.test_backup_documentation",
+    "tests.test_deployment_policy",
+    "test_secret_restore",
+    "test_bootstrap_checkout",
+    "test_router_backup.RouterContracts",
+    "test_router_backup.RouterWorkers"
+  ]
+}

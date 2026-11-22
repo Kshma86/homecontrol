@@ -1,0 +1,140 @@
+{
+  "health": {
+    "http_status": 200,
+    "ok": true,
+    "db_ok": true,
+    "mqtt_ok": true
+  },
+  "live": {
+    "http_status": 200,
+    "ok": true
+  },
+  "ready": {
+    "http_status": 200,
+    "ok": true
+  },
+  "workers": {
+    "http_status": 200,
+    "ok": true
+  },
+  "p1": {
+    "http_status": 200,
+    "transport": "mqtt",
+    "mqtt_connected": true,
+    "subscription": "homecontrol/tele/p1/ada-1/#",
+    "status": "received"
+  },
+  "esp": {
+    "firmware_version": "2.9.2-S14",
+    "boot_id": "2f383254",
+    "uptime_sec": 1078,
+    "mqtt_auth": "username_password",
+    "mqtt_port": 1883,
+    "nano_cmd_timeout_count": 0,
+    "nano_cmd_retry_count": 0,
+    "nano_cmd_fail_count": 0,
+    "mqtt_publish_fail_count": 0
+  },
+  "nano": {
+    "nano_boot_id": 25,
+    "gateway_boot_id": "2f383254",
+    "online": true,
+    "serial_healthy": true,
+    "state_valid": true,
+    "pump": 0,
+    "pump_stop_hold": true,
+    "control": {
+      "age_sec": 15,
+      "block_reason": "winter",
+      "esp_permit": true,
+      "generation": 19,
+      "known": true,
+      "lease_remaining_ms": 100543,
+      "link_proof_seen": true,
+      "operation": {
+        "client_request_id": "",
+        "phase": "",
+        "request_id": 0,
+        "target": ""
+      },
+      "owner": "manual",
+      "persistence_verified": true,
+      "selected_mode": "manual",
+      "stored_mode": "manual",
+      "supported": true,
+      "timeout_ms": 120000
+    },
+    "season": {
+      "age_sec": 15,
+      "generation": 19,
+      "known": true,
+      "operation": {
+        "client_request_id": "",
+        "phase": "",
+        "request_id": 0,
+        "target": ""
+      },
+      "persistence_verified": true,
+      "profile": "winter",
+      "stored_profile": "winter"
+    },
+    "protection": {
+      "age_sec": 15,
+      "known": true,
+      "pump_fault_code": 0,
+      "pump_overheat": false,
+      "supported": true,
+      "temperature_age_ms": 1719,
+      "temperature_warning": 0,
+      "valve_drive": 0,
+      "valve_fault_code": 206
+    }
+  },
+  "topic_meta": {
+    "esp_diag": {
+      "timestamp": 1795290184.1129515,
+      "age": 0.05,
+      "retain": false,
+      "connection_generation": 3,
+      "sample_id": null
+    },
+    "esp_nano_status": {
+      "timestamp": 1795290179.5850244,
+      "age": 4.58,
+      "retain": false,
+      "connection_generation": 3,
+      "sample_id": null
+    },
+    "solar": {
+      "timestamp": 1795290184.0177193,
+      "age": 0.15,
+      "retain": false,
+      "connection_generation": 3,
+      "sample_id": 106
+    },
+    "rain": {
+      "timestamp": 1795290174.4679186,
+      "age": 9.7,
+      "retain": false,
+      "connection_generation": 3,
+      "sample_id": 107
+    },
+    "pump_metrics": {
+      "timestamp": 1795290176.4250603,
+      "age": 7.74,
+      "retain": false,
+      "connection_generation": 3,
+      "sample_id": null
+    }
+  },
+  "connection_generation": 3,
+  "observed_at": "2026-11-21T19:43:04.178582+00:00",
+  "same_esp_boot": true,
+  "same_nano_boot": true,
+  "stream_progressed": {
+    "solar": true,
+    "rain": true,
+    "pump_metrics": true,
+    "esp_nano_status": true
+  }
+}

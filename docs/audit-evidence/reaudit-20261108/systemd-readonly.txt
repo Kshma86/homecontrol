@@ -1,0 +1,36 @@
+ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /srv/docker/homecontrol/scripts/access_runtime/hc-containers-20261103-r23/scripts/hostops/server.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=homecontrol-hostops.service
+ActiveState=active
+FragmentPath=/etc/systemd/system/homecontrol-hostops.service
+UnitFileState=enabled
+
+ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /srv/docker/homecontrol/scripts/access_runtime/hc-containers-20261103-r23/scripts/hostops/backup_runner.py --mode local ; ignore_errors=no ; start_time=[Sun 2026-11-08 02:15:08 CET] ; stop_time=[Sun 2026-11-08 02:42:01 CET] ; pid=3292105 ; code=exited ; status=0 }
+Id=homecontrol-backup.service
+ActiveState=inactive
+FragmentPath=/etc/systemd/system/homecontrol-backup.service
+UnitFileState=static
+
+Id=homecontrol-backup.timer
+ActiveState=active
+FragmentPath=/etc/systemd/system/homecontrol-backup.timer
+UnitFileState=enabled
+
+Id=homecontrol-ai-weekly-backup.timer
+ActiveState=active
+FragmentPath=/etc/systemd/system/homecontrol-ai-weekly-backup.timer
+UnitFileState=enabled
+
+Id=homecontrol-restic-check.timer
+ActiveState=active
+FragmentPath=/etc/systemd/system/homecontrol-restic-check.timer
+UnitFileState=enabled
+
+Id=homecontrol-post-boot-health.timer
+ActiveState=active
+FragmentPath=/etc/systemd/system/homecontrol-post-boot-health.timer
+UnitFileState=enabled
+
+Id=homecontrol-log-maintenance.timer
+ActiveState=active
+FragmentPath=/etc/systemd/system/homecontrol-log-maintenance.timer
+UnitFileState=enabled

@@ -58,7 +58,7 @@ def destination(relative, targets, allow_final_link=False):
 
 
 @contextmanager
-def parent_fd(path, create=False, created=None):
+def parent_fd(path, create=False, created=None, directory_mode=0o755):
     """Walk from / using directory descriptors; never follow a parent symlink."""
     path = Path(path).absolute()
     fd = os.open('/', os.O_RDONLY | os.O_DIRECTORY)
@@ -70,7 +70,7 @@ def parent_fd(path, create=False, created=None):
                 child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
             except FileNotFoundError:
                 if not create: raise
-                os.mkdir(part, 0o755, dir_fd=fd)
+                os.mkdir(part, directory_mode, dir_fd=fd)
                 if created is not None: created.append(str(current))
                 child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
             os.close(fd); fd = child
@@ -114,9 +114,10 @@ def _info(path):
 
 def _install(entry, stage, created):
     path = Path(entry['destination']); kind = entry['type']
-    with parent_fd(path, create=True, created=created) as (fd, name):
+    with parent_fd(path, create=True, created=created,
+                   directory_mode=entry.get('directory_mode', 0o755)) as (fd, name):
         if kind == 'dir':
-            try: os.mkdir(name, 0o755, dir_fd=fd); created.append(str(path))
+            try: os.mkdir(name, entry.get('directory_mode', 0o755), dir_fd=fd); created.append(str(path))
             except FileExistsError:
                 info = os.stat(name, dir_fd=fd, follow_symlinks=False)
                 if not stat.S_ISDIR(info.st_mode): raise ValueError('Directory destination collision')
@@ -148,7 +149,8 @@ def _install(entry, stage, created):
             except FileNotFoundError: pass
 
 
-def restore(archive_path, selections, mode, confirm, targets, staging_root, lock_root):
+def restore(archive_path, selections, mode, confirm, targets, staging_root, lock_root,
+            directory_mode=0o755):
     if mode not in ('staging', 'in_place'): raise ValueError('Unknown restore mode')
     if mode == 'in_place' and confirm != 'RESTORE': raise ValueError('RESTORE confirmation is required')
     if not isinstance(selections, (list, tuple)) or not selections: raise ValueError('Select restore paths')
@@ -187,6 +189,7 @@ def restore(archive_path, selections, mode, confirm, targets, staging_root, lock
                     if before and (before['type'] == 'dir') != (kind == 'dir'):
                         raise ValueError('Destination type collision: ' + rel)
                     row = dict(path=rel, destination=str(out), type=kind, mode=member.mode & 0o777,
+                               directory_mode=directory_mode,
                                mtime_ns=int(member.mtime*1000000000), before=before, state='prepared')
                     if member.issym():
                         link = canonical(member.linkname)  # relative, no ..; explicit conservative policy
@@ -338,9 +341,12 @@ def recover(run_id, staging_root, targets, lock_root, confirm):
                     undo = {**row, **before, 'mtime_ns': before['mtime_ns'], 'type':'file', 'payload':row['preimage']}
                     _install(undo, run/'payload', [])
                 elif not before and row['type'] != 'dir':
-                    with parent_fd(path) as (fd, name):
-                        try: os.unlink(name, dir_fd=fd)
-                        except FileNotFoundError: pass
+                    try:
+                        with parent_fd(path) as (fd, name):
+                            os.unlink(name, dir_fd=fd)
+                    except FileNotFoundError:
+                        # Applying can fail before even creating the parent.
+                        pass
                 elif before and before['type']=='dir':
                     with parent_fd(path) as (fd, name):
                         directory = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)

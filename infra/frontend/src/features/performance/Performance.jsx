@@ -6,6 +6,7 @@ import { Card, IconButton, Table } from "../../uiPrimitives";
 import { boolText, byteText, dateText, metricNumber, numberText, statusTone, unitValue } from "../../formatters";
 import { fetchPerformanceContext } from "./performanceApi";
 import { appendResourceHistory } from "./performanceState";
+import SsdDiagnostics from "./SsdDiagnostics";
 
 function performanceEntityName(name) {
   const labels = {
@@ -101,7 +102,7 @@ export default function Performance() {
       <section className="stats-head">
         <div>
           <h2>Performance</h2>
-          <span>{error || `Updated ${dateText(perf?.generated_at)} | auto refresh 30s`}</span>
+          <span>{error || `Updated ${dateText(perf?.generated_at)} | auto refresh 60s`}</span>
         </div>
         <IconButton icon={RefreshCw} onClick={loadPerformance} disabled={loading}>{loading ? "Refreshing" : "Refresh"}</IconButton>
       </section>
@@ -150,6 +151,8 @@ export default function Performance() {
           icon={Gauge}
         />
       </section>
+
+      <SsdDiagnostics data={perf?.ssd} />
 
       <section className="grid two">
         <article className="panel chart-panel">

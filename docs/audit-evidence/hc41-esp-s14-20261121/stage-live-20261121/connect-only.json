@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "connack_codes": {
+    "correct_device_password": 0,
+    "wrong_device_password": 5,
+    "legacy_anonymous": 0
+  },
+  "connect_disconnect_only": true,
+  "mqtt_published": false
+}

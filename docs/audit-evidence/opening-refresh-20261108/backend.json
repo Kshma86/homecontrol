@@ -1,0 +1,15 @@
+{
+  "tests": 49,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source": "/src/infra/backend/admin_service.py",
+  "modules": [
+    "tests.test_opening_sensors",
+    "tests.test_admin_bootstrap",
+    "tests.test_context_service_contract",
+    "tests.test_read_model_cache",
+    "tests.test_app_database_wiring",
+    "tests.test_combustion_opening_events"
+  ]
+}

@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional
 
@@ -21,6 +22,7 @@ class RobotService:
         "set_clean_mode",
         "set_suction",
         "set_water_level",
+        "reset_consumable",
     }
 
     def __init__(
@@ -195,6 +197,8 @@ class RobotService:
             "mop_attached": mop_attached,
             "suction": suction,
             "water_level": water_level,
+            "consumables": self.monitor.value("consumables") or {},
+            "consumable_reset_results": self.monitor.value("consumables/reset_results") or {},
             "map": {
                 "current": self.monitor.value("map/current"),
                 "current_id": self.monitor.value("map/current_id"),
@@ -245,6 +249,13 @@ class RobotService:
         payload = data.get("payload", "1")
         if command not in self.ALLOWED_COMMANDS:
             raise ValueError("unknown command")
+        if command == "reset_consumable":
+            if (not isinstance(payload, dict) or set(payload) != {"consumable", "request_id"}
+                    or not isinstance(payload.get("consumable"), str)
+                    or payload["consumable"] not in {"main_brush", "side_brush", "filter", "sensors"}
+                    or not isinstance(payload.get("request_id"), str)
+                    or not re.fullmatch(r"[A-Za-z0-9_-]{8,80}", payload["request_id"])):
+                raise ValueError("Érvénytelen karbantartási nyugtázás.")
         ok, message = self.publish_mqtt(f"{self.base_topic}/command/{command}", payload)
         self.invalidate_context("robot")
         return {"ok": ok, "message": message, "command": command, "context": self.context_meta("robot")}

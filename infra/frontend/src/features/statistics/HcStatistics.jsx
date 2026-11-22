@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Activity, Clock, Droplets, Gauge, RefreshCw } from "lucide-react";
 import { api, usePolledContext } from "../../apiClient";
+import { useOpeningSensors } from "../../useOpeningSensors";
 import { StatNormalizedMultiLineChart } from "../../chartPrimitives";
 import { Card, IconButton, Table } from "../../uiPrimitives";
 import { dateText, displayEntityName, metricNumber, timestampLabel, unitValue } from "../../formatters";
@@ -35,11 +36,13 @@ export default function HcStatistics() {
   });
   const statsByRange = { "1h": stats1h, "24h": stats24h, "7d": stats7d };
   const stats = stats24h || stats1h || stats7d || {};
+  const { sensors: openingSensors, error: openingError, refresh: refreshOpenings } = useOpeningSensors(stats.opening_sensors || []);
   const loading = loading24h || (!stats24h && (loading1h || loading7d));
   const error = error24h || error1h || error7d;
   const openingHistoryRange = stats?.range || "24h";
 
   function loadStats() {
+    refreshOpenings();
     loadStats1h(true);
     loadStats7d(true);
     return loadStats24h();
@@ -80,7 +83,6 @@ export default function HcStatistics() {
   }
 
   const sensors = stats?.temp_humidity_sensors || [];
-  const openingSensors = stats?.opening_sensors || [];
   const openingEvents = stats?.opening_events || [];
   const openingFilterOptions = {
     rooms: [...new Set(openingEvents.map((row) => roomDisplayName(row.location)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "hu")),
@@ -106,7 +108,7 @@ export default function HcStatistics() {
       <section className="stats-head">
         <div>
           <h2>HomeControl Statistics</h2>
-          <span>{error || `${sensors.length} temp/humidity sensors | per-chart ranges`}</span>
+          <span>{openingError || error || `${sensors.length} temp/humidity sensors | per-chart ranges`}</span>
         </div>
         <IconButton icon={RefreshCw} onClick={loadStats} disabled={loading}>{loading ? "Refreshing" : "Refresh"}</IconButton>
       </section>

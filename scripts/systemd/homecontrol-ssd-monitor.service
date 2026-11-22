@@ -1,0 +1,27 @@
+[Unit]
+Description=HomeControl read-only SSD diagnostics snapshot
+After=local-fs.target
+ConditionPathExists=/dev/sda
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+StateDirectory=homecontrol/ssd-monitor
+StateDirectoryMode=0700
+Environment=HC_SSD_SMARTCTL=/srv/docker/homecontrol/maintenance/ssd-performance-20261121/tools/usr/sbin/smartctl
+Environment=HC_SSD_DRIVEDB=/srv/docker/homecontrol/maintenance/ssd-performance-20261121/tools/usr/share/smartmontools/drivedb.h
+ExecStart=/usr/bin/python3 /srv/docker/homecontrol/maintenance/ssd-performance-20261121/collector/collector.py
+TimeoutStartSec=45
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+DevicePolicy=closed
+DeviceAllow=/dev/sda r
+CapabilityBoundingSet=CAP_SYS_RAWIO
+ReadWritePaths=/srv/docker/homecontrol/infra/ssd-monitor

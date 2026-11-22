@@ -1,0 +1,99 @@
+{
+  "stage_files_match": true,
+  "broker": {
+    "running": true,
+    "started_at": "2026-11-21T19:19:44.92650104Z"
+  },
+  "hc_mqtt_connected": true,
+  "hc_connection_generation": 2,
+  "esp_topics": {
+    "esp_diag": {
+      "age_seconds": 1.64,
+      "retain": false,
+      "connection_generation": 2,
+      "data": {
+        "firmware_version": "2.9.1-S13a",
+        "boot_id": "7a4ceeb1",
+        "nano_firmware_version": "0.14-S11"
+      }
+    },
+    "esp_nano_status": {
+      "age_seconds": 1.12,
+      "retain": false,
+      "connection_generation": 2,
+      "data": {
+        "firmware_version": "0.14-S11",
+        "gateway_boot_id": "7a4ceeb1",
+        "nano_boot_id": 25,
+        "online": true,
+        "serial_healthy": true,
+        "state_valid": true,
+        "pump": 0,
+        "control": {
+          "age_sec": 9,
+          "block_reason": "winter",
+          "esp_permit": true,
+          "generation": 19,
+          "known": true,
+          "lease_remaining_ms": 106437,
+          "link_proof_seen": true,
+          "operation": {
+            "client_request_id": "",
+            "phase": "",
+            "request_id": 0,
+            "target": ""
+          },
+          "owner": "manual",
+          "persistence_verified": true,
+          "selected_mode": "manual",
+          "stored_mode": "manual",
+          "supported": true,
+          "timeout_ms": 120000
+        },
+        "season": {
+          "age_sec": 9,
+          "generation": 19,
+          "known": true,
+          "operation": {
+            "client_request_id": "",
+            "phase": "",
+            "request_id": 0,
+            "target": ""
+          },
+          "persistence_verified": true,
+          "profile": "winter",
+          "stored_profile": "winter"
+        },
+        "protection": {
+          "age_sec": 9,
+          "known": true,
+          "pump_fault_code": 0,
+          "pump_overheat": false,
+          "supported": true,
+          "temperature_age_ms": 1082,
+          "temperature_warning": 0,
+          "valve_drive": 0,
+          "valve_fault_code": 206
+        }
+      }
+    },
+    "rain": {
+      "age_seconds": 6.58,
+      "retain": false,
+      "connection_generation": 2,
+      "data": {
+        "gateway_boot_id": "7a4ceeb1"
+      }
+    },
+    "solar": {
+      "age_seconds": 1.74,
+      "retain": false,
+      "connection_generation": 2,
+      "data": {
+        "gateway_boot_id": "7a4ceeb1"
+      }
+    }
+  },
+  "mqtt_published": false,
+  "firmware_uploaded": false
+}

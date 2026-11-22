@@ -65,6 +65,15 @@ Expected:
 
 ## Suggested Tests
 
+- Startup and periodic GETs use only current bridge inventory and declared
+  readable properties of active mains devices; sleeping devices are not polled.
+- One failing device cannot starve the next device or terminate supervision.
+- Reconnect waits for current-generation bridge state and inventory.
+- Missing/stale/future continuous state is not healed by publish success alone.
+- Read-only snapshots expire and cannot be mutated by callers.
+
+Focused tests: `tests.test_peripheral_health_service`, `tests.test_startup_service`.
+
 - Docker fallback path does not crash.
 - Postgres error is represented as payload data.
 - Summary counts match docker and worker rows.

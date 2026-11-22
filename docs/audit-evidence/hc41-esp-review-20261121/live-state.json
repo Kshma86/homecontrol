@@ -1,0 +1,117 @@
+{
+  "containers": [
+    {
+      "name": "/homecontrol-mqtt",
+      "image": "sha256:888af343ab81912c1f4a88cda46c687a2ce607ed3732754c36d8b8879d17a8b4",
+      "ports": {
+        "1882/tcp": [
+          {
+            "HostIp": "192.168.1.133",
+            "HostPort": "1882"
+          }
+        ],
+        "1883/tcp": [
+          {
+            "HostIp": "",
+            "HostPort": "1883"
+          }
+        ],
+        "1884/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "1884"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/homecontrol-backend",
+      "image": "sha256:06606394895902a31b823c55927f9a515ca454e5b94ac6085d4b974102b3da7c",
+      "ports": {
+        "5000/tcp": [
+          {
+            "HostIp": "",
+            "HostPort": "5000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/homecontrol-ingest",
+      "image": "sha256:0029423a6407d1bfd139b0a98e48c6bf26416ed994c400310a1a0a4f3a9a5112",
+      "ports": {}
+    }
+  ],
+  "client_environment": {
+    "homecontrol-backend": {
+      "MQTT_HOST": "mqtt",
+      "MQTT_PORT": "1884",
+      "MQTT_USERNAME": "hc_backend",
+      "MQTT_AUTH_REQUIRED": "1"
+    },
+    "homecontrol-ingest": {
+      "MQTT_HOST": "mqtt",
+      "MQTT_PORT": "1884",
+      "MQTT_USERNAME": "hc_ingest",
+      "MQTT_AUTH_REQUIRED": "1"
+    }
+  },
+  "esp_reported_identity": {
+    "firmware_version": "2.9.1-S13a",
+    "boot_id": "26ab2011",
+    "nano_firmware_version": "0.14-S11",
+    "uptime_sec": 2286,
+    "message": {
+      "topic": "homecontrol/tele/irrigation/esp-irrigation-1/diag",
+      "timestamp": 1795112831.1407416,
+      "age_sec": 173812,
+      "retain": false,
+      "connection_generation": 1
+    },
+    "api_ok": true,
+    "mqtt_connected": true,
+    "current_topics": {
+      "solar": {
+        "topic": "homecontrol/tele/irrigation/esp-irrigation-1/solar",
+        "timestamp": 1795112825.4023263,
+        "age_sec": 173817,
+        "retain": false,
+        "connection_generation": 1,
+        "gateway_boot_id": "26ab2011"
+      },
+      "rain": {
+        "topic": "homecontrol/tele/irrigation/esp-irrigation-1/rain",
+        "timestamp": 1795112829.6018007,
+        "age_sec": 173813,
+        "retain": false,
+        "connection_generation": 1,
+        "gateway_boot_id": "26ab2011"
+      },
+      "esp_nano_status": {
+        "topic": "homecontrol/tele/irrigation/esp-irrigation-1/nano_status",
+        "timestamp": 1795112831.501458,
+        "age_sec": 173811,
+        "retain": false,
+        "connection_generation": 1,
+        "gateway_boot_id": "26ab2011"
+      }
+    }
+  },
+  "established_ipv4_legacy_connections": [],
+  "authenticated_users": [
+    "hc_backend",
+    "hc_ingest",
+    "hc_tuya",
+    "hc_x10",
+    "hc_x10_api",
+    "hc_climate",
+    "hc_growatt",
+    "hc_grott",
+    "hc_dashboard",
+    "hc_explorer",
+    "hc_zigbee2mqtt"
+  ],
+  "production_changed": false,
+  "mqtt_published": false,
+  "password_files_read": false
+}

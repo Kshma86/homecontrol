@@ -1,0 +1,10 @@
+{
+  "tests": 30,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "modules": [
+    "test_router_backup.RouterContracts",
+    "test_router_backup.RouterWorkers"
+  ]
+}

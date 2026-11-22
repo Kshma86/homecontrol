@@ -1,0 +1,63 @@
+{
+  "homecontrol-backend": {
+    "files": 98,
+    "different": [],
+    "not_in_sealed_folder": []
+  },
+  "homecontrol-ingest": {
+    "files": 6,
+    "different": [],
+    "not_in_sealed_folder": []
+  },
+  "homecontrol-mdns": {
+    "files": 1,
+    "different": [],
+    "not_in_sealed_folder": []
+  },
+  "homecontrol-tuya-poller": {
+    "files": 6,
+    "different": [],
+    "not_in_sealed_folder": [
+      "deployment_policy.py"
+    ],
+    "shared_module_source": "infra/backend/deployment_policy.py",
+    "shared_module_matches": false,
+    "shared_module_analysis": {
+      "same_functions": [
+        "policy",
+        "ai_disabled",
+        "unavailable",
+        "entity_blocked",
+        "command_blocked",
+        "tuya_device_blocked"
+      ],
+      "difference": "Inherited AI-offline policy lacks newer router-backup helpers; not a byte-identical backend policy",
+      "entrypoint": null,
+      "cmd": [
+        "python",
+        "-u",
+        "/app/tuya_poller.py"
+      ]
+    }
+  },
+  "homecontrol-gree-climate": {
+    "files": 4,
+    "different": [],
+    "not_in_sealed_folder": []
+  },
+  "homecontrol-xiaomi-x10": {
+    "files": 9,
+    "different": [],
+    "not_in_sealed_folder": []
+  },
+  "homecontrol-ha-growatt-poller": {
+    "files": 3,
+    "different": [],
+    "not_in_sealed_folder": []
+  },
+  "homecontrol-ai-server": {
+    "files": 5,
+    "different": [],
+    "not_in_sealed_folder": []
+  }
+}

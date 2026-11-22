@@ -1,0 +1,13 @@
+{
+  "protected_files_unchanged": true,
+  "sha256": {
+    "HC_REFACTOR_AUDIT.md": "51b28cca083f7ebe1ceba65d5ded3761af0a4ad9a309764f51dc1b0b0f3f25e2",
+    "AUDIT_REPAIR.md": "0802363a5f82ecbccad906c5269fe8da6fb56aff92181c821bfd713bd965b8d7",
+    "DEPLOYMENT_PREP.md": "9ef93c623b715ec02b21bae1bc9fdc772a6c9374842b5459aec102e33aae22d2",
+    "infra/access-release.json": "77da2b700cef2fc9fd889f9d881ba34ba391ba3744a51a2733a09637266bc9f0"
+  },
+  "report": "HC_REFACTOR_REAUDIT_20261108.md",
+  "report_sha256": "b95b76d71a5ec6a1e3309ddb5fb1c4908dbd807399509a8b8f9c866c432c09d8",
+  "original_id_count": 48,
+  "report_local_links_valid": true
+}

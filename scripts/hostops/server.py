@@ -4,8 +4,10 @@ import argparse,hashlib,json,os,re,socket,socketserver,struct,sys,threading,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'infra/backend'))
 from backup_protocol import atomic_json,read_json,now
-from host_operations_client import REQUEST_LIMIT,RESPONSE_LIMIT,OPERATIONS
+from host_operations_client import REQUEST_LIMIT,RESPONSE_LIMIT,OPERATIONS as BASE_OPERATIONS
 from executor import DockerCapabilities,Executor
+
+OPERATIONS = BASE_OPERATIONS | {'shutdown'}
 
 
 class OperationJournal:
@@ -118,6 +120,7 @@ class Handler(socketserver.StreamRequestHandler):
                 value=self.server.journal.lookup(args['job_id'])
             else:
                 read=op not in ('restart','backup') or (op=='backup' and args.get('method') in ('payload','settings','latest_info','archives','activity','ai_shutdown_guard','backup_plan','gitea_status_payload','contents_payload','compare_payload'))
+                if op=='shutdown':read=args.get('action')=='status'
                 callback=lambda:self.server.executor.dispatch(op,args)
                 value=callback() if read else self.server.journal.perform(identity,digest,op,callback)
             response=dict(ok=True,request_id=identity,value=value)

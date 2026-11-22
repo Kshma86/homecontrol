@@ -64,6 +64,33 @@ Important naming rule:
 
 ## Worker Checks
 
+### Startup and periodic peripheral supervision (2026-11-09)
+
+`PeripheralHealthService` runs in a separate `peripheral-health` worker at
+startup and every five seconds. It lists active device/entities, uses existing
+presence and Zigbee radio health, and reads the current connection generation's
+`zigbee/bridge/state` and `zigbee/bridge/devices` metadata through the
+`peripheral-mqtt-monitor`. Mains-powered Zigbee devices receive only supported
+GET properties (access bit 4): state, power, brightness and colour. One device is
+queried per cycle, with a 300-second per-device interval including failures.
+Battery devices are never actively polled. Reconnect requires current metadata
+before restarting the readback round. Retained inventory is configuration, not
+physical feedback. A published GET does not establish healthy device state.
+The bound combustion extractor is excluded from state-only polling if its power
+property cannot be GET: Z2M may otherwise republish cached power and falsely
+refresh its safety-input age. Existing measurement reports remain authoritative.
+
+`GET /api/peripherals/health` returns only a copied worker snapshot; no DB or
+device side effects occur on reads. Snapshot age >30 seconds is stale. The same
+snapshot is exposed in Performance `peripherals`. Device failures stay visible
+without treating them as a crashed backend worker. Existing domain services own
+all corrective SET operations. No generic restoration of arbitrary plug states.
+
+The existing host post-boot timer remains separate (3 minutes after boot, then
+10 minutes). BIOS power recovery is outside backend supervision. Implementation,
+deployment status and local-root installation are documented in
+`docs/peripheral-health-20261109.md`.
+
 Workers currently reported:
 
 - `irrigation-safety`

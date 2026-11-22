@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "checks": 16,
+  "passed": [
+    "esp_telemetry_publish",
+    "ingest_rain_receive",
+    "backend_telemetry_receive",
+    "esp_availability_publish",
+    "backend_retained_availability_receive",
+    "backend_command_publish",
+    "esp_own_command_receive",
+    "esp_reconnect_session_one",
+    "esp_reconnect_session_two",
+    "anonymous_authenticated_listener",
+    "wrong_password",
+    "esp_command_publish",
+    "esp_other_device_publish",
+    "esp_zigbee_publish",
+    "legacy_telemetry_compatibility",
+    "legacy_command_publish"
+  ],
+  "returncode": 0,
+  "image": "sha256:888af343ab81912c1f4a88cda46c687a2ce607ed3732754c36d8b8879d17a8b4",
+  "network": "none",
+  "production_changed": false,
+  "credentials": "synthetic_only"
+}

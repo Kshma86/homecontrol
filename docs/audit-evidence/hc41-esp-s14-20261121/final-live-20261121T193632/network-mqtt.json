@@ -1,0 +1,84 @@
+{
+  "observed_at": "2026-11-21T19:40:27.559065+00:00",
+  "results": [
+    {
+      "network": "homecontrol_default",
+      "checks": [
+        {
+          "address": "172.19.0.9",
+          "port": 1883,
+          "tcp_connected": false,
+          "connack_code": null,
+          "error_type": "TimeoutError",
+          "expected_connack": null,
+          "passed": true
+        },
+        {
+          "address": "172.19.0.9",
+          "port": 1884,
+          "tcp_connected": true,
+          "connack_code": 5,
+          "error_type": null,
+          "expected_connack": 5,
+          "passed": true
+        },
+        {
+          "address": "192.168.1.133",
+          "port": 1883,
+          "tcp_connected": true,
+          "connack_code": null,
+          "error_type": "TimeoutError",
+          "expected_connack": null,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "network": "host",
+      "checks": [
+        {
+          "address": "127.0.0.1",
+          "port": 1883,
+          "tcp_connected": true,
+          "connack_code": null,
+          "error_type": "TimeoutError",
+          "expected_connack": null,
+          "passed": true
+        },
+        {
+          "address": "192.168.1.133",
+          "port": 1883,
+          "tcp_connected": false,
+          "connack_code": null,
+          "error_type": "TimeoutError",
+          "expected_connack": null,
+          "passed": true
+        },
+        {
+          "address": "::1",
+          "port": 1883,
+          "tcp_connected": false,
+          "connack_code": null,
+          "error_type": "TimeoutError",
+          "expected_connack": null,
+          "passed": true
+        },
+        {
+          "address": "127.0.0.1",
+          "port": 1884,
+          "tcp_connected": true,
+          "connack_code": 5,
+          "error_type": null,
+          "expected_connack": 5,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "checks": 7,
+  "external_lan_probe": false,
+  "root_firewall_dump": false,
+  "mqtt_published": false,
+  "interpretation": "MQTT CONNACK proves broker reachability; TCP-only acceptance may be a Docker userland proxy"
+}

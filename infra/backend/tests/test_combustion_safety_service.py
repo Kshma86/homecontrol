@@ -43,6 +43,7 @@ class CombustionSafetyServiceTest(unittest.TestCase):
             {"entity_id": 11, "extractor_air_role": "secondary", "contact": True},
         ]
         self.published = []
+        self.all_published = []
         self.sample_ts = {}
         self.sample_meta = {}
         self.runtime_store = MemoryRuntimeStore()
@@ -76,9 +77,16 @@ class CombustionSafetyServiceTest(unittest.TestCase):
                 return {"ext_id": {2: "indicator", 3: "co"}.get(params[0], "unknown")}
             return None
 
+        def publish(topic, payload):
+            # State delivery and the device setup envelope have separate assertions.
+            self.all_published.append((topic, deepcopy(payload)))
+            if 'state' in payload:
+                self.published.append((topic, {k: v for k, v in payload.items() if k not in ('effect', 'transition')}))
+            return True, 'published'
+
         self.service = CombustionSafetyService(
             fetch_all, fetch_one, lambda *args: {"id": 1},
-            lambda topic, payload: self.published.append((topic, payload)) or (True, "published"),
+            publish,
             lambda key: {"combustion_extractor": 1, "combustion_indicator": 2,
                          "combustion_co_sensor": 3, "combustion_smoke_sensor": 4}[key],
             lambda ext_id: {"radio_online": True, "radio_last_seen_ts": None, "radio_age_hours": 1},
@@ -125,7 +133,11 @@ class CombustionSafetyServiceTest(unittest.TestCase):
         self.assertTrue(self.service.latched)
 
     def test_preview_off_cancels_and_uses_indicator_only(self):
-        result = self.service.preview_indicator("off")
+        self.config['enabled'] = False
+        self.step(100)
+        self.published.clear()
+        with patch('combustion_safety_service.time.monotonic', return_value=100):
+            result = self.service.preview_indicator("off")
         self.assertTrue(result["ok"])
         self.assertTrue(result["cancelled_preview"])
         self.assertEqual(self.published[0], ("zigbee/light/set", {"state": "OFF"}))

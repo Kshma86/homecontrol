@@ -16,6 +16,8 @@ from ingest_runtime import DatabaseWorker, InboundMessage, MessageInbox
 
 from mqtt_flood_detector import FloodTransition, MqttFloodDetector
 from measurement_batch import Measurement, MeasurementQueue
+from irrigation_rain_ingest import persist_rain
+from p1_ingest import P1_TOPIC, P1Recorder
 
 
 # ====== CONFIG ======
@@ -31,16 +33,20 @@ PG_PASSWORD = os.getenv("PG_PASSWORD", "")
 PG_DSN = f"host={PG_HOST} port={PG_PORT} dbname={PG_DB} user={PG_USER} password={PG_PASSWORD}"
 
 MQTT_ROOT = "zigbee"
+P1_RECORDING_ENABLED = os.getenv('P1_RECORDING_ENABLED', '').lower() in ('1', 'true', 'yes')
 MQTT_SUBSCRIPTIONS = [
     "zigbee/#",
     "homecontrol/tele/tuya/#",
     "homecontrol/tele/growatt/#",
     "homecontrol/tele/irrigation/+/pump_metrics",
     "homecontrol/tele/irrigation/+/solar",
+    "homecontrol/tele/irrigation/+/rain",
     "homecontrol/stat/irrigation/+/availability",
     "homecontrol/xiaomi_x10/#",
     "homecontrol/gree_climate/#",
 ]
+if P1_RECORDING_ENABLED:
+    MQTT_SUBSCRIPTIONS.append(P1_TOPIC)
 
 OFFLINE_AFTER_MINUTES = 20
 SWEEP_EVERY_SECONDS = 60
@@ -1350,6 +1356,20 @@ def verify_runtime_role(conn):
         row = cur.fetchone()
         if not row or row[0] is not True:
             raise RuntimeError('Ingest requires explicit HC-33 migration 062 before activation.')
+        if P1_RECORDING_ENABLED:
+            cur.execute('''select exists(select 1 from hc.utility_p1_schema_version where version=1)
+              and has_table_privilege(current_user,'hc.utility_p1_sample','SELECT')
+              and has_table_privilege(current_user,'hc.utility_p1_sample','INSERT')
+              and not has_table_privilege(current_user,'hc.utility_p1_sample','UPDATE')
+              and not has_table_privilege(current_user,'hc.utility_p1_sample','DELETE')''')
+            if cur.fetchone() != (True,):
+                raise RuntimeError('P1 recording requires explicit migration 068 and append-only privileges.')
+            cur.execute('''select exists(select 1 from hc.utility_p1_recording_policy
+                          where adapter_key='ada-1' and policy_version=1)
+                          and exists(select 1 from pg_attribute where attrelid='hc.utility_p1_sample'::regclass
+                            and attname='recording_mode' and not attisdropped)''')
+            if cur.fetchone() != (True,):
+                raise RuntimeError('P1 test thinning requires explicit migration 069.')
 
 
 def main():
@@ -1365,9 +1385,15 @@ def main():
     last_flush_at = now()
     next_sweep_at = now() + SWEEP_EVERY_SECONDS
     contact_drops = 0
+    p1_recording = dict(enabled=P1_RECORDING_ENABLED, mode='full', topic=P1_TOPIC,
+                        stored=0, retained_skipped=0, duplicate_skipped=0, invalid_skipped=0,
+                        thinned_skipped=0,
+                        last_stored_at=None)
+    p1_recorder = P1Recorder()
 
     def close_db():
         nonlocal conn, cur, contact_drops
+        p1_recorder.reset()
         # The DB owner alone closes its cursor/connection, before replacement.
         old_cur, old_conn = cur, conn
         cur = conn = None
@@ -1504,6 +1530,16 @@ def main():
     def process_message(msg):
         tnow = msg.received_at
         topic = msg.topic
+        if topic == P1_TOPIC:
+            if P1_RECORDING_ENABLED:
+                # Dedicated admission before generic parsing/logging: the ADA
+                # object can contain credentials, which must never reach logs.
+                result = p1_recorder.persist(cur, topic, msg.payload, msg.retain, tnow)
+                p1_recording['mode'] = p1_recorder.mode
+                p1_recording[result] += 1
+                if result == 'stored':
+                    p1_recording['last_stored_at'] = tnow
+            return
         flood_transitions = flood_detector.observe(topic, tnow)
         for transition in flood_transitions:
             try:
@@ -1568,6 +1604,9 @@ def main():
                     log_limited(f"json:{tb}", f"[BAD_JSON] topic={topic} payload={raw_payload!r}")
                     touch_heartbeat()
                     return
+
+            if persist_rain(cur,topic,payload,is_retained,tnow):
+                touch_heartbeat();return
 
             if topic == "homecontrol/xiaomi_x10/error" and payload == {}:
                 delete_entity_state(cur, eid, "x10_error")
@@ -1748,6 +1787,7 @@ def main():
     def report_status():
         status = worker.status()
         status.update(process_start_ticks=process_start_ticks, measurements=pending_measurements.status(), mqtt_connected=mqtt_connected, contact_candidates_dropped=contact_drops,
+                      p1_recording=dict(p1_recording),
                       legacy_pending_measurements=len(pending_measurements),
                       received_epoch=now())
         try:

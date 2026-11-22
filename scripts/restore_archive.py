@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Strict archive/snapshot selection shared by the restore entry points."""
 import argparse
-import hashlib
+import copy
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -12,7 +13,8 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'infra/backend'))
 from backup_protocol import atomic_json, sha256, verify_archive
-from backup_restore import archive_index, canonical, parent_fd
+from backup_restore import archive_index, canonical
+import backup_restore
 
 CANONICAL = '/srv/docker/homecontrol'
 
@@ -77,40 +79,67 @@ def _secret_members(archive):
             allowed = allowed or any(prefix.startswith(name+'/') for prefix in ('srv/docker/homecontrol','etc/homecontrol')) or name in ('srv/docker/homecontrol','etc/homecontrol')
         if not allowed: raise ValueError('Secret bundle path outside the canonical allowlist')
         result.append((name, member))
-    if not any(name=='SECRETS_BUNDLE_CONTENTS.txt' for name,_ in result): raise ValueError('Secret contents manifest missing')
+    if not any(name=='SECRETS_BUNDLE_CONTENTS.txt' and member.isfile() for name,member in result):
+        raise ValueError('Secret contents manifest missing')
+    files = {name for name, member in result if member.isfile()}
+    if any(str(parent) in files for name, _ in result for parent in PurePosixPath(name).parents):
+        raise ValueError('Secret member beneath a file')
     return result
 
 
-def secrets(archive_path, target, apply=False):
-    target = Path(target)
+def _secret_targets(target, apply):
+    target = Path('/'+os.path.abspath(target).lstrip('/'))
     if apply and target != Path('/'): raise ValueError('Secret apply root must be /')
+    if not apply and target == Path('/'): raise ValueError('Staging root must not be /')
+    return {name: target/name for name in ('srv', 'etc', 'SECRETS_BUNDLE_CONTENTS.txt',
+                                          'SECRETS_BUNDLE_METADATA.txt')}
+
+
+def secrets(archive_path, target, apply=False, recovery_root=None):
+    targets = _secret_targets(target, apply)
+    target = Path('/'+os.path.abspath(target).lstrip('/'))
+    recovery_root = Path(recovery_root) if recovery_root else (
+        Path(CANONICAL)/'restore_staging/secret-recovery' if apply else target.parent/'secret-recovery')
     with tarfile.open(archive_path, 'r:gz') as archive:
         members = _secret_members(archive)  # validate entire bundle before any write
+        selected = []
         for name, member in members:
             if apply and name.startswith('SECRETS_BUNDLE_'): continue
-            out = target/name
-            # No extraction API and no archive ownership/suid restoration.
-            with parent_fd(out, create=True) as (fd, leaf):
-                if member.isdir():
-                    try: os.mkdir(leaf, 0o700, dir_fd=fd)
-                    except FileExistsError:
-                        directory = os.open(leaf, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
-                        os.close(directory)
-                    continue
-                temporary = '.hc-secret-'+os.urandom(12).hex()
-                try:
-                    output_fd = os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600, dir_fd=fd)
-                    with os.fdopen(output_fd, 'wb') as output, archive.extractfile(member) as source:
-                        shutil.copyfileobj(source, output)
-                        # Secret files are private regardless of their old mode.
-                        os.fchmod(output.fileno(), 0o600)
-                        output.flush(); os.fsync(output.fileno())
-                    os.replace(temporary, leaf, src_dir_fd=fd, dst_dir_fd=fd)
-                    os.fsync(fd)
-                finally:
-                    try: os.unlink(temporary, dir_fd=fd)
-                    except FileNotFoundError: pass
-    return {'validated_files': sum(member.isfile() for _,member in members)}
+            out = backup_restore.destination(name, targets)
+            recovery_path = Path(os.path.abspath(recovery_root))
+            if out == recovery_path or recovery_path in out.parents or (member.isfile() and out in recovery_path.parents):
+                raise ValueError('Secret destination overlaps recovery storage')
+            before = backup_restore._info(out)
+            if before and (before['type'] == 'dir') != member.isdir():
+                raise ValueError('Secret destination type collision: '+name)
+            # Keep existing host directory metadata, including /etc and /srv.
+            if not (member.isdir() and before): selected.append((name, member))
+        if not selected: raise ValueError('Secret bundle contains no restorable members')
+        recovery_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        # Normalize into the shared restore format in a private temporary area.
+        # All content is read before the journalled destination write phase.
+        with tempfile.TemporaryDirectory(prefix='secret-input-', dir=recovery_root) as work:
+            normalized = Path(work)/'validated.tar.gz'
+            with tarfile.open(normalized, 'w:gz') as output:
+                for name, member in selected:
+                    checked = copy.copy(member)
+                    checked.name = 'secrets/'+name
+                    checked.pax_headers = {}
+                    checked.mode = 0o700 if member.isdir() else 0o600
+                    with archive.extractfile(member) if member.isfile() else nullcontext() as source:
+                        output.addfile(checked, source)
+            result = backup_restore.restore(normalized, [name for name, _ in selected],
+                                            'in_place', 'RESTORE', targets,
+                                            recovery_root, Path(CANONICAL)/'backups' if apply else recovery_root/'locks',
+                                            directory_mode=0o700)
+    return {**result, 'validated_files': sum(member.isfile() for _,member in members),
+            'journal': str(recovery_root/result['run_id']/'journal.json'),
+            'secret_target': str(target)}
+
+
+def recover_secrets(run_id, target, recovery_root, apply=False):
+    return backup_restore.recover(run_id, recovery_root, _secret_targets(target, apply),
+                                  Path(CANONICAL)/'backups' if apply else Path(recovery_root)/'locks', 'ROLLBACK')
 
 
 def main():
@@ -120,7 +149,8 @@ def main():
     p=sub.add_parser('latest');p.add_argument('directory')
     p=sub.add_parser('verify');p.add_argument('archive')
     p=sub.add_parser('database');p.add_argument('archive');p.add_argument('work_root');p.add_argument('selection_file')
-    p=sub.add_parser('secrets');p.add_argument('archive');p.add_argument('target');p.add_argument('--apply',action='store_true')
+    p=sub.add_parser('secrets');p.add_argument('archive');p.add_argument('target');p.add_argument('--apply',action='store_true');p.add_argument('--recovery-root')
+    p=sub.add_parser('secrets-recover');p.add_argument('run_id');p.add_argument('target');p.add_argument('--recovery-root', required=True);p.add_argument('--apply',action='store_true');p.add_argument('--confirm', choices=['ROLLBACK'], required=True)
     args=parser.parse_args()
     if args.command=='snapshot': print(snapshot(json.loads(Path(args.json_file).read_text()), args.requested))
     elif args.command=='latest': print(latest_archive(args.directory))
@@ -128,7 +158,12 @@ def main():
         with tarfile.open(args.archive,'r:gz') as archive: archive_index(archive)
         print(json.dumps(verify_archive(args.archive)))
     elif args.command=='database': atomic_json(args.selection_file,prepare_database(args.archive,args.work_root),0o600)
-    elif args.command=='secrets': print(json.dumps(secrets(args.archive,args.target,args.apply)))
+    elif args.command in ('secrets', 'secrets-recover'):
+        result = (secrets(args.archive, args.target, args.apply, args.recovery_root)
+                  if args.command == 'secrets' else
+                  recover_secrets(args.run_id, args.target, args.recovery_root, args.apply))
+        print(json.dumps(result))
+        if not result['ok']: raise SystemExit(2)
 
 
 if __name__=='__main__':

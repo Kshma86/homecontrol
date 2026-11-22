@@ -15,6 +15,7 @@ import paho.mqtt.client as mqtt
 import config
 from xiaomi_x10_map import XiaomiX10MapClient
 from x10_runtime import ProgressWatchdog, run_miio as transport_miio, run_map_refresh, valid_status_sample
+from x10_consumables import ConsumablesReader, validate_reset_request
 from command_dispatcher import CommandDispatcher, CommandRejected
 from worker_health import WorkerHealth
 
@@ -81,12 +82,13 @@ command_context = threading.local()
 command_dispatcher = None
 live_map_client = None
 progress_watchdog = None
+consumables_reader = None
 LIVE_MAP_IV = "qFKhvoAqRFTPfKN6"
 LIVE_MAP_POLL_SEC = 1.5
 LIVE_MAP_ACTIVE_POLL_SEC = 0.3
 COMMAND_NAMES = {"start", "stop", "home", "refresh_map", "status", "check_map",
     "read_scheduler", "select_map", "set_clean_mode", "set_suction", "set_water_level",
-    "room_clean", "schedule_clean", "schedule_clean_week", "capture_start", "capture_stop"}
+    "room_clean", "schedule_clean", "schedule_clean_week", "capture_start", "capture_stop", "reset_consumable"}
 
 
 def run_miio(args):
@@ -392,6 +394,7 @@ def request_live_robot_position():
         "live_header": live_header,
         "name": get_map_name(active_map) if active_map else last_state.get("map/current_name", "Live map"),
     }
+    saved_header = dict(header)
     live_png = None
     live_meta = {}
     current_png = get_map_png(active_map) or last_state.get("map/current_png")
@@ -432,12 +435,23 @@ def request_live_robot_position():
         active_map = {**active_map, "header": header}
         publish("robot/live_png", live_png, force=True)
     publish_robot_and_dock_position(active_map)
-    live_rooms = normalize_rooms(
-        live_meta.get("rooms") or get_map_rooms(active_map)
-    )
+    rendered_rooms = live_meta.get("rooms")
+    live_rooms = normalize_rooms(rendered_rooms or get_map_rooms(active_map))
     room_shift_x = live_meta.get("canvas_shift_x_cells", 0)
     room_shift_y = live_meta.get("canvas_shift_y_cells", 0)
-    if (room_shift_x or room_shift_y) and not live_meta.get("standalone_live_canvas"):
+    if not rendered_rooms and live_meta.get("standalone_live_canvas"):
+        live_rooms = [
+            {
+                **room,
+                "center_px": map_world_to_px(
+                    header,
+                    saved_header["left"] + room["center_px"]["x"] * saved_header["grid_size"],
+                    saved_header["top"] + room["center_px"]["y"] * saved_header["grid_size"],
+                ),
+            } if isinstance(room.get("center_px"), dict) else room
+            for room in live_rooms
+        ]
+    elif (room_shift_x or room_shift_y) and not live_meta.get("standalone_live_canvas"):
         live_rooms = [
             {
                 **room,
@@ -457,6 +471,7 @@ def request_live_robot_position():
         "header": header,
         "live_header": live_header,
         "rooms": live_rooms,
+        "rooms_header": header,
         "live_map_id": live_header.get("map_id"),
         "robot_x": live_header.get("robot_x"),
         "robot_y": live_header.get("robot_y"),
@@ -1651,11 +1666,42 @@ def wait_for_map_object_change(previous_md5, activation_map_id, timeout_sec=20):
     return None
 
 
+def handle_consumable_reset(payload):
+    request = json.loads(payload) if isinstance(payload, str) else payload
+    validate_reset_request(request)
+    if consumables_reader is None:
+        raise RuntimeError("Consumable reader is not ready")
+    with consumables_reader.lock:
+        result, sample = consumables_reader.reset(request)
+        if sample is not None:
+            publish("consumables", sample, force=True)
+        publish("consumables/reset_results", consumables_reader.results(), force=True)
+        publish_command_result("reset_consumable", result["status"] == "verified", result["message"], result)
+
+
+def reject_consumable_reset(payload, message):
+    try:
+        request = json.loads(payload) if isinstance(payload, str) else payload
+        validate_reset_request(request)
+    except (ValueError, TypeError):
+        return {}
+    if consumables_reader is None:
+        return {"consumable": request["consumable"], "request_id": request["request_id"]}
+    with consumables_reader.lock:
+        result = consumables_reader.reject(request, message)
+        publish("consumables/reset_results", consumables_reader.results(), force=True)
+        return result
+
+
 def handle_command(command, payload):
     global active_room_clean
     print(f"Command: {command} payload={payload}")
 
-    if command == "start":
+    if command == "reset_consumable":
+        handle_consumable_reset(payload)
+        return
+
+    elif command == "start":
         call_action(2, 1)
         publish_command_result(command, True, "start sent")
 
@@ -1756,12 +1802,17 @@ def on_connect(client, userdata, flags, rc):
     publish("bridge/online", 1, force=True)
     publish("bridge/status", "online", force=True)
     publish("bridge/last_seen", int(time.time()), force=True)
+    for cached_topic in ("consumables", "consumables/reset_results"):
+        cached = last_state.get(cached_topic)
+        if cached:
+            publish(cached_topic, json.loads(cached), force=True)
     if not active_room_clean:
         publish_room_clean_status("idle", {"active": None})
 
 
 def on_message(client, userdata, msg):
     command = "unknown"
+    payload = ""
     try:
         if msg.retain:
             print(f"Ignored retained command: {msg.topic}")
@@ -1791,7 +1842,8 @@ def on_message(client, userdata, msg):
 
     except Exception as e:
         publish("error", {"source": "mqtt_message", "error": str(e)}, retain=False)
-        publish_command_result(command, False, str(e))
+        extra = reject_consumable_reset(payload, "A nyugtázás nem igazolt. Ellenőrizd az appban az aktuális értéket.") if command == "reset_consumable" else None
+        publish_command_result(command, False, str(e), extra)
 
 
 def on_disconnect(client, userdata, rc, properties=None):
@@ -1815,14 +1867,16 @@ def run_command_worker(item):
         publish("error", {"source": "command_worker", "command": command, "error": str(e)}, retain=False)
         if command in {"room_clean", "schedule_clean"}:
             publish_room_clean_status("error", {"active": None, "error": str(e)})
-        publish_command_result(command, False, str(e))
+        extra = reject_consumable_reset(payload, "A nyugtázás nem igazolt. Ellenőrizd az appban az aktuális értéket.") if command == "reset_consumable" else None
+        publish_command_result(command, False, str(e), extra)
     finally:
         command_context.current = None
 
 
 def reject_queued_command(item, code):
     command, payload = item.payload
-    publish_command_result(command, False, "command rejected", {"code": code})
+    extra = reject_consumable_reset(payload, "A nyugtázási kérés nem hajtható végre. Ellenőrizd a robot kapcsolatát.") if command == "reset_consumable" else {}
+    publish_command_result(command, False, "command rejected", {"code": code, **extra})
 
 
 def enqueue_room_watch():
@@ -1840,11 +1894,12 @@ bridge_health = WorkerHealth(maximum=300)
 
 
 def main():
-    global last_status_poll, last_map_poll, last_scheduler_watch, last_live_map_poll, progress_watchdog, command_dispatcher
+    global last_status_poll, last_map_poll, last_scheduler_watch, last_live_map_poll, progress_watchdog, command_dispatcher, consumables_reader
 
     command_dispatcher = CommandDispatcher.configured(run_command_worker,
         reject_queued_command, name="x10-command-worker", prefix="X10", default_max_age=180)
     command_dispatcher.start()
+    consumables_reader = ConsumablesReader(run_miio)
     bridge_health.start(lambda: {'connected': client.is_connected(),
         'commands': command_dispatcher.snapshot(),
         'configured': bool(CONFIG['robot_ip'] and CONFIG['robot_token'])})
@@ -1905,6 +1960,11 @@ def main():
                 last_status_poll = now
                 mark_progress("main")
                 is_cleaning = status["state"] in (1, 5, 12)
+
+            with consumables_reader.lock:
+                consumables = consumables_reader.poll()
+                if consumables is not None:
+                    publish("consumables", consumables)
 
             map_check_sec = (
                 CONFIG["map_check_cleaning_sec"]

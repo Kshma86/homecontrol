@@ -77,7 +77,7 @@ class OpeningEventTest(unittest.TestCase):
 
     def test_old_contact_does_not_relax_power_freshness_or_danger_latch(self):
         self.assertEqual(self.tick_running()['level'], 'green')
-        self.sample_ts[1, 'power'] = self.wall-301
+        self.sample_ts[1, 'power'] = self.wall-self.service.input_max_age_seconds-1
         result = self.service.tick()
         self.assertIsNone(result['fan_active'])
         self.assertEqual(result['level'], 'unknown')

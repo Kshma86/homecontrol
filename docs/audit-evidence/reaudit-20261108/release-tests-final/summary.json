@@ -1,0 +1,30 @@
+{
+  "audit_release": {
+    "returncode": 0,
+    "result": {
+      "tests": 101,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "f10_release": {
+    "returncode": 0,
+    "result": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "container_update": {
+    "returncode": 0,
+    "result": {
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "result_source": "unittest summary; the JSON line was absent"
+  }
+}

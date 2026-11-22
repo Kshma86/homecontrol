@@ -260,16 +260,16 @@ class SummaryRepairTest(unittest.TestCase):
         writes = []
         service = IrrigationServiceTest().service(execute_one=lambda *args: writes.append(args))
         config = {'enabled': False}
-        live = {'telemetry_age_sec': 1, 'pv_voltage_v': 22, 'battery_voltage_v': 13, 'charge_current_a': .1}
+        live = {'telemetry_age_sec': 1, 'pv_voltage_v': 22, 'battery_voltage_v': 13, 'charge_current_a': .1, 'solar': {'valid': True}}
         service.fetch_solar_pump_config = lambda: config
         service.solar_pump_live_snapshot = lambda: dict(live)
         service.solar_pump_completed_minutes_today = lambda: 0
         service.active_solar_pump_run = lambda: None
-        self.assertEqual(service.evaluate_solar_pump_scheduler()['state'], 'disabled')
+        self.assertEqual(service.evaluate_solar_pump_scheduler()['state'], 'measurement_only')
         config['enabled'] = True
-        self.assertTrue(service.evaluate_solar_pump_scheduler()['can_start'])
-        live['telemetry_age_sec'] = 500
-        self.assertEqual(service.evaluate_solar_pump_scheduler()['state'], 'waiting_telemetry')
+        self.assertFalse(service.evaluate_solar_pump_scheduler()['can_start'])
+        live['solar']['valid'] = False
+        self.assertEqual(service.evaluate_solar_pump_scheduler()['state'], 'solar_unavailable')
         self.assertEqual(writes, [])
 
 

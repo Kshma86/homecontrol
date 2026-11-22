@@ -41,7 +41,10 @@ class CommandService:
     def observe_mqtt_topic(self, topic: str):
         sections = self.sections_for_mqtt_topic(topic)
         if sections:
-            self.invalidate(*sections, source=f"mqtt:{topic}")
+            service = self.context_service_getter()
+            for section in sections:
+                service.observe(section)
+            self.record_event(f"mqtt:{topic}", sections)
         return sections
 
     def sections_for_mqtt_topic(self, topic: str):

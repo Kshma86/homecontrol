@@ -6,6 +6,8 @@ import { displayEntityName } from "../../formatters";
 import { roomDisplayName, roomKey } from "../../houseSensors";
 import { IconButton, Table } from "../../uiPrimitives";
 import { skinOptions } from "./adminOptions";
+import RadiatorMonitor from "./RadiatorMonitor";
+import ShutdownSchedule from "./ShutdownSchedule";
 
 function localServiceUrl(port, path = "") {
   if (typeof window === "undefined") return `http://localhost:${port}${path}`;
@@ -656,6 +658,8 @@ export default function HcAdmin({ snapshot, reload, setToast, skin, setSkin }) {
 
   return (
     <>
+      <ShutdownSchedule />
+      <RadiatorMonitor />
       <section className={`panel ${activeMqttFloodAlerts.length ? "mqtt-flood-panel active" : "mqtt-flood-panel"}`}>
         <div className="panel-head">
           <h2><AlertTriangle size={18} /> Zigbee MQTT flood védelem</h2>
@@ -762,7 +766,8 @@ export default function HcAdmin({ snapshot, reload, setToast, skin, setSkin }) {
                                   <input
                                     type="checkbox"
                                     aria-label={`${label} ${profile}`}
-                                    checked={seasonForms[key]?.[capability] !== false}
+                                    disabled={profile==='winter' && ['scheduled_watering','solar_pump_automation'].includes(capability)}
+                                    checked={profile==='winter' && ['scheduled_watering','solar_pump_automation'].includes(capability)?false:seasonForms[key]?.[capability] !== false}
                                     onChange={(event) => setSeasonForms((current) => ({
                                       ...current,
                                       [key]: { ...(current[key] || {}), [capability]: event.target.checked },

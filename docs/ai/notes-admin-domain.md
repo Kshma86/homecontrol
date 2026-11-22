@@ -15,6 +15,11 @@ Primary implementation:
 - `infra/db/023_opening_sensor_policy.sql`
 - `infra/db/024_opening_sensor_room_order.sql`
 
+HC Admin also hosts the kitchen radiator panel: automatic monitoring and explicit
+manual test controls. Independent services, migrations, data freshness, hypothetical
+decisions and manual command receipts are documented in `radiator-domain.md`. Only
+the explicit manual POST sends thermostat commands.
+
 ## Ownership
 
 - Durable truth: `hc.notes`, `hc.device`, `hc.entity`, `hc.metric`,

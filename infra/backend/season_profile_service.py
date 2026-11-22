@@ -1,4 +1,5 @@
 import json
+import threading
 from startup_schema_contract import check_domain
 from typing import Any, Callable, Dict
 
@@ -16,7 +17,7 @@ class SeasonProfileService:
                 "measurements_logging": True,
             },
             "winter": {
-                "manual_watering": False,
+                "manual_watering": True,
                 "scheduled_watering": False,
                 "solar_pump_automation": False,
                 "maintenance_controls": False,
@@ -33,12 +34,15 @@ class SeasonProfileService:
         execute_one: Callable[..., Any],
         execute_sql: Callable[..., Any],
         invalidate_context: Callable[..., Any],
+        apply_irrigation_profile: Callable[..., Any] = None,
     ):
         self.fetch_all = fetch_all
         self.fetch_one = fetch_one
         self.execute_one = execute_one
         self.execute_sql = execute_sql
         self.invalidate_context = invalidate_context
+        self.apply_irrigation_profile = apply_irrigation_profile
+        self._irrigation_transition_lock = threading.Lock()
         self._schema_ready = False
 
     def ensure_schema(self):
@@ -99,6 +103,8 @@ class SeasonProfileService:
 
     def capability_allowed(self, domain: str, capability: str) -> bool:
         active = self.active(domain)
+        if domain == 'irrigation' and active.get('profile') == 'winter' and capability in {'scheduled_watering', 'solar_pump_automation'}:
+            return False
         settings = active.get("settings") or {}
         default = self.DEFAULTS.get(domain, {}).get(active.get("profile"), {}).get(capability, True)
         if capability in settings:
@@ -128,6 +134,9 @@ class SeasonProfileService:
                 if not isinstance(supplied[key], bool):
                     raise ValueError(f"{key} must be boolean")
                 settings[key] = supplied[key]
+            if profile == 'winter':
+                settings['scheduled_watering'] = False
+                settings['solar_pump_automation'] = False
             settings["measurements_logging"] = True
             settings.pop("control_enabled", None)
         row = self.execute_one(
@@ -143,8 +152,21 @@ class SeasonProfileService:
         return {"ok": True, "profile": row}
 
     def activate(self, domain: str, profile: str):
+        if domain == 'irrigation':
+            with self._irrigation_transition_lock:
+                return self._activate(domain, profile)
+        return self._activate(domain, profile)
+
+    def _activate(self, domain: str, profile: str):
         self._validate(domain, profile)
         self.ensure_schema()
+        # Winter disables HC automation before contacting the device. Summer
+        # activates HC automation only after matching durable Nano evidence.
+        transition = None
+        if domain == 'irrigation' and self.apply_irrigation_profile and profile == 'summer':
+            transition = self.apply_irrigation_profile(profile)
+            if not transition.get('ok'):
+                return {'ok': False, 'device_transition': transition}
         row = self.execute_one(
             """
             update hc.domain_season_active
@@ -155,7 +177,10 @@ class SeasonProfileService:
             (profile, domain),
         )
         self._invalidate(domain)
-        return {"ok": True, "active": row}
+        if domain == 'irrigation' and self.apply_irrigation_profile and profile == 'winter':
+            transition = self.apply_irrigation_profile(profile)
+        return {"ok": transition.get('ok', False) if transition is not None else True,
+                "active": row, "device_transition": transition}
 
     def _invalidate(self, domain: str):
         if domain == "climate":

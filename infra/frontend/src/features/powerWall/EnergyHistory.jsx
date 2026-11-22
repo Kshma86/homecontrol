@@ -1,0 +1,115 @@
+import React, { useEffect, useId, useMemo, useState } from "react";
+import { RefreshCw } from "lucide-react";
+import { usePolledContext } from "../../apiClient";
+import { IconButton } from "../../uiPrimitives";
+import { energyBuckets, energyColors, energyLineColors, energyLinePath } from "./energyHistoryModel.mjs";
+
+const lines = [
+  {key:'production',label:'Growatt termelés'},
+  {key:'grid_import',label:'Hálózati vételezés · P1'},
+  {key:'grid_export',label:'Hálózati visszatáplálás · P1'},
+];
+
+const format = value => value == null ? "Nincs adat" : `${value.toLocaleString("hu-HU", { maximumFractionDigits: 3 })} kWh`;
+const clock = ts => new Date(ts).toLocaleTimeString("hu-HU", {timeZone:"Europe/Budapest",hour:"2-digit",minute:"2-digit"});
+const stamp = ts => new Date(ts).toLocaleString("hu-HU", {timeZone:"Europe/Budapest",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+const sum = (buckets,key) => buckets.some(b=>b[key].value!==null) ? buckets.reduce((n,b)=>n+(b[key].value ?? 0),0) : null;
+
+export function EnergyHistoryChart({ data, loading = false, error = "", onRefresh, window = "day", onWindowChange }) {
+  const [hidden,setHidden]=useState(()=>new Set());
+  const [active,setActive]=useState(null);
+  const [pinned,setPinned]=useState(false);
+  useEffect(()=>{setActive(null);setPinned(false);},[window]);
+  const pattern=useId().replace(/:/g,'');
+  const buckets=useMemo(()=>energyBuckets(data,hidden),[data,hidden]);
+  const totals = Object.fromEntries(lines.map(line => [line.key, sum(buckets, line.key)]));
+  const houseConsumption = Object.values(totals).every(value => value !== null)
+    ? totals.production + totals.grid_import - totals.grid_export : null;
+  const series=data?.series || [];
+  const colors=new Map(series.filter(s=>s.role==='consumption').map((s,i)=>[s.id,energyColors[i%energyColors.length]]));
+  const width=1000,height=310,pad={left:54,right:18,top:22,bottom:42};
+  const slot=(width-pad.left-pad.right)/Math.max(buckets.length,1);
+  const maximum=Math.max(.1,...buckets.flatMap(b=>[b.consumption.value||0,...lines.map(line=>b[line.key].value||0)]));
+  const step=10**Math.floor(Math.log10(maximum))/2;
+  const max=Math.ceil(maximum/step)*step;
+  const x=i=>pad.left+(i+.5)*slot;
+  const y=v=>height-pad.bottom-(v/max)*(height-pad.top-pad.bottom);
+  const chosen=active===null?null:buckets[active];
+  const firstFuture=buckets.findIndex(b=>b.future);
+  function toggle(id) {setHidden(old=>{const next=new Set(old);next.has(id)?next.delete(id):next.add(id);return next;});}
+  function indexAt(event) {
+    const box=event.currentTarget.getBoundingClientRect();
+    return Math.max(0,Math.min(buckets.length-1,Math.floor((((event.clientX-box.left)/box.width)*width-pad.left)/slot)));
+  }
+  const old=Boolean(error) || (data?.generated_at && Date.now()-Date.parse(data.generated_at)>180000);
+  return <section className="panel energy-history" aria-labelledby={`${pattern}-title`}>
+    <div className="panel-head"><div><h2 id={`${pattern}-title`}>Fogyasztás és termelés</h2>
+      <p className="energy-history-subtitle">{data?.start ? `${stamp(data.start)} – ${stamp(data.end)} · óránkénti kWh${data.includes_current_hour ? " · az aktuális óra folyamatban" : ""}` : "Óránkénti energia · kWh"}</p>
+      {data?.generated_at && <p className="energy-history-subtitle energy-history-updated" role="status">Frissítve: {new Date(data.generated_at).toLocaleTimeString("hu-HU",{timeZone:"Europe/Budapest"})}</p>}</div>
+      <div className="energy-history-controls">
+        <label>Időszak<select aria-label="Fogyasztás és termelés időszaka" value={window} onChange={e=>onWindowChange?.(e.target.value)}>
+          <option value="rolling">Gördülő 24 óra</option><option value="day">Mai nap · 0–24 óra</option>
+        </select></label>
+        <IconButton icon={RefreshCw} disabled={loading} onClick={onRefresh}>Grafikon frissítése</IconButton>
+      </div></div>
+    {old && <p className="energy-history-notice" role="status">{data ? "Legutóbb betöltött adatok · a frissítés késik." : "Az energiaadatok most nem érhetők el."}</p>}
+    {!data ? <p className="chart-empty">{loading ? "Energiaadatok betöltése…" : "Még nincs elérhető mérési adat."}</p> : <>
+      <div className="energy-history-summary"><span>Kijelölt fogyasztók <strong>{format(sum(buckets,'consumption'))}</strong></span>
+        {lines.map((line, index)=><React.Fragment key={line.key}>
+          {index > 0 && <span className="energy-history-operator" aria-label={index === 1 ? "plusz" : "mínusz"}>{index === 1 ? "+" : "−"}</span>}
+          <span>{line.label} <strong style={{color:energyLineColors[line.key]}}>{format(totals[line.key])}</strong></span>
+        </React.Fragment>)}
+        <span className="energy-history-operator" aria-label="egyenlő">=</span>
+        <span>{window === "day" ? "Ház mai fogyasztása" : "Ház fogyasztása"}<strong>{format(houseConsumption)}</strong></span>
+      </div>
+      <div className="energy-history-scroll">
+        <svg className="energy-history-svg" viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={0}
+          aria-label="Óránkénti fogyasztás színes oszlopokkal, Growatt termelés arany, P1 hálózati vételezés türkiz, visszatáplálás lila vonallal. Bal és jobb nyíllal órát választhatsz."
+          onPointerMove={e=>{if(!pinned&&e.pointerType!=='touch')setActive(indexAt(e));}}
+          onPointerLeave={()=>{if(!pinned)setActive(null);}}
+          onPointerDown={e=>{const index=indexAt(e);setActive(index);setPinned(old=>active===index?!old:true);}}
+          onFocus={()=>setActive(old=>old ?? buckets.length-1)}
+          onKeyDown={e=>{if(['ArrowLeft','ArrowRight','Home','End','Escape'].includes(e.key)){e.preventDefault();setPinned(true);
+            if(e.key==='Escape'){setActive(null);setPinned(false);}else setActive(old=>e.key==='Home'?0:e.key==='End'?buckets.length-1:Math.max(0,Math.min(buckets.length-1,(old ?? buckets.length-1)+(e.key==='ArrowLeft'?-1:1))));}}}>
+          <defs><pattern id={pattern} width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-1,1 L1,-1 M0,6 L6,0 M5,7 L7,5" stroke="currentColor" strokeWidth="1" /></pattern></defs>
+          {firstFuture>=0&&<rect className="energy-history-future" x={x(firstFuture)-slot/2} y={pad.top} width={(buckets.length-firstFuture)*slot} height={height-pad.bottom-pad.top}><title>Még hátralévő órák</title></rect>}
+          {[0,.25,.5,.75,1].map(f=><g key={f}><line className="energy-history-grid" x1={pad.left} x2={width-pad.right} y1={y(max*f)} y2={y(max*f)} />
+            <text x={pad.left-9} y={y(max*f)+4} textAnchor="end">{(max*f).toLocaleString('hu-HU',{maximumFractionDigits:2})}</text></g>)}
+          <text x={pad.left} y={13}>kWh</text>
+          {buckets.map((b,i)=>{let base=0;return <g key={b.ts}>
+            {b.segments.map(({series:s,value})=>{if(value===null||value===0)return null;const previous=base;base+=value;return <rect key={s.id} x={x(i)-slot*.34} y={y(base)} width={slot*.68} height={Math.max(.5,y(previous)-y(base))} fill={colors.get(s.id)}><title>{s.label} · {clock(b.ts)} · {format(value)}{b.in_progress?' · folyamatban':''}</title></rect>;})}
+            {b.consumption.partial && <rect className="energy-history-gap" x={x(i)-slot*.34} y={height-pad.bottom-5} width={slot*.68} height={5} fill={`url(#${pattern})`} />}
+            {(i%3===0||(window!=='day'&&i===buckets.length-1))&&<text x={window==='day'?x(i)-slot/2:x(i)} y={height-17} textAnchor="middle">{clock(b.ts)}{b.in_progress?'*':''}</text>}
+          </g>;})}
+          {window==='day'&&<text x={width-pad.right} y={height-17} textAnchor="end">24:00</text>}
+          {lines.map(line=><g key={line.key}>
+            <path className={`energy-history-line energy-history-${line.key}`} style={{stroke:energyLineColors[line.key]}} d={energyLinePath(buckets,x,y,line.key)} />
+            {buckets.filter(b=>b[line.key].value!==null).map(b=><circle key={b.ts}
+              className={`energy-history-line-point energy-history-${line.key}-point ${b[line.key].partial?'partial':''}`}
+              style={{stroke:energyLineColors[line.key],fill:b[line.key].partial?'var(--surface)':energyLineColors[line.key]}}
+              cx={x(b.index)} cy={y(b[line.key].value)} r={b[line.key].partial?3:2}>
+              <title>{line.label} · {clock(b.ts)} · {format(b[line.key].value)}{b.in_progress?' · folyamatban':b[line.key].partial?' · részleges':''}</title>
+            </circle>)}
+          </g>)}
+          {chosen&&<line className="energy-history-cursor" x1={x(chosen.index)} x2={x(chosen.index)} y1={pad.top} y2={height-pad.bottom} />}
+        </svg>
+      </div>
+      {chosen?.future ? <p className="energy-history-hint" role="status">{stamp(chosen.ts)} – {clock(chosen.end)} · Még nem telt el, nincs mérési adat.</p> : chosen ? <div className="energy-history-detail" role="status"><div className="energy-history-detail-head"><strong>{stamp(chosen.ts)} – {clock(chosen.end)}{chosen.in_progress?' · folyamatban':''}</strong>
+        <span>Kijelölt összeg: {format(chosen.consumption.value)}{chosen.consumption.partial?' · részleges':''}</span>
+        {lines.map(line=><span key={line.key} style={{color:energyLineColors[line.key]}}>{line.label}: {format(chosen[line.key].value)}{chosen[line.key].partial?' · részleges':''}</span>)}</div>
+        <div className="energy-history-hour-values">{chosen.segments.map(({series:s,value,coverage})=><span key={s.id}><i style={{background:colors.get(s.id)}} />{s.label}<strong>{format(value)}</strong>{coverage<.99&&<small>{Math.round(coverage*60)} perc lefedett idő</small>}</span>)}</div></div>
+        : <p className="energy-history-hint">Mutass egy órára vagy koppints az oszlopra a fogyasztók részleteihez.</p>}
+      <fieldset className="energy-history-legend"><legend>Mutatott fogyasztók, termelés és hálózati energia</legend>
+        {series.map(s=><label key={s.id}><input type="checkbox" checked={!hidden.has(s.id)} onChange={()=>toggle(s.id)} /><i style={{background:energyLineColors[s.role]||colors.get(s.id)}} /><span>{s.label}</span><small>{format(s.total_kwh)}</small></label>)}
+      </fieldset>
+      <p className="energy-history-footnote">Az oszlopok a kijelölt, külön mért fogyasztók összegét mutatják. A P1-görbék a hálózati vételezést és visszatáplálást jelzik a villanyóra számlálókülönbségeiből. Az órás bontás becsült; adatkimaradásnál megszakad a görbe. A satírozás hiányos fogyasztási adatot, az üres pont részleges órát jelöl. A *-gal jelölt oszlop az aktuális óra eddig mért energiája; 30 másodpercenként frissül.</p>
+    </>}
+  </section>;
+}
+
+export default function EnergyHistory() {
+  const [window, setWindow] = useState('day');
+  const {data,loading,error,refresh}=usePolledContext(`/api/power-wall/energy-history?refresh=1&window=${window}`,{intervalMs:30000});
+  const matchingData = data && (data.window || 'rolling') === window ? data : null;
+  return <EnergyHistoryChart data={matchingData} loading={loading || Boolean(data&&!matchingData)} error={error} onRefresh={()=>refresh()} window={window} onWindowChange={setWindow} />;
+}

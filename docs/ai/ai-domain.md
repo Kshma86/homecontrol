@@ -15,6 +15,11 @@ Primary implementation:
 
 ## AI Proxy Ownership
 
+The main app no longer renders the global “Korlátozott kiadás” panel (2026-11-09,
+user request while AI server work is paused). The deployment-status fetch remains
+because it gates the AI view; backend deployment policy and feature availability
+are unchanged. Removing the notice does not enable the AI server.
+
 - Proxy owner: `AiProxyService`.
 - Backend routes: `/api/ai/*`.
 - External server: configured AI server URL.

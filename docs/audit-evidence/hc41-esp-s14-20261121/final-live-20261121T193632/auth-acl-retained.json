@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "checks": {
+    "esp_valid": {
+      "reason_code": 0,
+      "passed": true
+    },
+    "esp_anonymous_denied": {
+      "reason_code": 135,
+      "passed": true
+    },
+    "esp_wrong_password_denied": {
+      "reason_code": 135,
+      "passed": true
+    },
+    "hc_backend_valid": {
+      "reason_code": 0,
+      "passed": true
+    },
+    "hc_anonymous_denied": {
+      "reason_code": 135,
+      "passed": true
+    },
+    "esp_cannot_use_internal_listener": {
+      "reason_code": 135,
+      "passed": true
+    },
+    "esp_command_publish_denied": {
+      "reason_code": 135,
+      "passed": true
+    },
+    "esp_other_device_publish_denied": {
+      "reason_code": 135,
+      "passed": true
+    },
+    "esp_zigbee_publish_denied": {
+      "reason_code": 135,
+      "passed": true
+    },
+    "backend_retained_online": {
+      "passed": true,
+      "message": {
+        "retained": true,
+        "payload": "online"
+      }
+    }
+  },
+  "positive_publishes": 0,
+  "denied_publish_probes": 3,
+  "physical_commands_sent": false,
+  "observed_at": "2026-11-21T19:38:43.921527+00:00"
+}

@@ -5,7 +5,7 @@ import { dateText } from "../../formatters";
 import { Card, IconButton, Table } from "../../uiPrimitives";
 
 const pageLabels = {
-  home: "Home", "mobile-dashboard": "Mobile", "tablet-dashboard": "Tablet", irrigation: "Irrigation",
+  home: "Home", "mobile-dashboard": "Mobile", "tablet-dashboard": "Tablet", irrigation: "Irrigation", utility: "Utility",
   statistics: "Irrigation Stats", solar: "Solar", x10: "X10 Robot", climate: "Climate",
   "power-wall": "Power Wall", "nyest-scheduler": "Marten Deterrent", scheduler: "Scheduler",
   "hc-stat": "House stats", ai: "AI", tuya: "Tuya", "sql-lab": "SQL LAB", performance: "Performance",

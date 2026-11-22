@@ -9,6 +9,7 @@ def irrigation_topics(device_id: str):
         "nano_config": f"homecontrol/tele/irrigation/{device_id}/nano_cfg",
         "cmd_ack": f"homecontrol/stat/irrigation/{device_id}/cmd_ack",
         "solar": f"homecontrol/tele/irrigation/{device_id}/solar",
+        "rain": f"homecontrol/tele/irrigation/{device_id}/rain",
         "nano_event": f"homecontrol/tele/irrigation/{device_id}/nano_event",
         "pump_metrics": f"homecontrol/tele/irrigation/{device_id}/pump_metrics",
         "tank_level": "zigbee/0xa4c13880b130079c",

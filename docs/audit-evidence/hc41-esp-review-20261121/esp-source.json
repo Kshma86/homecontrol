@@ -1,0 +1,35 @@
+{
+  "FIRMWARE_VERSION": "2.9.1-S13a",
+  "NODE_ID": "esp-irrigation-1",
+  "MQTT_HOST": "192.168.1.133",
+  "MQTT_PORT": 1883,
+  "connect_arguments": [
+    "clientId",
+    "nullptr",
+    "nullptr",
+    "TOPIC_STAT_AVAIL",
+    "0",
+    "true",
+    "\"offline\""
+  ],
+  "username_is_null": true,
+  "password_is_null": true,
+  "topics": {
+    "TOPIC_TELE_RAIN": "homecontrol/tele/irrigation/esp-irrigation-1/rain",
+    "TOPIC_TELE_SOLAR": "homecontrol/tele/irrigation/esp-irrigation-1/solar",
+    "TOPIC_TELE_DIAG": "homecontrol/tele/irrigation/esp-irrigation-1/diag",
+    "TOPIC_TELE_NANO_STAT": "homecontrol/tele/irrigation/esp-irrigation-1/nano_status",
+    "TOPIC_TELE_NANO_EVENT": "homecontrol/tele/irrigation/esp-irrigation-1/nano_event",
+    "TOPIC_TELE_PUMP_METRICS": "homecontrol/tele/irrigation/esp-irrigation-1/pump_metrics",
+    "TOPIC_TELE_NANO_CFG": "homecontrol/tele/irrigation/esp-irrigation-1/nano_cfg",
+    "TOPIC_STAT_AVAIL": "homecontrol/stat/irrigation/esp-irrigation-1/availability",
+    "TOPIC_STAT_ACK": "homecontrol/stat/irrigation/esp-irrigation-1/cmd_ack",
+    "TOPIC_CMD_SYSTEM": "homecontrol/cmd/irrigation/esp-irrigation-1/system",
+    "TOPIC_CMD_CONFIG": "homecontrol/cmd/irrigation/esp-irrigation-1/config",
+    "TOPIC_CMD_MODE": "homecontrol/cmd/irrigation/esp-irrigation-1/mode",
+    "TOPIC_CMD_PUMP": "homecontrol/cmd/irrigation/esp-irrigation-1/pump",
+    "TOPIC_CMD_VALVE": "homecontrol/cmd/irrigation/esp-irrigation-1/valve"
+  },
+  "source": "firmware/irrigation/esp/esp.ino",
+  "sha256": "7a7f025c61371780482d8aa25aab9ba8c0297e8671f102408533a3b18549cf77"
+}

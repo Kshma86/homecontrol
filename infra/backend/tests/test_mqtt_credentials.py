@@ -91,6 +91,44 @@ class MqttCredentialsTest(unittest.TestCase):
                 with self.subTest(options=options), self.assertRaises(ValueError):prepare_module.prepare(root, **options)
                 self.assertFalse(root.exists())
 
+    def test_esp_identity_is_explicit_and_cannot_publish_commands_or_other_devices(self):
+        import json
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)/'candidate'
+            result = prepare_module.prepare(root, device='esp-test', prepare_esp_identity=True)
+            rules, legacy = prepare_module.access_rules('esp-test', prepare_esp_identity=True)
+            self.assertEqual(rules['esp_irrigation'], legacy)
+            self.assertEqual(rules['esp_irrigation'], [
+                ('write', 'homecontrol/tele/irrigation/esp-test/#'),
+                ('write', 'homecontrol/stat/irrigation/esp-test/#'),
+                ('read', 'homecontrol/cmd/irrigation/esp-test/#')])
+            self.assertIn('user hc_esp_irrigation\n', (root/'authenticated.acl').read_text())
+            reference = json.loads((root/'esp-identity.json').read_text())
+            password = (root/reference['password_file']).read_text().strip()
+            self.assertTrue(password)
+            self.assertNotIn(password, str(result))
+            self.assertNotIn(password, (root/'esp-identity.json').read_text())
+            self.assertFalse(result['applied'])
+            self.assertFalse(result['esp_authentication_verified'])
+            self.assertTrue(result['esp_identity_prepared'])
+            # Credential preparation must not disconnect the current firmware.
+            self.assertIn('listener 1883', (root/'mosquitto.conf').read_text())
+            self.assertIn('127.0.0.1:1884:1884', (root/'compose.override.json').read_text())
+
+    def test_default_package_keeps_esp_provisioning_opt_in(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)/'candidate'
+            result = prepare_module.prepare(root)
+            self.assertFalse(result['esp_identity_prepared'])
+            self.assertFalse((root/'esp-identity.json').exists())
+            self.assertFalse((root/'credentials/esp_irrigation.password').exists())
+            self.assertNotIn('user hc_esp_irrigation', (root/'authenticated.acl').read_text())
+
+    def test_ingest_rain_permission_tracks_the_selected_irrigation_device(self):
+        rules, _ = prepare_module.access_rules('esp-test')
+        self.assertIn(('read', 'homecontrol/tele/irrigation/esp-test/rain'), rules['ingest'])
+        self.assertNotIn(('read', 'homecontrol/tele/irrigation/other-device/rain'), rules['ingest'])
+
     def test_packages_cannot_put_credentials_into_exported_source(self):
         for folder in ('infra', 'apps', 'scripts', 'homeassistant', 'docs'):
             with self.subTest(folder=folder), self.assertRaises(ValueError):

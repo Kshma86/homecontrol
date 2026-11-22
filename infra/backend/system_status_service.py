@@ -1,3 +1,5 @@
+from backup_documentation import backup_documentation
+from ssd_status import ssd_snapshot
 from host_operations_client import HostOperationsClient, docker_capability_request
 from worker_runtime import BoundedJobs, Busy
 import concurrent.futures
@@ -63,244 +65,6 @@ ABOUT_MODULES = [
     ("growatt", "Growatt poller", "apps/ha-growatt-poller"),
     ("scripts", "Scripts", "scripts"),
     ("docs", "Docs", "docs"),
-]
-
-BACKUP_RESTORE_DEEP_DIVE = [
-    {
-        "title": "Cel es mentalis modell",
-        "body": "A HC backup rendszer tobb retegu vedelmet ad. A helyi tar.gz archívum gyors napi mentés és kézi visszaállítási alap. A Gitea a szöveges konfigurációk verziótörténete. A restic az AI szerver HDD-jére készülő, titkosított, deduplikált, restore-grade snapshot. A havi restic check és a restore smoke test azt bizonyítja, hogy a mentés olvasható is.",
-        "items": [
-            "Helyi archívum: /srv/docker/homecontrol/backups/homecontrol_YYYY-MM-DD_HH-MM-SS.tar.gz.",
-            "Gitea web: http://192.168.1.2:3002/homecontrol/config.",
-            "Restic repository: sftp:a@192.168.1.2:/mnt/hc-backup/restic/homecontrol.",
-            "AI HDD mount: /mnt/hc-backup, ext4 HC_BACKUP labellel.",
-            "Visszaállítás első lépése mindig staging vagy /tmp próba, nem az éles fájlok felülírása.",
-        ],
-    },
-    {
-        "title": "Mit ment a helyi archívum",
-        "body": "A napi és kézi backup először mindig készít egy konzisztens helyi archívumot. Ez a leggyorsabban ellenőrizhető és böngészhető mentési forma, ebből dolgozik a Backup tab restore preview része is.",
-        "items": [
-            "PostgreSQL dump: pg_dump custom formatban a homecontrol adatbázisról.",
-            "Apps könyvtár: /srv/docker/homecontrol/apps, logok nélkül.",
-            "Infra könyvtár: compose és backend/frontend konfigurációk, de futó PostgreSQL/MQTT/Zigbee runtime data nélkül.",
-            "Zigbee2MQTT data külön komponensként, logok nélkül.",
-            "Home Assistant mappa, ha létezik és engedélyezett.",
-            "Scripts könyvtár, beleértve backup, restore, systemd és admin helper scripteket.",
-            "Docker meta: konténerek, image-ek, volume-ok, networkök és fontos inspect kimenetek.",
-            "Host meta: uname, hostnamectl, docker version/info, df, mount, crontab.",
-            "MANIFEST.txt és SHA256SUMS.txt az archívum belső ellenőrzéséhez.",
-        ],
-    },
-    {
-        "title": "Mit ment Gitea",
-        "body": "A Gitea nem teljes backup, hanem verziókövetés. Arra való, hogy lásd, mikor változott konfiguráció, script, compose fájl vagy HC web/backend forrás, és vissza tudj nézni korábbi állapotokra. Titkokat és runtime adatokat szándékosan nem visz fel.",
-        "items": [
-            "Remote repository: ssh://git@192.168.1.2:2222/homecontrol/config.git.",
-            "Webes repo: http://192.168.1.2:3002/homecontrol/config.",
-            "Mentett területek: homeassistant/config, homeassistant/docker-compose.yml, infra/docker-compose.yml, infra/backend, infra/frontend, scripts, apps, backup dokumentáció.",
-            "Kizártak: .env, secrets.yaml, infra/ssh, adatbázisok, logok, cache, Home Assistant .storage, deps, tts, node_modules, dist/build, runtime capture adatok.",
-            "A sync script: /srv/docker/homecontrol/scripts/sync_config_to_gitea.sh.",
-            "Offsite Git mirror opcionális: ugyanaz a snapshot GitHubra vagy más külső Git remote-ra is pusholható.",
-            "Offsite mezők: git_offsite_enabled, git_offsite_remote, git_offsite_branch, git_offsite_token_file, git_offsite_ssh_key.",
-            "A heti backup automatikusan lefuttatja a Gitea syncet, mielőtt kötelező restic backupot készít.",
-        ],
-    },
-    {
-        "title": "Kézi Gitea workflow",
-        "body": "A HC projektkönyvtárban most nem egy klasszikus Git working tree a fő munkamód, ezért a kézi workflow szűrt snapshot scriptekkel dolgozik. Ez védi a titkokat, adatbázisokat és runtime fájlokat attól, hogy véletlenül repo-ba kerüljenek.",
-        "items": [
-            "Webes panel: Backup tab / Gitea Control.",
-            "Status / Diff: megmutatja, hogy a jelenlegi szűrt snapshot eltér-e a Gitea repo állapotától.",
-            "Commit & Push: kézi commit üzenettel feltolja a friss snapshotot; ha nincs változás, nem készít üres commitot.",
-            "Ha az offsite mirror engedélyezett, a Commit & Push a külső Git remote-ra is pusholja ugyanazt a snapshotot.",
-            "Restore to Staging: branch/tag/commit refet klónoz a restore_staging alá, éles fájlt nem ír felül.",
-            "Open Gitea: megnyitja a webes repo oldalt; privát repo esetén belépés kellhet.",
-            "Státusz/diff: scripts/gitea_config_status.sh.",
-            "Kézi commit/push: scripts/gitea_config_commit.sh \"Leíró commit üzenet\".",
-            "Branch push: GITEA_BRANCH=teszt-valtozas scripts/gitea_config_commit.sh \"Teszt snapshot\".",
-            "Nem romboló restore stagingbe: scripts/gitea_config_restore.sh main.",
-            "Konkrét commit restore stagingbe: scripts/gitea_config_restore.sh 0770d86.",
-            "Restore cél alapból: /srv/docker/homecontrol/restore_staging/gitea-config-YYYY-MM-DD_HH-MM-SS.",
-            "A restore script nem ír felül éles fájlokat, csak stagingbe clone-ol.",
-        ],
-    },
-    {
-        "title": "Mit ment restic az AI HDD-re",
-        "body": "A restic a hosszabb távú, deduplikált és titkosított snapshot réteg. Ez SFTP-n keresztül ír az AI szerver HDD-jére. Ha a napi futáskor az AI szerver alszik, a local archívum sikeres marad és a restic rész kimarad. A heti futásnál az AI elérése kötelező.",
-        "items": [
-            "Források: friss helyi archívum, apps, infra, homeassistant, scripts és engedélyezve Docker volume-ok.",
-            "Kizárások: futó PostgreSQL data, MQTT data/log, Zigbee2MQTT log, Tuya logok, __pycache__.",
-            "Jelszófájl: /etc/homecontrol/restic-password.",
-            "SSH kulcs: /srv/docker/homecontrol/infra/ssh/ai_node_key.",
-            "Retention: 14 daily, 8 weekly, 6 monthly snapshot.",
-            "Repo check: /srv/docker/homecontrol/scripts/restic_check_ai_backup.sh.",
-        ],
-    },
-    {
-        "title": "Automatikus időzítések",
-        "body": "Három systemd timer dolgozik. A napi backup a rutin mentés, a heti backup garantáltan elindítja vagy megvárja az AI szervert, a havi check pedig külön ellenőrzi a restic repo olvashatóságát.",
-        "items": [
-            "homecontrol-backup.timer: napi mentés 02:15-kor, restic best-effort módban.",
-            "homecontrol-ai-weekly-backup.timer: heti AI HDD backup vasárnap 03:30 körül, RandomizedDelaySec miatt pár perccel késhet.",
-            "homecontrol-restic-check.timer: havi első vasárnap 04:30 körül, restic check.",
-            "Telepítés/frissítés: cd /srv/docker/homecontrol && sudo scripts/apply_backup_timer.sh.",
-            "Állapot: systemctl list-timers 'homecontrol*backup*' 'homecontrol-restic-check*'.",
-            "Napló: journalctl -u homecontrol-backup.service -n 120 --no-pager.",
-        ],
-    },
-    {
-        "title": "Kézi mentés menete",
-        "body": "Kézi mentést a Backup tab Create Backup gombja vagy a systemd service indítása készít. A sikeres kézi mentés után a Backup Activity panelben látszania kell az új archívum és restic soroknak.",
-        "items": [
-            "UI: Backup tab -> Create Backup.",
-            "UI full mentés: Backup tab -> Run Full AI Backup.",
-            "A full AI backup webes gomb a backups/full-ai-backup.request fájlt frissíti, ezt a host systemd path helper veszi észre.",
-            "Host CLI: sudo systemctl start homecontrol-backup.service.",
-            "Közvetlen script: cd /srv/docker/homecontrol && sudo scripts/backup_hc.sh.",
-            "Siker jele: backup.log végén '== Backup kész: ... ==' sor.",
-            "Ha az AI szerver alszik, napi módban a logban 'Restic snapshot kihagyva' jelenhet meg; ez nem local backup hiba.",
-            "Ha kötelező AI mentést akarsz: sudo systemctl start homecontrol-ai-weekly-backup.service.",
-        ],
-    },
-    {
-        "title": "Heti AI HDD backup folyamata",
-        "body": "A heti feladat a legerősebb automatizált mentési út. Ha az AI szerver már megy, használja és bekapcsolva hagyja. Ha nem elérhető, felébreszti, lefuttatja a Gitea/restic mentést, majd siker után leállíthatja.",
-        "items": [
-            "1. A script SSH-n ellenőrzi, hogy az AI szerver már elérhető-e.",
-            "2. Ha nem elérhető, Backend AI node API wake kérést küld.",
-            "3. A script SSH-n várja az AI szervert legfeljebb 900 másodpercig.",
-            "4. Lefut a sync_config_to_gitea.sh, amely pusholja a szűrt konfigurációkat Gitea-ba és engedélyezve GitHubra.",
-            "5. Remote oldalon lefut az apps/ai-node/backup_gitea.sh, ha elérhető.",
-            "6. RESTIC_REQUIRED=true mellett elindul a backup_hc.sh.",
-            "7. Ha a restic repo vagy AI HDD nem elérhető, a heti feladat hibával áll le.",
-            "8. Siker után csak akkor kér automatikus leállítást, ha ő ébresztette fel az AI szervert.",
-        ],
-    },
-    {
-        "title": "Gitea belépés és ellenőrzés",
-        "body": "A Gitea repo privát, ezért belépés nélkül a webes link 404-et mutathat. Ez normális. Bejelentkezés után a fájlböngészőben és commit historyban látszik, mi lett verziózva.",
-        "items": [
-            "Web: http://192.168.1.2:3002.",
-            "Repo: http://192.168.1.2:3002/homecontrol/config.",
-            "Felhasználó: a.",
-            "Jelszó az AI szerveren: /mnt/hc-backup/gitea/gitea-admin-password.txt.",
-            "CLI ellenőrzés: GIT_SSH_COMMAND='ssh -i /srv/docker/homecontrol/infra/ssh/ai_node_key -o BatchMode=yes -o StrictHostKeyChecking=accept-new' git ls-remote ssh://git@192.168.1.2:2222/homecontrol/config.git refs/heads/main.",
-            "Ha belépés nélkül 404 van, de SSH ls-remote működik, a repo rendben van.",
-        ],
-    },
-    {
-        "title": "Nem romboló restore smoke test",
-        "body": "A restore smoke test nem ír éles HomeControl fájlokra. Ideiglenes /tmp könyvtárban ellenőrzi a helyi archívumot, a Gitea elérést és resticből egy minimális visszahozást.",
-        "items": [
-            "Parancs: cd /srv/docker/homecontrol && sudo scripts/restore_smoke_test.sh.",
-            "Első ellenőrzés: tar -tzf, MANIFEST.txt és SHA256SUMS.txt megléte.",
-            "Második ellenőrzés: Gitea repo elérhető-e SSH-n.",
-            "Harmadik ellenőrzés: restic latest snapshotból vissza tud-e hozni legalább egy homecontrol_*.tar.gz archívumot.",
-            "Sikeres kimenet vége: '== Restore smoke test kész =='.",
-            "Hiba esetén az első hibasor alapján kell eldönteni, hogy local archive, Gitea vagy restic oldali probléma van.",
-        ],
-    },
-    {
-        "title": "Visszaállítás helyi archívumból",
-        "body": "A legbiztonságosabb visszaállítási út a staging. Először bontsd ki a kiválasztott komponenseket stagingbe, hasonlítsd össze, majd csak a szükséges fájlokat mozgasd át az éles helyre.",
-        "items": [
-            "UI: Backup tab -> válassz archívumot -> Open -> Restore and file compare.",
-            "Mode: staging preview. Ez a /srv/docker/homecontrol/restore_staging alá bont.",
-            "Compare: kis szövegfájloknál megmutatja az aktuális és mentett verzió különbségét.",
-            "In-place restore csak RESTORE megerősítéssel engedett, és nem DB dump restore-ra való.",
-            "CLI kibontás: mkdir -p /tmp/hc-restore && tar -xzf /srv/docker/homecontrol/backups/homecontrol_YYYY-MM-DD_HH-MM-SS.tar.gz -C /tmp/hc-restore.",
-            "Éles fájlcsere előtt állítsd le az érintett konténert vagy szolgáltatást.",
-        ],
-    },
-    {
-        "title": "PostgreSQL restore irány",
-        "body": "A PostgreSQL mentés dump formában van, mert a futó adatkönyvtár vak másolása nem megbízható. Éles adatbázis visszaállítás előtt mindig teszt adatbázisba kell betölteni a dumpot.",
-        "items": [
-            "Dump helye archívumban: homecontrol_*/postgres/homecontrol_YYYY-MM-DD_HH-MM-SS.dump.",
-            "Teszt DB: docker exec homecontrol-postgres createdb -U homecontrol homecontrol_restore_test.",
-            "Dump bemásolás: docker cp /tmp/hc-restore/homecontrol_*/postgres/homecontrol_*.dump homecontrol-postgres:/tmp/homecontrol_restore_test.dump.",
-            "Teszt restore: docker exec homecontrol-postgres pg_restore -U homecontrol -d homecontrol_restore_test /tmp/homecontrol_restore_test.dump.",
-            "Éles restore előtt friss mentés, érintett appok leállítása, majd kontrollált DB csere kell.",
-            "Ha csak konfiguráció sérült, DB restore helyett előbb Gitea vagy staging fájlrestore legyen.",
-        ],
-    },
-    {
-        "title": "Restic restore irány",
-        "body": "Resticből akkor érdemes dolgozni, ha a HC szerveren elveszett vagy sérült a helyi backup root, vagy régebbi snapshot kell. Restic restore-t mindig külön target könyvtárba indíts, ne közvetlenül az éles /srv/docker/homecontrol alá.",
-        "items": [
-            "Snapshot lista: sudo RESTIC_REPOSITORY=sftp:a@192.168.1.2:/mnt/hc-backup/restic/homecontrol RESTIC_PASSWORD_FILE=/etc/homecontrol/restic-password restic snapshots.",
-            "Restore külön célba: sudo RESTIC_REPOSITORY=... RESTIC_PASSWORD_FILE=... restic restore latest --target /tmp/hc-restic-restore.",
-            "A repo SFTP commandot a scriptek automatikusan beállítják az SSH kulccsal; kézi restic parancsnál erre figyelni kell.",
-            "Ne állíts vissza futó PostgreSQL data könyvtárat vakon; a mentési modell dump alapú DB restore-t használ.",
-            "Restic check: sudo scripts/restic_check_ai_backup.sh.",
-        ],
-    },
-    {
-        "title": "Encrypted secrets bundle",
-        "body": "A Git/Gitea/GitHub snapshot nem tartalmaz nyers titkokat. A katasztrófa-restore-hoz szükséges kulcsok, jelszavak és tokenek külön age-gel titkosított csomagban vannak a secrets könyvtárban.",
-        "items": [
-            "Gitben látható: secrets/homecontrol-secrets-latest.tar.gz.age és .sha256.",
-            "Gitben látható: secrets/age-recipient.txt és secrets/manifest.txt.",
-            "Gitben nem lehet nyers .env, secrets.yaml, SSH private key vagy restic password.",
-            "Bundle készítés: sudo scripts/create_secrets_bundle.sh.",
-            "Staging decrypt próba: sudo scripts/restore_secrets_bundle.sh.",
-            "Éles secrets restore csak új gépen: sudo scripts/restore_secrets_bundle.sh --apply --confirm.",
-            "A private age key külön mentett emergency adat, Gitbe nem kerülhet.",
-        ],
-    },
-    {
-        "title": "Disaster restore bootstrap v0.1",
-        "body": "A scripts/bootstrap_restore_v0_1.sh friss Ubuntu szerverre készült újraépítő script. Alapból stagingben dolgozik: clone, secrets decrypt, restic restore és archive kibontás. Éles helyekre csak explicit kapcsolókkal ír.",
-        "items": [
-            "One-file launcher: scripts/homecontrol_restore_magic.sh.",
-            "Alap age key hely one-file módban: a magic script melletti homecontrol-secrets-age-key.txt.",
-            "Gyors restore: cd /tmp; curl -fsSL https://raw.githubusercontent.com/Kshma86/homecontrol/main/scripts/homecontrol_restore_magic.sh -o homecontrol_restore_magic.sh; chmod +x homecontrol_restore_magic.sh.",
-            "Kulcs beillesztése: nano /tmp/homecontrol-secrets-age-key.txt.",
-            "Indítás: sudo /tmp/homecontrol_restore_magic.sh --confirm-new-hc-server.",
-            "Új gépen sorrend: cd /tmp; curl -fsSL https://raw.githubusercontent.com/Kshma86/homecontrol/main/scripts/homecontrol_restore_magic.sh -o homecontrol_restore_magic.sh; chmod +x homecontrol_restore_magic.sh.",
-            "Másold mellé az age kulcsot: /tmp/homecontrol-secrets-age-key.txt.",
-            "Teljes restore új gépen: sudo ./homecontrol_restore_magic.sh --confirm-new-hc-server.",
-            "Staging-only próba: sudo ./homecontrol_restore_magic.sh --staging-only.",
-            "Restore utáni ellenőrzés: sudo docker ps --format '{{.Names}} {{.Status}}' | sort, majd curl -sS http://127.0.0.1:8095/health.",
-            "Régi HC-ról compare: cd /srv/docker/homecontrol && scripts/compare_restore_tree.sh a@192.168.1.161.",
-            "Bootstrap közvetlen futtatásnál az age key explicit: sudo scripts/bootstrap_restore_v0_1.sh --age-key /path/to/homecontrol-secrets-age-key.txt --install-packages.",
-            "Repo override: --repo-url https://github.com/Kshma86/homecontrol.git vagy ssh://git@192.168.1.2:2222/homecontrol/config.git.",
-            "Éles fájlok visszaírása: --apply.",
-            "Resticből visszahozott HC fájlok overlaye: --apply-restic-files.",
-            "DB csere csak: --restore-db --confirm-db-replace.",
-            "Konténerek indítása csak: --start.",
-            "Staging könyvtárak: /tmp/homecontrol-restore-v0.1/project, secrets/rootfs, restic és archive.",
-            "A v0.1 célja a sorrend automatizálása; restore után smoke test és dashboard ellenőrzés kell.",
-        ],
-    },
-    {
-        "title": "Gyakori hibák és mit jelentenek",
-        "body": "A backup log első hibasora általában elég pontosan megmondja, melyik réteg állt meg. A napi backupnál az AI szerver alvása nem végzetes, a heti backupnál viszont hiba.",
-        "items": [
-            "Permission denied /mnt/hc-backup: az AI HDD mount jogosultságát kell ellenőrizni: owner a:a, mode 750.",
-            "restic password file missing: /etc/homecontrol/restic-password nincs meg vagy nem olvasható rootként.",
-            "AI server not reachable: ellenőrizd az AI szerver áramellátást, IP-t, WOL-t, SSH kulcsot.",
-            "Gitea web 404: privát repo esetén belépés nélkül normális; jelentkezz be.",
-            "Gitea SSH permission denied: a HC public key nincs a Gitea user SSH key listájában, vagy rossz kulccsal fut a parancs.",
-            "PostgreSQL dump hiba: homecontrol-postgres konténer állapotát és pg_dump jogosultságot kell nézni.",
-            "systemctl timer nem frissül: futtasd újra: sudo scripts/apply_backup_timer.sh.",
-        ],
-    },
-    {
-        "title": "Vészhelyzeti sorrend",
-        "body": "Ha tényleges adatvesztés vagy konfigurációs törés van, a cél a további károsodás megállítása, majd a legkisebb szükséges visszaállítás.",
-        "items": [
-            "1. Ne indíts azonnal in-place restore-t.",
-            "2. Készíts pillanatnyi mentést, ha a rendszer még olvasható.",
-            "3. Nézd meg a Gitea commit historyt, ha konfigurációs hiba történt.",
-            "4. A kiválasztott helyi archívumot stagingbe bontsd.",
-            "5. Egy fájlt vagy komponenst állíts vissza, ne mindent egyszerre.",
-            "6. Adatbázis problémánál először test DB restore.",
-            "7. Resticből csak külön /tmp targetbe állíts vissza, onnan válogass.",
-            "8. Restore után futtasd a backend/frontend health ellenőrzéseket és nézd a logokat.",
-        ],
-    },
 ]
 
 DOCUMENTATION_MODULES = [
@@ -464,49 +228,13 @@ DOCUMENTATION_MODULES = [
         "label": "Backup",
         "domain": "backup",
         "module_key": "backend",
-        "summary": "A Backup modul a HC mentéseket, Gitea verziókövetést, AI HDD-re írt restic snapshotokat, restore próbákat és visszaállítási guardokat fogja össze. A cél nem csak az, hogy legyen mentés, hanem hogy látható és bizonyítható legyen: a mentés olvasható, visszahozható és biztonságosan használható.",
-        "responsibilities": [
-            "Kézi és napi helyi tar.gz archívumot készít PostgreSQL dumpból, konfigurációkból, scriptekből, Home Assistant állományokból és Docker metaadatokból.",
-            "Gitea-ba szinkronizálja a kézzel szerkesztett konfigurációkat, automatizmusokat, scripteket és compose fájlokat titkok és runtime adatok nélkül.",
-            "Restic-kel titkosított, deduplikált snapshotot készít az AI szerver /mnt/hc-backup HDD-jére.",
-            "Kezeli az alvó AI szerver esetét: napi mentésnél best-effort, heti mentésnél kötelező wake/wait/backup.",
-            "Havi restic checkkel és nem romboló restore smoke testtel ellenőrzi, hogy a mentések olvashatók.",
-            "A Backup tabon listázza az archívumokat, mutatja az aktivitást, és staging restore/compare felületet ad.",
-        ],
-        "prerequisites": [
-            "HC szerveren elérhető /srv/docker/homecontrol/backups könyvtár.",
-            "Futó homecontrol-postgres konténer a pg_dump készítéshez.",
-            "Telepített restic és /etc/homecontrol/restic-password jelszófájl.",
-            "SSH kulcsos HC -> AI kapcsolat: /srv/docker/homecontrol/infra/ssh/ai_node_key.",
-            "AI szerveren csatolt és írható /mnt/hc-backup HDD.",
-            "Gitea az AI szerveren: http://192.168.1.2:3002, SSH port 2222.",
-            "Telepített systemd timerek: napi backup, heti AI backup, havi restic check.",
-        ],
-        "outputs": [
-            "Backup tab archívumlista és Activity panel.",
-            "Helyi homecontrol_*.tar.gz archívumok.",
-            "Gitea homecontrol/config repository.",
-            "Restic snapshotok az AI HDD-n.",
-            "Gitea dumpok az AI HDD /mnt/hc-backup/gitea-dumps könyvtárában.",
-            "Restore staging tartalom /srv/docker/homecontrol/restore_staging alatt.",
-            "backup.log és systemd journal ellenőrzési nyomok.",
-        ],
         "files": [
+            "infra/backend/backup_documentation.py",
             "infra/backend/backup_service.py",
-            "infra/frontend/src/main.jsx",
-            "scripts/backup_hc.sh",
-            "scripts/weekly_ai_backup.sh",
-            "scripts/restic_check_ai_backup.sh",
-            "scripts/restore_smoke_test.sh",
-            "scripts/sync_config_to_gitea.sh",
-            "scripts/export_gitea_config_snapshot.sh",
-            "scripts/gitea_config_status.sh",
-            "scripts/gitea_config_commit.sh",
-            "scripts/gitea_config_restore.sh",
-            "apps/ai-node/backup_gitea.sh",
+            "scripts/restore_archive.py",
+            "scripts/restore_secrets_bundle.sh",
             "docs/backup-restore-runbook.md",
         ],
-        "deep_dive": BACKUP_RESTORE_DEEP_DIVE,
     },
     {
         "key": "admin",
@@ -623,20 +351,6 @@ DOCUMENTATION_BUTTONS = {
     "solar": [
         {"name": "Refresh", "does": "Frissiti a Growatt/solar state-et, chartokat es friss mereseket.", "guard": "Csak olvasas."},
         {"name": "Chart hover / selection", "does": "Grafikonpontok ertekeit mutatja meg idoponttal.", "guard": "Csak UI interakcio."},
-    ],
-    "backup": [
-        {"name": "Refresh", "does": "Ujratolti a backup listat, timer/source infot es restore beallitasokat.", "guard": "Csak olvasas."},
-        {"name": "Create Backup", "does": "Uj backup archive kesziteset inditja.", "guard": "Backup root es szukseges fajlrendszer jogosultsag kell."},
-        {"name": "Run Full AI Backup", "does": "Full AI HDD mentest ker: Gitea sync, Gitea dump, kotelezo restic backup es opcionális AI leallitas.", "guard": "Ha az AI szerver mar ment indulasnal, bekapcsolva marad; ha a backup ebresztette, siker utan leallithatja."},
-        {"name": "Gitea Status / Diff", "does": "Osszeveti az aktualis szurt HC snapshotot a Gitea repositoryval, es status/diff stat kimenetet mutat.", "guard": "Csak olvasas a repo szempontjabol; mukodo Gitea SSH kapcsolat kell."},
-        {"name": "Gitea Commit & Push", "does": "Kezi commit uzenettel snapshotot keszit es pusholja a Gitea homecontrol/config repoba.", "guard": "Titkokat es runtime adatokat a snapshot exporter kizar; ha nincs valtozas, nincs ures commit."},
-        {"name": "Gitea Restore to Staging", "does": "Branch, tag vagy commit refet klonoz a restore_staging ala osszehasonlitashoz.", "guard": "Nem ir felul eles fajlt; visszamasolas csak kulon, kezi dontes utan."},
-        {"name": "Open Gitea", "does": "Megnyitja a webes Gitea repository oldalt.", "guard": "Privat repo eseten bejelentkezes kellhet."},
-        {"name": "Open", "does": "A kivalasztott backup tartalmat listazza.", "guard": "Kivalasztott backup kell."},
-        {"name": "Save settings", "does": "Elmenti a backup/restore beallitasokat.", "guard": "Validalt admin payload kell."},
-        {"name": "Compare", "does": "A kivalasztott fajlt osszehasonlitja az aktualis workspace verzioval.", "guard": "Kivalasztott fajl vagy path kell."},
-        {"name": "Prev / Next", "does": "A diff talalatcsoportok kozott leptet.", "guard": "Csak akkor aktiv, ha van diff group."},
-        {"name": "Restore", "does": "A kivalasztott archive alapjan visszaallitasi folyamatot indit vagy stagingbe bont.", "guard": "In-place restore kulon guardot es beallitast igenyel."},
     ],
     "admin": [
         {"name": "Refresh", "does": "Ujratolti az admin bootstrap adatokat: eszkozok, entityk, metrikak, bindingok.", "guard": "Csak olvasas."},
@@ -1085,6 +799,7 @@ class SystemStatusService:
         latest_backup_info: Callable[[], Dict[str, Any]],
         safety_worker_enabled: bool,
         worker_status: Callable[[], Dict[str, Any]] = None,
+        backup_settings: Callable[[], Dict[str, Any]] = None,
     ):
         self.fetch_all = fetch_all
         self.fetch_one = fetch_one
@@ -1095,6 +810,7 @@ class SystemStatusService:
         self.latest_backup_info = latest_backup_info
         self.safety_worker_enabled = safety_worker_enabled
         self.worker_status = worker_status
+        self.backup_settings = backup_settings or (lambda: {})
 
     def debug_log_sources(self):
         return docker_debug_log_sources()
@@ -1504,8 +1220,11 @@ class SystemStatusService:
             metrics = " ".join(str(item) for item in (device.get("metrics") or [])).lower()
             return any(keyword in haystack or keyword in metrics for keyword in keywords)
 
+        backup_help = backup_documentation(self.backup_settings())
         modules = []
         for order, module in enumerate(DOCUMENTATION_MODULES):
+            if module["key"] == "backup":
+                module = {**module, **backup_help}
             module_key = module.get("module_key")
             module_bindings = []
             for binding in bindings:
@@ -1520,7 +1239,7 @@ class SystemStatusService:
                     **module,
                     "order": order,
                     "source": source,
-                    "buttons": DOCUMENTATION_BUTTONS.get(module["key"], []),
+                    "buttons": module.get("buttons", DOCUMENTATION_BUTTONS.get(module["key"], [])),
                     "bindings": module_bindings,
                     "devices": module_devices[:16],
                     "device_count": len(module_devices),
@@ -1637,6 +1356,7 @@ class SystemStatusService:
             "generated_at": datetime.now().isoformat(),
             "cpu": system_cpu_percent(),
             "hardware_sensors": system_temperature_sensors(),
+            "ssd": ssd_snapshot(),
             "memory": system_memory(),
             "postgres": postgres,
             "mqtt": {
@@ -1649,6 +1369,7 @@ class SystemStatusService:
             "heartbeats": self.entity_heartbeats(),
             "docker": docker_status,
             "workers": workers["workers"],
+            "peripherals": workers.get("peripherals", {}),
             "thread_count": workers["thread_count"],
             "api": {
                 "response_ms": round((time.perf_counter() - started) * 1000, 1),

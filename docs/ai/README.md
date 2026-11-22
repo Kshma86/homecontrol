@@ -20,6 +20,7 @@ Use these files before changing domain behavior:
   behavior.
 - `climate-domain.md` and `climate-scenarios.md`: Gree climate control and
   climate schedules.
+- `radiator-domain.md`: passive kitchen TRV monitoring, window state and shadow decisions.
 - `power-wall-domain.md` and `power-wall-scenarios.md`: smart plug wall,
   always-on guard, auto-climate sync, and randomized scheduler.
 - `tuya-domain.md` and `tuya-scenarios.md`: Tuya read model and switch commands.

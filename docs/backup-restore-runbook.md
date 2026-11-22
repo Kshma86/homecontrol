@@ -1,13 +1,85 @@
 # HomeControl backup and restore runbook
 
-> **2026-10-23, F6 helyi javítás:** a HC-19/25/30/42 új közös mentője és host
-> unitjai még nincsenek élesítve. Az alábbi régi scriptút továbbra is az éles r2
-> leírása. A következő kiadás új protokollját, teljes/részleges tartalmát,
-> unit-átadását és rollback-korlátait a [külön F6 runbook](hc-f6-backups.md)
-> tartalmazza. Ez nem javítja automatikusan a nyitott restoreaudit-pontokat.
+## Aktuális profil és kézi secret-restore — 2026-11-08
 
+Az elfogadott r23 kiadás **AI-offline / router-ftp** profilt használ.
+A napi helyi archívum és a routeres, restic/rclone alapú titkosított mentés
+mellett a külső Git a szűrt projekt/config snapshot külön rétege. Ebben a
+profilban nincs AI-ébresztés, AI-leállítás, AI-SFTP vagy Gitea-dump.
+A routeres eljárás: [mentési profil](router-ftp-backup-implementation.md),
+[katasztrófa-helyreállítás](router-disaster-restore.md).
+A javított Backup panel súgója az effektív policy és beállítások alapján különíti el
+a router-ftp, ai-sftp és local-only módot. Engedélyezett beállítás önmagában
+nem bizonyít sikeres mentést: célonként ellenőrizd a nyugtát és a visszaolvasást.
 
-Ez a runbook a HC szerver helyi archívumait, az AI szerver HDD-n lévő restic repositoryt és a Gitea konfigurációs repositoryt kezeli együtt.
+**A 2026-11-08-i RA-01/02 forrásjavítások még nincsenek az éles r23-ban.**
+Az alábbi ellenőrzött secret-restore/recovery eljárás a javított munkafára
+vonatkozik; a lezárt régi kiadás példányait nem módosítottuk.
+
+Kézi secret-próba a javított belépési ponttal:
+
+```bash
+cd /srv/docker/homecontrol
+sudo scripts/restore_secrets_bundle.sh /path/to/selected.tar.gz.age
+```
+
+Az age-visszafejtés privát ideiglenes fájlba befejeződik a kibontás előtt.
+A közös visszaállító minden tagot, útvonalat és létező célt előellenőriz:
+csak `srv/docker/homecontrol/`, `etc/homecontrol/` és a két bundle-manifest
+engedélyezett; traversal, link, special tag, duplikált név és típusütközés hiba.
+A fájlok módja 0600, az új könyvtáraké 0700; a létező könyvtárak módja megmarad.
+A staging egyedi `restore_staging/secrets-<idő>-<véletlen>/rootfs` gyökérbe kerül.
+A bundle metaadatai stagingben láthatók, éles apply esetén nem kerülnek a `/` alá.
+
+Az éles apply csak előkészített helyreállítási gépen:
+
+```bash
+sudo scripts/restore_secrets_bundle.sh --apply --confirm /path/to/selected.tar.gz.age
+```
+
+Az apply célgyökere kizárólag `/`; a `BASE` a bundle/kulcs alapértelmezett
+helyét jelöli, nem helyezi át az archívum célútvonalait. A staging célgyökere
+nem lehet `/`. A `HC_RESTORE_STAGING_DIR` a staging- és recovery-területet állítja.
+A kézi apply az éles backup közös lockját is felveszi.
+
+### Részleges írás és rollback
+
+Az ellenőrzés nem tesz minden lemezhibát tranzakcióssá. Íráshibánál a parancs
+nem nulla kóddal lép ki, és a JSON `state=partial`, `recovery_required`, `run_id`,
+`secret_target` és `journal` mezői jelzik az állapotot. A journal és az előző
+fájltartalmak a staging-terület `secret-recovery/<run_id>/` könyvtárában maradnak.
+Ezek titkos adatokat tartalmazhatnak; őrizd meg őket privát helyen a recovery végéig.
+Ha maga a lemez/naplóírás hibás, előbb a tárhelyhibát javítsd; az induló journal
+`applying` állapota is megszakadt visszaállítást jelenthet.
+
+Staging-rollback: a JSON-ból átvett futásazonosítóval és **ugyanazzal a célgyökérrel**:
+
+```bash
+sudo python3 scripts/restore_archive.py secrets-recover RUN_ID /path/to/rootfs \
+  --recovery-root /path/to/restore_staging/secret-recovery --confirm ROLLBACK
+```
+
+Éles apply visszagörgetése:
+
+```bash
+sudo python3 scripts/restore_archive.py secrets-recover RUN_ID / --apply \
+  --recovery-root /path/to/restore_staging/secret-recovery --confirm ROLLBACK
+```
+
+A rollback visszaállítja a megőrzött előállapotot és eltávolítja az új fájlokat.
+A restore után kézzel módosított célt elutasítja; ilyen esetben ne töröld a
+journalt, hanem külön hasonlítsd össze a tartalmakat. Sikeres visszagörgetésnél
+`state=rolled_back` és nulla kilépési kód várható. A naplózott sikeres futás is
+visszagörgethető, amíg az előállapot megvan és a cél azóta nem változott.
+A privát recovery-adatokat csak ellenőrzött átvétel után töröld.
+
+## Korábbi AI/SFTP üzemmód leírása — történeti / alternatív eljárás
+
+**Az alábbi rész a régi AI/SFTP működést dokumentálja. Nem az aktív routeres
+profil kötelező üzemeltetési eljárása.** AI-műveletek csak újra engedélyezett
+AI/SFTP profilban értelmezhetők. A régi közvetlen tar-kibontás helyett a kézi
+secret-restore minden profilban a fenti ellenőrzött belépési pontot használja.
+A korábbi r2/F6 előkészítési állítások történeti állapotok; az r23 átadása lezárt.
 
 ## Gyors állapotellenőrzés
 
@@ -166,7 +238,7 @@ sudo scripts/restore_secrets_bundle.sh
 Ez stagingbe bont:
 
 ```text
-/srv/docker/homecontrol/restore_staging/secrets-YYYY-MM-DD_HH-MM-SS/rootfs
+/srv/docker/homecontrol/restore_staging/secrets-YYYY-MM-DD_HH-MM-SS-XXXXXX/rootfs
 ```
 
 Éles secrets restore csak újraépített vagy tudatosan előkészített gépen:
@@ -176,7 +248,7 @@ cd /srv/docker/homecontrol
 sudo scripts/restore_secrets_bundle.sh --apply --confirm
 ```
 
-Ez a bundle-ben lévő fájlokat az eredeti abszolút útvonalukra bontja vissza. Emiatt éles gépen előtte ellenőrizd, hogy tényleg a megfelelő bundle-t használod:
+Ez a bundle engedélyezett secretfájljait ellenőrzés és előállapot-mentés után az eredeti abszolút útvonalukra írja vissza; a hibajelzést és rollbacket a fenti aktuális eljárás írja le. Emiatt éles gépen előtte ellenőrizd, hogy tényleg a megfelelő bundle-t használod:
 
 ```bash
 sha256sum -c /srv/docker/homecontrol/secrets/homecontrol-secrets-latest.tar.gz.age.sha256

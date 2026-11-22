@@ -59,6 +59,10 @@ Xiaomi X10:
 
 ## Operations
 
+Radiator / thermostatic valve monitoring (initially HC Admin):
+
+- `radiator-domain.md`
+
 Performance and system status:
 
 - `performance-domain.md`

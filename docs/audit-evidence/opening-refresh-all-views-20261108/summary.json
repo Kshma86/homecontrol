@@ -1,0 +1,23 @@
+{
+  "frontend_tests": 117,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "production_build": "passed",
+  "poll_ms": 5000,
+  "covered_views": [
+    "UserDashboard v1",
+    "UserDashboard v2",
+    "MobileDashboard",
+    "TabletDashboard",
+    "HcStatistics",
+    "ClimateSensorSnapshot"
+  ],
+  "live_deployment": false,
+  "source_sha256": {
+    "infra/frontend/src/features/climate/ClimateControl.jsx": "9f38d37b0065ff922ddadc672f7be48956e61ea5c6be8d7976689930e5eb9389",
+    "infra/frontend/src/features/home/HomeDashboard.jsx": "e87751d013030d6c643c4eedc444a901d6e108ca168c62984cd1305035e1eedf",
+    "infra/frontend/src/features/statistics/HcStatistics.jsx": "20010d8daaefa530c4beb82bc04ba21a5bc0a28bf863d2e3053903c919c51fe8",
+    "infra/frontend/src/useOpeningSensors.js": "4578496fa82228b5ba6bf015a196c41fcc15f82ced2c338672d4ba28554e0109"
+  }
+}

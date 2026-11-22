@@ -1,0 +1,13 @@
+{
+  "backend_tests": 49,
+  "frontend_tests": 117,
+  "tests": 166,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "frontend_build": "passed",
+  "poll_ms": 5000,
+  "server_cache_seconds": 2,
+  "live_deployment": false,
+  "device_io": false
+}

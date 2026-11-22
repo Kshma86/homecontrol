@@ -1,4 +1,5 @@
 import math
+import json
 from copy import deepcopy
 import threading
 import time
@@ -8,6 +9,9 @@ from combustion_state_store import CombustionStateStore
 
 
 LEVELS = {"idle", "green", "secondary", "closed", "co_warning", "danger", "latched", "disabled", "unknown"}
+SMOKE_ALARM_KEYS = ('smoke', 'smoke_alarm', 'fire', 'alarm')
+SMOKE_FAULT_KEYS = ('fault', 'trouble', 'battery_defect')
+SMOKE_KEYS = SMOKE_ALARM_KEYS + SMOKE_FAULT_KEYS
 
 
 class SafetyCommand:
@@ -18,6 +22,7 @@ class SafetyCommand:
         self.attempts = 0
         self.next_attempt = 0.0
         self.first_attempt_at = None
+        self.last_attempt_at = None
         self.observed_at = None
         self.published = False
         self.last_publish_ok = None
@@ -31,6 +36,7 @@ class SafetyCommand:
         self.next_attempt = now + self.retry_seconds
         if self.first_attempt_at is None:
             self.first_attempt_at = time.time()
+        self.last_attempt_at = time.time()
         try:
             ok, message = publish(self.topic, self.payload)
         except Exception as exc:
@@ -59,7 +65,7 @@ class CombustionSafetyService:
                  zigbee_radio_status: Callable[[str], Dict[str, Any]] = lambda ext_id: {},
                  command_retry_seconds: float = 10, command_max_attempts: int = 3,
                  observation_max_age_seconds: float = 60, runtime_store=None,
-                 input_max_age_seconds: float = 300, snapshot_max_age_seconds: float = 5):
+                 input_max_age_seconds: float = 315, snapshot_max_age_seconds: float = 5):
         self.fetch_all = fetch_all
         self.fetch_one = fetch_one
         self.execute_one = execute_one
@@ -77,7 +83,9 @@ class CombustionSafetyService:
         self.shutdown_sent = False
         self.latched = True  # Unknown until the worker restores the durable row.
         self.preview_generation = 0
+        self.preview_until = 0.0
         self.preview_lock = threading.Lock()
+        self._preview_cancel = threading.Event()
         if any(not math.isfinite(float(v)) or float(v) <= 0 for v in (command_retry_seconds, observation_max_age_seconds)):
             raise ValueError('combustion retry/observation limits must be finite and positive')
         if type(command_max_attempts) is not int or not 1 <= command_max_attempts <= 100:
@@ -155,7 +163,78 @@ class CombustionSafetyService:
         return {row["key"]: {"value": self._value(row), "ts": row.get("ts"), "meta": row.get("meta")} for row in rows}
 
     def config(self):
-        return self.fetch_one("select * from hc.combustion_safety_config where singleton=true") or {"enabled": False}
+        row = self.fetch_one("select * from hc.combustion_safety_config where singleton=true")
+        if not row:
+            raise RuntimeError('combustion safety configuration is missing')
+        return row
+
+    def command(self, topic, payload, publish, *, retain=False):
+        """Serialize backend device writes with the safety decision and latch.
+
+        All public backend publishers enter here. The guard's own bounded OFF
+        and indicator writes use the private publisher passed to this service.
+        """
+        if 'set' not in str(topic).split('/'):
+            return publish()
+        with self._decision_lock:
+            try:
+                targets = {}
+                for key in ('combustion_extractor', 'combustion_indicator'):
+                    entity_id = self.binding_entity_id(key)
+                    row = self.fetch_one('select topic_base from hc.entity where id=%s and is_active=true', (entity_id,)) if entity_id else None
+                    if row and row.get('topic_base'):
+                        base = row['topic_base'] + '/set'
+                        if topic == base or topic.startswith(base + '/'):
+                            targets[key] = (entity_id, topic[len(base):])
+                if not targets:
+                    return publish()
+                if retain:
+                    return False, 'A biztonsági eszközök retained vezérlőparancsa nem engedélyezett.'
+                config = self.config()
+                snapshot = self.state_payload()
+                blocked = (self.latched or self._pending_latch or snapshot.get('danger') is not False
+                           or not self._runtime_loaded or snapshot.get('evaluation_error'))
+                if 'combustion_indicator' in targets:
+                    if config.get('enabled') or blocked or snapshot.get('stale'):
+                        return False, 'A biztonsági jelzőt a védelem vezérli; kézi parancs nem engedélyezett.'
+                if 'combustion_extractor' in targets:
+                    entity_id, suffix = targets['combustion_extractor']
+                    # Only an unconditional OFF can bypass unavailable inputs.
+                    # Countdown, TOGGLE and mixed payloads can energize the relay.
+                    value = payload
+                    if isinstance(value, (str, bytes)):
+                        try:
+                            value = json.loads(value)
+                        except (ValueError, TypeError):
+                            pass
+                    off = (suffix == '/state' and str(value).upper() == 'OFF') or (
+                        not suffix and isinstance(value, dict) and value.get('state') == 'OFF'
+                        and set(value) <= {'state', 'transition'})
+                    if not off:
+                        if retain or blocked:
+                            return False, 'Az elszívó bekapcsolását a biztonsági retesz vagy riasztás tiltja; nyugtázás szükséges.'
+                        if snapshot.get('stale') or snapshot.get('bindings', {}).get('combustion_extractor') != entity_id:
+                            return False, 'Friss biztonsági állapot szükséges az elszívó bekapcsolásához.'
+                        if config.get('enabled') and not all(snapshot.get('input_health', {}).get(k) for k in ('fan', 'co', 'smoke')):
+                            return False, 'Ismeretlen vagy hibás biztonsági bemenet miatt az elszívó nem kapcsolható be.'
+                        if config.get('enabled'):
+                            ids = snapshot.get('bindings', {})
+                            if any(self.binding_entity_id(k) != ids.get(k) for k in ('combustion_co_sensor', 'combustion_smoke_sensor')):
+                                return False, 'A biztonsági szenzorkötés változott; új kiértékelés szükséges.'
+                            co = self._state(ids.get('combustion_co_sensor'), ('carbon_monoxide', 'carbon_monoxide_value', 'co', 'co_ppm', 'fault'))
+                            smoke = self._state(ids.get('combustion_smoke_sensor'), SMOKE_KEYS)
+                            health = self._clear_inputs(ids, co, smoke, self._radio_for(ids.get('combustion_co_sensor')),
+                                                        time.time(), self._radio_for(ids.get('combustion_smoke_sensor')))
+                            alarm = self._truthy((co.get('carbon_monoxide') or {}).get('value')) or any(
+                                self._truthy(v['value']) for k, v in smoke.items() if k in SMOKE_ALARM_KEYS)
+                            alarm = alarm or any(float(v['value']) >= float(config['co_shutdown_ppm']) for k, v in co.items()
+                                                 if k in ('carbon_monoxide_value', 'co', 'co_ppm'))
+                            if alarm or not health['co'] or not health['smoke']:
+                                return False, 'Aktuális riasztás vagy szenzorhiba miatt az elszívó nem kapcsolható be.'
+                return publish()
+            except Exception:
+                # Never turn a failed safety lookup into permission to start.
+                return False, 'A biztonsági ellenőrzés nem érhető el; az eszközparancs elutasítva.'
 
     @staticmethod
     def _epoch(value):
@@ -203,9 +282,13 @@ class CombustionSafetyService:
         fault = self._truthy((co_state.get('fault') or {}).get('value'))
         if 'fault' in co_state:
             co_known = co_known and self._recorded_event(co_state['fault']) and self._alarm_known(co_state['fault'].get('value'))
-        smoke_known = not ids.get('combustion_smoke_sensor') or bool(smoke_state) and (smoke_radio or {}).get('radio_online') is True and all(
-            self._recorded_event(sample) and self._alarm_known(sample.get('value')) for sample in smoke_state.values())
-        return {'co': bool(co_known and not fault), 'smoke': bool(smoke_known), 'fault': fault}
+        smoke_alarms = {k: v for k, v in smoke_state.items() if k in SMOKE_ALARM_KEYS}
+        smoke_faults = {k: v for k, v in smoke_state.items() if k in SMOKE_FAULT_KEYS}
+        smoke_fault = any(self._truthy(sample.get('value')) for sample in smoke_faults.values())
+        smoke_known = not ids.get('combustion_smoke_sensor') or bool(smoke_alarms) and (smoke_radio or {}).get('radio_online') is True and all(
+            self._recorded_event(sample) and self._alarm_known(sample.get('value')) for sample in smoke_state.values()) and not smoke_fault
+        return {'co': bool(co_known and not fault), 'smoke': bool(smoke_known), 'fault': fault,
+                'smoke_fault': bool(smoke_fault)}
 
     def _runtime_state(self):
         return dict(latched=self.latched, co_warning_active=self.co_warning_active,
@@ -324,8 +407,8 @@ class CombustionSafetyService:
         if co_new:
             self.last_co, self.last_co_sample_at = co_value, co_stamp
 
-        smoke_state = self._state(ids["combustion_smoke_sensor"], ("smoke", "smoke_alarm", "fire", "alarm"))
-        smoke_alarm = any(self._truthy(x.get("value")) for x in smoke_state.values())
+        smoke_state = self._state(ids["combustion_smoke_sensor"], SMOKE_KEYS)
+        smoke_alarm = any(self._truthy(v.get('value')) for k, v in smoke_state.items() if k in SMOKE_ALARM_KEYS)
         smoke_radio = self._radio_for(ids['combustion_smoke_sensor'])
         health = self._clear_inputs(ids, co_state, smoke_state, co_radio, now, smoke_radio)
         health['fan'] = bool(fan_fresh)
@@ -383,28 +466,52 @@ class CombustionSafetyService:
     def _actuation_payload(self):
         with self.command_lock:
             return {"shutdown": self.shutdown_command.status() if self.shutdown_command else None,
-                    "indicator": self.indicator_command.status() if self.indicator_command else None}
+                    "indicator": self.indicator_command.status() if self.indicator_command else None,
+                    "automatic_effect_commands": False,
+                    "effect_state_readable": False}
 
     def _publish_indicator(self, topic, payload):
-        ok, message = self.publish_mqtt(topic, payload)
+        # Effects can alter physical output without changing reported state.
+        # Keep all normal decisions, including OFF, free of effect commands.
+        ok, message = self.publish_mqtt(topic, {**payload, 'transition': 0})
         if ok:
             self.indicator_on = payload['state'] == 'ON'
         return ok, message
 
     def _drive_indicator(self, entity_id, topic, payload, snapshot):
-        command = self.indicator_command
-        if command is None or (command.entity_id, command.topic, command.payload) != (entity_id, topic, payload):
-            command = self.indicator_command = self._new_command(entity_id, topic, payload)
-        elif command.observed_at is not None:
-            opposite = self._matching_observation(command, {"switch_state": lambda value:
-                type(value) is bool and value != (payload['state'] == 'ON')}, after=command.observed_at)
-            if opposite is not None:
-                command = self.indicator_command = self._new_command(entity_id, topic, payload)
         expected = {"switch_state": lambda value: type(value) is bool and value == (payload['state'] == 'ON')}
         if payload['state'] == 'ON':
             expected['brightness'] = lambda value: value == payload['brightness']
             expected['color'] = lambda value: isinstance(value, dict) and all(
                 abs(float(value.get(k, -1))-v) <= .01 for k, v in payload['color'].items())
+        valid = {
+            'switch_state': lambda value: type(value) is bool,
+            'brightness': lambda value: type(value) in (int, float) and math.isfinite(value) and 0 <= value <= 254,
+            'color': lambda value: isinstance(value, dict) and all(
+                type(value.get(key)) in (int, float) and math.isfinite(value[key]) and 0 <= value[key] <= 1
+                for key in ('x', 'y')),
+        }
+
+        def has_drift(command, after):
+            return any(self._matching_observation(command, {key: lambda value, key=key, matches=matches:
+                valid[key](value) and not matches(value)}, after=after) is not None
+                for key, matches in expected.items())
+
+        command = self.indicator_command
+        if command is None or (command.entity_id, command.topic, command.payload) != (entity_id, topic, payload):
+            command = self.indicator_command = self._new_command(entity_id, topic, payload)
+        elif command.observed_at is not None:
+            # Later live state/brightness/colour drift starts a new correction.
+            # Retained, old or absent feedback never resets a retry budget.
+            if has_drift(command, command.observed_at):
+                command = self.indicator_command = self._new_command(entity_id, topic, payload)
+        elif (command.attempts >= command.max_attempts and time.monotonic() >= command.next_attempt + 300
+              and snapshot.get('indicator', {}).get('radio_online') is True):
+            # A late returning lamp may have missed the whole startup budget.
+            # Permit a new bounded episode only after cooldown AND a new live
+            # mismatch, never merely because time passed or radio is online.
+            if has_drift(command, command.last_attempt_at):
+                command = self.indicator_command = self._new_command(entity_id, topic, payload)
         if snapshot.get('indicator', {}).get('radio_online') is not False:
             observed = self._matching_observation(command, expected)
             if observed is not None:
@@ -420,9 +527,24 @@ class CombustionSafetyService:
                 return
             topic = row["topic_base"] + "/set"
             level = snapshot["level"]
+            if level != 'disabled' or snapshot.get('danger') or snapshot.get('latched'):
+                self._cancel_preview()
+            if level == 'disabled' and time.monotonic() < self.preview_until:
+                return
             if level in {"co_warning", "danger", "latched"}:
                 self._drive_indicator(indicator_id, topic, {"state": "ON", "brightness": int(snapshot["config"].get("red_brightness", 254)),
                     "color": self._hex_to_xy(snapshot["config"].get("red_color", "#ff0000"))}, snapshot)
+                return
+            if level == 'unknown':
+                self._drive_indicator(indicator_id, topic, {'state': 'ON', 'brightness': 100,
+                    'color': self._hex_to_xy('#8000ff')}, snapshot)
+                self.pulse_off_at = 0.0
+                return
+            if level in {'idle', 'disabled'}:
+                # The lamp survives a controller restart. Reconcile OFF even
+                # when this process has never sent ON; then watch live drift.
+                self._drive_indicator(indicator_id, topic, {"state": "OFF"}, snapshot)
+                self.pulse_off_at = 0.0
                 return
             command = self.indicator_command
             pending_off = command and command.payload['state'] == 'OFF' and command.observed_at is None
@@ -467,27 +589,30 @@ class CombustionSafetyService:
                 self.shutdown_sent = False
             off_w = float(snapshot['config']['fan_off_w'])
             numeric = lambda value: type(value) in (int, float) and math.isfinite(value)
-            if command:
-                observed = self._matching_observation(command, {"power": lambda value: numeric(value) and value <= off_w})
-                if observed is None:
-                    observed = self._matching_observation(command, {"power_w": lambda value: numeric(value) and value <= off_w})
-                if observed is not None:
-                    command.observed_at = observed
-                    return
-            if not (snapshot['config'].get('enabled') and snapshot['config'].get('auto_shutdown') and snapshot['danger']):
+            required = (snapshot['config'].get('enabled') and snapshot['config'].get('auto_shutdown')
+                        and (snapshot['danger'] or snapshot.get('latched')))
+            if command and command.observed_at is None:
+                # Low motor power alone does not prove that the relay is OFF.
+                # Require live relay feedback as well as stopped motor power.
+                for key in ('power', 'power_w'):
+                    observed = self._matching_observation(command, {
+                        'switch_state': lambda value: value is False,
+                        key: lambda value: numeric(value) and 0 <= value <= off_w})
+                    if observed is not None:
+                        command.observed_at = observed
+                        break
+            if not required:
                 return
             if command and command.observed_at is not None:
-                # Only a later fresh running measurement can open a new episode.
-                on_w = float(snapshot['config']['fan_on_w'])
-                running = any(self._matching_observation(command, {key: lambda value: numeric(value) and value >= on_w},
+                # Keep the relay off until ACK, even before the fan debounce
+                # detects another motor start. A new live ON rearms one budget.
+                relay_on = self._matching_observation(command, {'switch_state': lambda value: value is True}, after=command.observed_at)
+                running = any(self._matching_observation(command, {key: lambda value: numeric(value) and value > off_w},
                               after=command.observed_at) is not None for key in ('power', 'power_w'))
-                if not running or not snapshot['fan_active']:
+                if relay_on is None and not running:
                     return
                 self.shutdown_command = command = None
                 self.shutdown_sent = False
-            if not snapshot['fan_active'] and command is None:
-                self.shutdown_sent = False
-                return
             if command is None:
                 command = self.shutdown_command = self._new_command(entity_id, topic, {'state': 'OFF'})
             command.attempt(self.publish_mqtt)
@@ -580,9 +705,31 @@ class CombustionSafetyService:
         return snapshot
 
     def update_config(self, data, updated_by="api"):
+        with self._decision_lock:
+            result = self._update_config(data, updated_by)
+            self._cancel_preview()
+            return result
+
+    def _update_config(self, data, updated_by):
         allowed = {"enabled", "fan_on_w", "fan_off_w", "fan_on_seconds", "fan_off_seconds", "co_warning_ppm", "co_shutdown_ppm", "co_rise_ppm", "auto_shutdown", "green_interval_seconds", "secondary_interval_seconds", "closed_interval_seconds", "pulse_seconds", "green_brightness", "orange_brightness", "red_brightness", "green_color", "orange_color", "red_color"}
         current = self.config()
         values = {key: data.get(key, current.get(key)) for key in allowed}
+        for key in ('enabled', 'auto_shutdown'):
+            if type(values[key]) is not bool:
+                raise ValueError(f'{key} must be true or false')
+        for key in allowed - {'enabled', 'auto_shutdown', 'green_color', 'orange_color', 'red_color'}:
+            if type(values[key]) not in (int, float) or not math.isfinite(values[key]) or values[key] < 0:
+                raise ValueError(f'{key} must be a finite non-negative number')
+        for key in ('green_interval_seconds', 'secondary_interval_seconds', 'closed_interval_seconds'):
+            if not 1 <= values[key] <= 86400 or int(values[key]) != values[key]:
+                raise ValueError(f'{key} must be an integer in 1..86400')
+        for key in ('fan_on_seconds', 'fan_off_seconds'):
+            if values[key] > 3600 or int(values[key]) != values[key]:
+                raise ValueError(f'{key} must be an integer in 0..3600')
+        if not 0 < values['pulse_seconds'] <= min(values[k] for k in ('green_interval_seconds', 'secondary_interval_seconds', 'closed_interval_seconds')):
+            raise ValueError('pulse_seconds must be positive and must not exceed a signal interval')
+        if values['co_rise_ppm'] <= 0 or values['co_shutdown_ppm'] <= 0:
+            raise ValueError('CO rise and shutdown thresholds must be positive')
         if float(values["fan_off_w"]) >= float(values["fan_on_w"]): raise ValueError("fan_off_w must be below fan_on_w")
         if float(values["co_warning_ppm"]) > float(values["co_shutdown_ppm"]): raise ValueError("co_warning_ppm must not exceed co_shutdown_ppm")
         for key in ("green_brightness", "orange_brightness", "red_brightness"):
@@ -610,13 +757,13 @@ class CombustionSafetyService:
                 raise ValueError('bindings changed; wait for the next worker evaluation')
             config = self.config()
             co = self._state(ids['combustion_co_sensor'], ('carbon_monoxide', 'carbon_monoxide_value', 'co', 'co_ppm', 'fault'))
-            smoke = self._state(ids['combustion_smoke_sensor'], ('smoke', 'smoke_alarm', 'fire', 'alarm'))
+            smoke = self._state(ids['combustion_smoke_sensor'], SMOKE_KEYS)
             row = self.fetch_one("select d.ext_id from hc.entity e join hc.device d on d.id=e.device_id where e.id=%s", (ids['combustion_co_sensor'],)) if ids['combustion_co_sensor'] else None
             radio = self.zigbee_radio_status(row['ext_id']) if row else {}
             health = self._clear_inputs(ids, co, smoke, radio, time.time(), self._radio_for(ids['combustion_smoke_sensor']))
             if not health['co'] or not health['smoke']:
                 raise ValueError('known CO/smoke states without faults and confirmed radio presence are required')
-            danger = self._truthy((co.get('carbon_monoxide') or {}).get('value')) or any(self._truthy(v['value']) for v in smoke.values())
+            danger = self._truthy((co.get('carbon_monoxide') or {}).get('value')) or any(self._truthy(v['value']) for k, v in smoke.items() if k in SMOKE_ALARM_KEYS)
             danger = danger or any(float(v['value']) >= float(config.get('co_shutdown_ppm', 20)) for k, v in co.items()
                                    if k in ('carbon_monoxide_value', 'co', 'co_ppm'))
             if danger or self.state_payload()['stale']:
@@ -642,7 +789,17 @@ class CombustionSafetyService:
             self._publish_snapshot(snapshot, self._evaluated_monotonic)
             return self.state_payload()
 
+    def _cancel_preview(self):
+        with self.preview_lock:
+            self.preview_generation += 1
+            self.preview_until = 0.0
+            self._preview_cancel.set()
+
     def preview_indicator(self, pattern: str):
+        with self._decision_lock:
+            return self._preview_indicator(pattern)
+
+    def _preview_indicator(self, pattern):
         allowed = {"green", "secondary", "closed", "red", "off"}
         if pattern not in allowed:
             raise ValueError("pattern must be green, secondary, closed, red or off")
@@ -651,43 +808,72 @@ class CombustionSafetyService:
         if not row or not row.get("topic_base"):
             raise ValueError("combustion indicator is not configured")
         config = self.config()
-        if pattern != "off" and config.get("enabled"):
-            raise ValueError("disable the guard before running a light preview")
+        snapshot = self.state_payload()
+        if config.get('enabled') or snapshot.get('danger') or self.latched:
+            raise ValueError('disable the guard and clear the alarm before running any light preview')
+        if snapshot.get('stale') or not self._runtime_loaded or snapshot.get('evaluation_error'):
+            raise ValueError('fresh restored worker state is required before a light preview')
         topic = row["topic_base"] + "/set"
+        self._cancel_preview()
         with self.preview_lock:
-            self.preview_generation += 1
             generation = self.preview_generation
+            cancelled = self._preview_cancel = threading.Event()
+            interval = 5 if pattern == 'green' else int(config.get(
+                'secondary_interval_seconds' if pattern == 'secondary' else 'closed_interval_seconds', 20))
+            self.preview_until = (0.0 if pattern == 'off' else time.monotonic() +
+                                  (5 if pattern == 'red' else 2 * max(interval, float(config.get('pulse_seconds', 1)))
+                                   + float(config.get('pulse_seconds', 1))) + 1)
         if pattern == "off":
             with self.command_lock:
                 self.indicator_command = None
-            ok, message = self._publish_indicator(topic, {"state": "OFF"})
+                ok, message = self._publish_indicator(topic, {"state": "OFF"})
             return {"ok": bool(ok), "pattern": pattern, "message": message, "cancelled_preview": True}
 
-        def active():
-            with self.preview_lock:
-                return generation == self.preview_generation
+        def send(payload):
+            # Same lock order as tick/config/ACK. Re-check on every write,
+            # including the first write of a delayed background thread.
+            with self._decision_lock:
+                with self.command_lock:
+                    state = self.state_payload()
+                    if (cancelled.is_set() or generation != self.preview_generation
+                            or time.monotonic() >= self.preview_until or self.config().get('enabled')
+                            or self.binding_entity_id('combustion_indicator') != indicator_id
+                            or self.latched or state.get('danger') or state.get('stale')
+                            or state.get('evaluation_error')):
+                        if generation == self.preview_generation:
+                            self._cancel_preview()
+                        return False
+                    self.indicator_command = None
+                    self._publish_indicator(topic, payload)
+                    return True
 
-        def run():
+        def run_pattern():
             if pattern == "red":
-                self._publish_indicator(topic, {"state": "ON", "brightness": int(config.get("red_brightness", 254)), "color": self._hex_to_xy(config.get("red_color", "#ff0000"))})
-                self.pulse_off_at = time.time() + 5
-                time.sleep(5)
-                if active():
-                    self._publish_indicator(topic, {"state": "OFF"})
+                if send({"state": "ON", "brightness": int(config.get("red_brightness", 254)), "color": self._hex_to_xy(config.get("red_color", "#ff0000"))}) and not cancelled.wait(5):
+                    send({"state": "OFF"})
                 return
             color = self._hex_to_xy(config.get("green_color", "#00ff00") if pattern == "green" else config.get("orange_color", "#ff8c00"))
             brightness = int(config.get("green_brightness" if pattern == "green" else "orange_brightness", 50 if pattern == "green" else 200))
             interval = 5 if pattern == "green" else int(config.get("secondary_interval_seconds" if pattern == "secondary" else "closed_interval_seconds", 20 if pattern == "secondary" else 4))
             pulse = float(config.get("pulse_seconds", 1))
             for cycle in range(3):
-                if not active(): return
-                self._publish_indicator(topic, {"state": "ON", "brightness": brightness, "color": color})
-                self.pulse_off_at = time.time() + pulse
-                time.sleep(pulse)
-                if not active(): return
-                self._publish_indicator(topic, {"state": "OFF"})
+                if not send({"state": "ON", "brightness": brightness, "color": color}): return
+                if cancelled.wait(pulse): return
+                if not send({"state": "OFF"}): return
                 if cycle < 2:
-                    time.sleep(max(0, interval - pulse))
+                    if cancelled.wait(max(0, interval - pulse)): return
+
+        def run():
+            try:
+                run_pattern()
+            except Exception as exc:
+                print(f'[COMBUSTION] light preview error: {exc}', flush=True)
+            finally:
+                # The next normal worker cycle owns cleanup. A dying preview
+                # must not reserve the lamp until its former future deadline.
+                with self._decision_lock:
+                    if generation == self.preview_generation:
+                        self._cancel_preview()
 
         thread = threading.Thread(target=run, name=f"combustion-light-preview-{pattern}", daemon=True)
         thread.start()

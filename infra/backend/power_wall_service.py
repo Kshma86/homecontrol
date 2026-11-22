@@ -1,4 +1,5 @@
 import json
+import math
 import random
 import time
 import threading
@@ -779,6 +780,12 @@ class PowerWallService:
                 where em_sensor.entity_id = e.id
                   and em_sensor.metric_key in ('contact', 'occupancy', 'motion', 'presence')
               )
+              and not exists (
+                select 1
+                from hc.entity_metric em_light
+                where em_light.entity_id = e.id
+                  and em_light.metric_key in ('brightness', 'color', 'color_temp')
+              )
             order by d.platform, e.name
             """
         )
@@ -911,6 +918,20 @@ class PowerWallService:
             "process_bindings": bindings,
             "summary": summary,
         }
+
+    def energy_history_payload(self, *, refresh=False, window='rolling'):
+        from energy_history_service import EnergyHistoryService
+        if window not in ('rolling', 'day'):
+            raise ValueError('window must be rolling or day')
+        import os
+        meter_id = self.process_binding_entity_id("climate_power_meter") if self.process_binding_entity_id else None
+        divisor = float(os.getenv("CLIMATE_POWER_METER_POWER_DIVISOR", "10"))
+        if not divisor > 0 or not math.isfinite(divisor):
+            raise ValueError("Invalid climate power meter divisor")
+        build = lambda: EnergyHistoryService(self.fetch_all, power_divisors={meter_id: divisor}).build(window=window)
+        if refresh:
+            return build()
+        return self.cached_api_payload("power_wall_energy_history" + (":day" if window == "day" else ""), 30, build)
 
     def history_payload(self, entity_id: int):
         self.ensure_schema()

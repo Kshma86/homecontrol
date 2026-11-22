@@ -188,7 +188,7 @@ class IrrigationRecoveryTest(unittest.TestCase):
         self.store.fault = 'initialize'
         self.store.add('starting')
         with self.assertRaises(RuntimeError):
-            self.service.publish_open_with_confirmation({'value': 'open'})
+            self.service.publish_open_with_confirmation({'value': 'open', 'source': 'homecontrol-admin'})
         self.assertFalse(self.service.session_recovery.initialized)
         self.assertEqual(self.service.published, [])
         self.store.fault = None

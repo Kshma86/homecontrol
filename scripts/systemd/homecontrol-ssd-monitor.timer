@@ -1,0 +1,12 @@
+[Unit]
+Description=Collect HomeControl SSD diagnostics every five minutes
+
+[Timer]
+OnBootSec=45s
+OnCalendar=*-*-* *:0/5:00
+AccuracySec=15s
+Persistent=true
+Unit=homecontrol-ssd-monitor.service
+
+[Install]
+WantedBy=timers.target

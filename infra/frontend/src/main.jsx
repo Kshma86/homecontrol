@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import "./styles.css";
 import { loadLeaflet } from "./leafletLoader";
+import UtilityReminders from "./features/utility/UtilityReminders";
 
 function lazyWithBuildRecovery(name, importer) {
   const recoveryKey = `hc-lazy-reload-${name}`;
@@ -74,6 +75,7 @@ const PowerWall = lazyWithBuildRecovery("power-wall", () => import("./features/p
 const TuyaPlayground = lazyWithBuildRecovery("tuya", () => import("./features/tuya/TuyaPlayground"));
 const XiaomiX10 = lazyWithBuildRecovery("x10", () => import("./features/x10/XiaomiX10"));
 const ClimateControl = lazyWithBuildRecovery("climate", () => import("./features/climate/ClimateControl"));
+const Utility = lazyWithBuildRecovery("utility", () => import("./features/utility/Utility"));
 const MowerV3 = lazyWithBuildRecovery("mower-v3", () => import("./features/mower/MowerV3"));
 const MowerLegacy = lazyWithBuildRecovery("mower-legacy", () => import("./features/mower/MowerLegacy"));
 const RtkEditor = lazyWithBuildRecovery("rtk-editor", () => Promise.all([import("./features/mower/RtkEditor"), loadLeaflet()]).then(([module]) => module));
@@ -93,6 +95,7 @@ const navItems = [
   { id: "solar", label: "Solar", icon: Zap, tone: "var(--tone-yellow)" },
   { id: "x10", label: "X10 Robot", icon: Home, tone: "var(--tone-orange)" },
   { id: "climate", label: "Climate", icon: Wind, tone: "var(--tone-sky)" },
+  { id: "utility", label: "Utility", icon: BarChart3, tone: "var(--tone-amber)" },
   { id: "mower", label: "Mower", icon: Leaf, tone: "var(--tone-green)" },
   { id: "mower-legacy", label: "Mower Legacy", icon: Archive, tone: "var(--tone-amber)" },
   { id: "rtk-editor", label: "RTK Editor", icon: Map, tone: "var(--tone-cyan)" },
@@ -439,7 +442,7 @@ function App() {
         </header>
 
         <main>
-        {deployment?.restricted && <section className="panel" role="status"><strong>Korlátozott kiadás</strong><p>{deployment.message}</p></section>}
+        <UtilityReminders onOpen={() => { setActiveTab("utility"); window.location.hash = "utility"; }} />
         <Suspense fallback={<section className="loading"><Activity size={22} /><span>Loading view...</span></section>}>
           {snapshot && activeTab === "home" && (
             <RenderErrorBoundary>
@@ -485,13 +488,18 @@ function App() {
               </V2AutoPage>
             </RenderErrorBoundary>
           )}
-          {activeTab === "ai" && deployment?.ai_enabled !== false && (
+          {activeTab === "ai" && (deployment?.ai_enabled === false ? (
+            <article className="panel" role="status" aria-labelledby="ai-unavailable-title">
+              <div className="panel-head"><h2 id="ai-unavailable-title">AI</h2></div>
+              <p>Az AI szolgáltatás átmenetileg nem üzemel.</p>
+            </article>
+          ) : (
             <RenderErrorBoundary>
               <V2AutoPage enabled sectionId="ai">
                 <AiChat setToast={setToast} />
               </V2AutoPage>
             </RenderErrorBoundary>
-          )}
+          ))}
           {activeTab === "tuya" && (
             <V2AutoPage enabled sectionId="tuya">
               <TuyaPlayground />
@@ -514,6 +522,11 @@ function App() {
               <V2AutoPage enabled sectionId="climate">
                 <ClimateControl setToast={setToast} />
               </V2AutoPage>
+            </RenderErrorBoundary>
+          )}
+          {activeTab === "utility" && (
+            <RenderErrorBoundary>
+              <Utility setToast={setToast} />
             </RenderErrorBoundary>
           )}
           {activeTab === "mower" && (

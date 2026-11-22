@@ -1,0 +1,46 @@
+{
+  "authenticated_users_since_stage": [
+    "hc_backend",
+    "hc_climate",
+    "hc_esp_irrigation",
+    "hc_growatt",
+    "hc_ingest",
+    "hc_tuya",
+    "hc_x10",
+    "hc_zigbee2mqtt",
+    "kshmagm@gmail.com"
+  ],
+  "expected_runtime_users_seen": {
+    "hc_backend": true,
+    "hc_ingest": true,
+    "hc_tuya": true,
+    "hc_x10": true,
+    "hc_climate": true,
+    "hc_growatt": true,
+    "hc_zigbee2mqtt": true
+  },
+  "api": {
+    "health": {
+      "http_status": 200,
+      "ok": true,
+      "db_ok": true,
+      "mqtt_ok": true
+    },
+    "p1": {
+      "http_status": 200,
+      "transport": "mqtt",
+      "mqtt_connected": true,
+      "subscription": "homecontrol/tele/p1/ada-1/#"
+    }
+  },
+  "final_gate": {
+    "firmware": "2.9.2-S14",
+    "boot_id": "2f383254",
+    "nano_boot_id": 25,
+    "fresh_authenticated_idle": true,
+    "physical_stop_verified": false
+  },
+  "legacy_anonymous_still_enabled": true,
+  "physical_stop_verified": false,
+  "mqtt_published": false
+}
