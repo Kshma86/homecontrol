@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-11-30T13:45:34.333956+00:00",
+  "images": {
+    "backend_dependencies": {
+      "image_id": "sha256:da4255922044845049bb012dee0e622c6f3fad7618a8bb17b92b8be9d3f8efc6",
+      "repo_tags": [
+        "hc-container-pip-homecontrol-backend:20261103",
+        "homecontrol-backend:peripheral-health-base-20261109"
+      ],
+      "os": "linux",
+      "architecture": "amd64",
+      "size_bytes": 692434571,
+      "dependency_probe": {
+        "python": "3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]",
+        "modules": {
+          "flask": true,
+          "psycopg": true,
+          "psycopg2": false
+        },
+        "versions": {
+          "Flask": "3.1.3",
+          "psycopg": "3.2.1"
+        }
+      }
+    },
+    "ingest_dependencies": {
+      "image_id": "sha256:364acedd96e4af670b5fd18020cd2da9afd56bfd4a09a8830302281c21edaaae",
+      "repo_tags": [
+        "hc-container-pip-homecontrol-ingest:20261103",
+        "homecontrol-ingest:s12-baseline-20261115"
+      ],
+      "os": "linux",
+      "architecture": "amd64",
+      "size_bytes": 308684836,
+      "dependency_probe": {
+        "python": "3.11.16 (main, Sep 19 2026, 01:04:43) [GCC 14.2.0]",
+        "modules": {
+          "flask": false,
+          "psycopg": false,
+          "psycopg2": true
+        },
+        "versions": {
+          "psycopg2-binary": "2.9.13"
+        }
+      }
+    },
+    "postgres": {
+      "image_id": "sha256:f992505e18f114c1e5102ac4dcf00f791b44462f6a423d899320f0bbf80e386f",
+      "repo_tags": [
+        "hc43-parent-postgres:20261102",
+        "postgres:16"
+      ],
+      "os": "linux",
+      "architecture": "amd64",
+      "size_bytes": 635527176,
+      "postgres_version_env": {
+        "PG_MAJOR": "16",
+        "PG_VERSION": "16.11-1.pgdg13+1"
+      }
+    }
+  },
+  "capacity": {
+    "cpus": 4,
+    "mem_available_kb": "26706088",
+    "tmp_free_bytes": 74908688384,
+    "docker_free_bytes": 170405904384
+  }
+}

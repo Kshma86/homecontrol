@@ -1,0 +1,1445 @@
+{
+  "hours": [
+    {
+      "start": "2026-12-01T00:00:00+00:00",
+      "end": "2026-12-01T01:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.231941,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.231941,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T01:00:00+00:00",
+      "end": "2026-12-01T02:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.255833,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.255833,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T02:00:00+00:00",
+      "end": "2026-12-01T03:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.247006,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.247006,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T03:00:00+00:00",
+      "end": "2026-12-01T04:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.231007,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.231007,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T04:00:00+00:00",
+      "end": "2026-12-01T05:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.253925,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.253925,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T05:00:00+00:00",
+      "end": "2026-12-01T06:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.246935,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.246935,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T06:00:00+00:00",
+      "end": "2026-12-01T07:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.246658,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.246658,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T07:00:00+00:00",
+      "end": "2026-12-01T08:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.094822,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.06938,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.266027,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.29146900000000003,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T08:00:00+00:00",
+      "end": "2026-12-01T09:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.034555,
+        "coverage": 0.9472
+      },
+      "grid_export": {
+        "kwh": 0.410167,
+        "coverage": 0.9889
+      },
+      "production": {
+        "kwh": 0.73205,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.356438,
+        "coverage": 0.9472
+      }
+    },
+    {
+      "start": "2026-12-01T09:00:00+00:00",
+      "end": "2026-12-01T10:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.001,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.737163,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 1.262233,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.5260699999999999,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T10:00:00+00:00",
+      "end": "2026-12-01T11:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.062016,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.548002,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.93015,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.44416400000000006,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T11:00:00+00:00",
+      "end": "2026-12-01T12:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.381984,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.910291,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 1.569844,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.041537,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T12:00:00+00:00",
+      "end": "2026-12-01T13:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.000276,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 1.789996,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 2.230147,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.4404270000000001,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T13:00:00+00:00",
+      "end": "2026-12-01T14:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.879729,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.46328,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 1.199998,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.616447,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T14:00:00+00:00",
+      "end": "2026-12-01T15:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.857995,
+        "coverage": 0.9875
+      },
+      "grid_export": {
+        "kwh": 0.214721,
+        "coverage": 0.9153
+      },
+      "production": {
+        "kwh": 0.806366,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.44964,
+        "coverage": 0.9153
+      }
+    },
+    {
+      "start": "2026-12-01T15:00:00+00:00",
+      "end": "2026-12-01T16:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.318,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.001,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.003186,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.320186,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T16:00:00+00:00",
+      "end": "2026-12-01T17:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.447,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.447,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T17:00:00+00:00",
+      "end": "2026-12-01T18:00:00+00:00",
+      "grid_import": {
+        "kwh": 2.345,
+        "coverage": 0.9833
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 0.9806
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 2.345,
+        "coverage": 0.9806
+      }
+    },
+    {
+      "start": "2026-12-01T18:00:00+00:00",
+      "end": "2026-12-01T19:00:00+00:00",
+      "grid_import": {
+        "kwh": 3.0,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 3.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T19:00:00+00:00",
+      "end": "2026-12-01T20:00:00+00:00",
+      "grid_import": {
+        "kwh": 2.076,
+        "coverage": 0.9778
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 0.9333
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 2.076,
+        "coverage": 0.9333
+      }
+    },
+    {
+      "start": "2026-12-01T20:00:00+00:00",
+      "end": "2026-12-01T21:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.466,
+        "coverage": 0.9722
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 0.9722
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.466,
+        "coverage": 0.9722
+      }
+    },
+    {
+      "start": "2026-12-01T21:00:00+00:00",
+      "end": "2026-12-01T22:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.427,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.427,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-12-01T22:00:00+00:00",
+      "end": "2026-12-01T23:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.254,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 0.908
+      },
+      "household": {
+        "kwh": 0.254,
+        "coverage": 0.908
+      }
+    },
+    {
+      "start": "2026-12-01T23:00:00+00:00",
+      "end": "2026-12-02T00:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.22,
+        "coverage": 0.9972
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 0.9972
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 0.7667
+      },
+      "household": {
+        "kwh": 0.22,
+        "coverage": 0.7667
+      }
+    },
+    {
+      "start": "2026-11-30T00:00:00+00:00",
+      "end": "2026-11-30T01:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.254897,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.254897,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T01:00:00+00:00",
+      "end": "2026-11-30T02:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.237063,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.237063,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T02:00:00+00:00",
+      "end": "2026-11-30T03:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.253327,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.253327,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T03:00:00+00:00",
+      "end": "2026-11-30T04:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.232626,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.232626,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T04:00:00+00:00",
+      "end": "2026-11-30T05:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.265006,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.265006,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T05:00:00+00:00",
+      "end": "2026-11-30T06:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.243906,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.243906,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T06:00:00+00:00",
+      "end": "2026-11-30T07:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.252918,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.252918,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T07:00:00+00:00",
+      "end": "2026-11-30T08:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.206489,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.206489,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T08:00:00+00:00",
+      "end": "2026-11-30T09:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.252247,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.035776,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.258345,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.474816,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T09:00:00+00:00",
+      "end": "2026-11-30T10:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.142476,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.165289,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.393749,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.37093600000000004,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T10:00:00+00:00",
+      "end": "2026-11-30T11:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.131915,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.301214,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.631275,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.46197600000000005,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T11:00:00+00:00",
+      "end": "2026-11-30T12:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.501921,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.206621,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.445528,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.7408279999999999,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T12:00:00+00:00",
+      "end": "2026-11-30T13:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.344764,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.170625,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.371103,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.545242,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T13:00:00+00:00",
+      "end": "2026-11-30T14:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.443688,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.008476,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.1,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.5352120000000002,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T14:00:00+00:00",
+      "end": "2026-11-30T15:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.379539,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.1,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.4795390000000002,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T15:00:00+00:00",
+      "end": "2026-11-30T16:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.346698,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.346698,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T16:00:00+00:00",
+      "end": "2026-11-30T17:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.732662,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.732662,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T17:00:00+00:00",
+      "end": "2026-11-30T18:00:00+00:00",
+      "grid_import": {
+        "kwh": 3.227734,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 3.227734,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T18:00:00+00:00",
+      "end": "2026-11-30T19:00:00+00:00",
+      "grid_import": {
+        "kwh": 3.156738,
+        "coverage": 0.9917
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 0.9444
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 3.156738,
+        "coverage": 0.9444
+      }
+    },
+    {
+      "start": "2026-11-30T19:00:00+00:00",
+      "end": "2026-11-30T20:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.462989,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.462989,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T20:00:00+00:00",
+      "end": "2026-11-30T21:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.481973,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.481973,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T21:00:00+00:00",
+      "end": "2026-11-30T22:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.300607,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.300607,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-30T22:00:00+00:00",
+      "end": "2026-11-30T23:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.231476,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 0.8016
+      },
+      "household": {
+        "kwh": 0.231476,
+        "coverage": 0.8016
+      }
+    },
+    {
+      "start": "2026-11-30T23:00:00+00:00",
+      "end": "2026-12-01T00:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.245605,
+        "coverage": 0.9925
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 0.9925
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 0.7667
+      },
+      "household": {
+        "kwh": 0.245605,
+        "coverage": 0.7667
+      }
+    },
+    {
+      "start": "2026-11-29T00:00:00+00:00",
+      "end": "2026-11-29T01:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.13522,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.13522,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T01:00:00+00:00",
+      "end": "2026-11-29T02:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.125704,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.125704,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T02:00:00+00:00",
+      "end": "2026-11-29T03:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.131049,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.131049,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T03:00:00+00:00",
+      "end": "2026-11-29T04:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.128222,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.128222,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T04:00:00+00:00",
+      "end": "2026-11-29T05:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.141906,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.141906,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T05:00:00+00:00",
+      "end": "2026-11-29T06:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.119072,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.119072,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T06:00:00+00:00",
+      "end": "2026-11-29T07:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.136818,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.003079,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.133739,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T07:00:00+00:00",
+      "end": "2026-11-29T08:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.201558,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.104835,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.22894,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.325663,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T08:00:00+00:00",
+      "end": "2026-11-29T09:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.765736,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.099038,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.399998,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 2.066696,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T09:00:00+00:00",
+      "end": "2026-11-29T10:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.207071,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.427269,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.957871,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.737673,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T10:00:00+00:00",
+      "end": "2026-11-29T11:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.002,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 2.800259,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 2.96041,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.1621509999999997,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T11:00:00+00:00",
+      "end": "2026-11-29T12:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.20285,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 1.239483,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 2.096183,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.05955,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T12:00:00+00:00",
+      "end": "2026-11-29T13:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.847184,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.143279,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.480455,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 2.18436,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T13:00:00+00:00",
+      "end": "2026-11-29T14:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.649604,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.002757,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.176144,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.8229910000000003,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T14:00:00+00:00",
+      "end": "2026-11-29T15:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.363474,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.1,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.4634740000000002,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T15:00:00+00:00",
+      "end": "2026-11-29T16:00:00+00:00",
+      "grid_import": {
+        "kwh": 1.319514,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 1.319514,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T16:00:00+00:00",
+      "end": "2026-11-29T17:00:00+00:00",
+      "grid_import": {
+        "kwh": 2.011741,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 2.011741,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T17:00:00+00:00",
+      "end": "2026-11-29T18:00:00+00:00",
+      "grid_import": {
+        "kwh": 2.369119,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 2.369119,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T18:00:00+00:00",
+      "end": "2026-11-29T19:00:00+00:00",
+      "grid_import": {
+        "kwh": 2.678339,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 2.678339,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T19:00:00+00:00",
+      "end": "2026-11-29T20:00:00+00:00",
+      "grid_import": {
+        "kwh": 2.13664,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 2.13664,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T20:00:00+00:00",
+      "end": "2026-11-29T21:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.55276,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.55276,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T21:00:00+00:00",
+      "end": "2026-11-29T22:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.42893,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "household": {
+        "kwh": 0.42893,
+        "coverage": 1.0
+      }
+    },
+    {
+      "start": "2026-11-29T22:00:00+00:00",
+      "end": "2026-11-29T23:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.252284,
+        "coverage": 1.0
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 1.0
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 0.8444
+      },
+      "household": {
+        "kwh": 0.252284,
+        "coverage": 0.8444
+      }
+    },
+    {
+      "start": "2026-11-29T23:00:00+00:00",
+      "end": "2026-11-30T00:00:00+00:00",
+      "grid_import": {
+        "kwh": 0.24056,
+        "coverage": 0.9928
+      },
+      "grid_export": {
+        "kwh": 0.0,
+        "coverage": 0.9928
+      },
+      "production": {
+        "kwh": 0.0,
+        "coverage": 0.7667
+      },
+      "household": {
+        "kwh": 0.24056,
+        "coverage": 0.7667
+      }
+    }
+  ],
+  "now": "2026-12-02T20:33:01.068511+00:00"
+}

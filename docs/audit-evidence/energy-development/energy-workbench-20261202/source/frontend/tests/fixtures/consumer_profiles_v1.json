@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "schema": "hc.energy.consumer.inventory.v1",
+  "read_only": true,
+  "complete": true,
+  "profiles": [
+    {
+      "entity_id": 866,
+      "device_id": 879,
+      "name": "Kazán fogyasztásmérő",
+      "location": "Kazán",
+      "platform": "wifi",
+      "kind": "measurement_only",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": false,
+      "switch_command_supported": false,
+      "existing_automation": [],
+      "existing_policy": {
+        "scheduler_mode": null,
+        "window_start": null,
+        "window_end": null,
+        "min_on_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "max_off_minutes": null
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "no_switch_mapping"
+      ]
+    },
+    {
+      "entity_id": 100,
+      "device_id": 101,
+      "name": "Kerti aljzat",
+      "location": "Kert",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "scheduler_enabled"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "measurement_only": 1,
+    "switch_candidates": 1,
+    "energy_control_approved": 0
+  }
+}

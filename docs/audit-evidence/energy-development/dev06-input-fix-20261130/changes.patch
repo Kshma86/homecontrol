@@ -1,0 +1,133 @@
+--- a/scripts/inspect_energy_readiness.py
++++ b/scripts/inspect_energy_readiness.py
+@@ -2,6 +2,7 @@
+ import argparse
+ import json
+ import os
++import stat
+ from pathlib import Path
+ import sys
+ 
+@@ -20,10 +21,35 @@
+ 
+ 
+ def read_document(path,limit):
+-    if path.is_symlink() or not path.is_file() or path.stat().st_size>limit:
+-        raise ValueError('Use a regular bounded JSON input')
+-    return json.loads(path.read_text(),object_pairs_hook=unique,
++    # Inspect and read the same descriptor; path metadata may change between
++    # checks. Nonblocking open also prevents a raced FIFO from hanging the CLI.
++    try:
++        fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
++    except OSError:
++        raise ValueError('Use a regular bounded JSON input') from None
++    try:
++        metadata=os.fstat(fd)
++        if not stat.S_ISREG(metadata.st_mode) or metadata.st_size>limit:
++            raise ValueError('Use a regular bounded JSON input')
++        with os.fdopen(fd,'rb',closefd=False) as stream:
++            contents=stream.read(limit+1)
++    finally:
++        os.close(fd)
++    if len(contents)>limit:
++        raise ValueError('JSON input grew beyond its byte limit')
++    return json.loads(contents,object_pairs_hook=unique,
+                       parse_constant=lambda _:(_ for _ in ()).throw(ValueError('Non-finite JSON')))
++
++
++def validate_rows(rows):
++    if not isinstance(rows,list) or len(rows)>6:
++        raise ValueError('Expected at most six probe rows')
++    for row in rows:
++        if (not isinstance(row,dict) or set(row)!={'role','kind','sample'}
++            or not isinstance(row['role'],str) or not isinstance(row['kind'],str)
++            or row['sample'] is not None and not isinstance(row['sample'],dict)):
++            raise ValueError('Expected explicit role/kind/sample row objects')
++
+ 
+ 
+ def main():
+@@ -35,9 +61,13 @@
+     args=parser.parse_args()
+     if args.output.parent.resolve()!=Path('/tmp') or args.output.exists() or args.output.is_symlink():
+         parser.error('Use a new file directly under /tmp')
+-    config=SiteConfiguration.parse(read_document(args.config,65536));rows=read_document(args.samples,262144)
+-    if not isinstance(rows,list) or len(rows)>6:parser.error('Expected at most six latest probe rows')
+-    result=inspect_readiness(config,rows,utc(args.now))
++    try:
++        config=SiteConfiguration.parse(read_document(args.config,65536))
++        rows=read_document(args.samples,262144);validate_rows(rows)
++        result=inspect_readiness(config,rows,utc(args.now))
++    except (ValueError,TypeError,OSError,UnicodeError,OverflowError):
++        # Do not echo malformed file contents (which may contain secrets).
++        parser.error('Invalid configuration, timestamp or normalized sample input; no report was written')
+     result['inspection_source']='supplied_normalized_samples_offline'
+     result['runtime_features_checked']=False
+     result['features']=None
+--- a/infra/backend/tests/test_energy_readiness.py
++++ b/infra/backend/tests/test_energy_readiness.py
+@@ -188,3 +188,54 @@
+                 config.write_text('{"revision":"one","revision":"two"}');cli.read_document(config,65536)
+             target=folder/'link.json';target.symlink_to(samples)
+             with self.assertRaises(ValueError):cli.read_document(target,262144)
++
++    def load_cli(self):
++        path=Path(__file__).resolve().parents[3]/'scripts/inspect_energy_readiness.py'
++        spec=importlib.util.spec_from_file_location('readiness_cli_input_checks',path)
++        cli=importlib.util.module_from_spec(spec);spec.loader.exec_module(cli);return cli
++
++    def test_cli_rejects_oversized_inputs_even_if_file_grows_after_metadata_check(self):
++        cli=self.load_cli()
++        with tempfile.TemporaryDirectory(prefix='hc-ready-size-',dir='/tmp') as tmp:
++            path=Path(tmp)/'samples.json';path.write_bytes(b'['+b' '*100+b']')
++            with self.assertRaises(ValueError):cli.read_document(path,16)
++            actual=path.stat()
++            # Simulate metadata obtained before the already-written bytes grew.
++            with patch.object(cli.os,'fstat',return_value=SimpleNamespace(st_mode=actual.st_mode,st_size=0)):
++                with self.assertRaises(ValueError):cli.read_document(path,16)
++
++    def test_cli_requires_regular_files_and_rejects_fifo_without_waiting_for_a_writer(self):
++        cli=self.load_cli()
++        with tempfile.TemporaryDirectory(prefix='hc-ready-kind-',dir='/tmp') as tmp:
++            folder=Path(tmp);fifo=folder/'pipe.json';cli.os.mkfifo(fifo)
++            for path in (folder,fifo):
++                with self.assertRaises(ValueError):cli.read_document(path,100)
++
++    def test_cli_probe_envelopes_require_explicit_keys_string_roles_and_sample_objects(self):
++        cli=self.load_cli()
++        for rows in ({},[None],[{}],[dict(role=[],kind='power',sample=None)],
++            [dict(role='production',kind='power')],[dict(role='production',kind='power',sample=[],extra=True)],
++            [dict(role='production',kind='power',sample=42)],[dict(role='production',kind='power',sample=None)]*7):
++            with self.subTest(rows=rows),self.assertRaises(ValueError):cli.validate_rows(rows)
++        cli.validate_rows([dict(role='production',kind='power',sample=None)])
++        cli.validate_rows([dict(role='production',kind='power',sample={'value':'bad'})])
++
++    def test_cli_bad_json_duplicate_probes_and_bad_time_fail_cleanly_without_report_or_echo(self):
++        cli=self.load_cli()
++        with tempfile.TemporaryDirectory(prefix='hc-ready-errors-',dir='/tmp') as tmp:
++            folder=Path(tmp);config=folder/'config.json';samples=folder/'samples.json';config.write_text(power_configuration().canonical)
++            output=Path('/tmp')/(folder.name+'-result.json');self.addCleanup(lambda:output.unlink(missing_ok=True))
++            valid=diagnostic_rows()
++            for raw,now in [('secret-value-not-to-echo','bad'),(json.dumps(valid[:-1]+[valid[0]]),(BASE+timedelta(seconds=2)).isoformat()),
++                (json.dumps(valid),'not-a-time'),('{"x":NaN}',(BASE+timedelta(seconds=2)).isoformat()),
++                (json.dumps([dict(role='production',kind='power')]),(BASE+timedelta(seconds=2)).isoformat())]:
++                samples.write_text(raw);stderr=io.StringIO()
++                with patch.object(__import__('sys'),'argv',['inspect_energy_readiness','--config',str(config),'--samples',str(samples),'--now',now,'--output',str(output)]),__import__('contextlib').redirect_stderr(stderr),self.assertRaises(SystemExit) as error:
++                    cli.main()
++                self.assertEqual(error.exception.code,2);self.assertFalse(output.exists())
++                self.assertIn('no report was written',stderr.getvalue());self.assertNotIn('secret-value-not-to-echo',stderr.getvalue());self.assertNotIn('Traceback',stderr.getvalue())
++
++    def test_cli_keeps_malformed_sample_evidence_diagnosable_in_a_valid_envelope(self):
++        cli=self.load_cli();rows=diagnostic_rows();rows[0]['sample']={'value':'bad'};cli.validate_rows(rows)
++        result=inspect_readiness(power_configuration(),rows,BASE+timedelta(seconds=2))
++        self.assertEqual(result['streams'][0]['blockers'],['invalid_sample'])
+--- a/docs/energy-readiness-v1.md
++++ b/docs/energy-readiness-v1.md
+@@ -12,6 +12,6 @@
+ 
+ A Közös energiamérleg kártyán a diagnosztika csak a részletek megnyitásakor indul, 20 s lekérdezéssel. A frontend 30 s után elévíti a teljes jelentést; a power/counter egyedi fizikai életkora ennél korábban is lejárhat. WeakMap-receipt és a teljes HTTP-kérés kezdete óta eltelt monoton idő számít, nem a böngésző fali órája. Klónozott/megjelöletlen/hibás payload nem ad használhatósági jelzést. Az eredeti receipt újrafelhasználása nem frissíti a jelentést. A hat sor és összegzés konzisztenciája ellenőrzött; tiltott release-/fizikai/történeti átvételi állítás nem jelenhet meg. A mikroszekundumos fizikai időket nem olvasztja össze a JS Date.parse milliszekundumos csonkolása.
+ 
+-Offline operátori előkészítés: `scripts/inspect_energy_readiness.py --config reviewed.json --samples normalized-latest-rows.json --now 2026-11-30T12:00:00Z --output /tmp/new-diagnostic.json`. A config legfeljebb 64 KiB, a legfeljebb hat role/kind/sample sor 256 KiB, JSON-duplikáció/nem véges szám és végső symlink tiltott. Új, közvetlen /tmp fájl, mode600, nincs DB/MQTT/backend-app import vagy SQL. Kizárólag szintetikus vagy felülvizsgált normalizált másolat használható. Az offline jelentés inspection_source jelölést és runtime_features_checked=false mezőt kap; valós featureállapotot nem állít (`features` és `power_api_enabled` null). CLI-másolatból nem lesz éles mérés vagy forrásbizonyíték.
++Offline operátori előkészítés: `scripts/inspect_energy_readiness.py --config reviewed.json --samples normalized-latest-rows.json --now 2026-11-30T12:00:00Z --output /tmp/new-diagnostic.json`. A config legfeljebb 64 KiB, a legfeljebb hat role/kind/sample sor 256 KiB, JSON-duplikáció/nem véges szám és végső symlink tiltott. Az input ugyanazon megnyitott, nem symlink, reguláris fájlleírón ellenőrzött és limit+1 bájtig olvasott, így közben növő fájl sem kerülhet korlátlanul memóriába; FIFO nem blokkol. A probe-sor pontos role/kind/sample mezőket, szöveges szerepet/típust és null vagy objektum mintát igényel. Hibás JSON/konfiguráció/idő/probe kontrollált CLI-hibát és 2-es kilépési kódot ad, jelentés és bemeneti tartalom visszaírása nélkül. A szabályos borítékban lévő hibás mintát továbbra is invalid_sample diagnózisként kezeli. Új, közvetlen /tmp fájl, mode600, nincs DB/MQTT/backend-app import vagy SQL. Kizárólag szintetikus vagy felülvizsgált normalizált másolat használható. Az offline jelentés inspection_source jelölést és runtime_features_checked=false mezőt kap; valós featureállapotot nem állít (`features` és `power_api_enabled` null). CLI-másolatból nem lesz éles mérés vagy forrásbizonyíték.
+ 
+ A meglévő HA-adatút továbbra sem szolgáltat igazolt PV-eredetet/fizikai időt. A diagnosztika ezt láthatóvá teszi, nem minősíti át. Valódi provider/szinkron és DEV-03 integrációs környezet szükséges a teljes mérlegátvételhez. Akkumulátoros konfiguráció unsupported_profile, mintalekérdezés nélkül. Új HTTP/render/PG-esetek előkészítve, a helyi környezetben nem futnak; offline Python/V8 és SQL-határfake nem helyettesíti őket.

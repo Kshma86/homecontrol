@@ -1,0 +1,49 @@
+{
+  "schema": "hc.growatt.long-observation.v1",
+  "checked_at": "2026-12-01T09:50:36.342497+00:00",
+  "target": {
+    "id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+    "image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+    "status": "running",
+    "health": "healthy",
+    "started_at": "2026-11-30T13:36:05.271921283Z",
+    "restart_count": 0
+  },
+  "source_sha256": "73c11f9c731d1964c8bea2c99238261c7ccb55f7f33c13aa683880bd8ee6e9af",
+  "worker_health": {
+    "written_at": 1796118633.0417702,
+    "live": true,
+    "ready": true,
+    "last_cycle_age_sec": 4.436496329028159,
+    "last_success_age_sec": 4.436496329028159
+  },
+  "publish_cycle_count": 1215,
+  "first_publish": {
+    "logged_at": "2026-11-30T13:36:05.521090422Z",
+    "published": 26,
+    "configured": 27
+  },
+  "last_publish": {
+    "logged_at": "2026-12-01T09:50:28.605433821Z",
+    "published": 26,
+    "configured": 27
+  },
+  "observed_span_seconds": 72863.084343,
+  "maximum_publish_gap_seconds": 82.82478,
+  "zero_publish_cycles": 0,
+  "publish_count_range": [
+    23,
+    26
+  ],
+  "fetch_error_types": [],
+  "fetch_error_count": 0,
+  "traceback_seen": false,
+  "api_ok": true,
+  "latest_state_ts": "2026-12-01T09:50:28.606011+00:00",
+  "received_after_start": true,
+  "api_follows_latest_publish": true,
+  "production_changed_by_this_observer": false,
+  "physical_pv_measurement_time_verified": false,
+  "stdout_and_stderr_examined": true,
+  "longer_observation_passed": true
+}

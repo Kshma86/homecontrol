@@ -1,0 +1,28 @@
+{
+  "failure_returned_by_operator": {
+    "ok": false,
+    "action": "deploy",
+    "error": "active_control_cycle"
+  },
+  "independent_check": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 0,
+    "energy_pilot": 1,
+    "compose_unchanged": true,
+    "backend_container_unchanged": true,
+    "frontend_container_unchanged": true,
+    "both_healthy": true
+  },
+  "actual_rejected_timestamp": "2026-12-03T08:56:57.12045+01:00",
+  "python_version": "Python 3.10.12",
+  "previous_parser_rejects_five_digits": true,
+  "corrected_epoch": 1796284617.12045,
+  "limits_unchanged": {
+    "recent_off_seconds": 120,
+    "requires_hc_manual_off": true,
+    "requires_nonretained_online_actual_off": true
+  },
+  "production_changed_by_checks": false
+}

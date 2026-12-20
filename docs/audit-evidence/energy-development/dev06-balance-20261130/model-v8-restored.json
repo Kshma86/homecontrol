@@ -1,0 +1,981 @@
+{
+  "engine": "functions.exec V8 evaluator; not Node/JSX/React/build",
+  "adaptations": [
+    "strip ESM import/export; inject JSON fixture in place of node:fs read",
+    "synchronous test/assert compatibility methods",
+    "structuredClone adapter for JSON wire fixtures only"
+  ],
+  "profiles": {
+    "shared_balance": {
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "shared balance: complete",
+          "ok": true
+        },
+        {
+          "name": "shared balance: production_missing",
+          "ok": true
+        },
+        {
+          "name": "shared balance: production_bool",
+          "ok": true
+        },
+        {
+          "name": "shared balance: production_string",
+          "ok": true
+        },
+        {
+          "name": "shared balance: production_negative",
+          "ok": true
+        },
+        {
+          "name": "shared balance: grid_import_missing",
+          "ok": true
+        },
+        {
+          "name": "shared balance: grid_import_bool",
+          "ok": true
+        },
+        {
+          "name": "shared balance: grid_import_string",
+          "ok": true
+        },
+        {
+          "name": "shared balance: grid_import_negative",
+          "ok": true
+        },
+        {
+          "name": "shared balance: grid_export_missing",
+          "ok": true
+        },
+        {
+          "name": "shared balance: grid_export_bool",
+          "ok": true
+        },
+        {
+          "name": "shared balance: grid_export_string",
+          "ok": true
+        },
+        {
+          "name": "shared balance: grid_export_negative",
+          "ok": true
+        },
+        {
+          "name": "shared balance: coverage",
+          "ok": true
+        },
+        {
+          "name": "shared balance: rounded_coverage",
+          "ok": true
+        },
+        {
+          "name": "shared balance: shifted",
+          "ok": true
+        },
+        {
+          "name": "shared balance: wrong_unit",
+          "ok": true
+        },
+        {
+          "name": "shared balance: unknown",
+          "ok": true
+        },
+        {
+          "name": "shared balance: simulation",
+          "ok": true
+        },
+        {
+          "name": "shared balance: estimated",
+          "ok": true
+        },
+        {
+          "name": "shared balance: context_change",
+          "ok": true
+        },
+        {
+          "name": "shared balance: other_boundary",
+          "ok": true
+        },
+        {
+          "name": "shared balance: storage",
+          "ok": true
+        },
+        {
+          "name": "shared balance: unknown_topology",
+          "ok": true
+        },
+        {
+          "name": "shared balance: no_boundary",
+          "ok": true
+        },
+        {
+          "name": "shared balance: power_not_energy",
+          "ok": true
+        },
+        {
+          "name": "shared balance: empty_period",
+          "ok": true
+        },
+        {
+          "name": "shared balance: unknown_schema",
+          "ok": true
+        },
+        {
+          "name": "shared balance: negative_house",
+          "ok": true
+        },
+        {
+          "name": "shared balance: export_exceeds_pv",
+          "ok": true
+        },
+        {
+          "name": "shared balance: measured_zero",
+          "ok": true
+        },
+        {
+          "name": "shared balance: night",
+          "ok": true
+        },
+        {
+          "name": "shared balance: zero_house",
+          "ok": true
+        },
+        {
+          "name": "shared balance: dst_spring_23_hours",
+          "ok": true
+        },
+        {
+          "name": "shared balance: dst_autumn_25_hours",
+          "ok": true
+        },
+        {
+          "name": "shared balance: partial_observed_day",
+          "ok": true
+        },
+        {
+          "name": "shared balance: overflow",
+          "ok": true
+        },
+        {
+          "name": "shared balance: receipt_time_not_physical",
+          "ok": true
+        },
+        {
+          "name": "a valid contract cannot belong to another displayed interval",
+          "ok": true
+        }
+      ]
+    },
+    "home": {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "legacy snapshots preserve source readings without inventing a common physical-time balance",
+          "ok": true
+        },
+        {
+          "name": "export and simultaneous exchange preserve both measured directions",
+          "ok": true
+        },
+        {
+          "name": "real zero solar power remains available at night",
+          "ok": true
+        },
+        {
+          "name": "inconsistent asynchronous power never becomes a fabricated zero household load",
+          "ok": true
+        },
+        {
+          "name": "battery display is not proof of storage topology or household balance",
+          "ok": true
+        },
+        {
+          "name": "malformed readings, wrong units, retained and missing values are never converted to zero",
+          "ok": true
+        },
+        {
+          "name": "P1 expires locally without another response; failed refresh immediately stops its flow",
+          "ok": true
+        },
+        {
+          "name": "solar respects presence and per sensor provenance, with throttled state timestamps",
+          "ok": true
+        },
+        {
+          "name": "missing, offline and obsolete solar sources pause the solar and household paths",
+          "ok": true
+        },
+        {
+          "name": "daily data is discarded across Budapest midnight and stale full day solar cannot masquerade as today",
+          "ok": true
+        },
+        {
+          "name": "annual rollover respects Budapest summer midnight",
+          "ok": true
+        },
+        {
+          "name": "invalid server time cannot crash the dashboard or expose undated annual balances",
+          "ok": true
+        },
+        {
+          "name": "transport delay, cached responses and wrong browser clocks cannot rejuvenate measurements",
+          "ok": true
+        },
+        {
+          "name": "Hungarian power and energy formatting keeps real zero and unknown separate",
+          "ok": true
+        },
+        {
+          "name": "daily home uses the same explicit common-period contract as history, not saldo or daily PV",
+          "ok": true
+        },
+        {
+          "name": "daily household balance rejects stale, failed, wrong-day, shifted and storage contexts",
+          "ok": true
+        },
+        {
+          "name": "saldo alone cannot establish a daily household balance",
+          "ok": true
+        },
+        {
+          "name": "daily estimate waits for current day energy even while current solar power is valid",
+          "ok": true
+        },
+        {
+          "name": "phase currents use fresh measured A rows, preserving zero and ignoring ADA calculated currents",
+          "ok": true
+        }
+      ]
+    },
+    "history": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "stacked total preserves missing, measured zero, and partial coverage",
+          "ok": true
+        },
+        {
+          "name": "legend filtering recomputes only selected consumers without changing solar",
+          "ok": true
+        },
+        {
+          "name": "production line breaks at missing hours and retains known zeros",
+          "ok": true
+        },
+        {
+          "name": "malformed numeric values never become energy or a zero",
+          "ok": true
+        },
+        {
+          "name": "P1 directions are independent overlays and never enter the appliance stack",
+          "ok": true
+        },
+        {
+          "name": "current-hour details end at the observation time and retain in-progress metadata",
+          "ok": true
+        },
+        {
+          "name": "calendar day keeps future hours empty without treating them as gaps or zero energy",
+          "ok": true
+        },
+        {
+          "name": "hiding every physical curve changes chart visibility but never physical summaries",
+          "ok": true
+        },
+        {
+          "name": "a valid physical house total stays 2.5 kWh while all curves are hidden",
+          "ok": true
+        }
+      ]
+    },
+    "p1_live": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "live power uses the instantaneous kW fields, with zero distinct from missing",
+          "ok": true
+        },
+        {
+          "name": "repeat HTTP snapshots do not fabricate samples; equal values in a new MQTT message do",
+          "ok": true
+        },
+        {
+          "name": "retained, disconnected, malformed and old receipts cannot enter the live curve",
+          "ok": true
+        },
+        {
+          "name": "rolling memory expires samples after fifteen minutes and has a hard bound",
+          "ok": true
+        },
+        {
+          "name": "missing values and forty-second gaps break each direction independently",
+          "ok": true
+        },
+        {
+          "name": "phase estimates use their own U, meter I and absolute phase factor in kW",
+          "ok": true
+        },
+        {
+          "name": "a phase needs all three valid measurements and never borrows total or ADA calculated data",
+          "ok": true
+        },
+        {
+          "name": "a missing phase breaks only its curve without altering the measured grid directions",
+          "ok": true
+        },
+        {
+          "name": "phase current uses the meter's A fields directly and works without voltage or power factor",
+          "ok": true
+        },
+        {
+          "name": "missing or malformed currents stay missing and each current curve breaks independently",
+          "ok": true
+        },
+        {
+          "name": "cold history restores older MQTT points, including more than the old 300-point browser cap",
+          "ok": true
+        },
+        {
+          "name": "delta history fills missed polls without duplicates or conflating equal receipt timestamps",
+          "ok": true
+        },
+        {
+          "name": "a restarted server replaces the old buffer and empty deltas expire old points",
+          "ok": true
+        },
+        {
+          "name": "malformed history is rejected before it can change cursor or displayed samples",
+          "ok": true
+        },
+        {
+          "name": "phase current curves are excluded from the default visible live series",
+          "ok": true
+        },
+        {
+          "name": "receiver provenance survives cold history and delta merge without copying credentials",
+          "ok": true
+        },
+        {
+          "name": "legacy live history remains explicitly unknown",
+          "ok": true
+        },
+        {
+          "name": "identical values with different origins never join one live line segment",
+          "ok": true
+        },
+        {
+          "name": "source and configuration changes also break live line continuity",
+          "ok": true
+        },
+        {
+          "name": "snapshot fallback also keeps provenance independently of its displayed values",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "parity": [
+    {
+      "id": "complete",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 2.5,
+        "self_consumption_kwh": 1.5,
+        "self_consumption_ratio": 0.75,
+        "self_sufficiency_ratio": 0.6,
+        "grid_balance_kwh": -0.5,
+        "house_reason": null,
+        "ratio_reason": null,
+        "grid_reason": null,
+        "complete": true
+      }
+    },
+    {
+      "id": "production_missing",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "production_bool",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "production_string",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "production_negative",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_import_missing",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_import_bool",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_import_string",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_import_negative",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_export_missing",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_export_bool",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_export_string",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_export_negative",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "coverage",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "incomplete_coverage",
+        "ratio_reason": "incomplete_coverage",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "rounded_coverage",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "incomplete_coverage",
+        "ratio_reason": "incomplete_coverage",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "shifted",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "unaligned_period",
+        "ratio_reason": "unaligned_period",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "wrong_unit",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "incompatible_unit",
+        "ratio_reason": "incompatible_unit",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "unknown",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "unverified_origin",
+        "ratio_reason": "unverified_origin",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "simulation",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "unverified_origin",
+        "ratio_reason": "unverified_origin",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "estimated",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "unverified_origin",
+        "ratio_reason": "unverified_origin",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "context_change",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "context_mismatch",
+        "ratio_reason": "context_mismatch",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "other_boundary",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "context_mismatch",
+        "ratio_reason": "context_mismatch",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "storage",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "storage_unsupported",
+        "ratio_reason": "storage_unsupported",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "unknown_topology",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "unknown_topology",
+        "ratio_reason": "unknown_topology",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "no_boundary",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "unconfigured_boundary",
+        "ratio_reason": "unconfigured_boundary",
+        "grid_reason": "unconfigured_boundary",
+        "complete": false
+      }
+    },
+    {
+      "id": "power_not_energy",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "incompatible_unit",
+        "ratio_reason": "incompatible_unit",
+        "grid_reason": "incompatible_unit",
+        "complete": false
+      }
+    },
+    {
+      "id": "empty_period",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_period",
+        "ratio_reason": "invalid_period",
+        "grid_reason": "invalid_period",
+        "complete": false
+      }
+    },
+    {
+      "id": "unknown_schema",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      }
+    },
+    {
+      "id": "negative_house",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": 3,
+        "house_reason": "contradictory_balance",
+        "ratio_reason": "contradictory_balance",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "export_exceeds_pv",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 0.5,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": 1.5,
+        "house_reason": null,
+        "ratio_reason": "contradictory_self_consumption",
+        "grid_reason": null,
+        "complete": true
+      }
+    },
+    {
+      "id": "measured_zero",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 0,
+        "self_consumption_kwh": 0,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": 0,
+        "house_reason": null,
+        "ratio_reason": "zero_denominator",
+        "grid_reason": null,
+        "complete": true
+      }
+    },
+    {
+      "id": "night",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 1,
+        "self_consumption_kwh": 0,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": 0,
+        "grid_balance_kwh": -1,
+        "house_reason": null,
+        "ratio_reason": "zero_denominator",
+        "grid_reason": null,
+        "complete": true
+      }
+    },
+    {
+      "id": "zero_house",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 0,
+        "self_consumption_kwh": 0,
+        "self_consumption_ratio": 0,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": 2,
+        "house_reason": null,
+        "ratio_reason": "zero_denominator",
+        "grid_reason": null,
+        "complete": true
+      }
+    },
+    {
+      "id": "dst_spring_23_hours",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 2.5,
+        "self_consumption_kwh": 1.5,
+        "self_consumption_ratio": 0.75,
+        "self_sufficiency_ratio": 0.6,
+        "grid_balance_kwh": -0.5,
+        "house_reason": null,
+        "ratio_reason": null,
+        "grid_reason": null,
+        "complete": true
+      }
+    },
+    {
+      "id": "dst_autumn_25_hours",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 2.5,
+        "self_consumption_kwh": 1.5,
+        "self_consumption_ratio": 0.75,
+        "self_sufficiency_ratio": 0.6,
+        "grid_balance_kwh": -0.5,
+        "house_reason": null,
+        "ratio_reason": null,
+        "grid_reason": null,
+        "complete": true
+      }
+    },
+    {
+      "id": "partial_observed_day",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 2.5,
+        "self_consumption_kwh": 1.5,
+        "self_consumption_ratio": 0.75,
+        "self_sufficiency_ratio": 0.6,
+        "grid_balance_kwh": -0.5,
+        "house_reason": null,
+        "ratio_reason": null,
+        "grid_reason": null,
+        "complete": true
+      }
+    },
+    {
+      "id": "overflow",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -1e+308,
+        "house_reason": "contradictory_balance",
+        "ratio_reason": "contradictory_balance",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "receipt_time_not_physical",
+      "result": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "unverified_time",
+        "ratio_reason": "unverified_time",
+        "grid_reason": null,
+        "complete": false
+      }
+    }
+  ],
+  "ok": true,
+  "source": "/tmp/hc-energy-dev06-balance-restored-20261130",
+  "source_sha256": {
+    "infra/frontend/src/observationClock.mjs": "496447b6b79028de6affc7040377373a58c559c4d4731d2a0a005959eb306f9d",
+    "infra/frontend/src/features/energy/energyBalance.mjs": "426942cd9e9a53d95405ff32298e659527d82216e87319745e8bd0c42550ef59",
+    "infra/frontend/src/features/home/energyFlowModel.mjs": "f3981e724a7ae7c3800791aac7c801b75e388758ba1cd1e83fa597c9c1f21d0a",
+    "infra/frontend/src/features/powerWall/energyHistoryModel.mjs": "ac4382722b61e5b1cc93c696480c5bc3099a12c2487a1c5814167a887971b4e8",
+    "infra/frontend/src/features/utility/p1LiveModel.mjs": "5e2cbcaf180e9b104380c0e76b53ab1daba99c881b04b2ebacbe1b76a819a24f",
+    "infra/frontend/tests/energy-balance.test.mjs": "3592b26a8420cff58c2a838a1a9f4ec30e4eec17472c93fc41c6c34394306423",
+    "infra/frontend/tests/home-energy-flow.test.mjs": "d091b2928eb13d005c9a8e8fb6e5dd620e5c88776ae75f4d51a3f5b44c1c93ca",
+    "infra/frontend/tests/energy-history.test.mjs": "c46f51b7dd15cdd67eeda158c8baf7c032ffbe0c6a2049c23f3f88697b8b3d12",
+    "infra/frontend/tests/p1-live.test.mjs": "e500425e944add7bd1696300be3da299108c622378bf93a88f61c218d0f36a96",
+    "infra/frontend/tests/fixtures/energy_balance_v1.json": "1352ea30074fe4a22311345510f620cfdd0e6fc99efc70c440932a25e03e3bd2"
+  },
+  "harness_sha256": "5ea9435d90f9e6de128ef7aefbf2d7b0e2fb7fb6d84aa6587e506a4fd9f45793",
+  "tests": 87,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

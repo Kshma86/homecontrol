@@ -1,0 +1,231 @@
+{
+  "ok": true,
+  "scope": "readonly_current_schema_provider",
+  "production_changed": false,
+  "profiles": [
+    {
+      "entity_id": 2,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": true,
+      "domain_reservations": [
+        "process:climate_extra_fan_socket"
+      ],
+      "history_rows_examined": 18,
+      "issues": []
+    },
+    {
+      "entity_id": 3,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 4,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": true,
+      "domain_reservations": [
+        "play:outdoor"
+      ],
+      "history_rows_examined": 15,
+      "issues": []
+    },
+    {
+      "entity_id": 5,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 6,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 7,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 8,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 22,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 118,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 119,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 120,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": true,
+      "domain_reservations": [
+        "process:marten_power_socket"
+      ],
+      "history_rows_examined": 166,
+      "issues": []
+    },
+    {
+      "entity_id": 121,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [
+        "process:ai_node_power_plug"
+      ],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 122,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [
+        "process:hc_server_power_meter"
+      ],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 123,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 138,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 139,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [
+        "process:combustion_extractor"
+      ],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 140,
+      "kind": "switch_candidate",
+      "live_observation_available": true,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "transition_not_bracketed"
+      ]
+    },
+    {
+      "entity_id": 143,
+      "kind": "measurement_only",
+      "live_observation_available": false,
+      "transition_bracket_available": false,
+      "domain_reservations": [
+        "process:climate_power_meter"
+      ],
+      "history_rows_examined": 0,
+      "issues": [
+        "live_sample_unverified"
+      ]
+    },
+    {
+      "entity_id": 866,
+      "kind": "measurement_only",
+      "live_observation_available": false,
+      "transition_bracket_available": false,
+      "domain_reservations": [],
+      "history_rows_examined": 0,
+      "issues": [
+        "live_sample_unverified"
+      ]
+    }
+  ],
+  "total": 19,
+  "issues": {
+    "transition_not_bracketed": 14,
+    "live_sample_unverified": 2
+  },
+  "workers_imported": false,
+  "draft_table_accessed": false
+}

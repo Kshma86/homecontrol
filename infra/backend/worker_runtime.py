@@ -86,9 +86,13 @@ class RequestCapacity:
         self.limits = {'websocket': 2, 'ai': 1, 'backup': 1, 'diagnostic': 1}
         self._slots = {name: threading.BoundedSemaphore(n) for name, n in self.limits.items()}
 
-    def category(self, path, upgrade=''):
+    def category(self, path, upgrade='', method='GET'):
         if upgrade.lower() == 'websocket':
             return 'websocket'
+        # These GETs return local snapshots; device I/O runs in the background.
+        # Polling them concurrently must not compete with Docker logs/stats.
+        if method == 'GET' and path in ('/api/debug/network', '/api/debug/network/history'):
+            return None
         if path.startswith('/api/ai/'):
             return 'ai'
         if path == '/api/backup' or path.startswith('/api/backup/') or path == '/api/context/backup':

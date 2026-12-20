@@ -1,0 +1,14 @@
+{
+  "origin": "user_supplied_root_terminal",
+  "command": "sudo python3 -B /srv/docker/homecontrol/docs/audit-evidence/energy-release/p1-provenance-20261130/release.py",
+  "action": "preflight",
+  "result": {
+    "ok": false,
+    "release_ready": false,
+    "error": "resolved_environment_drift: backend",
+    "action": "preflight"
+  },
+  "production_changed": false,
+  "package_seal_sha256_at_attempt": "73b8a69472da6eba7405b8f5135194f12c1ef016021c0b23c5ace82139a12a88",
+  "diagnosis": "Variable values were not returned; root cause not yet established."
+}

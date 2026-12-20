@@ -1,0 +1,86 @@
+--- candidate/energy_history_service.py
++++ deployed/energy_history_service.py
+@@ -4,7 +4,6 @@
+ from datetime import datetime, timedelta, timezone
+ from decimal import Decimal, DecimalException, localcontext
+ from zoneinfo import ZoneInfo
+-from energy_balance import energy_balance, history_balance_input
+ from p1_contract import SUPPORTED_RECORDING_VERSIONS
+ from p1_provenance_contract import usable_row, row_context, summary as provenance_summary
+ 
+@@ -87,14 +86,14 @@
+     return [dict(values_kwh=[round(float(value), 6) if seconds and math.isfinite(float(value)) else None
+                             for value, seconds in zip(energy[i], coverage[i])],
+                  coverage=[round(min(seconds/HOUR, 1), 4) for seconds in coverage[i]],
+-                 coverage_seconds=list(coverage[i]), counter_resets=resets[i]) for i in range(2)]
++                 counter_resets=resets[i]) for i in range(2)]
+ 
+ 
+ def epoch(value):
+     return value.timestamp() if hasattr(value, 'timestamp') else float(value)
+ 
+ 
+-def hourly_energy(samples, start, end, *, counter, max_gap, divisor=1, bucket_count=None, coverage_seconds=None):
++def hourly_energy(samples, start, end, *, counter, max_gap, divisor=1, bucket_count=None):
+     """Split observed intervals at UTC hour boundaries; never fill missing tails."""
+     count = bucket_count if bucket_count is not None else math.ceil((end - start) / HOUR)
+     energy, coverage = [0.0] * count, [0.0] * count
+@@ -129,8 +128,6 @@
+             energy[index] += rate * (b - a)
+             coverage[index] += b - a
+             a = b
+-    if coverage_seconds is not None:
+-        coverage_seconds[:] = coverage
+     return ([round(value, 6) if seconds else None for value, seconds in zip(energy, coverage)],
+             [round(min(seconds / HOUR, 1), 4) for seconds in coverage], resets)
+ 
+@@ -188,15 +185,13 @@
+             power_keys = ('output_power_w','plant_output_power_w') if production else ('power_w','power')
+             key, use_counter = None, False
+             values, coverage, resets = [None]*count, [0.0]*count, 0
+-            exact_coverage = [0.0]*count
+             for keys, is_counter in ((counter_keys, True), (power_keys, False)):
+                 for candidate in keys:
+                     samples = grouped[(entity_id,candidate)]
+-                    candidate_seconds = []
+                     candidate_values, candidate_coverage, candidate_resets = hourly_energy(
+                         samples,start.timestamp(),now.timestamp(),counter=is_counter,
+                         max_gap=COUNTER_GAP if is_counter else POWER_GAP,
+-                        divisor=self.power_divisors.get(entity_id,1),bucket_count=count, coverage_seconds=candidate_seconds)
++                        divisor=self.power_divisors.get(entity_id,1),bucket_count=count)
+                     # Repeated drops identify a non-cumulative/resetting source;
+                     # use the time-weighted power trace instead of adding rises.
+                     if is_counter and candidate_resets > 1:
+@@ -204,7 +199,6 @@
+                     if any(candidate_coverage):
+                         key, use_counter = candidate, is_counter
+                         values, coverage, resets = candidate_values, candidate_coverage, candidate_resets
+-                        exact_coverage = candidate_seconds
+                         break
+                 if key:
+                     break
+@@ -213,7 +207,7 @@
+                 label += f" ({device.get('location') or device['platform']} · {device['platform']})"
+             series.append({'id':str(entity_id),'entity_id':entity_id,'label':label,'role':device['role'],
+                 'method':'counter_difference' if use_counter else 'power_integral' if key else 'missing',
+-                'source_key':key,'values_kwh':values,'coverage':coverage,'coverage_seconds':exact_coverage,'counter_resets':resets,
++                'source_key':key,'values_kwh':values,'coverage':coverage,'counter_resets':resets,
+                 'total_kwh':round(sum(value for value in values if value is not None),6) if any(c>0 for c in coverage) else None})
+         p1_rows = self.fetch_all('''
+             select received_at,source_time,source_timestamp,contract_version,invalid_fields,recording_mode,continuity_break,topic,
+@@ -237,7 +231,7 @@
+                                source_key='active_' + direction + '_energy_total', data_quality=provenance_summary(p1_rows),
+                                total_kwh=round(sum(v for v in values if v is not None), 6) if any(c > 0 for c in result['coverage']) else None,
+                                **result))
+-        payload = {'ok':True,'unit':'kWh','timezone':'Europe/Budapest','generated_at':now.isoformat(),
++        return {'ok':True,'unit':'kWh','timezone':'Europe/Budapest','generated_at':now.isoformat(),
+             'start':start.isoformat(),'end':end.isoformat(),'observed_until':now.isoformat(),
+             'window':window,'bucket_seconds':HOUR,
+             'hours':[(start+timedelta(hours=i)).isoformat() for i in range(count)],'series':series,
+@@ -247,6 +241,3 @@
+             'counter_max_gap_seconds':COUNTER_GAP,'power_max_gap_seconds':POWER_GAP,
+             'hourly_allocation_estimated':True,'scope':'monitored_consumers_and_grid',
+             'p1_max_gap_seconds':P1_GAP,'p1_thinned_max_gap_seconds':360}
+-        payload['balance_input'] = history_balance_input(payload)
+-        payload['balance'] = energy_balance(payload['balance_input'])
+-        return payload

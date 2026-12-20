@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-01T13:08:18.942398+00:00",
+  "ip": "192.168.1.132",
+  "mac_prefix_user_supplied": "C4:82:E1",
+  "manufacturer_source": "https://www.wireshark.org/download/automated/data/manuf",
+  "manufacturer_entries": [
+    "C4:82:E1         \tTuyaSmart   \tTuya Smart Inc."
+  ],
+  "manufacturer_is_not_device_identity": true,
+  "logger_identity_verified": false,
+  "configuration_changed": false
+}

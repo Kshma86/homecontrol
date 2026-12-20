@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "live": true,
+  "injection": false,
+  "blocked": [
+    {
+      "method": "POST",
+      "path": "/api/page-usage/event"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "observation_visible": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "observation_visible": true
+    }
+  ],
+  "channels": [
+    {
+      "basis": "device_counter",
+      "causal_savings_verified": false,
+      "coverage_ratio": 0,
+      "covered_seconds": 0,
+      "estimated": false,
+      "issues": [],
+      "known_energy_kwh": null,
+      "metric_key": "energy_kwh",
+      "physical_time_verified": false,
+      "rows": 0,
+      "state": "no_data"
+    },
+    {
+      "basis": "hc_power_integration",
+      "causal_savings_verified": false,
+      "coverage_ratio": 0,
+      "covered_seconds": 0,
+      "estimated": true,
+      "issues": [],
+      "known_energy_kwh": null,
+      "metric_key": "energy_calc_kwh",
+      "physical_time_verified": false,
+      "rows": 0,
+      "state": "no_data"
+    },
+    {
+      "basis": "saved_power_samples",
+      "causal_savings_verified": false,
+      "coverage_ratio": 0.9934354455555555,
+      "covered_seconds": 1788.183802,
+      "estimated": true,
+      "issues": [],
+      "known_energy_kwh": 0.06516018990705555,
+      "metric_key": "power_w_integrated_kwh",
+      "physical_time_verified": false,
+      "rows": 116,
+      "state": "partial"
+    }
+  ],
+  "period_complete": true,
+  "js_errors": [],
+  "no_archive_write": true,
+  "pc_on": true
+}

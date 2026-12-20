@@ -1,0 +1,112 @@
+{
+  "synthetic": true,
+  "record": {
+    "contract_id": "synthetic-browser",
+    "revision": 1,
+    "base_revision": 0,
+    "document": {
+      "schema": "hc.energy.tariff.snapshot.v1",
+      "contract_id": "synthetic-browser",
+      "revision": 1,
+      "currency": "HUF",
+      "minor_units": 2,
+      "rounding": "half_up",
+      "settlement_mode": "gross_interval",
+      "start": "2026-12-02T10:00:00Z",
+      "end": "2026-12-02T10:00:20Z",
+      "rates": [
+        {
+          "rate_id": "period",
+          "start": "2026-12-02T10:00:00Z",
+          "end": "2026-12-02T10:00:20Z",
+          "import_per_kwh": "40",
+          "export_per_kwh": "10"
+        }
+      ],
+      "fixed_charge": "0",
+      "other_fees_complete": true
+    },
+    "document_sha256": "e67597eaf970a6523fe7af90171339281ba9116a715b0817039650a39a78e0c9",
+    "actor": "synthetic-server-operator",
+    "reason": "Synthetic fixture",
+    "created_at": "2026-12-02T10:00:20Z",
+    "request_id": "00000000-0000-4000-8000-000000000001",
+    "supplier_contract_verified": false,
+    "can_issue_energy_commands": false
+  },
+  "request": {
+    "mode": "raw_p1",
+    "source_id": "esp-p1-1",
+    "start": "2026-12-02T10:00:00Z",
+    "end": "2026-12-02T10:00:20Z",
+    "tariff_revision": 1,
+    "tariff_sha256": "e67597eaf970a6523fe7af90171339281ba9116a715b0817039650a39a78e0c9"
+  },
+  "response": {
+    "ok": true,
+    "preview": {
+      "schema": "hc.energy.cost.preview.v1",
+      "mode": "raw_p1",
+      "persisted": false,
+      "can_issue_energy_commands": false,
+      "generated_at": "2026-12-02T10:00:20Z",
+      "request_sha256": "3ed9cecc424ea4d51ad9ba0921c6d2dc65f94448f78419743bf1701d2d060d98",
+      "snapshot_ref": {
+        "contract_id": "synthetic-browser",
+        "revision": 1,
+        "document_sha256": "e67597eaf970a6523fe7af90171339281ba9116a715b0817039650a39a78e0c9"
+      },
+      "input_ref": {
+        "source_id": "esp-p1-1",
+        "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "manifest": null,
+      "estimate": {
+        "schema": "hc.energy.tariff.estimate.v1",
+        "model_version": "configured-electricity-v1",
+        "tariff_sha256": "e67597eaf970a6523fe7af90171339281ba9116a715b0817039650a39a78e0c9",
+        "input_sha256": "00ccd0b483510a4eab6d9814c3ba971333ebebb6894ad247ab4f892ba4c9a601",
+        "contract_id": "synthetic-browser",
+        "tariff_revision": 1,
+        "source_id": "esp-p1-1",
+        "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "period": {
+          "start": "2026-12-02T10:00:00Z",
+          "end": "2026-12-02T10:00:20Z"
+        },
+        "currency": "HUF",
+        "settlement_mode": "gross_interval",
+        "rounding": "half_up",
+        "minor_units": 2,
+        "rounding_scope": "aggregate_amounts_not_per_interval",
+        "unrounded": {
+          "import_cost": "80",
+          "export_credit": "5",
+          "variable_net_cost": "75",
+          "fixed_charge": "0",
+          "model_total": "75"
+        },
+        "is_estimate": true,
+        "supplier_invoice": false,
+        "complete_within_declared_model": true,
+        "household_total_verified": false,
+        "energy_estimated": true,
+        "missing": [],
+        "intervals": 1,
+        "priced_intervals": 1,
+        "import_cost": "80.00",
+        "export_credit": "5.00",
+        "variable_net_cost": "75.00",
+        "known_interval_net_subtotal": "75.00",
+        "fixed_charge": "0.00",
+        "model_total": "75.00"
+      },
+      "evidence": {
+        "time_basis": "receipt_observation_intervals",
+        "physical_time_verified": false,
+        "publisher_identity_verified": false,
+        "covered_seconds": 20
+      }
+    }
+  }
+}

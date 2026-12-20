@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "postgres_version": "16.11 (Debian 16.11-1.pgdg13+1)",
+  "dependencies": {
+    "Flask": "3.1.3",
+    "Werkzeug": "3.1.9",
+    "psycopg": "3.2.1"
+  },
+  "source_manifest_sha256": "412719f4e1a5bb5ff120ec76810a52eb680dbb49dcb6d5935324d26e30a6a73a",
+  "test_counts": {
+    "tests": 74,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "verified_source_count": 875,
+  "backend_image": "sha256:5ab83e44d943e8a55c86cb3a0623cc85b52c2bfbd18d0cf1ea4573c70efb73ca",
+  "postgres_image": "sha256:f992505e18f114c1e5102ac4dcf00f791b44462f6a423d899320f0bbf80e386f",
+  "source": "/tmp/hc-identity-session-restored-20261201",
+  "internal_network": true,
+  "published_ports": false,
+  "production_mounts": false,
+  "schema_applied_only_in_tmpfs_lab": true,
+  "test_exit_code": 0,
+  "seconds": 15.965
+}

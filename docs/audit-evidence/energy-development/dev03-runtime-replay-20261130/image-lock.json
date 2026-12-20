@@ -1,0 +1,10 @@
+{
+  "backend_candidate_image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+  "ingest_candidate_image": "sha256:3c88a2928060bcd8e3e2412c7f368019b255769ddec347256d53c5fcbecf50d4",
+  "backend_dependency_image": "sha256:bf83b1198f9781a3266266af1cc36625224f3e29671f936a114b9010cea35525",
+  "ingest_dependency_image": "sha256:737bf23df31fd1b3c29fe30a578e399e8a45ecf2f786eaf0bf8eb4313df33268",
+  "postgres": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787",
+  "mosquitto": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+  "production_changed": false,
+  "integration_candidates_only": true
+}

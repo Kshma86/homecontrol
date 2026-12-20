@@ -1,0 +1,1531 @@
+{
+  "schema": "hc.energy.power.references.v1",
+  "synthetic": true,
+  "base_input": {
+    "schema": "hc.energy.power.input.v1",
+    "unit": "W",
+    "generated_at": 1795953602.0,
+    "effective_from": 1795910400.0,
+    "boundary_id": "lab-house-ac",
+    "configuration_version": "lab-site-r1",
+    "topology": "grid_pv_no_storage",
+    "bindings": {
+      "grid_export": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "site-esp",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_export",
+        "direction": "export"
+      },
+      "grid_import": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "site-esp",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_import",
+        "direction": "import"
+      },
+      "production": {
+        "source_id": "lab-growatt",
+        "device_id": "lab-inverter",
+        "adapter_id": "site-growatt",
+        "measurement_point": "pv-ac",
+        "metric": "pv_power",
+        "direction": "generation"
+      }
+    },
+    "channels": {
+      "production": {
+        "source_id": "lab-growatt",
+        "device_id": "lab-inverter",
+        "adapter_id": "site-growatt",
+        "measurement_point": "pv-ac",
+        "metric": "pv_power",
+        "direction": "generation",
+        "boundary_id": "lab-house-ac",
+        "configuration_version": "lab-site-r1",
+        "topology": "grid_pv_no_storage",
+        "unit": "W",
+        "value": 2400.0,
+        "origin": "measured",
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "crc_validated": true,
+        "meter_id": "lab-pv",
+        "measured_at": 1795953600.0,
+        "received_at": 1795953601.0,
+        "observed_at": 1795953600.0,
+        "upstream_updated_at": null
+      },
+      "grid_import": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "site-esp",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_import",
+        "direction": "import",
+        "boundary_id": "lab-house-ac",
+        "configuration_version": "lab-site-r1",
+        "topology": "grid_pv_no_storage",
+        "unit": "W",
+        "value": 400.0,
+        "origin": "measured",
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "crc_validated": true,
+        "meter_id": "lab-grid",
+        "measured_at": 1795953600.0,
+        "received_at": 1795953601.0,
+        "observed_at": 1795953600.0,
+        "upstream_updated_at": null
+      },
+      "grid_export": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "site-esp",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_export",
+        "direction": "export",
+        "boundary_id": "lab-house-ac",
+        "configuration_version": "lab-site-r1",
+        "topology": "grid_pv_no_storage",
+        "unit": "W",
+        "value": 0.0,
+        "origin": "measured",
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "crc_validated": true,
+        "meter_id": "lab-grid",
+        "measured_at": 1795953600.0,
+        "received_at": 1795953601.0,
+        "observed_at": 1795953600.0,
+        "upstream_updated_at": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "common_physical_time",
+      "changes": [],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": 2800,
+        "grid_balance_w": -400,
+        "complete": true,
+        "house_reason": null
+      }
+    },
+    {
+      "id": "production_measured_zero",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "value"
+          ],
+          "value": 0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "complete": true
+      }
+    },
+    {
+      "id": "production_unknown",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "origin"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "production_estimated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "origin"
+          ],
+          "value": "estimated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "production_simulated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "origin"
+          ],
+          "value": "simulated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "production_retained",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "retained"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "production_replayed",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "replayed"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "production_invalid",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "invalid"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "production_crc_validated_False",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "crc_validated"
+          ],
+          "value": false
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "production_value_None",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "value"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "production_value_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "value"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "production_value_-1",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "value"
+          ],
+          "value": -1
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "production_unit_kWh",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "unit"
+          ],
+          "value": "kWh"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "production_wrong_device_id",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "device_id"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "production_wrong_adapter_id",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "adapter_id"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "production_wrong_measurement_point",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "measurement_point"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "production_wrong_configuration_version",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "configuration_version"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "production_wrong_topology",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "topology"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_import_measured_zero",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "value"
+          ],
+          "value": 0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "complete": true
+      }
+    },
+    {
+      "id": "grid_import_unknown",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "origin"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "grid_import_estimated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "origin"
+          ],
+          "value": "estimated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "grid_import_simulated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "origin"
+          ],
+          "value": "simulated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "grid_import_retained",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "retained"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_import_replayed",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "replayed"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_import_invalid",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "invalid"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_import_crc_validated_False",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "crc_validated"
+          ],
+          "value": false
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_import_value_None",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "value"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_import_value_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "value"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_import_value_-1",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "value"
+          ],
+          "value": -1
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_import_unit_kWh",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "unit"
+          ],
+          "value": "kWh"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_import_wrong_device_id",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "device_id"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_import_wrong_adapter_id",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "adapter_id"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_import_wrong_measurement_point",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "measurement_point"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_import_wrong_configuration_version",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "configuration_version"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_import_wrong_topology",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "topology"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_export_measured_zero",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "value"
+          ],
+          "value": 0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "complete": true
+      }
+    },
+    {
+      "id": "grid_export_unknown",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "origin"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "grid_export_estimated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "origin"
+          ],
+          "value": "estimated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "grid_export_simulated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "origin"
+          ],
+          "value": "simulated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "grid_export_retained",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "retained"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_export_replayed",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "replayed"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_export_invalid",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "invalid"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_export_crc_validated_False",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "crc_validated"
+          ],
+          "value": false
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_export_value_None",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "value"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_export_value_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "value"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_export_value_-1",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "value"
+          ],
+          "value": -1
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_export_unit_kWh",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "unit"
+          ],
+          "value": "kWh"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "grid_export_wrong_device_id",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "device_id"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_export_wrong_adapter_id",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "adapter_id"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_export_wrong_measurement_point",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "measurement_point"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_export_wrong_configuration_version",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "configuration_version"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "grid_export_wrong_topology",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "topology"
+          ],
+          "value": "changed"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "night_zero",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "value"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "value"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "channels",
+            "production",
+            "value"
+          ],
+          "value": 0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": 0,
+        "grid_balance_w": 0,
+        "complete": true
+      }
+    },
+    {
+      "id": "export_surplus",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "value"
+          ],
+          "value": 1500
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": 1300,
+        "grid_balance_w": 1100
+      }
+    },
+    {
+      "id": "contradictory",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "value"
+          ],
+          "value": 4000
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "contradictory_balance",
+        "grid_balance_w": 3600
+      }
+    },
+    {
+      "id": "storage",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "topology"
+          ],
+          "value": "storage"
+        },
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "topology"
+          ],
+          "value": "storage"
+        },
+        {
+          "path": [
+            "channels",
+            "production",
+            "topology"
+          ],
+          "value": "storage"
+        },
+        {
+          "path": [
+            "topology"
+          ],
+          "value": "storage"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "storage_unsupported",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "unknown_topology",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "topology"
+          ],
+          "value": "unknown"
+        },
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "topology"
+          ],
+          "value": "unknown"
+        },
+        {
+          "path": [
+            "channels",
+            "production",
+            "topology"
+          ],
+          "value": "unknown"
+        },
+        {
+          "path": [
+            "topology"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "unknown_topology"
+      }
+    },
+    {
+      "id": "unknown_pv_time",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "measured_at"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "physical_time_unverified",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "pv_time_differs",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "measured_at"
+          ],
+          "value": 1795953599.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "physical_time_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "grid_time_differs",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "measured_at"
+          ],
+          "value": 1795953599.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "grid_reason": "physical_time_mismatch"
+      }
+    },
+    {
+      "id": "old_physical_new_receipt",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "measured_at"
+          ],
+          "value": 1795953561.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "stale_input"
+      }
+    },
+    {
+      "id": "age_boundary",
+      "changes": [],
+      "elapsed_seconds": 38,
+      "expected": {
+        "house_w": 2800
+      }
+    },
+    {
+      "id": "age_expired",
+      "changes": [],
+      "elapsed_seconds": 38.001,
+      "expected": {
+        "house_reason": "stale_input",
+        "grid_reason": "stale_input"
+      }
+    },
+    {
+      "id": "future_receipt_stays_invalid",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "received_at"
+          ],
+          "value": 1795953603.0
+        }
+      ],
+      "elapsed_seconds": 2,
+      "expected": {
+        "house_reason": "invalid_time"
+      }
+    },
+    {
+      "id": "physical_after_receipt",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "measured_at"
+          ],
+          "value": 1795953602.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_time"
+      }
+    },
+    {
+      "id": "future_observation",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "observed_at"
+          ],
+          "value": 1795953602.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_time"
+      }
+    },
+    {
+      "id": "upstream_after_observation",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "upstream_updated_at"
+          ],
+          "value": 1795953601.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_time"
+      }
+    },
+    {
+      "id": "pre_revision",
+      "changes": [
+        {
+          "path": [
+            "effective_from"
+          ],
+          "value": 1795953601.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_time"
+      }
+    },
+    {
+      "id": "meter_identity_changed",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "meter_id"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "context_mismatch",
+        "grid_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "known_simulator",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "meter_id"
+          ],
+          "value": "SIMULATED-METER"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_measurement"
+      }
+    },
+    {
+      "id": "wrong_dimension",
+      "changes": [
+        {
+          "path": [
+            "unit"
+          ],
+          "value": "kWh"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "missing_role",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production"
+          ],
+          "delete": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "bad_role",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "extra"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "source_alias",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "production",
+            "source_id"
+          ],
+          "value": "esp-p1-1"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "same_physical_point",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "production",
+            "measurement_point"
+          ],
+          "value": "grid-ac"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "wrong_grid_binding",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "grid_export",
+            "device_id"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "wrong_direction",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "production",
+            "direction"
+          ],
+          "value": "import"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "negative_elapsed",
+      "changes": [],
+      "elapsed_seconds": -1,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "absent",
+      "changes": [
+        {
+          "path": [],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    }
+  ]
+}

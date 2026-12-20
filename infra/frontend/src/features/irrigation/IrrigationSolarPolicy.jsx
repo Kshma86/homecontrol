@@ -14,7 +14,7 @@ export default function IrrigationSolarPolicy({live,nowMs,legacyConfig,reload,se
    let expected;
    if(name==='solar_policy_set')expected=validateSettings({...values,...Object.fromEntries(fields.map(([key,,scale])=>[key,values[key]===''?NaN:(Math.abs(Number(values[key])*scale-Math.round(Number(values[key])*scale))<1e-6?Math.round(Number(values[key])*scale):Number(values[key])*scale)]))});
    const result=await api(name==='solar_policy_get'?'/api/irrigation/command':'/api/irrigation/solar-pump/config',{method:name==='solar_policy_get'?'POST':'PUT',body:JSON.stringify(expected||{name})});
-   setRequest({name,id:result.request_id,boot:policy.gateway_boot_id||live?.topics?.esp_diag?.json?.boot_id,settings:expected,startedMs:Date.now()});
+   setRequest({name,id:result.request_id,boot:policy.gateway_boot_id||live?.topics?.esp_diag?.json?.boot_id,settings:expected,startedMs:nowMs});
    setToast('Kérés elküldve; ESP-visszaolvasásra vár.');await reload();
   }catch(error){setToast(error.message);}finally{setBusy(false);}
  }

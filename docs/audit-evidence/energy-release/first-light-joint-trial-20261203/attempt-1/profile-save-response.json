@@ -1,0 +1,44 @@
+{
+  "entity_id": 4,
+  "latest": {
+    "actor": "hc:shared-operator",
+    "base_revision": 0,
+    "can_issue_energy_commands": false,
+    "created_at": "2026-12-03T20:37:15.281703+01:00",
+    "document": {
+      "comfort_note": "Első / kinti fényfüzér: a meglévő Play 16–18 órás ablakából átvett kétórás virtuális feladat.",
+      "control": {
+        "ack_timeout_seconds": null,
+        "can_start": false,
+        "can_stop": false,
+        "interruptible": false
+      },
+      "power": {
+        "basis": "estimated",
+        "uncertainty_w": 1,
+        "watts": 1
+      },
+      "priority": null,
+      "safety_note": "Csak tervezés. A Play időzítése és kézi állapota változatlan. Az 1±1 W alacsony felbontású 0/1 W mintákból választott becslés, nem igazolt névleges teljesítmény. Nincs kapcsolási engedély.",
+      "schema": "hc.energy.consumer.constraints.draft.v1",
+      "timing": {
+        "deadline": "2026-12-04T17:00:00+00:00",
+        "earliest_start": "2026-12-04T15:00:00+00:00",
+        "max_off_seconds": null,
+        "max_on_seconds": null,
+        "min_off_seconds": null,
+        "min_on_seconds": null,
+        "required_run_seconds": 7200
+      }
+    },
+    "document_sha256": "94dbf2d8e799a924974bd8b121410bcd604f8101cb8d53502b7ff0c136f9987d",
+    "energy_control_approved": false,
+    "entity_id": 4,
+    "reason": "Felhasználó által választott első fényfüzér közös számítási próbája a PC-vel.",
+    "request_id": "6ea3f517-129c-4af5-afb9-4ddc94f732e1",
+    "revision": 1,
+    "state": "draft"
+  },
+  "ok": true,
+  "schema": "hc.energy.consumer.editor.v1"
+}

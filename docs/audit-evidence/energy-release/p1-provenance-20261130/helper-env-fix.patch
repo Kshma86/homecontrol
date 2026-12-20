@@ -1,0 +1,109 @@
+--- a/release.py
++++ b/release.py
+@@ -1,13 +1,21 @@
+ """Explicit P1 release. Default preflight is read-only; deploy needs root and a window."""
+-import argparse,copy,fcntl,hashlib,io,json,os,stat,subprocess,tarfile,tempfile,time
++import argparse,copy,fcntl,hashlib,io,json,os,re,stat,subprocess,tarfile,tempfile,time
+ from pathlib import Path
+ 
+ HERE=Path(__file__).resolve().parent
+ STATE=Path('/srv/docker/homecontrol/maintenance/p1-provenance-20261130-state')
+-class ReleaseError(Exception):pass
++class ReleaseError(Exception):
++    def __init__(self,message,*,details=None):
++        super().__init__(message);self.details=details
+ def require(ok,message):
+     if not ok:raise ReleaseError(message)
+ def digest(data):return hashlib.sha256(data).hexdigest()
++def environment_difference(expected,actual):
++    # Report names only, never credential values or their hashes.
++    safe=lambda names:sorted({n if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',n) else '<nonstandard_name>' for n in names})
++    return {'only_in_compose':safe(expected.keys()-actual.keys()),
++            'only_in_runtime':safe(actual.keys()-expected.keys()),
++            'different_values':safe(k for k in expected.keys()&actual.keys() if expected[k]!=actual[k])}
+ def command(args,*,data=None,timeout=120):
+     p=subprocess.run(args,input=data,capture_output=True,timeout=timeout)
+     if p.returncode:raise ReleaseError('command_failed: '+args[0])
+@@ -59,7 +67,15 @@
+     def model(self,path,resolve=True):
+         args=['docker','compose','-p','homecontrol','-f',str(path),'config','--format','json']
+         if not resolve:args+=['--no-env-resolution','--no-interpolate']
+-        return json.loads(command(args))
++        model=json.loads(command(args))
++        if resolve:
++            # `compose config` serializes literal $ as $$ for a Compose reload.
++            # Docker inspect contains the actual values. Undo that serialization
++            # once, after Compose has resolved raw/normal env files and overrides.
++            for service in model['services'].values():
++                for key,value in (service.get('environment') or {}).items():
++                    if isinstance(value,str):service['environment'][key]=value.replace('$$','$')
++        return model
+     def database(self,args,*,data=None,timeout=120):
+         row=self.inspect('homecontrol-postgres');env=dict(v.split('=',1) for v in row['Config']['Env'] if '=' in v)
+         user=env.get('POSTGRES_USER','postgres');db=env.get('POSTGRES_DB','homecontrol')
+@@ -94,7 +110,7 @@
+     e=engine or Engine();m=json.loads((here/'release-manifest.json').read_text());seal(here)
+     status=json.loads((here/'release-status.json').read_text());require(status.get('artifact_checks_passed') is True,'artifact_checks_not_passed')
+     base=Path(m['compose_file']);promotion(base.read_bytes(),m)
+-    model=e.model(base,resolve=not structure_only);containers={}
++    model=e.model(base,resolve=not structure_only);containers={};env_drift=[]
+     for svc,info in m['services'].items():
+         current=e.inspect(info['container']);containers[svc]=current
+         require(current['Id']==info['baseline_container_id'] and current['Image']==info['previous_image_id'],'runtime_baseline_changed: '+svc)
+@@ -107,8 +123,9 @@
+             if value is None:env.pop(key,None)
+             else:env[key]=str(value)
+         actual=dict(x.split('=',1) for x in current['Config'].get('Env',[]) if '=' in x)
+-        if not structure_only:require(env==actual,'resolved_environment_drift: '+svc)
++        if not structure_only and env!=actual:env_drift.append({'service':svc,**environment_difference(env,actual)})
+         if info['role'] in m.get('previous_sources',{}):e.sources(info['container'],m['previous_sources'][info['role']])
++    if env_drift:raise ReleaseError('resolved_environment_drift: '+','.join(v['service'] for v in env_drift),details={'environment_drift':env_drift})
+     e.probes(m['services']['backend']['container'])
+     database=e.sql("""select json_build_object('version',current_setting('server_version_num')::int/10000,
+       'provenance_absent',to_regclass('hc.utility_p1_provenance') is null,
+@@ -205,5 +222,7 @@
+     except Exception as exc:
+         # Raw Docker/Compose/driver output may contain credentials: never relay it.
+         code=str(exc) if isinstance(exc,ReleaseError) else type(exc).__name__
+-        print(json.dumps({'ok':False,'release_ready':False,'error':code,'action':args.action}));return 2
++        result={'ok':False,'release_ready':False,'error':code,'action':args.action}
++        if isinstance(exc,ReleaseError) and exc.details is not None:result['details']=exc.details
++        print(json.dumps(result));return 2
+ if __name__=='__main__':raise SystemExit(main())
+--- a/test_release.py
++++ b/test_release.py
+@@ -106,6 +106,33 @@
+         self.assertTrue(result['ok']);self.assertFalse(result['release_ready']);self.assertFalse(result['protected_env_resolved'])
+     def test_full_preflight_refuses_changed_runtime_environment(self):
+         self.fake.containers['test-backend']['Config']['Env']=['SYNTHETIC=changed']
+-        with self.assertRaisesRegex(r.ReleaseError,'environment_drift'):r.preflight(self.here,self.fake)
++        with self.assertRaisesRegex(r.ReleaseError,'environment_drift') as caught:r.preflight(self.here,self.fake)
++        self.assertEqual(caught.exception.details,{'environment_drift':[{'service':'backend','only_in_compose':[],'only_in_runtime':[],'different_values':['SYNTHETIC']}]})
++    def test_compose_serialized_dollars_are_decoded_exactly_once(self):
++        actual={'HASH':'$synth$cost$payload','DOUBLE':'a$$b','SUBSTITUTION':'${SYNTHETIC}','EMPTY':'','QUOTES':'"quoted"','UNSET':None}
++        rendered={'services':{'backend':{'environment':{k:v.replace('$','$$') if isinstance(v,str) else v for k,v in actual.items()}},'frontend':{}}}
++        with patch.object(r,'command',return_value=json.dumps(rendered).encode()):
++            model=r.Engine().model(self.compose)
++        self.assertEqual(model['services']['backend']['environment'],actual)
++    def test_structure_model_does_not_decode_unresolved_values(self):
++        rendered={'services':{'backend':{'environment':{'LITERAL':'$$SYNTHETIC'}}}}
++        with patch.object(r,'command',return_value=json.dumps(rendered).encode()) as call:
++            self.assertEqual(r.Engine().model(self.compose,resolve=False),rendered)
++        self.assertIn('--no-env-resolution',call.call_args.args[0]);self.assertIn('--no-interpolate',call.call_args.args[0])
++    def test_environment_diagnostic_contains_names_only_for_all_services(self):
++        self.fake.containers['test-backend']['Config']['Env']=['SYNTHETIC=private-runtime','ADDED=private-added']
++        self.fake.containers['test-hc_ingest']['Config']['Env']=[]
++        with self.assertRaises(r.ReleaseError) as caught:r.preflight(self.here,self.fake)
++        rows=caught.exception.details['environment_drift']
++        self.assertEqual([v['service'] for v in rows],['backend','hc_ingest'])
++        self.assertEqual(rows[0]['only_in_runtime'],['ADDED']);self.assertEqual(rows[1]['only_in_compose'],['SYNTHETIC'])
++        self.assertNotIn('private',str(caught.exception)+json.dumps(caught.exception.details))
++    def test_dollar_decode_does_not_hide_changed_credentials(self):
++        rendered={'services':{'backend':{'environment':{'SYNTHETIC':'$$synth$$changed'}}}}
++        with patch.object(r,'command',return_value=json.dumps(rendered).encode()):model=r.Engine().model(self.compose)
++        self.assertEqual(r.environment_difference(model['services']['backend']['environment'],{'SYNTHETIC':'$synth$original'})['different_values'],['SYNTHETIC'])
++    def test_nonstandard_environment_names_do_not_leak_in_diagnostic(self):
++        difference=r.environment_difference({'nonstandard-secret=value':'hidden'},{})
++        self.assertEqual(difference['only_in_compose'],['<nonstandard_name>'])
+ 
+ if __name__=='__main__':unittest.main(verbosity=2)

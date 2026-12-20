@@ -1,0 +1,9 @@
+FROM sha256:da4255922044845049bb012dee0e622c6f3fad7618a8bb17b92b8be9d3f8efc6
+USER root
+RUN rm -rf /app
+COPY . /src
+WORKDIR /src
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/src/infra/backend:/src/apps/hc_ingest:/src/scripts
+USER 1000:1000
+HEALTHCHECK NONE
+CMD ["python", "-B", "scripts/hc_test_suite.py", "postgres"]

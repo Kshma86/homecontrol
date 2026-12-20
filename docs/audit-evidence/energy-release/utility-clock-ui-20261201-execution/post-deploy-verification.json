@@ -1,0 +1,203 @@
+{
+  "ok": true,
+  "runtime": {
+    "backend": {
+      "id": "87b22b0bbfa62deffa1236bdd4e2cac5a538189b8425324d9058c630ae6cee92",
+      "image": "sha256:bf64dfc029e29555b6e0ee6e5cff9be91683ffbd3a67c38745d0fcba5cfe7e3f",
+      "healthy": true,
+      "restarts": 0
+    },
+    "frontend": {
+      "id": "c5ba71bd6c6b48b913b4eac1df7dbd55cfd4cfeb0c24efab7bd9b952c6821b3c",
+      "image": "sha256:d23e29c09397b4d57733ec233220f2f847cf3880c9b65627e63d39a82523eab3",
+      "healthy": true,
+      "restarts": 0
+    },
+    "ingest": {
+      "id": "00baa96b7589cb9bf14073ad91290eee2dc48e6fc6ac1bafc746eabba820b261",
+      "image": "sha256:11489bfcfd9edacc557104393ed3670b0b159d64f60792e3665121953e93974b",
+      "healthy": true,
+      "restarts": 0
+    }
+  },
+  "compose_matches": true,
+  "backend_sources_match": true,
+  "frontend_index_matches": true,
+  "frontend_dist_files_verified": 76,
+  "backend_not_restarted": true,
+  "semantic_acceptance": {
+    "daily_balance_kwh": -1.321,
+    "annual_balance_available": true,
+    "annual_reason": "A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.",
+    "phase_covered_seconds": 37452.203,
+    "phase_valid_samples": 3668,
+    "grid_known_buckets": [
+      11,
+      11
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "clock_estimated_samples": 3703,
+    "backend_reused": true
+  },
+  "ingest_not_restarted": true,
+  "checks_changed_production": false,
+  "initial": {
+    "live_received_at": "2026-12-01T09:24:32.251727+00:00",
+    "generated_at": "2026-12-01T09:24:33.726149+00:00",
+    "last_sample_at": "2026-12-01T10:24:02.170792+01:00",
+    "daily_balance_kwh": -1.321,
+    "annual_balance_kwh": 408.058,
+    "annual_reason": "A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.",
+    "phase_covered_seconds": 37452.203,
+    "phase_valid_samples": 3668,
+    "grid_known_buckets": [
+      11,
+      11
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "saldo_daily_quality": {
+      "authentication_counts": {
+        "authenticated": 0,
+        "unauthenticated": 0,
+        "unknown": 3703
+      },
+      "clock_ahead_of_receipt_samples": 3703,
+      "clock_lead_tolerance_seconds": 60.0,
+      "excluded_samples": 0,
+      "legacy_unknown_allowed": true,
+      "max_clock_lead_seconds": 27.852106,
+      "origin_counts": {
+        "estimated": 0,
+        "measured": 3703,
+        "simulated": 0,
+        "unknown": 0
+      },
+      "publisher_identity_verified": false,
+      "receipt_time_estimated_samples": 3703,
+      "scope": "queried_rows_only",
+      "unknown_measurement_time_samples": 0,
+      "unknown_origin_present": false
+    },
+    "phase_quality": {
+      "authentication_counts": {
+        "authenticated": 0,
+        "unauthenticated": 0,
+        "unknown": 3671
+      },
+      "clock_ahead_of_receipt_samples": 3671,
+      "clock_lead_tolerance_seconds": 60.0,
+      "excluded_samples": 0,
+      "legacy_unknown_allowed": true,
+      "max_clock_lead_seconds": 27.852106,
+      "origin_counts": {
+        "estimated": 0,
+        "measured": 3671,
+        "simulated": 0,
+        "unknown": 0
+      },
+      "publisher_identity_verified": false,
+      "receipt_time_estimated_samples": 3671,
+      "scope": "queried_rows_only",
+      "unknown_measurement_time_samples": 0,
+      "unknown_origin_present": false
+    },
+    "physical_house_balance": {
+      "complete": false,
+      "grid_balance_kwh": null,
+      "grid_reason": "missing_input",
+      "house_kwh": null,
+      "house_reason": "missing_input",
+      "ratio_reason": "missing_input",
+      "schema": "hc.energy.balance.v1",
+      "self_consumption_kwh": null,
+      "self_consumption_ratio": null,
+      "self_sufficiency_ratio": null
+    }
+  },
+  "after_12_seconds": {
+    "live_received_at": "2026-12-01T09:24:42.157433+00:00",
+    "generated_at": "2026-12-01T09:24:46.949879+00:00",
+    "last_sample_at": "2026-12-01T10:24:42.157423+01:00",
+    "daily_balance_kwh": -1.311,
+    "annual_balance_kwh": 408.068,
+    "annual_reason": "A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.",
+    "phase_covered_seconds": 37462.139,
+    "phase_valid_samples": 3669,
+    "grid_known_buckets": [
+      11,
+      11
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "saldo_daily_quality": {
+      "authentication_counts": {
+        "authenticated": 0,
+        "unauthenticated": 0,
+        "unknown": 3704
+      },
+      "clock_ahead_of_receipt_samples": 3704,
+      "clock_lead_tolerance_seconds": 60.0,
+      "excluded_samples": 0,
+      "legacy_unknown_allowed": true,
+      "max_clock_lead_seconds": 27.852106,
+      "origin_counts": {
+        "estimated": 0,
+        "measured": 3704,
+        "simulated": 0,
+        "unknown": 0
+      },
+      "publisher_identity_verified": false,
+      "receipt_time_estimated_samples": 3704,
+      "scope": "queried_rows_only",
+      "unknown_measurement_time_samples": 0,
+      "unknown_origin_present": false
+    },
+    "phase_quality": {
+      "authentication_counts": {
+        "authenticated": 0,
+        "unauthenticated": 0,
+        "unknown": 3672
+      },
+      "clock_ahead_of_receipt_samples": 3672,
+      "clock_lead_tolerance_seconds": 60.0,
+      "excluded_samples": 0,
+      "legacy_unknown_allowed": true,
+      "max_clock_lead_seconds": 27.852106,
+      "origin_counts": {
+        "estimated": 0,
+        "measured": 3672,
+        "simulated": 0,
+        "unknown": 0
+      },
+      "publisher_identity_verified": false,
+      "receipt_time_estimated_samples": 3672,
+      "scope": "queried_rows_only",
+      "unknown_measurement_time_samples": 0,
+      "unknown_origin_present": false
+    },
+    "physical_house_balance": {
+      "complete": false,
+      "grid_balance_kwh": null,
+      "grid_reason": "missing_input",
+      "house_kwh": null,
+      "house_reason": "missing_input",
+      "ratio_reason": "missing_input",
+      "schema": "hc.energy.balance.v1",
+      "self_consumption_kwh": null,
+      "self_consumption_ratio": null,
+      "self_sufficiency_ratio": null
+    }
+  },
+  "longer_observation_complete": false
+}

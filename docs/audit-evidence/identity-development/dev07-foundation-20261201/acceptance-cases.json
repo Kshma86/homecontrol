@@ -1,0 +1,177 @@
+{
+  "schema": "hc.identity.planned_acceptance.v1",
+  "status": "specified_not_executed",
+  "cases": [
+    {
+      "id": "anonymous_command",
+      "requirement": "Unauthenticated POST command: 401, no service call or MQTT.",
+      "executed": false
+    },
+    {
+      "id": "anonymous_admin_read",
+      "requirement": "Anonymous admin/config/SQL read: no private data.",
+      "executed": false
+    },
+    {
+      "id": "wrong_role",
+      "requirement": "Authenticated guest on restart: 403, hostops not called.",
+      "executed": false
+    },
+    {
+      "id": "wrong_installation",
+      "requirement": "Valid user on another installation resource: deny.",
+      "executed": false
+    },
+    {
+      "id": "wrong_device",
+      "requirement": "Device A grant cannot control device B.",
+      "executed": false
+    },
+    {
+      "id": "forged_actor",
+      "requirement": "Payload/header actor/role/principal ignored; server actor audited.",
+      "executed": false
+    },
+    {
+      "id": "expired_support",
+      "requirement": "Expired support binding cannot read logs or credentials.",
+      "executed": false
+    },
+    {
+      "id": "revoked_session",
+      "requirement": "Revoked session denied across two Gunicorn workers.",
+      "executed": false
+    },
+    {
+      "id": "csrf",
+      "requirement": "Cookie-auth unsafe request without valid CSRF denied before service.",
+      "executed": false
+    },
+    {
+      "id": "login_csrf",
+      "requirement": "Anonymous login challenge/origin validation blocks login-CSRF.",
+      "executed": false
+    },
+    {
+      "id": "forwarded_headers",
+      "requirement": "Forged X-Forwarded-* never grants TLS/internal identity.",
+      "executed": false
+    },
+    {
+      "id": "fresh_auth",
+      "requirement": "Old session cannot firmware/restart/shutdown/credential mutation.",
+      "executed": false
+    },
+    {
+      "id": "websocket_handshake",
+      "requirement": "Wrong origin/subprotocol/no grant denies handshake.",
+      "executed": false
+    },
+    {
+      "id": "websocket_revocation",
+      "requirement": "Revocation/expiry terminates relay and control via existing watchdog contract.",
+      "executed": false
+    },
+    {
+      "id": "sse_scope",
+      "requirement": "Context events cannot leak other rooms/unauthorized fields.",
+      "executed": false
+    },
+    {
+      "id": "context_cache",
+      "requirement": "Admin cache response not delivered unfiltered to guest.",
+      "executed": false
+    },
+    {
+      "id": "unknown_route",
+      "requirement": "New route/method/permission without policy mapping denies.",
+      "executed": false
+    },
+    {
+      "id": "implicit_methods",
+      "requirement": "HEAD and OPTIONS cannot bypass the GET/action classification.",
+      "executed": false
+    },
+    {
+      "id": "static_overlap",
+      "requirement": "Both implicit/custom backend static routes covered/disabled; no legacy asset bypass.",
+      "executed": false
+    },
+    {
+      "id": "get_reconcile",
+      "requirement": "GET reconcile requires state-change permission; planned POST+CSRF transition.",
+      "executed": false
+    },
+    {
+      "id": "sql_data",
+      "requirement": "Read-only SQL connection never exposes identity credential/session/token tables.",
+      "executed": false
+    },
+    {
+      "id": "job_idor",
+      "requirement": "Guessing another principal job/request/note ID does not disclose state.",
+      "executed": false
+    },
+    {
+      "id": "domain_safety",
+      "requirement": "Authorized owner still blocked by interlocks/restricted deployment/native firmware checks.",
+      "executed": false
+    },
+    {
+      "id": "machine_tokens",
+      "requirement": "Machine bearer cannot become browser session/owner or accept client permission claims.",
+      "executed": false
+    },
+    {
+      "id": "background_continuity",
+      "requirement": "User logout does not stop ingest/poller/safety watchdog.",
+      "executed": false
+    },
+    {
+      "id": "automation_revocation",
+      "requirement": "Author rights loss/revoked automation grant blocks new discretionary actuation; safety stop remains independent.",
+      "executed": false
+    },
+    {
+      "id": "recovery",
+      "requirement": "Atomic single-use local owner bootstrap; no default account or global remote superuser.",
+      "executed": false
+    },
+    {
+      "id": "restore",
+      "requirement": "Restore invalidates restored sessions/tokens before readiness and requires operator identity review.",
+      "executed": false
+    },
+    {
+      "id": "rollback",
+      "requirement": "Rollback retains external access restriction; does not silently reopen privileged endpoints.",
+      "executed": false
+    },
+    {
+      "id": "ui_and_health",
+      "requirement": "Login/expiry/recovery usable on mobile/desktop; private health details not public.",
+      "executed": false
+    },
+    {
+      "id": "tls",
+      "requirement": "Secure cookie functions on actual HTTPS origin with tested direct-backend access boundary.",
+      "executed": false
+    },
+    {
+      "id": "rate_limit",
+      "requirement": "Login and expensive KDF limits enforced across workers; load cannot starve controls/health.",
+      "executed": false
+    },
+    {
+      "id": "readiness",
+      "requirement": "Missing migration/auth store/key yields explicit failed readiness, no fallback owner.",
+      "executed": false
+    },
+    {
+      "id": "admin_delegation_ceiling",
+      "requirement": "Admin cannot create an owner, change owner credentials/membership, or issue a grant/token exceeding its own delegated ceiling.",
+      "executed": false
+    }
+  ],
+  "production_changed": false
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "hc.grott.response_trial.v1",
+  "stage": "active_esp_candidate_found_grott_not_verified",
+  "candidate_ips": [
+    "192.168.1.47",
+    "192.168.1.132",
+    "192.168.1.42"
+  ],
+  "tcp_attempts": 6,
+  "successful_candidate_connections": 0,
+  "control_router_connected": true,
+  "current_cloud_snapshot_available": true,
+  "real_logger_identified": false,
+  "grott_protocol_exchange_performed": false,
+  "logger_grott_compatibility_verified": false,
+  "cutover_allowed": false,
+  "production_changed": false,
+  "next_step": "Confirm whether the active ESP at .42 is the logger, then obtain a passive recording of its outbound traffic without rerouting production.",
+  "active_candidate_ip": "192.168.1.42",
+  "active_candidate_tcp_responses": "connection_refused_on_80_and_5279",
+  "active_candidate_matches_user_esp_hostname": true
+}

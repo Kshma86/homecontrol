@@ -1,0 +1,86 @@
+{
+  "schema": "hc.p1.release.v1",
+  "release": "p1-provenance-20261130",
+  "compose_file": "/srv/docker/homecontrol/infra/docker-compose.yml",
+  "compose_sha256": "9c9ed95057b5643b3984c55312f96a001fd1c8a941b37d7d0fb0c50eaffbdd62",
+  "promoted_compose_sha256": "463e63a8938172e67ee2f6195e2d82c78a7a6c10b655855b433d3f862844e590",
+  "services": {
+    "backend": {
+      "role": "backend",
+      "container": "homecontrol-backend",
+      "previous_ref": "homecontrol-backend:network-capacity-20261129",
+      "previous_image_id": "sha256:10d45f0a284971b1cfbee15b91750e3383847c63f99a419eedc51f13d9d6fa05",
+      "candidate_image_id": "sha256:0aa2819277b5ddffd98144c8ace4d66194aec9ea3df49b246bf4f92045db8c86",
+      "baseline_container_id": "834b1d47bbd3ec528c8693b5c6c3ef6c46ca820fc13413aef2088c9592fa1ecc"
+    },
+    "hc_ingest": {
+      "role": "ingest",
+      "container": "homecontrol-ingest",
+      "previous_ref": "homecontrol-ingest:p1-phase-heartbeat-20261125",
+      "previous_image_id": "sha256:34c772f3c5446401b699170dc69d20f3daa94e60113591a7159bc85f558807c6",
+      "candidate_image_id": "sha256:017310dbdf5792f1c14df26ef078605e6104510418fdae810ebd4001700c3d89",
+      "baseline_container_id": "316ee8d3f2b8929c5c9f4396084a7ed0540573eed1623a5d9a4b92a3f8ba540a"
+    },
+    "frontend": {
+      "role": "frontend",
+      "container": "homecontrol-frontend",
+      "previous_ref": "homecontrol-frontend:network-history-20261128",
+      "previous_image_id": "sha256:f4e29bbd80545f6bcc193759cab3683f5b6d321c55e7f92e91ec08cf77d56c91",
+      "candidate_image_id": "sha256:c110b2b1ff6d45c82feb01695ebe33fec47ee273bafce5d9eef824df2b3ef5ea",
+      "baseline_container_id": "092685c48b7ef73804bc51ecc25eedc9ff54d8ce2635d91670bc5acce35ee8d5"
+    }
+  },
+  "migration": "079_energy_p1_provenance.sql",
+  "migration_sha256": "c52f598dd94e92c761d3496d9e3d1282e76f099627f22e88b8c54048ea9d2b5d",
+  "runtime_files": {
+    "backend": {
+      "base": "sha256:10d45f0a284971b1cfbee15b91750e3383847c63f99a419eedc51f13d9d6fa05",
+      "source": {
+        "ada_p1_service.py": "284f59be8874afc20195f5d1bec73be25412a05eb1b9d36aca9f8b33c459973c",
+        "electricity_saldo_service.py": "399eee3b6e33ae7239c0d1c76b669e3a1b35dd4f53bad6c2ff4a480f159cbdb7",
+        "energy_adapters.py": "c43f54d682ffae2f499fbe498bf06de18c7a365d1c390b4bfac6c8a5cfb1788b",
+        "energy_history_service.py": "25266d0b00690352baefc64af2789b147f456cfcafd809f4edd9dfac90e0ba2f",
+        "energy_provenance_storage.py": "c8ef36e5720cb784e73b2ccd16a06d569c71e3d52368bc7114dd32997f0200f6",
+        "energy_sample_contract.py": "a1a9f9b910d5866e3ff84154e5902611c2ef4534bbc1e6d4c1dd3174574003f8",
+        "p1_phase_service.py": "adcece2487f5c0ea1f325e67ff0145fdcb6820cbce752c0d773fe7c25d5eae60",
+        "p1_provenance_contract.py": "5a9034dab0a84568c99cc38954cb10d4eb7be62108eef66b9abc81207e29b68c",
+        "p1_source_service.py": "e13c99a44c07663cf2cc1cd1de4e923693bf69afee9871da3ae9495fdf6c709c"
+      }
+    },
+    "ingest": {
+      "base": "sha256:34c772f3c5446401b699170dc69d20f3daa94e60113591a7159bc85f558807c6",
+      "source": {
+        "energy_adapters.py": "c43f54d682ffae2f499fbe498bf06de18c7a365d1c390b4bfac6c8a5cfb1788b",
+        "energy_provenance_storage.py": "c8ef36e5720cb784e73b2ccd16a06d569c71e3d52368bc7114dd32997f0200f6",
+        "energy_sample_contract.py": "a1a9f9b910d5866e3ff84154e5902611c2ef4534bbc1e6d4c1dd3174574003f8",
+        "mqtt_ingest_multi.py": "4631b7600947e6fd93e9372f3b881d35b024f24d68c9f57b8573c316d2a0859f",
+        "p1_ingest.py": "1326cd1c0bda05e1d7d3e817613963b355f096817ea55d4ac63596018748904e",
+        "p1_provenance_contract.py": "5a9034dab0a84568c99cc38954cb10d4eb7be62108eef66b9abc81207e29b68c"
+      }
+    }
+  },
+  "scope": "P1 provenance, provenance-aware readers and P1 UI notices only",
+  "site_ledger_enabled": false,
+  "pv_measured_promotion": false,
+  "production_changed": false,
+  "interruption_budget_seconds": 180,
+  "observation_cycles": 3,
+  "planned_service_interruption_seconds": 180,
+  "rollback_may_extend_window": true,
+  "unbuffered_p1_loss_possible": true,
+  "automatic_replay_claimed": false,
+  "frontend_index_sha256": "720a50fa50b05a1feec462d01dcba1a6082b53460ba41fe41bb7e60a98b18111",
+  "previous_sources": {
+    "backend": {
+      "ada_p1_service.py": "c5bdda2de26c02c2e496f0c7d1100f50e63fcde4f0c34088e458af7c2ac188d1",
+      "electricity_saldo_service.py": "911095d2e3fcd78388e99ef4bd83eb5815c9e3c32dfb6de8f244713653473351",
+      "energy_history_service.py": "394e1b64750f3fc1b5b3c62875ce0e4fb82ae9857bff152a1c7d2cb2a23a7e86",
+      "p1_phase_service.py": "becdb4567656f46418a4525a64e6dc68345f5af2cd39114d45393796f55fbc40",
+      "p1_source_service.py": "f83db1c64fb88810eff3e075b5d923e475d0eb780eb5f656e6f60b2e546ae0b8"
+    },
+    "ingest": {
+      "mqtt_ingest_multi.py": "98907917d57be303418f4e33b2a9a85059480f462b64d17a2e0133e0b0ea529a",
+      "p1_ingest.py": "174d5861cb76fc6a62cf4c10141dad36eeeaa0e658480ab8721f2a2c994bffb7"
+    }
+  }
+}

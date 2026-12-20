@@ -1,0 +1,31 @@
+{
+  "schema": "hc.energy.integration-evidence.v1",
+  "ok": true,
+  "postgres_tests": 45,
+  "psycopg2_source_switch_tests": 4,
+  "http_flask_route_tests": 7,
+  "http_scope": "real Flask test client with synthetic service responses; not a complete backend server/DB HTTP end-to-end run",
+  "node_tests": 561,
+  "node_failures": 0,
+  "node_skipped": 0,
+  "react_render_tests_included": 16,
+  "frontend_build": true,
+  "synthetic_pg_dump_restore": true,
+  "source_db_destroyed_before_restore": true,
+  "python_source_and_sql_match_final_candidate": true,
+  "non_python_difference_in_baked_python_images": [
+    "infra/frontend/tests/utility-history-state.test.mjs"
+  ],
+  "combined_psycopg2_and_psycopg3_runner_not_run": true,
+  "full_twenty_module_postgres_profile_not_run": true,
+  "initial_errors_preserved": true,
+  "application_changes_from_parent": false,
+  "production_changed": false,
+  "growatt_recheck_deferred_to": "2026-12-01",
+  "remaining": [
+    "Full backend process/HTTP with DB and complete broader profiles",
+    "Index/capacity/concurrency and migration/restore at production-like scale",
+    "Actual PV origin/physical-time evidence and operator topology configuration",
+    "Separate release preparation and approval for any further live change"
+  ]
+}

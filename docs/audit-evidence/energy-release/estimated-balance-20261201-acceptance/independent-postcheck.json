@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "checked_at": 1796128039.6283004,
+  "release": "estimated-balance-20261201",
+  "read_only": true,
+  "runtime": {
+    "backend": {
+      "Id": "c60c32ae3acd70ef63d61f46b682f57cabe5697ee5ec0a5bf85960b18f683a86",
+      "Image": "sha256:5ab83e44d943e8a55c86cb3a0623cc85b52c2bfbd18d0cf1ea4573c70efb73ca",
+      "RestartCount": 0
+    },
+    "frontend": {
+      "Id": "c25e0fa5fc968ef2a8fca74c8204d83425662c389876e0e64fbad60190bf32d0",
+      "Image": "sha256:73db5b53d1c3ecdfff0c04f5a4ee82c37c0bd374cb18512ecebe01744d79d07d",
+      "RestartCount": 0
+    }
+  },
+  "ingest_unchanged": true,
+  "backend_files_verified": 8,
+  "frontend_files_verified": 76,
+  "physical_site_disabled": true,
+  "database": {
+    "site_revisions": 0,
+    "site_samples": 0,
+    "site_hours": 0
+  },
+  "utility": {
+    "daily_balance_kwh": 0.86,
+    "annual_balance_available": true,
+    "annual_reason": "A k\u00e9t \u00f3ra\u00e1ll\u00e1s elt\u00e9r\u0151 id\u0151pontb\u00f3l sz\u00e1rmazik; az egyenleg k\u00f6zel\u00edt\u0151 \u00e9rt\u00e9k.",
+    "phase_covered_seconds": 48412.141,
+    "phase_valid_samples": 4771,
+    "grid_known_buckets": [
+      14,
+      14
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "clock_estimated_samples": 0,
+    "estimated_monitor": {
+      "schema": "hc.energy.monitor.balance.v1",
+      "estimated": true,
+      "partial": true,
+      "physical_balance_verified": false,
+      "time_basis": "common_receipt_observation_intervals",
+      "period": {
+        "covered_seconds": 3223.6846010684967,
+        "end": 1796127808.637273,
+        "partial": true,
+        "start": 1796124584.952672
+      },
+      "channels_kwh": {
+        "grid_export": 1.037865434924649,
+        "grid_import": 0.11600000000506065,
+        "production": 1.4491182933657787
+      },
+      "house_kwh": 0.5272528584461902,
+      "self_consumption_ratio": 0.2837952293638759,
+      "self_sufficiency_ratio": 0.779991709581411
+    }
+  },
+  "phase": "independent_initial_acceptance_passed",
+  "longer_observation_complete": false
+}

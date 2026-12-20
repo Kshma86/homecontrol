@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "phase": "daily_timer_enabled",
+  "production_changed": true,
+  "preflight": {
+    "ok": true,
+    "source_files_verified": 9,
+    "schema_verified": true,
+    "seed_pin_verified": true,
+    "release": "p1-daily-20261202",
+    "production_changed": false,
+    "interval": "hourly_at_minute_20_UTC",
+    "grace_seconds": 3600,
+    "max_days_per_run": 7,
+    "app_restart_required": false,
+    "root_required_for_install": true
+  },
+  "bootstrap": {
+    "ok": true,
+    "completed": [
+      {
+        "day": "2026-12-01T00:00:00Z",
+        "sha256": "fb9b0304df026356040e049e770da336f6499c7d5b20f7fe8073c5b9d9c4ba23",
+        "rows": 8587,
+        "segments": 25,
+        "covered_seconds": 11191.742344,
+        "partial": true,
+        "issues": {
+          "context_or_continuity_boundary": 5,
+          "counter_observation_gap": 46,
+          "duplicate_receipt_time": 99
+        },
+        "physical_balance_verified": false,
+        "inserted": false,
+        "checked_at": "2026-12-02T19:55:36.528964+00:00"
+      }
+    ],
+    "next_day": "2026-12-02T00:00:00Z",
+    "remaining_backlog": false,
+    "automatic_daily_collection": true,
+    "tariff_written": false,
+    "energy_commands_issued": false
+  },
+  "timer_active": true,
+  "app_restarted": false,
+  "compose_changed": false,
+  "runtime_root_owned": true,
+  "state_directory": "/var/lib/homecontrol-p1-daily",
+  "database_schema_changed": false,
+  "unrelated_containers_unchanged": true,
+  "tariff_written": false,
+  "energy_commands_issued": false
+}

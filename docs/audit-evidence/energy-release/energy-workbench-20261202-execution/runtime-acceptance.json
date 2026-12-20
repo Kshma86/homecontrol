@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-02T21:32:59.208932+00:00",
+  "production_changed_by_checks": false,
+  "services": {
+    "backend": {
+      "image": "sha256:63528f249e7644604c5ec43d12ad88f688e27116c2c1fc9f033d1a84f5662f26",
+      "health": "healthy"
+    },
+    "frontend": {
+      "image": "sha256:98727d1b5d216aee7a98c88b582be36d697d968423b3a77c762edbe18aab75dc",
+      "health": "healthy"
+    }
+  },
+  "promoted_compose_matches": true,
+  "workbench_rows": {
+    "events": 0,
+    "pilot_sessions": 0
+  },
+  "unrelated_containers_checked": 14,
+  "daily_timer": "ActiveState=active"
+}

@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-30T19:50:16.478204+01:00",
+  "scope": "fresh_control_cycle_quiet_check",
+  "quiet": true,
+  "counts": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 0
+  },
+  "production_changed": false,
+  "live_deploy_executed": false
+}

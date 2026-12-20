@@ -1,0 +1,324 @@
+{
+  "ok": true,
+  "live": true,
+  "read_only": true,
+  "api_injection": false,
+  "static_injection": false,
+  "proxy": false,
+  "production_changed": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "profiles": [
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Mosógép",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Fali konn",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Szárítógép",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Fagyasztó",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Nyestriasztó",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Mosógép",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Mosogatógép",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "PC",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Klíma fogyasztásmérő",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Kazán fogyasztásmérő",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        }
+      ],
+      "lazy_inventory": true,
+      "lazy_editors": true,
+      "local_edit_and_cancel_reload": true,
+      "confirmed_reload_discards_local_values": true,
+      "filters": true,
+      "search": true,
+      "refresh": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "profiles": [
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Mosógép",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Fali konn",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Szárítógép",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Fagyasztó",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Nyestriasztó",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Mosógép",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Mosogatógép",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "PC",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Konnektor",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Klíma fogyasztásmérő",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        },
+        {
+          "name": "Kazán fogyasztásmérő",
+          "editor_status": 200,
+          "latest": null,
+          "save_requires_changes_and_reason": true,
+          "simulation_requires_saved_draft": true
+        }
+      ],
+      "lazy_inventory": true,
+      "lazy_editors": true,
+      "local_edit_and_cancel_reload": true,
+      "confirmed_reload_discards_local_values": true,
+      "filters": true,
+      "search": true,
+      "refresh": true,
+      "overflow": false
+    }
+  ],
+  "page_errors": [],
+  "http_errors": [
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    },
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    }
+  ],
+  "blocked_writes": [
+    {
+      "path": "/api/page-usage/event",
+      "method": "POST"
+    },
+    {
+      "path": "/api/page-usage/event",
+      "method": "POST"
+    }
+  ]
+}

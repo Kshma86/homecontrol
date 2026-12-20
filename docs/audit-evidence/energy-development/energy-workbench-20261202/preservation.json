@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "original_files": 785,
+  "changed": [],
+  "sealed_parents_verified": [
+    "tariff-costs-20261202",
+    "p1-day-collection-20261202",
+    "p1-daily-20261202",
+    "p1-daily-20261202-execution"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-01T14:51:35.206637+00:00",
+  "source": "public_router_web_ui_and_existing_hc_snapshot",
+  "router_metadata": [],
+  "capture_related_capabilities": [
+    {
+      "field": "capabilities.data.easyMesh.trafficSeparation",
+      "value": true
+    }
+  ],
+  "files": [
+    {
+      "path": "/webpages/index.html",
+      "wire_bytes": 726,
+      "wire_sha256": "c79ac267a23f4e3ccc5ca1fe5a9d2ee01b48f0f8beec7d9244c0f5dfcc00f712",
+      "decoded_gzip": true,
+      "status": 200,
+      "bytes": 1415,
+      "sha256": "fe11fa20b5e262c8a6729fda4f1f6b964c98a27159efd28583c776d0d6628af5",
+      "scratch_file": "467a511fc2dc.txt",
+      "capture_keyword_matches": [],
+      "ui_resource_candidates": []
+    },
+    {
+      "path": "/webpages/js/index-BZEGZPiQ.js",
+      "wire_bytes": 3888,
+      "wire_sha256": "1f821bf2d0094fc7dc15be93daf375bae7df689627f7a64b0a4c17821660a4d3",
+      "decoded_gzip": true,
+      "status": 200,
+      "bytes": 8303,
+      "sha256": "13392700367da6847768c9060067e6e0c6e396df8565270dc50286c8a2337f4c",
+      "scratch_file": "8d47d4b71173.txt",
+      "capture_keyword_matches": [],
+      "ui_resource_candidates": []
+    }
+  ],
+  "only_public_gets": true,
+  "login_attempted": false,
+  "router_configuration_changed": false,
+  "capture_started": false
+}

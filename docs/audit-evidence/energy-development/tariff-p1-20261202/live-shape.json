@@ -1,0 +1,1 @@
+{"ok": true, "production_changed": false, "shape": [{"recording_mode": "thinned", "rows": 356, "import_stored": 55, "export_stored": 87, "both_stored": 18, "invalid": 0}, {"recording_mode": "checkpoint", "rows": 8, "import_stored": 8, "export_stored": 8, "both_stored": 8, "invalid": 0}]}

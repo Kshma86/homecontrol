@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "scope": "synthetic_test_fixture",
+  "error": "unset Config.Env entry lacks equals separator",
+  "production_changed": false,
+  "cleanup_in_finally": true,
+  "resolution": "Match production helper semantics: skip unset entries when constructing the environment dictionary."
+}

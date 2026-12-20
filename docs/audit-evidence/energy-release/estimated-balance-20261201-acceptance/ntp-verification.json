@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "ntp_synchronized": true,
+  "ntp_sources": [
+    {
+      "server": "ntp.ubuntu.com",
+      "clock_changed": false,
+      "ok": true,
+      "offset_seconds": 0.0011576414108276367,
+      "roundtrip_seconds": 0.042444467544555664,
+      "stratum": 2,
+      "checked_at_epoch": 1796128122.7562695
+    },
+    {
+      "server": "time.cloudflare.com",
+      "clock_changed": false,
+      "ok": true,
+      "offset_seconds": 0.0031582117080688477,
+      "roundtrip_seconds": 0.01833033561706543,
+      "stratum": 3,
+      "checked_at_epoch": 1796128122.7246614
+    }
+  ],
+  "clock_changed": false
+}

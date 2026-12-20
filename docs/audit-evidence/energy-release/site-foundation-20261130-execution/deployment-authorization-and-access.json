@@ -1,0 +1,18 @@
+{
+  "release": "site-foundation-20261130",
+  "user_instruction": "rendben, mehet azélesítés",
+  "deployment_authorized": true,
+  "maintenance_window_accepted": true,
+  "authorization_scope": "three_service_inactive_site_foundation_release_with_fresh_preflight_backup_and_rollback",
+  "attempted_command": "sudo -n python3 -B /srv/docker/homecontrol/docs/audit-evidence/energy-release/site-foundation-20261130/release.py deploy --accept-maintenance-window",
+  "execution_context": "sandbox_escalation_allowed",
+  "exit_code": 1,
+  "output": "sudo: a password is required",
+  "helper_started": false,
+  "deployment_performed": false,
+  "production_changed": false,
+  "automatic_approval_rejected": false,
+  "blocker": "server_sudo_password_required",
+  "password_requested_from_user": false,
+  "recorded_at_utc": "2026-12-01T08:04:57.700317+00:00"
+}

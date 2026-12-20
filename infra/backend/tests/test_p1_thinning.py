@@ -103,9 +103,43 @@ class ThinningTests(unittest.TestCase):
             self.assertEqual(self.rec.persist(self.cur,topic,raw,retained,BASE),result)
         self.assertFalse(hasattr(self.cur,'sql'))
     def test_threshold_table_matches_requested_units_and_times(self):
-        self.assertEqual(len(RULES),8)
+        self.assertEqual(len(RULES),9)
+        self.assertEqual((BY_FIELD['current_phase_l1']['threshold'],BY_FIELD['current_phase_l1']['seconds']),('0',20))
         self.assertEqual((BY_FIELD['frequency']['threshold'],BY_FIELD['frequency']['seconds']),('0.02',60))
         self.assertEqual((BY_FIELD['active_import_energy_total']['threshold'],BY_FIELD['active_import_energy_total']['seconds']),('0.01',300))
         self.assertIsNone(BY_FIELD['quarter_hour.import.energy_kwh']['seconds'])
+
+    def test_real_phase_currents_keep_every_change_and_refresh_within_40_seconds(self):
+        self.add(0,current_phase_l1='0',current_phase_l2='1',current_phase_l3='2')
+        self.assertEqual(self.add(10,current_phase_l1='0.000',current_phase_l2='1.0',current_phase_l3='2.00'),'thinned_skipped')
+        self.add(20,current_phase_l1='0',current_phase_l2='1',current_phase_l3='2')
+        self.assertEqual([self.values()[f'current_phase_l{p}'] for p in (1,2,3)],['0','1','2'])
+        self.add(30,current_phase_l1='0.00000001',current_phase_l2='1',current_phase_l3='2')
+        self.assertEqual(self.values()['current_phase_l1'],'0.00000001')
+        self.assertNotIn('current_phase_l2',self.values())
+
+    def test_constant_phase_currents_remain_fully_covered_through_real_recorder(self):
+        from p1_phase_service import statistics
+        for second in range(0,121,10):
+            self.add(second,current_phase_l1='0',current_phase_l2='2',current_phase_l3='3',
+                     meter_serial_number='phase-test',cosem_logical_device_name='one')
+        rows=[]
+        for saved in self.cur.rows:
+            values=json.loads(saved['field_values'])
+            rows.append(dict(received_at=saved['received_at'],source_time=None,contract_version=saved['contract_version'],
+                invalid_fields=saved['invalid_fields'],recording_mode=saved['recording_mode'],continuity_break=saved['continuity_break'],
+                meter_serial_number=values['meter_serial_number'],cosem_logical_device_name=values['cosem_logical_device_name'],
+                **{f'l{p}':values.get(f'current_phase_l{p}') for p in (1,2,3)},
+                **{f'l{p}_stored':f'current_phase_l{p}' in values for p in (1,2,3)}))
+        result=statistics(rows,BASE,BASE+120,[16]*3)
+        self.assertEqual(result['coverage_percent'],100)
+        self.assertEqual(result['covered_seconds'],120)
+        self.assertEqual([p['average_current_a'] for p in result['phases']],[0,2,3])
+        self.assertLess(len(rows),13)  # Unchanged telegrams still get thinned.
+
+    def test_missing_phase_currents_are_not_heartbeat_zeroes(self):
+        self.add(0);self.assertEqual(self.add(20),'thinned_skipped')
+        self.add(30,current_phase_l1='1');self.add(40,current_phase_l1=None)
+        self.assertIsNone(self.values()['current_phase_l1'])
 
 if __name__=='__main__':unittest.main()

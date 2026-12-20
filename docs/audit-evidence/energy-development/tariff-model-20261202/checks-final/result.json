@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "tests": 47,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 0.0260055810213089,
+  "payload_manifest_sha256": "9b289650deb22ae715f9783ecc3843c4b750d3c872133d35a46fd578356989a1",
+  "payload_files": 2,
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "restored_payload": "/tmp/hc-tariff-model-final-20261202"
+}

@@ -11,6 +11,8 @@ from psycopg import sql
 
 from migrate_hc07 import recorded
 from db_privilege_manifest import RELATIONS
+from portable_schema_manifest import (RELATIONS as PORTABLE_RELATIONS,
+                                      SCRIPTS as PORTABLE_SCRIPTS, COLUMN_UPDATES)
 from sql_lab_database import READER_CHECK
 
 
@@ -52,6 +54,11 @@ def provision(conn, sql_dir, *, apply=False, passwords=None, adopt_existing_role
         rows = conn.execute('select version,checksum,policy from hc.db_privilege_migration').fetchall() if journal else []
         if rows and rows != [('061', CHECKSUM, POLICY)]:
             raise PrivilegeError('Unknown HC-39 journal/checksum/policy')
+        portable_journal = conn.execute("select to_regclass('public.hc_portable_schema_migration')").fetchone()[0]
+        portable_rows = dict(conn.execute('select version,checksum from public.hc_portable_schema_migration').fetchall()) if portable_journal else {}
+        portable_expected = {version: checksum for version, _, checksum in PORTABLE_SCRIPTS}
+        if portable_journal and portable_rows != portable_expected:
+            raise PrivilegeError('Portable schema journal incomplete or changed; finish/review it before HC-39 reprovisioning')
         old_logins = [r[0] for r in conn.execute('select rolname from pg_roles where rolcanlogin and not(rolname=any(%s))', (list(ROLES),))]
         existing = {}
         for role in ROLES:
@@ -127,9 +134,13 @@ def provision(conn, sql_dir, *, apply=False, passwords=None, adopt_existing_role
         # A full legacy dump legitimately has no HC-38 fresh-install journal.
         expected = {k:v for k,v in RELATIONS.items()
                     if k != 'schema_baseline' or k in dict(relations)}
+        if portable_journal:
+            expected.update({name: kind for name, (kind, _) in PORTABLE_RELATIONS.items()})
         if dict(relations) != expected:
             raise PrivilegeError('HC-39 relation inventory differs from the reviewed grant manifest')
         for name, kind in relations:
+            if name in PORTABLE_RELATIONS:
+                continue  # Additive migrations own these narrower grants.
             target = sql.Identifier('hc', name)
             if kind == 'S':
                 conn.execute(sql.SQL('grant usage on sequence {} to hc_app').format(target))
@@ -137,6 +148,36 @@ def provision(conn, sql_dir, *, apply=False, passwords=None, adopt_existing_role
                 conn.execute(sql.SQL('grant select on table {} to hc_app,hc_lab').format(target))
                 if kind in ('r','p') and name not in JOURNALS:
                     conn.execute(sql.SQL('grant insert,update,delete on table {} to hc_app').format(target))
+        for name, (kind, app_allowed) in PORTABLE_RELATIONS.items() if portable_journal else ():
+            for role, allowed in (('hc_app', app_allowed),
+                                  ('hc_lab', frozenset() if kind == 'S' else frozenset({'SELECT'}))):
+                privileges = (('USAGE', 'SELECT', 'UPDATE') if kind == 'S' else
+                              ('SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'REFERENCES', 'TRIGGER'))
+                for privilege in privileges:
+                    function = 'has_sequence_privilege' if kind == 'S' else 'has_table_privilege'
+                    effective = conn.execute('select ' + function + '(%s,%s,%s)',
+                        (role, 'hc.' + name, privilege)).fetchone()[0]
+                    if effective != (privilege in allowed):
+                        raise PrivilegeError('Portable relation ACL differs from reviewed manifest: ' + name)
+            if name in COLUMN_UPDATES:
+                columns = [row[0] for row in conn.execute('''select attname from pg_attribute
+                    where attrelid=%s::regclass and attnum>0 and not attisdropped''', ('hc.' + name,))]
+                for column in columns:
+                    for role in ('hc_app', 'hc_lab'):
+                        allowed = role == 'hc_app' and column in COLUMN_UPDATES[name]
+                        effective = conn.execute('select has_column_privilege(%s,%s,%s,%s)',
+                            (role, 'hc.' + name, column, 'UPDATE')).fetchone()[0]
+                        if effective != allowed:
+                            raise PrivilegeError('Portable column ACL differs from reviewed manifest: ' + name)
+        # All current hc routines are trigger functions. Runtime and reader roles
+        # must not inherit direct EXECUTE through a later PUBLIC grant.
+        for (function_oid,) in conn.execute('''select p.oid from pg_proc p
+            join pg_namespace n on n.oid=p.pronamespace
+            where n.nspname='hc' and p.prokind='f' and p.prorettype='trigger'::regtype'''):
+            for role in ROLES:
+                if conn.execute('select has_function_privilege(%s,%s,%s)',
+                                (role, function_oid, 'EXECUTE')).fetchone()[0]:
+                    raise PrivilegeError('HC trigger function EXECUTE differs from reviewed policy')
         conn.execute(sql.SQL('alter role hc_lab in database {} set default_transaction_read_only=on').format(sql.Identifier(database)))
         conn.execute(sql.SQL("alter role hc_lab in database {} set statement_timeout='7s'").format(sql.Identifier(database)))
         conn.execute(sql.SQL("alter role hc_lab in database {} set idle_in_transaction_session_timeout='10s'").format(sql.Identifier(database)))

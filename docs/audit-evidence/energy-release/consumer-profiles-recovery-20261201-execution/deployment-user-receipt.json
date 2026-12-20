@@ -1,0 +1,59 @@
+{
+  "receipt_source": "user_server_terminal",
+  "receipt": {
+    "ok": true,
+    "production_changed": true,
+    "database_changed": false,
+    "site_activation": false,
+    "preflight": {
+      "ok": true,
+      "scope": "full_preflight",
+      "release": "consumer-profiles-recovery-20261201",
+      "release_ready": true,
+      "artifact_checks_passed": true,
+      "can_deploy_now": true,
+      "protected_env_resolved": true,
+      "previous_rollback_verified": true,
+      "quiet": {
+        "irrigation": 0,
+        "solar_pump": 0,
+        "scheduler": 0,
+        "power_sessions": 0
+      },
+      "checked_at": 1796201878.790035,
+      "manifest_sha256": "b352eb857f559586ff6e939b6efe40c4ce9d847e597adcd665860e7c3698da98",
+      "production_changed": false
+    },
+    "backup": {
+      "scope": "compose_only_no_database_migration",
+      "sha256": "09e41cf3836d3e28b8592143dc8e6cb68a476b507d8cd77824f9a48e4cdbce33",
+      "bytes": 21042
+    },
+    "phase": "semantic_acceptance_passed",
+    "utility": {
+      "daily_balance_kwh": -1.631,
+      "annual_balance_available": true,
+      "annual_reason": "A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.",
+      "phase_covered_seconds": 35869.627,
+      "phase_valid_samples": 3508,
+      "grid_known_buckets": [
+        10,
+        10
+      ],
+      "site_states": [
+        "disabled",
+        "disabled",
+        "disabled"
+      ],
+      "clock_estimated_samples": 0,
+      "consumer_profiles": {
+        "total": 19,
+        "measurement_only": 2,
+        "switch_candidates": 17,
+        "energy_control_approved": 0
+      }
+    },
+    "unrelated_containers_unchanged": true,
+    "longer_observation_complete": false
+  }
+}

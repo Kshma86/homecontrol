@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "original_files_unchanged": 785,
+  "sealed_parents_verified": [
+    "docs/audit-evidence/energy-development/energy-workbench-20261202",
+    "docs/audit-evidence/energy-development/pilot-freshness-20261202",
+    "docs/audit-evidence/energy-development/forecast-coverage-20261202",
+    "docs/audit-evidence/energy-release/forecast-coverage-recovery-20261203",
+    "docs/audit-evidence/energy-release/forecast-coverage-recovery-20261203-execution"
+  ],
+  "production_changed": false
+}

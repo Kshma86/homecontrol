@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "scope": "disposable copy only; exact whole-file hashes after promote and rollback",
+  "steps": [
+    {
+      "patch": "promote-compose.patch",
+      "result_sha256": "9c9ed95057b5643b3984c55312f96a001fd1c8a941b37d7d0fb0c50eaffbdd62",
+      "ok": true
+    },
+    {
+      "patch": "rollback-compose.patch",
+      "result_sha256": "6b3719763876342944d1c8bacb7bccc209d6ed4f8ae155f7bf288c5f82ef40e8",
+      "ok": true
+    }
+  ],
+  "production_changed": false
+}

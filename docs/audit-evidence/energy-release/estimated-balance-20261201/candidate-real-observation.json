@@ -1,0 +1,43 @@
+{
+  "schema": "hc.energy.monitor.balance.v1",
+  "generated_at": "2026-12-01T11:59:39.525116+00:00",
+  "window": "day",
+  "requested_start": "2026-11-30T23:00:00+00:00",
+  "estimated": true,
+  "partial": true,
+  "physical_balance_verified": false,
+  "time_basis": "common_receipt_observation_intervals",
+  "state": "available",
+  "available": true,
+  "configuration": {
+    "revision": "hc-observed-no-storage-20261201",
+    "boundary_id": "hc-house-ac",
+    "topology": "grid_pv_no_storage"
+  },
+  "sample_counts": {
+    "p1": 4638,
+    "pv": 37
+  },
+  "period": {
+    "start": 1796124584.952672,
+    "end": 1796126008.636838,
+    "partial": true,
+    "covered_seconds": 1423.6841659545898
+  },
+  "channels_kwh": {
+    "production": 0.7491182933059708,
+    "grid_import": 0.11565713244442019,
+    "grid_export": 0.39610499599078103
+  },
+  "house_kwh": 0.46867042975961004,
+  "self_consumption_kwh": 0.3530132973151898,
+  "self_consumption_ratio": 0.4712383884757232,
+  "self_sufficiency_ratio": 0.753222893742746,
+  "grid_balance_kwh": 0.2804478635463608,
+  "excluded": {
+    "p1": 0,
+    "pv": 0
+  },
+  "common_runs": 6,
+  "ratio_reason": null
+}

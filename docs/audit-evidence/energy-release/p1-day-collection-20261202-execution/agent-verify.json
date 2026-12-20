@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "phase": "independent_pinned_day_verified",
+  "checked_at": "2026-12-02T19:39:48.883128+00:00",
+  "artifact_sha256": "fb9b0304df026356040e049e770da336f6499c7d5b20f7fe8073c5b9d9c4ba23",
+  "plan_sha256": "22462a2b67d7e7e884c28aafe723cd1f94809a1aacd5737ac117f1836dd82f47",
+  "source": "esp-p1-1",
+  "start": "2026-12-01T00:00:00Z",
+  "end": "2026-12-02T00:00:00Z",
+  "exact_pin_rows": 1,
+  "partial": true,
+  "rows": 8587,
+  "segments": 25,
+  "temporary_role_absent": true,
+  "containers_unchanged": true,
+  "compose_matches_deployed_release": true,
+  "backend_sources_verified": 164,
+  "automatic_collection_enabled": false,
+  "energy_commands_enabled": false,
+  "production_changed_by_verification": false,
+  "preflight": {
+    "ok": true,
+    "plan_sha256": "22462a2b67d7e7e884c28aafe723cd1f94809a1aacd5737ac117f1836dd82f47",
+    "artifact_sha256": "fb9b0304df026356040e049e770da336f6499c7d5b20f7fe8073c5b9d9c4ba23",
+    "source": "esp-p1-1",
+    "start": "2026-12-01T00:00:00Z",
+    "end": "2026-12-02T00:00:00Z",
+    "rows": 8587,
+    "segments": 25,
+    "issues": {
+      "context_or_continuity_boundary": 5,
+      "counter_observation_gap": 46,
+      "duplicate_receipt_time": 99
+    },
+    "production_changed": false,
+    "requires_root_for_apply": true
+  }
+}

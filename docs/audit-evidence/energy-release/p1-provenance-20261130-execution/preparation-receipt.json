@@ -1,0 +1,24 @@
+{
+  "production_changed": false,
+  "selected_runtime_unchanged": {
+    "homecontrol-backend": {
+      "id": "834b1d47bbd3ec528c8693b5c6c3ef6c46ca820fc13413aef2088c9592fa1ecc",
+      "image": "sha256:10d45f0a284971b1cfbee15b91750e3383847c63f99a419eedc51f13d9d6fa05",
+      "health": "healthy"
+    },
+    "homecontrol-ingest": {
+      "id": "316ee8d3f2b8929c5c9f4396084a7ed0540573eed1623a5d9a4b92a3f8ba540a",
+      "image": "sha256:34c772f3c5446401b699170dc69d20f3daa94e60113591a7159bc85f558807c6",
+      "health": "healthy"
+    },
+    "homecontrol-frontend": {
+      "id": "092685c48b7ef73804bc51ecc25eedc9ff54d8ce2635d91670bc5acce35ee8d5",
+      "image": "sha256:f4e29bbd80545f6bcc193759cab3683f5b6d321c55e7f92e91ec08cf77d56c91",
+      "health": "healthy"
+    }
+  },
+  "lab_cleanup_verified": true,
+  "full_root_preflight_pending": true,
+  "live_deploy_executed": false,
+  "growatt_runtime_recheck_performed": false
+}

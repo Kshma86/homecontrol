@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "checked_at": "2026-12-01T14:54:53.128140+00:00",
+  "runtime": {
+    "homecontrol-backend": {
+      "identity_unchanged": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-frontend": {
+      "identity_unchanged": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-ingest": {
+      "identity_unchanged": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-ha-growatt-poller": {
+      "identity_unchanged": true,
+      "healthy": true,
+      "restart_count": 0
+    }
+  },
+  "compose_unchanged": true,
+  "estimated_monitor_available": true,
+  "physical_balance_verified": false,
+  "logger_changed": false,
+  "router_configuration_changed": false,
+  "production_changed": false
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="hc-playground-token" content="__CSRF_TOKEN__">
+  <title>Szimuláció · HC játszótér</title>
+  <link rel="stylesheet" href="/playground/style.css">
+  <script src="/playground/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="back" href="/">← Vissza a HC-hoz</a>
+      <span class="badge">Elkülönített játszótér</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">HOME CONTROL / GYAKORLÓTÉR</p>
+      <h1>Szimuláció</h1>
+      <p class="lead">Játssz vissza egy történeti időszakot, és nézd meg, hogyan reagál rá két virtuális szabályozási változat.</p>
+      <p class="boundary">A gyakorlat csak szimulált eszközöket használ. A történeti mérések megőrzik az eredeti idejüket; valódi készüléket nem vezérelnek.</p>
+    </section>
+    <p><a class="back" href="/playground/day/">Teljes napi próba · három szabályváltozat összehasonlítása →</a></p>
+    <section class="exercise panel" aria-labelledby="exercise-title">
+      <div>
+        <p class="eyebrow">VÁLASZTHATÓ GYAKORLAT</p>
+        <h2 id="exercise-title">Történeti visszajátszás</h2>
+        <p id="exercise-description">Mérés → HC teljesítmény-hiszterézis → virtuális relék. Az alapbeállítást 25%-kal magasabb teljesítményküszöbökkel hasonlítjuk össze.</p>
+      </div>
+      <button id="start" type="button" disabled>Gyakorlat indítása</button>
+      <div class="scenario-controls">
+        <label for="scenario">Gyakorlat típusa</label>
+        <select id="scenario"><option value="refreshed" selected>Friss mentés · összehangolt próba</option><option value="coupled">Elszívó + ablak + klíma együtt</option><option value="window">Ablaknyitás → virtuális klíma</option><option value="history">Történeti mérésből virtuális kapcsolás</option><option value="faults">Összetett kapcsolat- és megszakítási hibagyakorlat</option><option value="standard">Kapcsolás és hibakezelés · 14 lépés</option></select>
+        <div id="history-controls">
+          <div class="time-fields"><label for="start-time">Kezdet<input id="start-time" type="datetime-local" step="1"></label><label for="end-time">Vége<input id="end-time" type="datetime-local" step="1"></label></div>
+          <div class="presets"><span id="preset-label">Utolsó tárolt időszak:</span><button type="button" data-hours="1">1 óra</button><button type="button" data-hours="3">3 óra</button><button type="button" data-hours="6">6 óra</button></div>
+          <p id="available-history" class="muted">A visszaállított mérési történet betöltése…</p>
+        </div>
+      </div>
+      <p id="dataset-info" class="muted"></p>
+      <p id="status" class="status" role="status" aria-live="polite">Állapot betöltése…</p>
+      <div class="presets"><button id="reset" type="button">Új gyakorlat · alaphelyzet</button><span id="reset-status" class="muted">A korábbi naplók megmaradnak.</span></div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+    <section aria-labelledby="devices-title">
+      <div class="section-heading"><h2 id="devices-title">Virtuális eszközök</h2><span>Az utolsó ellenőrzött futás végállapota</span></div>
+      <div class="devices">
+        <article class="panel device" aria-labelledby="relay-title">
+          <div class="device-top"><span class="device-icon" aria-hidden="true">⏻</span><span class="tag">Szimulált</span></div>
+          <h3 id="relay-title">Virtuális kapcsoló</h3>
+          <p id="relay-state" class="value">—</p>
+          <p id="relay-detail" class="muted">Még nincs ellenőrzött végállapot.</p>
+        </article>
+        <article class="panel device" aria-labelledby="climate-title">
+          <div class="device-top"><span class="device-icon" aria-hidden="true">⌁</span><span class="tag">Szimulált</span></div>
+          <h3 id="climate-title">Virtuális klíma</h3>
+          <p id="climate-state" class="value">—</p>
+          <p id="climate-detail" class="muted">Még nincs ellenőrzött végállapot.</p>
+        </article>
+      </div>
+    </section>
+    <section class="panel results" aria-labelledby="result-title">
+      <div class="section-heading"><h2 id="result-title">A gyakorlat eredménye</h2><span id="verification" class="tag">Nincs kiválasztott futás</span></div>
+      <p id="summary" class="muted">Az eredmény a gyakorlat befejezése után jelenik meg.</p>
+      <div id="history-result" hidden>
+        <p id="history-period" class="muted"></p>
+        <div class="comparison-grid"><div><span>Alapbeállítás</span><strong id="baseline-on">—</strong><small id="baseline-stats"></small></div><div><span>25%-kal magasabb küszöbök</span><strong id="variant-on">—</strong><small id="variant-stats"></small></div><div><span>Minta szerinti lefedettség</span><strong id="coverage">—</strong><small id="coverage-detail"></small></div></div>
+        <div class="chart-wrap"><svg id="history-chart" viewBox="0 0 920 270" role="img" aria-label="Történeti teljesítményminták és a két virtuális relé kapcsolásai"></svg></div>
+        <p class="chart-legend"><span class="power-key">● Mért teljesítmény</span><span class="base-key">● Alap relé</span><span class="variant-key">● Magasabb küszöbű relé</span></p>
+        <p id="history-quality" class="muted"></p>
+        <p class="muted">A mintapontok idején értékelünk, legfeljebb 120 valódi mintával. A köztes gyors változások kimaradhatnak. A relék 60 W-os virtuális modellek; az energiaeltérés nem igazolt megtakarítás.</p>
+        <details><summary>Mérési pontok és modellállapotok</summary><div class="table-scroll"><table><thead><tr><th>Idő (Budapest)</th><th>Mért W</th><th>Alap relé</th><th>Magasabb küszöb</th></tr></thead><tbody id="history-rows"></tbody></table></div></details>
+      </div>
+      <div id="window-result" hidden>
+        <p id="window-period" class="muted"></p>
+        <div class="comparison-grid"><div><span>Mentett késleltetések</span><strong id="window-base-on">—</strong><small id="window-base-stats"></small></div><div><span>Azonnali reakció</span><strong id="window-fast-on">—</strong><small id="window-fast-stats"></small></div><div><span>Igazolt kontaktadat az időszakban</span><strong id="window-coverage">—</strong><small id="window-unknown"></small></div></div>
+        <div class="chart-wrap"><svg id="window-chart" role="img" aria-label="Ablakállapot és a két virtuális klíma kapcsolásai"></svg></div>
+        <p class="chart-legend"><span class="power-key">● Ablak: fent zárva, lent nyitva</span><span class="base-key">● Mentett késleltetésű klíma</span><span class="variant-key">● Azonnali klíma</span></p>
+        <p id="window-quality" class="muted"></p>
+        <p class="muted">Egy kiválasztott ablak eredeti eseményeit játsszuk vissza, ritkítás nélkül. A gyakorlat kezdetén mesterséges 22 °C-os bekapcsolási kérés érkezik. A rádiókapcsolatot a labor működőnek modellezi, az elszívó kikapcsolt. A klíma csak kapcsolási modell: nincs szobahőmérséklet-szimuláció vagy fogyasztási/megtakarítási becslés. Az eredeti ház rádióállapotát és klímaműködését ez nem igazolja.</p>
+        <details><summary>Eredeti ablak-események</summary><div class="table-scroll"><table><thead><tr><th>Idő (Budapest)</th><th>Ablak</th><th>Mentett késleltetés</th><th>Azonnali</th></tr></thead><tbody id="window-rows"></tbody></table></div></details>
+      </div>
+      <div id="coupled-result" hidden>
+        <p id="coupled-period" class="muted"></p>
+        <p id="coupled-binding" class="muted"></p>
+        <div class="comparison-grid"><div><span>Elszívóval összehangolt klíma</span><strong id="coupled-main-on">—</strong><small id="coupled-main-stats"></small></div><div><span>Csak ablakot figyelő összehasonlítás</span><strong id="coupled-reference-on">—</strong><small id="coupled-reference-stats"></small></div><div><span>Közösen ismert bemeneti idő</span><strong id="coupled-coverage">—</strong><small id="coupled-unknown"></small></div></div>
+        <p id="coupled-extractor" class="muted"></p>
+        <div class="chart-wrap"><svg id="coupled-chart" role="img" aria-label="Kötött elszívóteljesítmény, elsődleges ablak, virtuális elszívó és két klíma közös idővonala"></svg></div>
+        <p class="chart-legend"><span class="power-key">● Eredeti teljesítmény és ablak</span><span class="base-key">● Virtuális elszívó és összehangolt klíma</span><span class="variant-key">● Csak ablakot figyelő klíma</span></p>
+        <p id="coupled-config" class="muted"></p>
+        <p class="muted">A valóban kötött elszívó és az elsődleges levegőbevezetőként beállított ablak eredeti adatai, ritkítás nélkül. A gyakorlat kezdetén új, mesterséges 22 °C-os klímaindítási kérés érkezik; az eszközök OFF-ról indulnak. A rádiókapcsolatot a labor működőnek modellezi. Nem friss teljesítményből nincs levegőbevezető-kivétel. Ez két HC-komponens virtuális részpróbája, nem a teljes égésbiztonsági rendszer vagy a ház hőmodellje; energia-megtakarítást nem számolunk.</p>
+        <details open><summary>Mi történt → mit döntött a HC → mit hajtott végre a modell?</summary><div class="table-scroll"><table><thead><tr><th>Idő (Budapest)</th><th>Bemenet / előzmény</th><th>HC döntése</th><th>Visszaigazolt végrehajtás</th></tr></thead><tbody id="coupled-rows"></tbody></table></div></details>
+      </div>
+      <div id="fault-result" hidden><p>Kapcsolatvesztés és elveszett válasz együtt; ismétlés kettős kapcsolás nélkül. A megszakított futás naplója megmarad, magától nem folytatódik.</p><ul id="fault-checks"></ul></div>
+      <ol id="cases" class="case-list"></ol>
+      <details id="journal" hidden><summary>Futási azonosító és ellenőrző lenyomat</summary><p id="run-id" class="code"></p><p id="hash" class="code"></p></details>
+    </section>
+    <footer>HC játszótér · A modellek csak a véges gyakorlat ideje alatt futnak. A történeti minták külön szimulációs adatúton maradnak.</footer>
+  </main>
+</body>
+</html>

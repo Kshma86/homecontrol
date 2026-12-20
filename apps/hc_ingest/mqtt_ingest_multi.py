@@ -17,7 +17,8 @@ from ingest_runtime import DatabaseWorker, InboundMessage, MessageInbox
 from mqtt_flood_detector import FloodTransition, MqttFloodDetector
 from measurement_batch import Measurement, MeasurementQueue
 from irrigation_rain_ingest import persist_rain
-from p1_ingest import P1_TOPIC, P1Recorder
+from p1_ingest import SelectedP1Recorder
+from p1_contract import TOPIC_SOURCE
 
 
 # ====== CONFIG ======
@@ -46,7 +47,7 @@ MQTT_SUBSCRIPTIONS = [
     "homecontrol/gree_climate/#",
 ]
 if P1_RECORDING_ENABLED:
-    MQTT_SUBSCRIPTIONS.append(P1_TOPIC)
+    MQTT_SUBSCRIPTIONS.extend(TOPIC_SOURCE)
 
 OFFLINE_AFTER_MINUTES = 20
 SWEEP_EVERY_SECONDS = 60
@@ -812,9 +813,14 @@ def persist_metric(cur, entity_id: int, metric_key: str, vtype: str, value: Any,
     retained = meta.get('retained') is not False
     if not rule.enabled or (rule.live_feedback and retained):
         return False
+    if metric_key == 'switch_state' and vtype == 'bool':
+        # Tuya sends the same relay as JSON true and scalar "True". Compare
+        # the typed value, including against queued samples and restart warmup.
+        value = normalize_value(vtype, value)[1]
     write_sample, _reason = should_write(entity_id, metric_key, value, rule, tnow,
                                         retained=retained, co_sensor=co_sensor)
-    refresh_state = rule.live_feedback and should_store_state(rule)
+    # Event-only relay history must not make the current observation stale.
+    refresh_state = (rule.live_feedback or metric_key == 'switch_state' and not retained) and should_store_state(rule)
     if not write_sample and not refresh_state:
         return False
 
@@ -1370,6 +1376,9 @@ def verify_runtime_role(conn):
                             and attname='recording_mode' and not attisdropped)''')
             if cur.fetchone() != (True,):
                 raise RuntimeError('P1 test thinning requires explicit migration 069.')
+            cur.execute('select count(*) from hc.utility_p1_source where singleton')
+            if cur.fetchone() != (1,):
+                raise RuntimeError('P1 source selection requires explicit migration 070.')
 
 
 def main():
@@ -1385,11 +1394,11 @@ def main():
     last_flush_at = now()
     next_sweep_at = now() + SWEEP_EVERY_SECONDS
     contact_drops = 0
-    p1_recording = dict(enabled=P1_RECORDING_ENABLED, mode='full', topic=P1_TOPIC,
+    p1_recording = dict(enabled=P1_RECORDING_ENABLED, mode='full', topics=list(TOPIC_SOURCE),
                         stored=0, retained_skipped=0, duplicate_skipped=0, invalid_skipped=0,
-                        thinned_skipped=0,
+                        thinned_skipped=0, source_skipped=0,
                         last_stored_at=None)
-    p1_recorder = P1Recorder()
+    p1_recorder = SelectedP1Recorder()
 
     def close_db():
         nonlocal conn, cur, contact_drops
@@ -1530,11 +1539,11 @@ def main():
     def process_message(msg):
         tnow = msg.received_at
         topic = msg.topic
-        if topic == P1_TOPIC:
+        if topic in TOPIC_SOURCE:
             if P1_RECORDING_ENABLED:
                 # Dedicated admission before generic parsing/logging: the ADA
                 # object can contain credentials, which must never reach logs.
-                result = p1_recorder.persist(cur, topic, msg.payload, msg.retain, tnow)
+                result = p1_recorder.persist_selected(cur, topic, msg.payload, msg.retain, tnow)
                 p1_recording['mode'] = p1_recorder.mode
                 p1_recording[result] += 1
                 if result == 'stored':

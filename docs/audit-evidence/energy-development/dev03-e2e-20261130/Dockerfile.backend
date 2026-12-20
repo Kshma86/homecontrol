@@ -1,0 +1,9 @@
+FROM sha256:10d45f0a284971b1cfbee15b91750e3383847c63f99a419eedc51f13d9d6fa05
+USER root
+RUN rm -rf /app
+COPY . /src
+WORKDIR /src
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/src/infra/backend:/src/apps/hc_ingest:/src/scripts
+USER 1000:1000
+HEALTHCHECK NONE
+CMD ["gunicorn", "--config", "/src/infra/backend/gunicorn_conf.py", "--bind", "127.0.0.1:5000", "app:app"]

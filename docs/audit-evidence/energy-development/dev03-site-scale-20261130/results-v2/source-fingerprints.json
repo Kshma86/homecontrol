@@ -1,0 +1,132 @@
+{
+  "energy_site_revision": {
+    "rows": 2,
+    "ordered_row_sha256_stream_sha256": "2728b669d657344cd1d435b710e84e34c56a25e87e831bd31def156c3106b3b0"
+  },
+  "energy_site_sample": {
+    "rows": 1090086,
+    "ordered_row_sha256_stream_sha256": "eab765df4b04fd68e4b91dc8be04a36b8ee0ebc9318c96cfcc9c45c82003de57"
+  },
+  "energy_site_counter_rollup": {
+    "rows": 6,
+    "ordered_row_sha256_stream_sha256": "5deb885e3eab815579bc2e1729277cc40739402a5cce12b29e39abc8fb56e5ef"
+  },
+  "energy_site_hour_rollup": {
+    "rows": 26781,
+    "ordered_row_sha256_stream_sha256": "a95e29fee81242d461b7fb5fb30f32c84f26d58194f1c4f9c878db995553e2d4"
+  },
+  "grants": [
+    {
+      "table_name": "energy_site_counter_rollup",
+      "grantee": "hc_app",
+      "privilege_type": "INSERT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_counter_rollup",
+      "grantee": "hc_app",
+      "privilege_type": "SELECT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_counter_rollup",
+      "grantee": "hc_app",
+      "privilege_type": "UPDATE",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_counter_rollup",
+      "grantee": "hc_lab",
+      "privilege_type": "SELECT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_hour_rollup",
+      "grantee": "hc_app",
+      "privilege_type": "INSERT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_hour_rollup",
+      "grantee": "hc_app",
+      "privilege_type": "SELECT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_hour_rollup",
+      "grantee": "hc_app",
+      "privilege_type": "UPDATE",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_hour_rollup",
+      "grantee": "hc_lab",
+      "privilege_type": "SELECT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_revision",
+      "grantee": "hc_app",
+      "privilege_type": "SELECT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_revision",
+      "grantee": "hc_lab",
+      "privilege_type": "SELECT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_sample",
+      "grantee": "hc_app",
+      "privilege_type": "INSERT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_sample",
+      "grantee": "hc_app",
+      "privilege_type": "SELECT",
+      "is_grantable": "NO"
+    },
+    {
+      "table_name": "energy_site_sample",
+      "grantee": "hc_lab",
+      "privilege_type": "SELECT",
+      "is_grantable": "NO"
+    }
+  ],
+  "indexes": [
+    {
+      "indexname": "energy_site_counter_rollup_pkey",
+      "indexdef": "CREATE UNIQUE INDEX energy_site_counter_rollup_pkey ON hc.energy_site_counter_rollup USING btree (revision, source_id, metric, algorithm_version)"
+    },
+    {
+      "indexname": "energy_site_hour_rollup_pkey",
+      "indexdef": "CREATE UNIQUE INDEX energy_site_hour_rollup_pkey ON hc.energy_site_hour_rollup USING btree (revision, source_id, metric, algorithm_version, bucket_start)"
+    },
+    {
+      "indexname": "energy_site_revision_effective_from_key",
+      "indexdef": "CREATE UNIQUE INDEX energy_site_revision_effective_from_key ON hc.energy_site_revision USING btree (effective_from)"
+    },
+    {
+      "indexname": "energy_site_revision_pkey",
+      "indexdef": "CREATE UNIQUE INDEX energy_site_revision_pkey ON hc.energy_site_revision USING btree (revision)"
+    },
+    {
+      "indexname": "energy_site_revision_revision_configuration_sha256_boundary_key",
+      "indexdef": "CREATE UNIQUE INDEX energy_site_revision_revision_configuration_sha256_boundary_key ON hc.energy_site_revision USING btree (revision, configuration_sha256, boundary_id)"
+    },
+    {
+      "indexname": "energy_site_sample_pkey",
+      "indexdef": "CREATE UNIQUE INDEX energy_site_sample_pkey ON hc.energy_site_sample USING btree (sample_id)"
+    },
+    {
+      "indexname": "ix_energy_site_counter_period",
+      "indexdef": "CREATE INDEX ix_energy_site_counter_period ON hc.energy_site_sample USING btree (revision, source_id, metric, received_at, sample_id)"
+    },
+    {
+      "indexname": "ix_energy_site_unprocessed_rollup",
+      "indexdef": "CREATE INDEX ix_energy_site_unprocessed_rollup ON hc.energy_site_sample USING btree (revision, source_id, metric, received_at) WHERE (rollup_version IS DISTINCT FROM 1)"
+    }
+  ]
+}

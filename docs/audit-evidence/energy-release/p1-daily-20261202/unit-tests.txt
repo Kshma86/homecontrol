@@ -1,0 +1,38 @@
+{"ok": false, "error": "root_required", "retry_same_pending_pin": true}
+test_ambiguous_commit_retries_same_pending_pin (test_daily.FlowTests) ... ok
+test_catchup_limited_then_continues (test_daily.FlowTests) ... ok
+test_empty_day_is_unknown_partial (test_daily.FlowTests) ... ok
+test_midnight_crossing_edge_excluded_from_coverage (test_daily.FlowTests) ... ok
+test_multiple_variants_are_not_silently_selected (test_daily.FlowTests) ... ok
+test_next_day_snapshot_append_and_exact_read (test_daily.FlowTests) ... ok
+test_pending_conflicting_existing_pin_blocks (test_daily.FlowTests) ... ok
+test_pending_hash_tamper_blocks_before_write (test_daily.FlowTests) ... ok
+test_progress_write_failure_recovers_committed_day (test_daily.FlowTests) ... ok
+test_readback_failure_retains_pending_without_cursor_advance (test_daily.FlowTests) ... ok
+test_repeated_tick_has_no_work (test_daily.FlowTests) ... ok
+test_seed_pin_must_not_change (test_daily.FlowTests) ... ok
+test_seed_reused_without_append (test_daily.FlowTests) ... ok
+test_symlink_state_file_rejected (test_daily.FlowTests) ... ok
+test_activation_checks_before_enable (test_daily.InstallerTests) ... ok
+test_atomic_install_file_never_overwrites_collision (test_daily.InstallerTests) ... ok
+test_bootstrap_failure_does_not_enable_timer (test_daily.InstallerTests) ... ok
+test_enable_required_before_preflight (test_daily.InstallerTests) ... ok
+test_installer_failure_reverts_files_keeps_day_progress (test_daily.InstallerTests) ... ok
+test_installer_success_writes_receipt_after_activation (test_daily.InstallerTests) ... ok
+test_root_required_before_preflight (test_daily.InstallerTests) ... ok
+test_excess_limit_rejected (test_daily.PlanTests) ... ok
+test_grace_boundary_included (test_daily.PlanTests) ... ok
+test_grace_period_excluded (test_daily.PlanTests) ... ok
+test_invalid_calendar_date_rejected (test_daily.PlanTests) ... ok
+test_naive_clock_rejected (test_daily.PlanTests) ... ok
+test_non_midnight_rejected (test_daily.PlanTests) ... ok
+test_offset_clock_converted_by_comparison (test_daily.PlanTests) ... ok
+test_open_day_excluded (test_daily.PlanTests) ... ok
+test_root_required_before_worker_io (test_daily.PlanTests) ... ok
+test_sql_literal_markers_escaped (test_daily.PlanTests) ... ok
+test_utc_boundary_not_local_dst (test_daily.PlanTests) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.238s
+
+OK

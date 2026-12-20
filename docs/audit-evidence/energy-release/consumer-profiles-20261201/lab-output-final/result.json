@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "production_changed": false,
+  "database": "isolated PostgreSQL 16 tmpfs",
+  "full_product_app": false,
+  "lab_containers_removed": true,
+  "lab_networks_removed": true
+}

@@ -4,7 +4,10 @@ MIGRATIONS = (('059', '059_hc07_startup_schema.sql', '7a84bb6e53f800779f0a6cc3ce
  ('060', '060_hc07_legacy_data.sql', '9fd919bd91482f4560e3672cfd5774082a27b1c208f4f5507203c51ed16d08ce'),
  ('hc07-initial-v1',
   'seeds/hc07_initial.sql',
-  '8a40d54c96269ee7a8dcd0dbdbf83586838670e8bd74a57e74e047a5723f084c'))
+  '8a40d54c96269ee7a8dcd0dbdbf83586838670e8bd74a57e74e047a5723f084c'),
+ ('hc07-blank-v1',
+  'seeds/hc07_blank.sql',
+  '55e040b6eb2a43531108b5400b43c500acb69953d6fb0674eb248f13705bb38f'))
 
 REQUIRED_COLUMNS = {'irrigation_pilot_config': {'id': 'int2',
                              'mode': 'text',

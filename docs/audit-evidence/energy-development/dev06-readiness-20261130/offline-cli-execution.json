@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "actual_candidate_cli_executed": true,
+  "io_guard": "Python audit hook denies socket connect/bind/DNS and child processes",
+  "synthetic_current_esp_ha_wire": true,
+  "input_config_sha256": "8b046b81d57c389ee0b2d5d7b3ec4034b32b57b9849a661c34d4058acf6b7d17",
+  "normalized_inputs_sha256": "4efbffe39bbc0b6287683e176bc4cf7b616c806554491d9d6f9a1b9956cd6f2e",
+  "script_sha256": "f2db3967a630a28493df735582c36d23f96295ee6e2f565d605db2199a2d63f3",
+  "report_sha256": "dbb804fbf7ceeae6f9d8a3f88df1a01ead567bc31bf4d08824c3e417108107b4",
+  "output_mode": "0600",
+  "database_contacted": false,
+  "sql_executed": false,
+  "production_changed": false
+}

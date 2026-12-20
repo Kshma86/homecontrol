@@ -1,0 +1,70 @@
+{
+  "version": 16,
+  "tables": [
+    {
+      "name": "energy_tariff_cost_result",
+      "present": false,
+      "owner_not_runtime": null,
+      "columns": null,
+      "constraints": null,
+      "indexes": null,
+      "triggers": null,
+      "runtime_select": null,
+      "runtime_insert": null,
+      "runtime_mutate": null,
+      "public_revoked": true
+    },
+    {
+      "name": "energy_tariff_p1_day",
+      "present": false,
+      "owner_not_runtime": null,
+      "columns": null,
+      "constraints": null,
+      "indexes": null,
+      "triggers": null,
+      "runtime_select": null,
+      "runtime_insert": null,
+      "runtime_mutate": null,
+      "public_revoked": true
+    },
+    {
+      "name": "energy_tariff_snapshot",
+      "present": false,
+      "owner_not_runtime": null,
+      "columns": null,
+      "constraints": null,
+      "indexes": null,
+      "triggers": null,
+      "runtime_select": null,
+      "runtime_insert": null,
+      "runtime_mutate": null,
+      "public_revoked": true
+    }
+  ],
+  "functions": [
+    {
+      "name": "energy_tariff_cost_result_immutable",
+      "present": false,
+      "not_definer": null,
+      "owner_not_runtime": null,
+      "public_revoked": true,
+      "body_sha256": null
+    },
+    {
+      "name": "energy_tariff_p1_day_immutable",
+      "present": false,
+      "not_definer": null,
+      "owner_not_runtime": null,
+      "public_revoked": true,
+      "body_sha256": null
+    },
+    {
+      "name": "energy_tariff_snapshot_immutable",
+      "present": false,
+      "not_definer": null,
+      "owner_not_runtime": null,
+      "public_revoked": true,
+      "body_sha256": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "production_changed": false,
+  "live_deploy_executed": false,
+  "helper_environment_serialization_fix_tested": true,
+  "helper_tests": 18,
+  "compose_synthetic_container_cases": 3,
+  "synthetic_containers_started": false,
+  "synthetic_cleanup_verified": true,
+  "package_sealed_files": 98,
+  "package_seal_sha256": "3792171ae8de872d2e0d0dd86388cd4bd7d9bcb958ad57445b970e4e39caa27c",
+  "manifest_sha256": "508914ab55e6a0ec716a1da8e43d3c1c6388f5bc7971046fbeb4fbba6e778e9d",
+  "original_workspace_sources_verified": 785,
+  "previous_development_seals_verified": 16,
+  "production_structure_preflight_passed": true,
+  "runtime_baseline_still_matches": true,
+  "control_cycle_quiet_at_structure_check": false,
+  "full_root_preflight_pending": true,
+  "production_preflight_passed": false,
+  "release_ready": false,
+  "growatt_runtime_recheck_performed": false
+}

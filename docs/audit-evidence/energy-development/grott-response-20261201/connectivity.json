@@ -1,0 +1,67 @@
+{
+  "schema": "hc.grott.candidate.connectivity.v1",
+  "started_at": "2026-12-01T14:27:51.759226+00:00",
+  "completed_at": "2026-12-01T14:27:54.813876+00:00",
+  "scope": "two_named_candidates_four_tcp_handshakes",
+  "attempts": [
+    {
+      "ip": "192.168.1.47",
+      "port": 80,
+      "application_bytes_sent": 0,
+      "status": "host_unreachable",
+      "tcp_handshake_succeeded": false,
+      "errno": 113,
+      "elapsed_seconds": 3.049
+    },
+    {
+      "ip": "192.168.1.47",
+      "port": 5279,
+      "application_bytes_sent": 0,
+      "status": "host_unreachable",
+      "tcp_handshake_succeeded": false,
+      "errno": 113,
+      "elapsed_seconds": 3.049
+    },
+    {
+      "ip": "192.168.1.132",
+      "port": 80,
+      "application_bytes_sent": 0,
+      "status": "host_unreachable",
+      "tcp_handshake_succeeded": false,
+      "errno": 113,
+      "elapsed_seconds": 3.049
+    },
+    {
+      "ip": "192.168.1.132",
+      "port": 5279,
+      "application_bytes_sent": 0,
+      "status": "host_unreachable",
+      "tcp_handshake_succeeded": false,
+      "errno": 113,
+      "elapsed_seconds": 3.049
+    }
+  ],
+  "neighbours_after_probe": [
+    {
+      "ip": "192.168.1.47",
+      "mac_prefix": "",
+      "state": [
+        "INCOMPLETE"
+      ]
+    },
+    {
+      "ip": "192.168.1.132",
+      "mac_prefix": "",
+      "state": [
+        "INCOMPLETE"
+      ]
+    }
+  ],
+  "application_payload_sent": false,
+  "grott_protocol_exchange_performed": false,
+  "logger_identity_verified": false,
+  "logger_grott_compatibility_verified": false,
+  "configuration_changed": false,
+  "production_changed": false,
+  "cutover_allowed": false
+}

@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "previous_packages_verified": {
+    "energy-development/consumer-profiles-20261201": 14,
+    "energy-development/consumer-profiles-ui-20261201": 187,
+    "energy-release/consumer-profiles-recovery-20261201": 36,
+    "energy-release/consumer-profiles-recovery-20261201-execution": 14
+  }
+}

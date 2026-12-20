@@ -1,0 +1,3 @@
+FROM sha256:3632f8016b1682e01a69d55a050caf8b1fd9dfc1427d067c417ae8594d5d06c9
+RUN rm -rf /usr/share/nginx/html/*
+COPY dist/ /usr/share/nginx/html/

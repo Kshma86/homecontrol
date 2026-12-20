@@ -1,0 +1,349 @@
+{
+  "ok": true,
+  "report": {
+    "actual_savings_huf": null,
+    "actual_savings_kwh": null,
+    "baseline_basis": "observed_first_feasible_period_not_a_counterfactual",
+    "can_issue_energy_commands": false,
+    "consumers": [
+      {
+        "comparisons": [
+          {
+            "causal_savings_verified": false,
+            "comparable_coverage": false,
+            "metric_key": "energy_kwh",
+            "observed_period_difference_kwh": null,
+            "reason": "different_observed_periods_not_counterfactual"
+          },
+          {
+            "causal_savings_verified": false,
+            "comparable_coverage": false,
+            "metric_key": "energy_calc_kwh",
+            "observed_period_difference_kwh": null,
+            "reason": "different_observed_periods_not_counterfactual"
+          },
+          {
+            "causal_savings_verified": false,
+            "comparable_coverage": true,
+            "metric_key": "power_w_integrated_kwh",
+            "observed_period_difference_kwh": 0,
+            "reason": "different_observed_periods_not_counterfactual"
+          }
+        ],
+        "entity_id": 7,
+        "first_start_period": {
+          "actual_savings_huf": null,
+          "actual_savings_kwh": null,
+          "can_issue_energy_commands": false,
+          "channels": [
+            {
+              "basis": "device_counter",
+              "causal_savings_verified": false,
+              "coverage_ratio": 0,
+              "covered_seconds": 0,
+              "estimated": false,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": null,
+              "mapping_basis": null,
+              "max_gap_seconds": null,
+              "metric_key": "energy_kwh",
+              "physical_time_verified": false,
+              "rows": 0,
+              "source_metric_key": null,
+              "state": "no_data"
+            },
+            {
+              "basis": "hc_power_integration",
+              "causal_savings_verified": false,
+              "coverage_ratio": 0,
+              "covered_seconds": 0,
+              "estimated": true,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": null,
+              "mapping_basis": null,
+              "max_gap_seconds": null,
+              "metric_key": "energy_calc_kwh",
+              "physical_time_verified": false,
+              "rows": 0,
+              "source_metric_key": null,
+              "state": "no_data"
+            },
+            {
+              "basis": "saved_power_samples",
+              "causal_savings_verified": false,
+              "coverage_ratio": 1,
+              "covered_seconds": 3600,
+              "estimated": true,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": 1.2,
+              "mapping_basis": "current_configured_single_power_metric",
+              "max_gap_seconds": 600,
+              "metric_key": "power_w_integrated_kwh",
+              "physical_time_verified": false,
+              "rows": 13,
+              "source_metric_key": "power",
+              "state": "complete"
+            }
+          ],
+          "entity_id": 7,
+          "expected_task_energy_kwh": 1.5,
+          "generated_at": "2026-12-05T20:00:10+00:00",
+          "period": {
+            "end": "2026-12-05T18:00:00+00:00",
+            "start": "2026-12-05T17:00:00+00:00"
+          },
+          "period_complete": true,
+          "read_only": true,
+          "recommendation_sha256": "b6a0722e50514f0123932baf095f2d66b2c8f05569c875a77383025a9114214d",
+          "schema": "hc.energy.recommendation.observation.v1",
+          "task_execution_verified": false
+        },
+        "recommended": {
+          "actual_savings_huf": null,
+          "actual_savings_kwh": null,
+          "can_issue_energy_commands": false,
+          "channels": [
+            {
+              "basis": "device_counter",
+              "causal_savings_verified": false,
+              "coverage_ratio": 0,
+              "covered_seconds": 0,
+              "estimated": false,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": null,
+              "mapping_basis": null,
+              "max_gap_seconds": null,
+              "metric_key": "energy_kwh",
+              "physical_time_verified": false,
+              "rows": 0,
+              "source_metric_key": null,
+              "state": "no_data"
+            },
+            {
+              "basis": "hc_power_integration",
+              "causal_savings_verified": false,
+              "coverage_ratio": 0,
+              "covered_seconds": 0,
+              "estimated": true,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": null,
+              "mapping_basis": null,
+              "max_gap_seconds": null,
+              "metric_key": "energy_calc_kwh",
+              "physical_time_verified": false,
+              "rows": 0,
+              "source_metric_key": null,
+              "state": "no_data"
+            },
+            {
+              "basis": "saved_power_samples",
+              "causal_savings_verified": false,
+              "coverage_ratio": 1,
+              "covered_seconds": 3600,
+              "estimated": true,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": 1.2,
+              "mapping_basis": "current_configured_single_power_metric",
+              "max_gap_seconds": 600,
+              "metric_key": "power_w_integrated_kwh",
+              "physical_time_verified": false,
+              "rows": 13,
+              "source_metric_key": "power",
+              "state": "complete"
+            }
+          ],
+          "entity_id": 7,
+          "expected_task_energy_kwh": 1.5,
+          "generated_at": "2026-12-05T20:00:10+00:00",
+          "period": {
+            "end": "2026-12-05T19:00:00+00:00",
+            "start": "2026-12-05T18:00:00+00:00"
+          },
+          "period_complete": true,
+          "read_only": true,
+          "recommendation_sha256": "b6a0722e50514f0123932baf095f2d66b2c8f05569c875a77383025a9114214d",
+          "schema": "hc.energy.recommendation.observation.v1",
+          "task_execution_verified": false
+        },
+        "same_period": false
+      },
+      {
+        "comparisons": [
+          {
+            "causal_savings_verified": false,
+            "comparable_coverage": false,
+            "metric_key": "energy_kwh",
+            "observed_period_difference_kwh": null,
+            "reason": "different_observed_periods_not_counterfactual"
+          },
+          {
+            "causal_savings_verified": false,
+            "comparable_coverage": false,
+            "metric_key": "energy_calc_kwh",
+            "observed_period_difference_kwh": null,
+            "reason": "different_observed_periods_not_counterfactual"
+          },
+          {
+            "causal_savings_verified": false,
+            "comparable_coverage": true,
+            "metric_key": "power_w_integrated_kwh",
+            "observed_period_difference_kwh": 0,
+            "reason": "different_observed_periods_not_counterfactual"
+          }
+        ],
+        "entity_id": 867,
+        "first_start_period": {
+          "actual_savings_huf": null,
+          "actual_savings_kwh": null,
+          "can_issue_energy_commands": false,
+          "channels": [
+            {
+              "basis": "device_counter",
+              "causal_savings_verified": false,
+              "coverage_ratio": 0,
+              "covered_seconds": 0,
+              "estimated": false,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": null,
+              "mapping_basis": null,
+              "max_gap_seconds": null,
+              "metric_key": "energy_kwh",
+              "physical_time_verified": false,
+              "rows": 0,
+              "source_metric_key": null,
+              "state": "no_data"
+            },
+            {
+              "basis": "hc_power_integration",
+              "causal_savings_verified": false,
+              "coverage_ratio": 0,
+              "covered_seconds": 0,
+              "estimated": true,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": null,
+              "mapping_basis": null,
+              "max_gap_seconds": null,
+              "metric_key": "energy_calc_kwh",
+              "physical_time_verified": false,
+              "rows": 0,
+              "source_metric_key": null,
+              "state": "no_data"
+            },
+            {
+              "basis": "saved_power_samples",
+              "causal_savings_verified": false,
+              "coverage_ratio": 1,
+              "covered_seconds": 3600,
+              "estimated": true,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": 1.2,
+              "mapping_basis": "current_configured_single_power_metric",
+              "max_gap_seconds": 600,
+              "metric_key": "power_w_integrated_kwh",
+              "physical_time_verified": false,
+              "rows": 13,
+              "source_metric_key": "power",
+              "state": "complete"
+            }
+          ],
+          "entity_id": 867,
+          "expected_task_energy_kwh": 1.5,
+          "generated_at": "2026-12-05T20:00:10+00:00",
+          "period": {
+            "end": "2026-12-05T18:00:00+00:00",
+            "start": "2026-12-05T17:00:00+00:00"
+          },
+          "period_complete": true,
+          "read_only": true,
+          "recommendation_sha256": "b6a0722e50514f0123932baf095f2d66b2c8f05569c875a77383025a9114214d",
+          "schema": "hc.energy.recommendation.observation.v1",
+          "task_execution_verified": false
+        },
+        "recommended": {
+          "actual_savings_huf": null,
+          "actual_savings_kwh": null,
+          "can_issue_energy_commands": false,
+          "channels": [
+            {
+              "basis": "device_counter",
+              "causal_savings_verified": false,
+              "coverage_ratio": 0,
+              "covered_seconds": 0,
+              "estimated": false,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": null,
+              "mapping_basis": null,
+              "max_gap_seconds": null,
+              "metric_key": "energy_kwh",
+              "physical_time_verified": false,
+              "rows": 0,
+              "source_metric_key": null,
+              "state": "no_data"
+            },
+            {
+              "basis": "hc_power_integration",
+              "causal_savings_verified": false,
+              "coverage_ratio": 0,
+              "covered_seconds": 0,
+              "estimated": true,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": null,
+              "mapping_basis": null,
+              "max_gap_seconds": null,
+              "metric_key": "energy_calc_kwh",
+              "physical_time_verified": false,
+              "rows": 0,
+              "source_metric_key": null,
+              "state": "no_data"
+            },
+            {
+              "basis": "saved_power_samples",
+              "causal_savings_verified": false,
+              "coverage_ratio": 1,
+              "covered_seconds": 3600,
+              "estimated": true,
+              "historical_mapping_verified": false,
+              "issues": [],
+              "known_energy_kwh": 1.2,
+              "mapping_basis": "current_configured_single_power_metric",
+              "max_gap_seconds": 600,
+              "metric_key": "power_w_integrated_kwh",
+              "physical_time_verified": false,
+              "rows": 13,
+              "source_metric_key": "power",
+              "state": "complete"
+            }
+          ],
+          "entity_id": 867,
+          "expected_task_energy_kwh": 1.5,
+          "generated_at": "2026-12-05T20:00:10+00:00",
+          "period": {
+            "end": "2026-12-05T20:00:00+00:00",
+            "start": "2026-12-05T19:00:00+00:00"
+          },
+          "period_complete": true,
+          "read_only": true,
+          "recommendation_sha256": "b6a0722e50514f0123932baf095f2d66b2c8f05569c875a77383025a9114214d",
+          "schema": "hc.energy.recommendation.observation.v1",
+          "task_execution_verified": false
+        },
+        "same_period": false
+      }
+    ],
+    "no_cross_channel_sum": true,
+    "read_only": true,
+    "schema": "hc.energy.joint.evaluation.v1",
+    "task_execution_verified": false
+  }
+}

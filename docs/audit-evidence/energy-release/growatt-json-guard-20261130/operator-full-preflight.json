@@ -1,0 +1,18 @@
+{
+  "schema": "hc.growatt.operator-preflight.v1",
+  "evidence_source": "user-pasted server console output",
+  "recorded_at_utc": "2026-11-30T13:28:08+00:00",
+  "execution_timestamp": "not supplied",
+  "command": "sudo python3 -B /srv/docker/homecontrol/docs/audit-evidence/energy-release/growatt-json-guard-20261130/preflight.py",
+  "result": {
+    "ok": true,
+    "scope": "full_preflight",
+    "protected_env_resolved": true,
+    "release_ready": true,
+    "production_changed": false
+  },
+  "candidate_image_id": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+  "baseline_container_id": "76009905ada63978eb75adfa22f39add5402135e5da5575e88f53748408396c7",
+  "preflight_script_sha256": "1bbe6f355c9c38c38ca269e74f45d149adc32a24d970363e8620dd6c00691c2f",
+  "independently_reexecuted_as_root_by_agent": false
+}

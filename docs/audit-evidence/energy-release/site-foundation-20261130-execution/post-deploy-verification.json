@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "scope": "post_deploy_read_only_verification",
+  "checks_changed_production": false,
+  "receipt_origin": "user_supplied_root_terminal",
+  "runtime": {
+    "backend": {
+      "container_id": "80c5b4edec3fe7b46263e2018664302aaa6ed008ed975f8c23d6dcf3dd1149ed",
+      "image": "sha256:08f15a897d4c87e2e2a8f7e3de8973c47fe1723bfd5f6147f893de4ca6f303a5",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-12-01T08:27:55.373320745Z",
+      "oom_killed": false,
+      "site_activation_flags_off": true,
+      "source_files_verified": 144
+    },
+    "hc_ingest": {
+      "container_id": "00baa96b7589cb9bf14073ad91290eee2dc48e6fc6ac1bafc746eabba820b261",
+      "image": "sha256:11489bfcfd9edacc557104393ed3670b0b159d64f60792e3665121953e93974b",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-12-01T08:27:55.221681329Z",
+      "oom_killed": false,
+      "site_activation_flags_off": true,
+      "source_files_verified": 21
+    },
+    "frontend": {
+      "container_id": "a76e55507c877c604f6d71b8908fdb3fb2010082a24f0fc032cbc4d23ed35040",
+      "image": "sha256:3632f8016b1682e01a69d55a050caf8b1fd9dfc1427d067c417ae8594d5d06c9",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-12-01T08:27:55.534707067Z",
+      "oom_killed": false,
+      "site_activation_flags_off": true,
+      "source_files_verified": 0
+    }
+  },
+  "promoted_compose_matches": true,
+  "backend_ready_and_workers_200": true,
+  "site_api_states": [
+    "disabled",
+    "disabled",
+    "disabled"
+  ],
+  "served_frontend_index_matches": true,
+  "frontend_dist_files_verified": 76,
+  "database_initial": {
+    "checked_at": "2026-12-01T09:30:30.67364+01:00",
+    "site_rows": {
+      "revision": 0,
+      "sample": 0,
+      "counter_rollup": 0,
+      "hour_rollup": 0
+    },
+    "revision_operator_only": true,
+    "site_sample_append_only": true,
+    "parent_append_only": true,
+    "sidecar_append_only": true,
+    "view_present": true,
+    "site_marker_present": true,
+    "p1_samples": 102463,
+    "recent_sidecar_rows": 13,
+    "newest_sidecar_epoch": 1796113822.260826,
+    "newest_sidecar_age_seconds": 8.412814
+  },
+  "database_after_22_seconds": {
+    "checked_at": "2026-12-01T09:30:52.864573+01:00",
+    "site_rows": {
+      "revision": 0,
+      "sample": 0,
+      "counter_rollup": 0,
+      "hour_rollup": 0
+    },
+    "revision_operator_only": true,
+    "site_sample_append_only": true,
+    "parent_append_only": true,
+    "sidecar_append_only": true,
+    "view_present": true,
+    "site_marker_present": true,
+    "p1_samples": 102466,
+    "recent_sidecar_rows": 13,
+    "newest_sidecar_epoch": 1796113852.217978,
+    "newest_sidecar_age_seconds": 0.646595
+  },
+  "p1_samples_added_during_observation": 3,
+  "read_only_http_checks": [
+    {
+      "path": "/api/power-wall/energy-history",
+      "status": 200,
+      "seconds": 0.556,
+      "json_object": true,
+      "explicit_failure": false
+    },
+    {
+      "path": "/api/utility/p1/phases?period=24h",
+      "status": 200,
+      "seconds": 0.362,
+      "json_object": true,
+      "explicit_failure": false
+    },
+    {
+      "path": "/api/utility/saldo",
+      "status": 200,
+      "seconds": 0.129,
+      "json_object": true,
+      "explicit_failure": false
+    }
+  ],
+  "longer_observation_complete": false,
+  "growatt_runtime_recheck_performed": false
+}

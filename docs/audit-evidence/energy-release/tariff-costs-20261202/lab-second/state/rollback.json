@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "rolled_back": true,
+  "production_changed": true,
+  "schema_additive_retained_on_rollback": true
+}

@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "pilots": [
+    {
+      "entity_id": 867,
+      "state": "unknown",
+      "intent_at": "2026-12-02T21:42:36.599061+00:00",
+      "enabled": false,
+      "manual_value": false,
+      "online": true,
+      "is_on": false,
+      "observed_at": "2026-12-03 20:07:49.649853+01:00",
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c13890578b7237",
+        "raw_key": "state",
+        "recv_ts": 1796324869,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c13890578b7237"
+      },
+      "observation_age_seconds": 226.642256
+    }
+  ],
+  "checked_at": "2026-12-03T19:11:36.292109+00:00",
+  "production_changed": false
+}

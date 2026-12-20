@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "payload_files": 34,
+  "source_files_changed_by_cleanup": 0,
+  "removed_generated_bytecode": {
+    "payload/backend/__pycache__/energy_tariff_annual.cpython-310.pyc": "210bf31ecc89300c85e86b84ca13d157ca8a2c243067780937128695c92e3ff8",
+    "payload/backend/__pycache__/energy_tariff_model.cpython-310.pyc": "3ca96987fb9469d6549341eb2d2d86245bb440fdbbbc27602cd70f7c80a319c4",
+    "payload/backend/__pycache__/energy_tariff_p1.cpython-310.pyc": "3d20d1221320f631999c664bcb400c248ce20c3c629c44683d51c8a1a72c59b2",
+    "payload/backend/tests/__pycache__/test_energy_tariff_annual.cpython-310.pyc": "7bbfdbe7e52a4cbf9c8f41273c06e4194d49ca836be81c2d41ab7c271541eebf",
+    "payload/backend/tests/__pycache__/test_energy_tariff_p1.cpython-310.pyc": "eb606455dcee2677613703bf9661abb11c7a057c1bfa34b47d4f91b73f46fd6b",
+    "payload/backend/tests/__pycache__/test_energy_tariff_model.cpython-310.pyc": "bdff23fcbf6be297d30a0fef2adfaecd8c049857bd841c6eb3cb47d15ea03700"
+  },
+  "reason": "Transient host bytecode created while generating pure calculation fixture; excluded from source delivery. Frontend and browser tested source files unchanged."
+}

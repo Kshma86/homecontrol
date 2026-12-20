@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-01T21:34:25.683032+00:00",
+  "original_source_hashes_verified": 785,
+  "previous_development_sealed_files_verified": 201,
+  "compose_sha256": "09e41cf3836d3e28b8592143dc8e6cb68a476b507d8cd77824f9a48e4cdbce33",
+  "production_changed": false,
+  "full_preflight_blocker": "sudo_password_required",
+  "deployment_executed": false,
+  "full_preflight_executed_by_agent": false,
+  "full_preflight_user_receipt_received": true
+}

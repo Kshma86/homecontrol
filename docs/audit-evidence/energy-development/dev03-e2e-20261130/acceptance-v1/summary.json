@@ -1,0 +1,107 @@
+{
+  "ok": false,
+  "production_changed": false,
+  "containers": {
+    "mqtt": {
+      "id": "940480ba0c650a71af0b7ccaeb95b2df59ed44b3954a2921b6183a36f2529ed6",
+      "image": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "backend": {
+      "id": "96f9de7dc78620a89d63ed688f23a721c28a2dfb4ea2dd666bf4e51eaa50c01b",
+      "image": "sha256:bf83b1198f9781a3266266af1cc36625224f3e29671f936a114b9010cea35525",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "ingest": {
+      "id": "16c011e54bb4d7ed73eb45e9b3f855204799cc91a831be9f3ec7f7eeb431c1a0",
+      "image": "sha256:737bf23df31fd1b3c29fe30a578e399e8a45ecf2f786eaf0bf8eb4313df33268",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    }
+  },
+  "database": {
+    "container_id": "044af654eba458ce598e3e5a9ff8dd6e0255b0e3580b8a03ad200bacd9d09fd7",
+    "network": "none",
+    "ports_published": false,
+    "host_mounts": false,
+    "tmpfs_only": true,
+    "image_id": "sha256:f992505e18f114c1e5102ac4dcf00f791b44462f6a423d899320f0bbf80e386f"
+  },
+  "schema": {
+    "baseline": {
+      "action": "apply",
+      "version": "hc-r1-058-v1",
+      "state": "created",
+      "matched": true,
+      "applied": true,
+      "pending": false,
+      "fresh_install_allowed": true,
+      "differences": {}
+    },
+    "startup": {
+      "action": "apply",
+      "applied": [
+        "059",
+        "060",
+        "hc07-initial-v1"
+      ],
+      "pending": [],
+      "initial_seed_requested": true,
+      "ready": true,
+      "readiness_errors": {}
+    },
+    "privileges": {
+      "applied": true,
+      "pending": false,
+      "roles": [
+        "hc_app",
+        "hc_lab"
+      ],
+      "policy": "hc39-v1",
+      "granted_relations": 78,
+      "public_acl_existing_logins_preserved": [
+        "postgres"
+      ]
+    },
+    "synthetic_063_contact_prerequisite": true,
+    "migrations": [
+      "062_hc33_ingest_sample_identity.sql",
+      "063_radiator_monitor.sql",
+      "064_radiator_manual_commands.sql",
+      "065_utility_meters.sql",
+      "066_utility_electricity_dual.sql",
+      "067_irrigation_rain.sql",
+      "068_utility_p1_recording.sql",
+      "069_utility_p1_thinning.sql",
+      "070_utility_p1_source.sql",
+      "071_utility_p1_reader_units.sql",
+      "072_ice_bath_sensor.sql",
+      "073_retire_summer_kitchen_socket.sql",
+      "074_socket_history_policy.sql",
+      "075_power_wall_window.sql",
+      "076_play_christmas.sql",
+      "077_play_weekdays.sql",
+      "078_play_weekly_times.sql",
+      "079_energy_p1_provenance.sql",
+      "080_energy_site_ledger.sql",
+      "081_energy_site_hour_rollup.sql"
+    ],
+    "app_role": [
+      "hc_app",
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "error": "('acceptance_full.py', '                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^\\n  File \"/lab/acceptance_full.py\", line 47, in check\\n    before=http_count;start=time.monotonic();value=callback()\\n                                                   ^^^^^^^^^^\\n  File \"/lab/acceptance_full.py\", line 99, in p1\\n    assert len(streams)==4 and all(s[\\'input_eligible\\'] for s in streams),streams\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: [{\\'binding\\': {\\'device_id\\': \\'esp-p1-1\\', \\'measurement_point\\': \\'grid-ac\\', \\'metric\\': \\'active_import_energy_total\\', \\'source_id\\': \\'esp-p1-1\\'}, \\'blockers\\': [\\'before_revision\\'], \\'configured\\': True, \\'evidence\\': {\\'authentication\\': \\'unknown\\', \\'crc_validated\\': True, \\'invalid\\': False, \\'max_age_seconds\\': 60, \\'measured_at\\': \\'2026-11-30T14:15:16+00:00\\', \\'origin\\': \\'measured\\', \\'physical_age_seconds\\': 0.896, \\'receipt_age_seconds\\': 0.135481, \\'received_at\\': \\'2026-11-30T14:15:16.760519+00:00\\', \\'replayed\\': False, \\'retained\\': False}, \\'input_eligible\\': False, \\'kind\\': \\'energy_counter\\', \\'present\\': True, \\'role\\': \\'grid_import\\'}, {\\'binding\\': {\\'device_id\\': \\'esp-p1-1\\', \\'measurement_point\\': \\'grid-ac\\', \\'metric\\': \\'active_export_energy_total\\', \\'source_id\\': \\'esp-p1-1\\'}, \\'blockers\\': [\\'before_revision\\'], \\'configured\\': True, \\'evidence\\': {\\'authentication\\': \\'unknown\\', \\'crc_validated\\': True, \\'invalid\\': False, \\'max_age_seconds\\': 60, \\'measured_at\\': \\'2026-11-30T14:15:16+00:00\\', \\'origin\\': \\'measured\\', \\'physical_age_seconds\\': 0.896, \\'receipt_age_seconds\\': 0.135481, \\'received_at\\': \\'2026-11-30T14:15:16.760519+00:00\\', \\'replayed\\': False, \\'retained\\': False}, \\'input_eligible\\': False, \\'kind\\': \\'energy_counter\\', \\'present\\': True, \\'role\\': \\'grid_export\\'}, {\\'binding\\': {\\'device_id\\': \\'esp-p1-1\\', \\'measurement_point\\': \\'grid-ac\\', \\'metric\\': \\'instantaneous_power_import\\', \\'source_id\\': \\'esp-p1-1\\'}, \\'blockers\\': [\\'before_revision\\'], \\'configured\\': True, \\'evidence\\': {\\'authentication\\': \\'unknown\\', \\'crc_validated\\': True, \\'invalid\\': False, \\'max_age_seconds\\': 40, \\'measured_at\\': \\'2026-11-30T14:15:16+00:00\\', \\'origin\\': \\'measured\\', \\'physical_age_seconds\\': 0.896, \\'receipt_age_seconds\\': 0.135481, \\'received_at\\': \\'2026-11-30T14:15:16.760519+00:00\\', \\'replayed\\': False, \\'retained\\': False}, \\'input_eligible\\': False, \\'kind\\': \\'power\\', \\'present\\': True, \\'role\\': \\'grid_import\\'}, {\\'binding\\': {\\'device_id\\': \\'esp-p1-1\\', \\'measurement_point\\': \\'grid-ac\\', \\'metric\\': \\'instantaneous_power_export\\', \\'source_id\\': \\'esp-p1-1\\'}, \\'blockers\\': [\\'before_revision\\'], \\'configured\\': True, \\'evidence\\': {\\'authentication\\': \\'unknown\\', \\'crc_validated\\': True, \\'invalid\\': False, \\'max_age_seconds\\': 40, \\'measured_at\\': \\'2026-11-30T14:15:16+00:00\\', \\'origin\\': \\'measured\\', \\'physical_age_seconds\\': 0.896, \\'receipt_age_seconds\\': 0.135481, \\'received_at\\': \\'2026-11-30T14:15:16.760519+00:00\\', \\'replayed\\': False, \\'retained\\': False}, \\'input_eligible\\': False, \\'kind\\': \\'power\\', \\'present\\': True, \\'role\\': \\'grid_export\\'}]\\n', '{\"ok\": false, \"checks\": [{\"name\": \"fresh_probes\", \"ok\": true, \"http_requests\": 3, \"duration_seconds\": 0.213}, {\"name\": \"bootstrap_and_workers\", \"ok\": true, \"http_requests\": 7, \"duration_seconds\": 0.635}, {\"name\": \"read_only_http_contract\", \"ok\": true, \"http_requests\": 8, \"duration_seconds\": 0.073}, {\"name\": \"prospective_configuration\", \"ok\": true, \"http_requests\": 12, \"duration_seconds\": 1.092}], \"http_requests\": 31, \"evidence\": {\"fresh_probes\": {\"live\": true, \"ready_before_bootstrap\": false}, \"bootstrap_and_workers\": {\"workers\": {\"bootstrap_ready\": true, \"missing_workers\": [], \"ok\": true, \"stalled_or_dead_workers\": []}, \"health\": {\"db_ok\": true, \"error\": null, \"mqtt_ok\": true, \"ok\": true}}, \"prospective_configuration\": {\"configuration_sha256\": \"b046bf3ced90e9be02a9cc8bec5eed985ec05af62ec96705749df04b58a79ccb\", \"prospective_activation\": true}}, \"production_changed\": false}\\n')",
+  "cleanup_verified": true
+}

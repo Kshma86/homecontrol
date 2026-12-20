@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "same_synthetic_rows": 30244,
+  "before_seconds": 123.0930077668745,
+  "after_seconds": 16.53083697310649,
+  "speedup": 7.446265906991324,
+  "all_raw_cursor_hour_hashes_identical": true,
+  "baseline_counter_sql_calls": 60488,
+  "after_counter_sql_calls": 3,
+  "all_after_5000_row_intervals_seconds": [
+    2.733,
+    2.734,
+    2.729,
+    2.742,
+    2.712,
+    2.724
+  ],
+  "production_changed": false,
+  "larger_rows": 60484,
+  "larger_seconds": 34.13358368910849,
+  "double_workload_time_ratio": 2.0648430411986625,
+  "larger_house_kwh": 840.0,
+  "larger_5000_row_intervals_seconds": [
+    2.843,
+    2.776,
+    2.758,
+    2.762,
+    2.799,
+    2.799,
+    2.797,
+    2.873,
+    2.781,
+    2.981,
+    2.872,
+    2.786
+  ]
+}

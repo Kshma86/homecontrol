@@ -1,0 +1,14 @@
+{
+  "entity_id": 123,
+  "source": "bounded_last_2001_power_samples_within_24h",
+  "samples_examined": 2001,
+  "positive_samples": 1890,
+  "first_examined_at": "2026-12-02T14:53:40.964156+01:00",
+  "last_examined_at": "2026-12-03T10:19:33.600819+01:00",
+  "mean_positive_w": 128.41259259259255,
+  "min_positive_w": 56.1,
+  "max_positive_w": 171.1,
+  "estimate_w": 128,
+  "uncertainty_w": 72,
+  "not_task_specific": true
+}

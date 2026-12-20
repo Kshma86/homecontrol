@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "tests": 61,
+  "baseline_tests": 27,
+  "readonly_collection_tests": 11,
+  "comparison_and_prospective_tests": 20,
+  "no_replace_file_tests": 3,
+  "errors": 0,
+  "failures": 0,
+  "skips": 0,
+  "current_backend_image": "sha256:0e00ba87df031812731a8b26121b1643f31e6175ba7082d0dc96cea93bfc0c65",
+  "network": false
+}

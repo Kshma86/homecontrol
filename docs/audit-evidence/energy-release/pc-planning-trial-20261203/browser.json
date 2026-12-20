@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "live": true,
+  "api_injection": false,
+  "static_injection": false,
+  "physical_commands_allowed": false,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/page-usage/event",
+      "allowed": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/power-wall/consumer-profiles/123/constraints",
+      "allowed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/energy-workbench/consumers/123/simulate",
+      "allowed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/energy-workbench/consumers/123/recommendations",
+      "allowed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/page-usage/event",
+      "allowed": false
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "profile_and_archive_visible": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "profile_and_archive_visible": true,
+      "overflow": false
+    }
+  ],
+  "draft_revision": 1,
+  "recommendation_count": 1,
+  "candidates": 90,
+  "run_seconds": 1800,
+  "load_kwh": 0.064,
+  "baseline": {
+    "additional_import_kwh": 0,
+    "end": "2026-12-03T10:45:00+00:00",
+    "high_power_additional_import_kwh": 0,
+    "incremental_cost": null,
+    "load_kwh": 0.064,
+    "lost_export_kwh": 0.064,
+    "start": "2026-12-03T10:15:00+00:00"
+  },
+  "recommended": {
+    "additional_import_kwh": 0,
+    "end": "2026-12-03T10:45:00+00:00",
+    "high_power_additional_import_kwh": 0,
+    "incremental_cost": null,
+    "load_kwh": 0.064,
+    "lost_export_kwh": 0.064,
+    "start": "2026-12-03T10:15:00+00:00"
+  },
+  "estimated_import_difference_kwh": 0,
+  "no_session_created": true,
+  "pc_observed_on": true,
+  "js_errors": []
+}

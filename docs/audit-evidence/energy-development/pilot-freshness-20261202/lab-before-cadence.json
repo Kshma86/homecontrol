@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "checks": [
+    "actual_context_draft_forecast_http_simulation_and_origin_boundary",
+    "recommendation_exact_archive_idempotency_after_context_refresh",
+    "shadow_session_and_outcome_stream_without_savings_claim",
+    "runtime_append_only_stream_privileges_and_trigger",
+    "supervised_shadow_runner_starts_and_completes_without_commands",
+    "actual_readonly_counter_outcome_query_without_causal_savings",
+    "manual_on_never_released_by_empty_pilot_arm",
+    "explicit_empty_socket_arm_durable_intent_on_ack_off_ack_restore_manual_off",
+    "uncertain_publish_no_automatic_command_retry",
+    "play_manual_override_preempts_pilot_without_forced_off"
+  ],
+  "events": 21,
+  "published_commands": 4,
+  "publisher": "synthetic_SQL_state_driver_no_MQTT",
+  "production_changed": false,
+  "migration_fault_atomicity": true,
+  "previous_image_reads_retained_stream": true
+}

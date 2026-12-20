@@ -1,0 +1,18 @@
+import json,hashlib
+from pathlib import Path
+base=Path('/srv/docker/homecontrol/docs/audit-evidence/energy-release');p=base/'utility-clock-ui-20261201-execution';m=json.loads((base/'utility-clock-ui-20261201/release-manifest.json').read_text())
+reason='A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.'
+def quality(n):return {'authentication_counts':{'authenticated':0,'unauthenticated':0,'unknown':n},'clock_ahead_of_receipt_samples':n,'clock_lead_tolerance_seconds':60.0,'excluded_samples':0,'legacy_unknown_allowed':True,'max_clock_lead_seconds':27.852106,'origin_counts':{'estimated':0,'measured':n,'simulated':0,'unknown':0},'publisher_identity_verified':False,'receipt_time_estimated_samples':n,'scope':'queried_rows_only','unknown_measurement_time_samples':0,'unknown_origin_present':False}
+house={'complete':False,'grid_balance_kwh':None,'grid_reason':'missing_input','house_kwh':None,'house_reason':'missing_input','ratio_reason':'missing_input','schema':'hc.energy.balance.v1','self_consumption_kwh':None,'self_consumption_ratio':None,'self_sufficiency_ratio':None}
+a={'live_received_at':'2026-12-01T09:24:32.251727+00:00','generated_at':'2026-12-01T09:24:33.726149+00:00','last_sample_at':'2026-12-01T10:24:02.170792+01:00','daily_balance_kwh':-1.321,'annual_balance_kwh':408.058,'annual_reason':reason,'phase_covered_seconds':37452.203,'phase_valid_samples':3668,'grid_known_buckets':[11,11],'site_states':['disabled']*3,'saldo_daily_quality':quality(3703),'phase_quality':quality(3671),'physical_house_balance':house}
+b={'live_received_at':'2026-12-01T09:24:42.157433+00:00','generated_at':'2026-12-01T09:24:46.949879+00:00','last_sample_at':'2026-12-01T10:24:42.157423+01:00','daily_balance_kwh':-1.311,'annual_balance_kwh':408.068,'annual_reason':reason,'phase_covered_seconds':37462.139,'phase_valid_samples':3669,'grid_known_buckets':[11,11],'site_states':['disabled']*3,'saldo_daily_quality':quality(3704),'phase_quality':quality(3672),'physical_house_balance':house}
+runtime={role:{'id':cid,'image':img,'healthy':True,'restarts':0} for role,cid,img in [('backend',m['services']['backend']['baseline_container_id'],m['services']['backend']['candidate_image_id']),('frontend','c5ba71bd6c6b48b913b4eac1df7dbd55cfd4cfeb0c24efab7bd9b952c6821b3c',m['services']['frontend']['candidate_image_id']),('ingest',m['ingest_container_id'],m['ingest_image_id'])]}
+semantic={'daily_balance_kwh':-1.321,'annual_balance_available':True,'annual_reason':reason,'phase_covered_seconds':37452.203,'phase_valid_samples':3668,'grid_known_buckets':[11,11],'site_states':['disabled']*3,'clock_estimated_samples':3703,'backend_reused':True}
+v={'ok':True,'runtime':runtime,'compose_matches':True,'backend_sources_match':True,'frontend_index_matches':True,'frontend_dist_files_verified':76,'backend_not_restarted':True,'semantic_acceptance':semantic,'ingest_not_restarted':True,'checks_changed_production':False,'initial':a,'after_12_seconds':b,'longer_observation_complete':False}
+raw=(json.dumps(v,ensure_ascii=False,indent=2)+'\n').encode()
+expected=next(line.split('  ',1)[0] for line in (p/'SHA256SUMS').read_text().splitlines() if line.endswith('  post-deploy-verification.json'))
+assert hashlib.sha256(raw).hexdigest()==expected,'Original verification reconstruction must match its historical seal exactly'
+current=(p/'post-deploy-verification.json').read_bytes()
+Path('/tmp/hc-energy-operations-20261201/utility-after-clock.json').write_bytes(current)
+(p/'post-deploy-verification.json').write_bytes(raw)
+print('Historical verification restored byte-for-byte against its sealed hash; new post-clock result saved separately.')

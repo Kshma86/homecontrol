@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "stdout": "{\"ok\":false,\"error\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n1 !== 0\\n\\n    at /lab/browser.cjs:21:684\"}\n",
+  "stderr": ""
+}

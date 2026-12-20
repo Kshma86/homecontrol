@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "checked_at": "2026-12-01T16:10:07.559743+00:00",
+  "prior_sealed_files_unchanged": {
+    "grott-shadow-20261201": 38,
+    "grott-response-20261201": 12,
+    "grott-capture-investigation-20261201": 12,
+    "grott-topology-20261201": 3,
+    "estimated-balance-20261201": 36,
+    "estimated-balance-20261201-acceptance": 14
+  },
+  "restored_source_hashes": 868,
+  "new_test_source_files": 1,
+  "product_source_changes": 0,
+  "python_ast_valid": true,
+  "readme_local_links_valid": true,
+  "profiles_and_restored_profiles_verified": true,
+  "private_binding_not_exported": true,
+  "new_audit_anchor_unique": true
+}

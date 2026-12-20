@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "checked_at": "2026-12-01T16:27:43.119854+00:00",
+  "prior_sealed_files_unchanged": {
+    "utility-period-boundaries-20261201": 21,
+    "grott-shadow-20261201": 38,
+    "grott-response-20261201": 12,
+    "grott-capture-investigation-20261201": 12,
+    "grott-topology-20261201": 3,
+    "estimated-balance-20261201": 36,
+    "estimated-balance-20261201-acceptance": 14
+  },
+  "python_ast_valid": true,
+  "local_document_links_valid": true,
+  "route_method_requirement_coverage_verified": 196,
+  "input_source_hashes_verified": 19,
+  "future_acceptance_cases": 34,
+  "future_acceptance_executed": false,
+  "private_binding_not_exported": true,
+  "runtime_auth_installed": false,
+  "production_changed": false
+}

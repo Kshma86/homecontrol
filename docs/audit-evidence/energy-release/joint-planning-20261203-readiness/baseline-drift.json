@@ -1,0 +1,34 @@
+{
+  "homecontrol-xiaomi-x10": {
+    "before": {
+      "Id": "b5a174efdb162cf65da4f1077da1930585aff127d7d9cb674dc4269fc634aba4",
+      "Image": "sha256:5f639a814c7462226fb40ded139d834afe228d0521a3e3ea7b6a12d3cdf978c8",
+      "RestartCount": 1,
+      "StartedAt": "2026-12-02T11:25:54.341031046Z"
+    },
+    "current": {
+      "Id": "b5a174efdb162cf65da4f1077da1930585aff127d7d9cb674dc4269fc634aba4",
+      "Image": "sha256:5f639a814c7462226fb40ded139d834afe228d0521a3e3ea7b6a12d3cdf978c8",
+      "RestartCount": 1,
+      "StartedAt": "2026-12-03T13:31:20.344904162Z"
+    },
+    "status": "running",
+    "health": "healthy"
+  },
+  "homeassistant": {
+    "before": {
+      "Id": "215f77962313f9cda90b5c01af5402c4eabcfeabf5956e32bbbb17dd10e417a1",
+      "Image": "sha256:422d416cb27deba90b680a044ee83f695a6bd9dfa219ab54e55eb86b94d590d0",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-13T12:14:47.029662111Z"
+    },
+    "current": {
+      "Id": "215f77962313f9cda90b5c01af5402c4eabcfeabf5956e32bbbb17dd10e417a1",
+      "Image": "sha256:422d416cb27deba90b680a044ee83f695a6bd9dfa219ab54e55eb86b94d590d0",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-03T16:54:12.14640599Z"
+    },
+    "status": "running",
+    "health": null
+  }
+}

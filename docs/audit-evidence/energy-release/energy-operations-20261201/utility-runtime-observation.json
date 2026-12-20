@@ -1,0 +1,29 @@
+{
+  "homecontrol-backend": {
+    "healthy": true,
+    "restarts": 0,
+    "observed_runtime_seconds": 2761.583049,
+    "log_tail_lines": 2324,
+    "traceback_markers": 0,
+    "log_scope": "up_to_5000_most_recent_stdout_lines_since_start",
+    "all_stderr_examined": false
+  },
+  "homecontrol-frontend": {
+    "healthy": true,
+    "restarts": 0,
+    "observed_runtime_seconds": 1736.934879,
+    "log_tail_lines": 1155,
+    "traceback_markers": 0,
+    "log_scope": "up_to_5000_most_recent_stdout_lines_since_start",
+    "all_stderr_examined": false
+  },
+  "homecontrol-ingest": {
+    "healthy": true,
+    "restarts": 0,
+    "observed_runtime_seconds": 4940.897476,
+    "log_tail_lines": 678,
+    "traceback_markers": 0,
+    "log_scope": "up_to_5000_most_recent_stdout_lines_since_start",
+    "all_stderr_examined": false
+  }
+}

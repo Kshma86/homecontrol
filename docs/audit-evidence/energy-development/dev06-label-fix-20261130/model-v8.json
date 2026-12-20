@@ -1,0 +1,132 @@
+{
+  "engine": "functions.exec V8; not Node/React/build",
+  "adaptations": [
+    "ESM strip, JSON fixture injection, synchronous test/assert, JSON-wire clone"
+  ],
+  "tests": 12,
+  "cases": [
+    {
+      "name": "current ESP and HA diagnosis explains both physical-time and origin blockers",
+      "ok": true
+    },
+    {
+      "name": "synthetic valid inputs describe contract eligibility without release certification",
+      "ok": true
+    },
+    {
+      "name": "physical age expires locally before the entire report expires",
+      "ok": true
+    },
+    {
+      "name": "report timeout cached receipt reuse and a backward monotonic clock cannot renew diagnostics",
+      "ok": true
+    },
+    {
+      "name": "cloned unmarked failed and malformed responses cannot claim usable inputs",
+      "ok": true
+    },
+    {
+      "name": "unsupported storage disabled and unconfigured states are explicit without invented channels",
+      "ok": true
+    },
+    {
+      "name": "duplicate roles missing kinds and contradictory summary flags are rejected",
+      "ok": true
+    },
+    {
+      "name": "date millisecond parsing does not merge physically different microsecond timestamps",
+      "ok": true
+    },
+    {
+      "name": "individually eligible streams cannot hide a contradictory house balance",
+      "ok": true
+    },
+    {
+      "name": "unknown authentication stays separate from measured origin and feature activation",
+      "ok": true
+    },
+    {
+      "name": "Hungarian labels preserve specific blockers and unknown enums never become success",
+      "ok": true
+    },
+    {
+      "name": "unknown prototype names and non-string label codes always return plain fallback text",
+      "ok": true
+    }
+  ],
+  "payload_cases": 16,
+  "pipeline": [
+    {
+      "id": "synthetic_eligible",
+      "ok": true
+    },
+    {
+      "id": "current_esp_ha_unknown_pv",
+      "ok": true
+    },
+    {
+      "id": "near_power_expiry",
+      "ok": true
+    },
+    {
+      "id": "different_microsecond_power_times",
+      "ok": true
+    },
+    {
+      "id": "contradictory_balance",
+      "ok": true
+    },
+    {
+      "id": "power_feature_disabled",
+      "ok": true
+    },
+    {
+      "id": "disabled",
+      "ok": true
+    },
+    {
+      "id": "unconfigured",
+      "ok": true
+    },
+    {
+      "id": "unsupported_profile",
+      "ok": true
+    },
+    {
+      "id": "power_bindings_unconfigured",
+      "ok": true
+    },
+    {
+      "id": "stale_latest",
+      "ok": true
+    },
+    {
+      "id": "retained_latest",
+      "ok": true
+    },
+    {
+      "id": "mismatched_source",
+      "ok": true
+    },
+    {
+      "id": "missing_latest",
+      "ok": true
+    },
+    {
+      "id": "microsecond_server_clock",
+      "ok": true
+    },
+    {
+      "id": "measured_zero",
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "source_sha256": {
+    "infra/frontend/src/features/energy/energyReadinessModel.mjs": "434c4069a7fd805f0e1b60492e325d5a8b133ad47f86c0607d3cff41164cba67",
+    "infra/frontend/tests/energy-readiness.test.mjs": "0e9317bee0cb41bd6923472897fa0a29d165661aba9a7374d3c98a385a4a8d8c",
+    "infra/frontend/src/observationClock.mjs": "496447b6b79028de6affc7040377373a58c559c4d4731d2a0a005959eb306f9d",
+    "infra/frontend/tests/fixtures/energy_readiness_v1.json": "a4ee2aebb0917ba037ce6a4f649364dad06679246c57543a6d3baff3f7255bb2"
+  },
+  "harness_sha256": "a063a283f4f75d5b4286701f63da1cbcf820cdc0e1ec3bb9152dba4fee51da9c"
+}

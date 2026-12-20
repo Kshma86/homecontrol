@@ -1,0 +1,12 @@
+{
+  "schema": "hc.energy.capacity-reference.v1",
+  "kind": "synthetic in-memory service reference; not PostgreSQL/runtime SLA",
+  "derived_rows": 26277,
+  "raw_source_rows_loaded": 0,
+  "completed_hours": 8759,
+  "coverage_seconds": 31532400.0,
+  "house_kwh": 21897.5,
+  "observed_service_seconds": 0.34133694297634065,
+  "partial": true,
+  "ok": true
+}

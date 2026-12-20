@@ -1,0 +1,76 @@
+--- a/docs/energy-site-aggregation-v1.md
++++ b/docs/energy-site-aggregation-v1.md
+@@ -32,6 +32,8 @@
+ 
+ ## Korlátok és ellenőrzés
+ 
++A havi/éves olvasó a három csatorna feldolgozási állapotát materializált köztes SQL-eredményben ellenőrzi, és csak utána kapcsolja hozzá az órasorokat. Így a feldolgozatlan prefixet csatornánként egyszer vizsgálja, az éves órák számától függetlenül; ugyanannak az indexprefixnek nincs óránként megismételt keresése. Az egész lekérdezés egy SQL-snapshot, a dirty/unprocessed kapuk és az önálló hálózati mérleg megmaradnak.
++
+ A havi/éves query legfeljebb 30001 derived sort kér; 30000 fölött számérték nélküli `aggregate_limit_exceeded` válasz jön. A mostani háromcsatornás naptári éves API legfeljebb körülbelül 26,4 ezer órasort használhat. Egy szintetikus év végi referencia 26277 sorból számol, nyers forrássor betöltése nélkül. Ez algoritmikus/adatszerkezeti próba, nem PostgreSQL-terhelési vagy tárolókapacitási SLA. A havi/éves adat nem teljes, ha lyukas, más kontextusú, kevert, feldolgozatlan vagy dirty órát kellene hozzá használni.
+ 
+ A minőségszámlálók az aktuális revízió összes feldolgozott mintájára vonatkoznak; ezt az API `quality_scope` és a felület is jelzi. Nem állítunk a kiválasztott hónapra/évre utólag nem vizsgált mintaszámot. A rollup olvasó a DB-válasz időzónáját UTC-re normalizálja; az őszi kétszeres 02:00 külön fizikai óra marad.
+--- a/infra/backend/energy_site_aggregate_service.py
++++ b/infra/backend/energy_site_aggregate_service.py
+@@ -13,17 +13,23 @@
+     completed_until=end.replace(minute=0,second=0,microsecond=0)
+     # One statement/snapshot for dirty/pending state and all selected hours.
+     # The partial index answers the unprocessed-prefix check without loading it.
+-    rows=fetch_all('''with channels(role,source_id,metric) as (values(%s,%s,%s),(%s,%s,%s),(%s,%s,%s))
+-      select c.role,s.cursor_state,s.dirty,
++    # Materialize the three stream states BEFORE expanding hours. Otherwise a
++    # correlated pending-prefix probe can execute once per hour (26k/year),
++    # repeatedly walking recently updated/dead entries in the partial index.
++    rows=fetch_all('''with channels(role,source_id,metric) as (values(%s,%s,%s),(%s,%s,%s),(%s,%s,%s)),
++      streams as materialized (
++      select c.role,c.source_id,c.metric,s.revision,s.configuration_sha256,s.boundary_id,s.algorithm_version,s.cursor_state,s.dirty,
+         exists(select 1 from hc.energy_site_sample p where p.revision=%s
+           and p.source_id=c.source_id and p.metric=c.metric and p.rollup_version is distinct from 1
+-          and p.received_at<=%s) as unprocessed,
+-        h.bucket_start,h.energy_kwh,h.coverage_seconds,h.first_at,h.last_at,h.run_token,h.mixed_context
++          and p.received_at<=%s) as unprocessed
+       from channels c
+       left join hc.energy_site_counter_rollup s on s.revision=%s and s.configuration_sha256=%s
+-        and s.boundary_id=%s and s.source_id=c.source_id and s.metric=c.metric and s.algorithm_version=1
+-      left join hc.energy_site_hour_rollup h on h.revision=s.revision and h.configuration_sha256=s.configuration_sha256
+-        and h.boundary_id=s.boundary_id and h.source_id=s.source_id and h.metric=s.metric and h.algorithm_version=s.algorithm_version
++        and s.boundary_id=%s and s.source_id=c.source_id and s.metric=c.metric and s.algorithm_version=1)
++      select c.role,c.cursor_state,c.dirty,c.unprocessed,
++        h.bucket_start,h.energy_kwh,h.coverage_seconds,h.first_at,h.last_at,h.run_token,h.mixed_context
++      from streams c
++      left join hc.energy_site_hour_rollup h on h.revision=c.revision and h.configuration_sha256=c.configuration_sha256
++        and h.boundary_id=c.boundary_id and h.source_id=c.source_id and h.metric=c.metric and h.algorithm_version=c.algorithm_version
+         and h.bucket_start>=%s and h.bucket_start+interval '1 hour'<=%s and h.last_received_at<=%s
+       order by c.role,h.bucket_start limit %s''',
+       (*(v for role,c in selected for v in (role,c['source_id'],c['metric'])),doc['revision'],end,
+--- a/infra/backend/tests/test_energy_site_aggregate_postgres.py
++++ b/infra/backend/tests/test_energy_site_aggregate_postgres.py
+@@ -177,6 +177,29 @@
+         self.assertEqual(result['house']['coverage_seconds'],3600)
+         self.assertTrue(result['house']['partial']);self.assertEqual(result['aggregation']['source'],'hour_rollup')
+ 
++    def test_pending_prefix_probe_runs_once_per_stream_not_per_hour(self):
++        self.append([self.sample(role,second,str(Decimal(second)*rate/Decimal(3600)))
++            for second in range(0,7201,60) for role,rate in [('production',Decimal(2)),('grid_import',Decimal(1)),('grid_export',Decimal('.5'))]])
++        plans=[]
++        def fetch(sql,params):
++            with self.conn.cursor(row_factory=self.dict_row) as cur:
++                cur.execute(sql,params);rows=cur.fetchall()
++                if 'energy_site_hour_rollup' in sql:
++                    cur.execute('explain (analyze,format json) '+sql,params);plans.append(cur.fetchone()['QUERY PLAN'][0]['Plan'])
++                return rows
++        result=EnergySiteService(fetch,enabled=True,aggregation_enabled=True,now=lambda:self.activation+timedelta(hours=3)).build(window='year')
++        self.assertEqual(result['house']['balance']['house_kwh'],5)
++        self.assertEqual(result['house']['coverage_seconds'],7200)
++        loops=[]
++        def inspect(node):
++            if str(node.get('Subplan Name','')).startswith('SubPlan'):loops.append(node['Actual Loops'])
++            for child in node.get('Plans',[]):inspect(child)
++        for plan in plans:inspect(plan)
++        # PostgreSQL may also turn the probe into one shared hashed subplan.
++        # Bound actual work by the three streams, independently of hour count.
++        self.assertTrue(loops)
++        self.assertLessEqual(sum(loops),3)
++
+     def test_retry_does_not_double_energy_or_coverage(self):
+         samples=[self.sample('grid_import',0,0),self.sample('grid_import',60,1)]
+         self.append(samples);self.append(samples)

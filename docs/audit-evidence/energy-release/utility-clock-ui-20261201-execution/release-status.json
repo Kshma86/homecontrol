@@ -1,0 +1,21 @@
+{
+  "phase": "deployed_and_independently_verified",
+  "scope": "daily_p1_grid_card_and_saldo_clock_notice",
+  "frontend_tests": 567,
+  "full_root_preflight_complete": true,
+  "deployment_performed": true,
+  "production_changed": true,
+  "database_changed": false,
+  "site_activation": false,
+  "backend_not_restarted": true,
+  "ingest_not_restarted": true,
+  "frontend_dist_files_verified": 76,
+  "semantic_acceptance_passed": true,
+  "independent_verification_changed_production": false,
+  "browser_visual_acceptance_complete": true,
+  "longer_observation_complete": false,
+  "root_execution_evidence": "operator_supplied_receipt",
+  "independent_verification": "post-deploy-verification.json",
+  "browser_acceptance_evidence": "../energy-operations-20261201/utility-browser-after-clock.json",
+  "host_ntp_repair_evidence": "../energy-operations-20261201/clock-verification.json"
+}

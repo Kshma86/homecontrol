@@ -1,0 +1,93 @@
+{
+  "test_energy_provenance_postgres.py": {
+    "tests": 13,
+    "test_ids": [
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_real_and_simulated_origin_survive_db_roundtrip_without_changed_value",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_rollback_keeps_neither_parent_nor_sidecar",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_old_ingest_parent_without_sidecar_reads_unknown_and_is_not_backfilled",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_retry_is_idempotent_and_conflicting_origin_cannot_overwrite",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_orphan_sidecar_is_rejected",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_app_role_can_append_but_cannot_update_or_delete_evidence",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_actual_recorder_preserves_equal_value_time_with_distinct_origins",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_single_statement_sidecar_failure_rolls_back_new_parent_on_autocommit",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_actual_thinning_checkpoint_carries_previous_packet_provenance",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_checkpoint_and_new_packet_both_rollback_when_evidence_write_fails",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_mixed_old_writer_rows_remain_visible_unknown_to_actual_history_query",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_real_view_rows_filter_simulation_without_a_magic_meter_name",
+      "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_app_can_read_join_view_but_cannot_modify_it"
+    ],
+    "executed": false
+  },
+  "test_energy_site_postgres.py": {
+    "tests": 20,
+    "test_ids": [
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_append_and_retry_under_app_role",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_packet_failure_rolls_back_every_sample",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_revision_is_immutable_even_for_operator",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_revision_cannot_be_backdated_or_activated_out_of_order",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_app_cannot_change_configuration_or_existing_evidence",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_configuration_foreign_key_prevents_orphan_or_wrong_digest",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_identity_columns_cannot_disagree_with_json",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_additive_migration_reapply_preserves_original_unknown_evidence",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_lab_can_read_but_not_append",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_power_lateral_reader_uses_app_role_and_kw_conversion",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_power_latest_bad_origin_cannot_fall_back_to_previous_good",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_power_future_received_row_does_not_replace_current_snapshot",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_power_new_revision_does_not_mix_previous_samples",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_storage_five_role_reader_under_application_role",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_storage_bad_latest_keeps_grid_but_cannot_use_old_battery_value",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_shared_ha_snapshot_persists_both_physical_points_as_unknown",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_shared_snapshot_second_point_failure_rolls_back_first_point",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_readiness_six_probe_reader_has_no_physical_or_release_certification",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_readiness_bad_latest_pv_cannot_fall_back_to_prior_good",
+      "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_readiness_requires_only_existing_lab_select_permissions"
+    ],
+    "executed": false
+  },
+  "test_energy_site_aggregate_postgres.py": {
+    "tests": 12,
+    "test_ids": [
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_full_sql_path_reads_complete_hours_and_preserves_ratios",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_retry_does_not_double_energy_or_coverage",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_app_has_derived_update_but_no_source_marker_update_or_delete",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_rollup_permission_failure_rolls_back_parent_marker_and_cursor",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_old_writer_is_explicitly_incomplete_until_operator_rebuild",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_rebuild_is_idempotent_and_keeps_source_json_unchanged",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_late_sample_requires_rebuild_and_does_not_add_overlap",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_rebuild_budget_failure_rolls_back_previous_valid_rollups",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_migration_reapply_does_not_mark_old_rows_processed",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_dirty_pv_does_not_destroy_independent_grid_hour",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_reset_inside_hour_is_flagged_mixed_and_incomplete",
+      "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_unknown_origin_stays_unknown_and_never_materializes_energy"
+    ],
+    "executed": false
+  },
+  "test_energy_site_api.py": {
+    "tests": 7,
+    "test_ids": [
+      "tests.test_energy_site_api.EnergySiteApiTests.test_default_day_and_explicit_month_year_are_no_store",
+      "tests.test_energy_site_api.EnergySiteApiTests.test_invalid_period_is_rejected_before_query",
+      "tests.test_energy_site_api.EnergySiteApiTests.test_configuration_has_no_new_http_write_route",
+      "tests.test_energy_site_api.EnergySiteApiTests.test_power_endpoint_is_read_only_and_no_store",
+      "tests.test_energy_site_api.EnergySiteApiTests.test_power_query_cannot_supply_evidence_or_topology",
+      "tests.test_energy_site_api.EnergySiteApiTests.test_readiness_is_no_store_and_has_no_write_method",
+      "tests.test_energy_site_api.EnergySiteApiTests.test_readiness_query_parameters_cannot_supply_sample_evidence"
+    ],
+    "executed": false
+  },
+  "energy-site-render.test.mjs": {
+    "tests": 6,
+    "executed": false,
+    "source_sha256": "5935928701ac5619f03478c5f9444f71b3835364bfe7786bc5f74d141cb9eba3"
+  },
+  "energy-power-render.test.mjs": {
+    "tests": 6,
+    "executed": false,
+    "source_sha256": "372bdf41d14916638dfe63bba0b21fb8535630e9e58a82ea205914fc4c25952b"
+  },
+  "energy-readiness-render.test.mjs": {
+    "tests": 4,
+    "executed": false,
+    "source_sha256": "4ecc70ff98ee7440cae400f21fff20a5d2f907d32f291f4ae8ab14a8e692e39f"
+  }
+}

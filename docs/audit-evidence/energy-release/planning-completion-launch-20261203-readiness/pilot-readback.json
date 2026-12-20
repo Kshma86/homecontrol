@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-03T20:17:55.473676+00:00",
+  "entity_id": 867,
+  "state": "unknown",
+  "enabled": false,
+  "manual_value": false,
+  "online": true,
+  "is_on": false,
+  "observed_at": "2026-12-03 21:14:32.058322+01:00",
+  "observation_age_seconds": 203.413553,
+  "production_changed": false
+}

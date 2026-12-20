@@ -1,0 +1,1 @@
+{"ok": true, "plans": 2, "concurrent_retries": 12, "unique_concurrent_rows": 1, "request_reuse_rejected": true, "keyset_pagination": true, "tamper_detected": true, "runtime_and_owner_mutation_blocked": true, "sessions": 0}

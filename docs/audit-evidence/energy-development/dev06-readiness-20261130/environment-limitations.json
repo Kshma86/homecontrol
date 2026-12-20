@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-30",
+  "latest_known_docker_probe": "Read-only docker ps earlier on 2026-11-30 denied at /var/run/docker.sock; no new Docker probe in this package",
+  "local_probe": "importlib.util.find_spec and shutil.which",
+  "modules": {
+    "flask": false,
+    "psycopg": false,
+    "psycopg2": true
+  },
+  "executables": {
+    "node": null,
+    "nodejs": null,
+    "npm": null,
+    "postgres": null,
+    "initdb": null,
+    "pg_ctl": null,
+    "esbuild": null
+  },
+  "production_containers_changed": false,
+  "migrations_executed": false,
+  "rebuild_sql_executed": false,
+  "canonical_frontend_tests_or_build_executed": false,
+  "additional_read_only_probe": {
+    "postgresql14_client_directory_present": true,
+    "postgresql14_server_bins": {
+      "postgres": false,
+      "initdb": false,
+      "pg_ctl": false
+    },
+    "package_downloads": false,
+    "new_docker_connectivity_probe": false
+  }
+}

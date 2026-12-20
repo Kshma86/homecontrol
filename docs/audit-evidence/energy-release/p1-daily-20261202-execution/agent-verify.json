@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "phase": "independent_daily_timer_acceptance_passed",
+  "checked_at": "2026-12-02T19:56:38.421497+00:00",
+  "preflight": {
+    "ok": true,
+    "source_files_verified": 9,
+    "schema_verified": true,
+    "seed_pin_verified": true,
+    "release": "p1-daily-20261202",
+    "production_changed": false,
+    "interval": "hourly_at_minute_20_UTC",
+    "grace_seconds": 3600,
+    "max_days_per_run": 7,
+    "app_restart_required": false,
+    "root_required_for_install": true
+  },
+  "installed_worker_check": {
+    "ok": true,
+    "source_files_verified": 9,
+    "schema_verified": true,
+    "seed_pin_verified": true,
+    "production_changed": false
+  },
+  "timer": {
+    "NextElapseUSecRealtime": "Wed 2026-12-02 21:21:05 CET",
+    "LastTriggerUSec": "",
+    "Triggers": "hc-p1-daily.service",
+    "ActiveState": "active",
+    "FragmentPath": "/etc/systemd/system/hc-p1-daily.timer",
+    "DropInPaths": "",
+    "UnitFileState": "enabled"
+  },
+  "service": {
+    "Result": "success",
+    "ExecStart": "{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B /usr/local/lib/homecontrol-p1-daily-20261202/worker.py run ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }",
+    "ActiveState": "inactive",
+    "FragmentPath": "/etc/systemd/system/hc-p1-daily.service",
+    "DropInPaths": ""
+  },
+  "root_owned_runtime_and_units_verified": true,
+  "containers_unchanged": 16,
+  "compose_unchanged": true,
+  "database": {
+    "seed_rows": 1,
+    "temporary_role_absent": true
+  },
+  "first_scheduled_run_observed": false,
+  "private_state_read_by_agent": false,
+  "production_changed_by_verification": false
+}

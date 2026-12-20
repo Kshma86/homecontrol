@@ -12,7 +12,7 @@ export default function IrrigationRain({live,history,nowMs,reload,setToast}){
    const body={name};
    if(name==='rain_config')Object.assign(body,{enabled:values.enabled,debounce_ms:Number(values.debounce_ms),calibration_nm_per_tip:Math.round(Number(values.mm_per_tip)*1e6)});
    const result=await api('/api/irrigation/command',{method:'POST',body:JSON.stringify(body)});
-   setRequest({id:result.request_id,name,startedMs:Date.now()});setDraft(null);setToast('Esőmérőkérés elküldve; ESP-visszaolvasásra vár.');await reload();
+   setRequest({id:result.request_id,name,startedMs:nowMs});setDraft(null);setToast('Esőmérőkérés elküldve; ESP-visszaolvasásra vár.');await reload();
   }catch(error){setToast(error.message);}finally{setBusy(false);}
  }
  const match=rain.known&&request?.id===rain.last_request_id;

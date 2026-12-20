@@ -1,0 +1,279 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "containers": {
+    "mqtt": {
+      "id": "694000942cef6ed09a9d14b046949db0dce1f0b078e60686c51278a61e3cfe3e",
+      "image": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only fixture and schema source; application imports verified from /app",
+      "user": "1000:1000",
+      "cmd": [
+        "-c",
+        "printf 'listener 1883 127.0.0.1\nallow_anonymous true\npersistence false\nlog_dest stdout\n' > /tmp/lab.conf; exec /usr/sbin/mosquitto -c /tmp/lab.conf"
+      ]
+    },
+    "backend": {
+      "id": "7689635f77c510d2794fa2c0216c6343fc6549f388a728edd0fff449e03892d7",
+      "image": "sha256:0aa2819277b5ddffd98144c8ace4d66194aec9ea3df49b246bf4f92045db8c86",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only fixture and schema source; application imports verified from /app",
+      "user": "10001:10001",
+      "cmd": [
+        "gunicorn",
+        "--config",
+        "gunicorn_conf.py",
+        "--bind",
+        "0.0.0.0:5000",
+        "--workers",
+        "1",
+        "--threads",
+        "8",
+        "--timeout",
+        "600",
+        "--access-logfile",
+        "-",
+        "--error-logfile",
+        "-",
+        "wsgi:app"
+      ]
+    },
+    "ingest": {
+      "id": "206ba18e661dc1d477bb87d1a7f4bed8f16bc2b6130aaa0eeb89f03edd5910eb",
+      "image": "sha256:017310dbdf5792f1c14df26ef078605e6104510418fdae810ebd4001700c3d89",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only fixture and schema source; application imports verified from /app",
+      "user": "root",
+      "cmd": [
+        "python",
+        "mqtt_ingest_multi.py"
+      ]
+    }
+  },
+  "profile": "off",
+  "baked_sources": {
+    "backend": {
+      "runtime_files_verified": 144,
+      "all_locked_versions_match": true,
+      "application_imports_from_app": true,
+      "pip": "26.2.2"
+    },
+    "ingest": {
+      "runtime_files_verified": 21,
+      "all_locked_versions_match": true,
+      "application_imports_from_app": true,
+      "pip": "26.2.2"
+    }
+  },
+  "database": {
+    "container_id": "c55d43da95c858e0e0eb33440810b2142bd2e80af7562f680bacfc7494adf3ab",
+    "network": "none",
+    "ports_published": false,
+    "host_mounts": false,
+    "tmpfs_only": true,
+    "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+  },
+  "schema": {
+    "baseline": {
+      "action": "apply",
+      "version": "hc-r1-058-v1",
+      "state": "created",
+      "matched": true,
+      "applied": true,
+      "pending": false,
+      "fresh_install_allowed": true,
+      "differences": {}
+    },
+    "startup": {
+      "action": "apply",
+      "applied": [
+        "059",
+        "060",
+        "hc07-initial-v1"
+      ],
+      "pending": [],
+      "initial_seed_requested": true,
+      "ready": true,
+      "readiness_errors": {}
+    },
+    "privileges": {
+      "applied": true,
+      "pending": false,
+      "roles": [
+        "hc_app",
+        "hc_lab"
+      ],
+      "policy": "hc39-v1",
+      "granted_relations": 78,
+      "public_acl_existing_logins_preserved": [
+        "postgres"
+      ]
+    },
+    "synthetic_063_contact_prerequisite": true,
+    "migrations": [
+      "062_hc33_ingest_sample_identity.sql",
+      "063_radiator_monitor.sql",
+      "064_radiator_manual_commands.sql",
+      "065_utility_meters.sql",
+      "066_utility_electricity_dual.sql",
+      "067_irrigation_rain.sql",
+      "068_utility_p1_recording.sql",
+      "069_utility_p1_thinning.sql",
+      "070_utility_p1_source.sql",
+      "071_utility_p1_reader_units.sql",
+      "072_ice_bath_sensor.sql",
+      "073_retire_summer_kitchen_socket.sql",
+      "074_socket_history_policy.sql",
+      "075_power_wall_window.sql",
+      "076_play_christmas.sql",
+      "077_play_weekdays.sql",
+      "078_play_weekly_times.sql",
+      "079_energy_p1_provenance.sql",
+      "080_energy_site_ledger.sql",
+      "081_energy_site_hour_rollup.sql"
+    ],
+    "app_role": [
+      "hc_app",
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "acceptance": {
+    "ok": true,
+    "check_count": 3,
+    "http_requests": 4,
+    "checks": [
+      {
+        "name": "default_disabled_routes",
+        "ok": true
+      },
+      {
+        "name": "no_site_activation",
+        "ok": true
+      },
+      {
+        "name": "legacy_p1_continues",
+        "ok": true
+      }
+    ],
+    "production_changed": false
+  },
+  "docker_healthchecks": {
+    "backend": "healthy",
+    "ingest": "healthy"
+  },
+  "shutdown": {
+    "backend": {
+      "ExitCode": 0,
+      "OOMKilled": false,
+      "Running": false
+    },
+    "ingest": {
+      "ExitCode": 0,
+      "OOMKilled": false,
+      "Running": false
+    }
+  },
+  "restart": {
+    "ok": true,
+    "site_stays_disabled": true,
+    "six_energy_tables_unchanged": true,
+    "table_hashes": {
+      "energy_site_revision": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "energy_site_sample": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "energy_site_counter_rollup": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "energy_site_hour_rollup": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "utility_p1_sample": {
+        "rows": 1,
+        "sha256": "a0586eea45b0f6a7af8a7524848475b79a27d4f7a07ef92f3e20282d2e9a9144"
+      },
+      "utility_p1_provenance": {
+        "rows": 1,
+        "sha256": "c1c42383073728066167cae47f83eacd24201a85a549387316079ec534e1d46a"
+      }
+    }
+  },
+  "candidate_containers_before_rollback": {
+    "mqtt": {
+      "id": "694000942cef6ed09a9d14b046949db0dce1f0b078e60686c51278a61e3cfe3e",
+      "image": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only fixture and schema source; application imports verified from /app",
+      "user": "1000:1000",
+      "cmd": [
+        "-c",
+        "printf 'listener 1883 127.0.0.1\nallow_anonymous true\npersistence false\nlog_dest stdout\n' > /tmp/lab.conf; exec /usr/sbin/mosquitto -c /tmp/lab.conf"
+      ]
+    },
+    "backend": {
+      "id": "bcd4cfa92831f8d2fd81908baf1b9bd2343ea0a3374cd31bf21cf45d453abdf6",
+      "image": "sha256:08f15a897d4c87e2e2a8f7e3de8973c47fe1723bfd5f6147f893de4ca6f303a5",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only fixture and schema source; application imports verified from /app",
+      "user": "10001:10001",
+      "cmd": [
+        "gunicorn",
+        "--config",
+        "gunicorn_conf.py",
+        "--bind",
+        "0.0.0.0:5000",
+        "--workers",
+        "1",
+        "--threads",
+        "8",
+        "--timeout",
+        "600",
+        "--access-logfile",
+        "-",
+        "--error-logfile",
+        "-",
+        "wsgi:app"
+      ]
+    },
+    "ingest": {
+      "id": "1283488223dbda9aedb7876c6e7cd26a7cb38c7dbe2afb5b089e386fb5cd42af",
+      "image": "sha256:11489bfcfd9edacc557104393ed3670b0b159d64f60792e3665121953e93974b",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only fixture and schema source; application imports verified from /app",
+      "user": "root",
+      "cmd": [
+        "python",
+        "mqtt_ingest_multi.py"
+      ]
+    }
+  },
+  "rollback": {
+    "ok": true,
+    "old_images_operate_with_additive_schema": true,
+    "fresh_p1_after_rollback": true,
+    "derived_tables_retained": true,
+    "production_changed": false
+  },
+  "cleanup_verified": true
+}

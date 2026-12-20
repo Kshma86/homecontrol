@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "runtime": {
+    "backend": {
+      "id": "87b22b0bbfa62deffa1236bdd4e2cac5a538189b8425324d9058c630ae6cee92",
+      "image": "sha256:bf64dfc029e29555b6e0ee6e5cff9be91683ffbd3a67c38745d0fcba5cfe7e3f",
+      "healthy": true,
+      "restarts": 0
+    },
+    "frontend": {
+      "id": "1d889d44a1e7d8ff42b9217a9070c4baa23e7e1de0faca97d8b431083ca7b4f0",
+      "image": "sha256:3499a6933802b6b51741c0a3bf417cd315a160271aa1cf55a2f19a3c447e1e3f",
+      "healthy": true,
+      "restarts": 0
+    },
+    "ingest": {
+      "id": "00baa96b7589cb9bf14073ad91290eee2dc48e6fc6ac1bafc746eabba820b261",
+      "image": "sha256:11489bfcfd9edacc557104393ed3670b0b159d64f60792e3665121953e93974b",
+      "healthy": true,
+      "restarts": 0
+    }
+  },
+  "compose_matches": true,
+  "backend_sources_match": true,
+  "frontend_index_matches": true,
+  "ingest_not_restarted": true,
+  "checks_changed_production": false,
+  "initial": {
+    "live_received_at": "2026-12-01T09:06:52.218583+00:00",
+    "generated_at": "2026-12-01T09:06:58.525288+00:00",
+    "last_sample_at": "2026-12-01T10:06:42.172904+01:00",
+    "daily_balance_kwh": -1.536,
+    "annual_balance_kwh": 407.843,
+    "annual_reason": "A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.",
+    "phase_covered_seconds": 36392.201,
+    "phase_valid_samples": 3562,
+    "grid_known_buckets": [
+      11,
+      11
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "saldo_daily_quality": {
+      "authentication_counts": {
+        "authenticated": 0,
+        "unauthenticated": 0,
+        "unknown": 3597
+      },
+      "clock_ahead_of_receipt_samples": 3597,
+      "clock_lead_tolerance_seconds": 60.0,
+      "excluded_samples": 0,
+      "legacy_unknown_allowed": true,
+      "max_clock_lead_seconds": 27.830592,
+      "origin_counts": {
+        "estimated": 0,
+        "measured": 3597,
+        "simulated": 0,
+        "unknown": 0
+      },
+      "publisher_identity_verified": false,
+      "receipt_time_estimated_samples": 3597,
+      "scope": "queried_rows_only",
+      "unknown_measurement_time_samples": 0,
+      "unknown_origin_present": false
+    },
+    "phase_quality": {
+      "authentication_counts": {
+        "authenticated": 0,
+        "unauthenticated": 0,
+        "unknown": 3565
+      },
+      "clock_ahead_of_receipt_samples": 3565,
+      "clock_lead_tolerance_seconds": 60.0,
+      "excluded_samples": 0,
+      "legacy_unknown_allowed": true,
+      "max_clock_lead_seconds": 27.830592,
+      "origin_counts": {
+        "estimated": 0,
+        "measured": 3565,
+        "simulated": 0,
+        "unknown": 0
+      },
+      "publisher_identity_verified": false,
+      "receipt_time_estimated_samples": 3565,
+      "scope": "queried_rows_only",
+      "unknown_measurement_time_samples": 0,
+      "unknown_origin_present": false
+    },
+    "physical_house_balance": {
+      "complete": false,
+      "grid_balance_kwh": null,
+      "grid_reason": "missing_input",
+      "house_kwh": null,
+      "house_reason": "missing_input",
+      "ratio_reason": "missing_input",
+      "schema": "hc.energy.balance.v1",
+      "self_consumption_kwh": null,
+      "self_consumption_ratio": null,
+      "self_sufficiency_ratio": null
+    }
+  },
+  "after_12_seconds": {
+    "live_received_at": "2026-12-01T09:07:12.174317+00:00",
+    "generated_at": "2026-12-01T09:07:11.663651+00:00",
+    "last_sample_at": "2026-12-01T10:06:42.172904+01:00",
+    "daily_balance_kwh": -1.536,
+    "annual_balance_kwh": 407.843,
+    "annual_reason": "A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.",
+    "phase_covered_seconds": 36402.174,
+    "phase_valid_samples": 3563,
+    "grid_known_buckets": [
+      11,
+      11
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "saldo_daily_quality": {
+      "authentication_counts": {
+        "authenticated": 0,
+        "unauthenticated": 0,
+        "unknown": 3598
+      },
+      "clock_ahead_of_receipt_samples": 3598,
+      "clock_lead_tolerance_seconds": 60.0,
+      "excluded_samples": 0,
+      "legacy_unknown_allowed": true,
+      "max_clock_lead_seconds": 27.830592,
+      "origin_counts": {
+        "estimated": 0,
+        "measured": 3598,
+        "simulated": 0,
+        "unknown": 0
+      },
+      "publisher_identity_verified": false,
+      "receipt_time_estimated_samples": 3598,
+      "scope": "queried_rows_only",
+      "unknown_measurement_time_samples": 0,
+      "unknown_origin_present": false
+    },
+    "phase_quality": {
+      "authentication_counts": {
+        "authenticated": 0,
+        "unauthenticated": 0,
+        "unknown": 3566
+      },
+      "clock_ahead_of_receipt_samples": 3566,
+      "clock_lead_tolerance_seconds": 60.0,
+      "excluded_samples": 0,
+      "legacy_unknown_allowed": true,
+      "max_clock_lead_seconds": 27.830592,
+      "origin_counts": {
+        "estimated": 0,
+        "measured": 3566,
+        "simulated": 0,
+        "unknown": 0
+      },
+      "publisher_identity_verified": false,
+      "receipt_time_estimated_samples": 3566,
+      "scope": "queried_rows_only",
+      "unknown_measurement_time_samples": 0,
+      "unknown_origin_present": false
+    },
+    "physical_house_balance": {
+      "complete": false,
+      "grid_balance_kwh": null,
+      "grid_reason": "missing_input",
+      "house_kwh": null,
+      "house_reason": "missing_input",
+      "ratio_reason": "missing_input",
+      "schema": "hc.energy.balance.v1",
+      "self_consumption_kwh": null,
+      "self_consumption_ratio": null,
+      "self_sufficiency_ratio": null
+    }
+  },
+  "longer_observation_complete": false
+}

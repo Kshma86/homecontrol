@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "status": 400,
+  "error": "planning_only_cannot_create_control_session",
+  "actual_archived_recommendation": true,
+  "no_session_created": true
+}

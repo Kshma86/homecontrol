@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "original_source_files": 785,
+  "original_files_unchanged": true,
+  "sealed_parents": {
+    "docs/audit-evidence/energy-development/recommendation-observation-20261203": 115,
+    "docs/audit-evidence/energy-release/recommendation-observation-20261203": 20,
+    "docs/audit-evidence/energy-release/recommendation-observation-20261203-execution": 16
+  },
+  "production_changed": false
+}

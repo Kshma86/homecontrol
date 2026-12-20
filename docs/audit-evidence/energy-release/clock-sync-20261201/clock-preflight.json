@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "quiet": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 0
+  },
+  "ntp_sources": [
+    {
+      "server": "ntp.ubuntu.com",
+      "ok": true,
+      "offset_seconds": 22.82466733455658,
+      "roundtrip_seconds": 0.12421917915344238,
+      "stratum": 2
+    },
+    {
+      "server": "time.cloudflare.com",
+      "ok": true,
+      "offset_seconds": 22.822888374328613,
+      "roundtrip_seconds": 0.017106056213378906,
+      "stratum": 3
+    }
+  ],
+  "estimated_forward_correction_seconds": 22.823777854442596,
+  "production_changed": false
+}

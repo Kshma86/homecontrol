@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "original_source_files_unchanged": 785,
+  "previous_evidence_verified": {
+    "tariff-model-20261202": 13,
+    "tariff-store-20261202": 14,
+    "tariff-p1-20261202": 24,
+    "tariff-annual-20261202": 26,
+    "tariff-api-20261202": 27,
+    "tariff-ui-20261202": 166,
+    "consumer-constraints-20261202": 150,
+    "consumer-constraints-20261202-full-preflight": 3,
+    "consumer-constraints-20261202-execution": 4,
+    "consumer-constraints-20261202-ui-acceptance": 14
+  },
+  "backend_payload_files_unchanged": 17,
+  "current_app_base_unchanged": "482380bc05c149a5b1c9a0c217f942ace69052e502ca2b2119593eb841a93e9c",
+  "only_app_change": "two-line tariff import/install after existing consumer integration",
+  "frontend_unchanged_from": "tariff-ui-20261202",
+  "production_changed": false
+}

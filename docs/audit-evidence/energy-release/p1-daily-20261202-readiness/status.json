@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-12-02T19:54:19.781368+00:00",
+  "ready": true,
+  "installed_by_agent": false,
+  "passwordless_sudo_available": false,
+  "manual_root_install_required": true,
+  "first_scheduled_run_observed": false
+}

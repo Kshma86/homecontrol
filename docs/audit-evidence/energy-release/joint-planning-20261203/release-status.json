@@ -1,0 +1,18 @@
+{
+  "release": "joint-planning-20261203",
+  "artifact_checks_passed": true,
+  "manifest_sha256": "a2cbf7343af86bc99745852b9b259f427ffac3a27343cc3144bf60419a98772a",
+  "checks": {
+    "core_image_tests": 168,
+    "critical_image_tests": 99,
+    "frontend_tests": 717,
+    "helper_tests": 38,
+    "real_http_sql_browser_viewports": [
+      1440,
+      390
+    ],
+    "live_missing_second_draft_rejected": true
+  },
+  "production_changed": false,
+  "root_full_preflight_pending": true
+}

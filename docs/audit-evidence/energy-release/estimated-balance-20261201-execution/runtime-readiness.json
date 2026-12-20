@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "checked_at": 1796126441.8525183,
+  "scope": "runtime_and_artifact_readiness_only",
+  "release_ready": false,
+  "protected_environment_resolution_pending": true,
+  "services": {
+    "backend": {
+      "image": "sha256:bf64dfc029e29555b6e0ee6e5cff9be91683ffbd3a67c38745d0fcba5cfe7e3f",
+      "healthy": true,
+      "restart_count": 0,
+      "baseline_matches": true,
+      "physical_site_flags_disabled": true
+    },
+    "frontend": {
+      "image": "sha256:d23e29c09397b4d57733ec233220f2f847cf3880c9b65627e63d39a82523eab3",
+      "healthy": true,
+      "restart_count": 0,
+      "baseline_matches": true,
+      "physical_site_flags_disabled": true
+    }
+  },
+  "quiet": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 0
+  },
+  "ingest_unchanged": true,
+  "production_changed": false,
+  "physical_site_disabled": true
+}

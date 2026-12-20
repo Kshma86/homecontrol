@@ -1,0 +1,15 @@
+{
+  "phase": "repair_prepared_awaiting_operator_sudo_execution",
+  "artifact_checks_passed": true,
+  "full_root_preflight_complete": false,
+  "release_ready": false,
+  "deployment_requested_by_user": true,
+  "helper_started": false,
+  "deployment_performed": false,
+  "production_changed": false,
+  "site_activation": false,
+  "clock_lead_utility_limit_seconds": 60,
+  "physical_time_guard_unchanged": true,
+  "blocker": "server_sudo_password_required",
+  "current_utility_problem_still_live_until_deployment": true
+}

@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "live": true,
+  "injection": false,
+  "blocked": [
+    {
+      "method": "POST",
+      "path": "/api/page-usage/event"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "observation_visible": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "observation_visible": true
+    }
+  ],
+  "channels": [
+    {
+      "basis": "device_counter",
+      "causal_savings_verified": false,
+      "coverage_ratio": 0,
+      "covered_seconds": 0,
+      "estimated": false,
+      "issues": [],
+      "known_energy_kwh": null,
+      "metric_key": "energy_kwh",
+      "physical_time_verified": false,
+      "rows": 0,
+      "state": "pending"
+    },
+    {
+      "basis": "hc_power_integration",
+      "causal_savings_verified": false,
+      "coverage_ratio": 0,
+      "covered_seconds": 0,
+      "estimated": true,
+      "issues": [],
+      "known_energy_kwh": null,
+      "metric_key": "energy_calc_kwh",
+      "physical_time_verified": false,
+      "rows": 0,
+      "state": "pending"
+    }
+  ],
+  "period_complete": false,
+  "js_errors": [],
+  "no_archive_write": true,
+  "pc_on": true
+}

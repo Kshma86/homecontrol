@@ -163,6 +163,11 @@ class RouterRepository:
         self.prepare()
         self.call(['check', '--read-data'])
 
+    def check_structure(self):
+        """Verify indexes, snapshot trees and referenced packs without reading payloads."""
+        self.prepare()
+        self.call(['check'])
+
     def snapshots(self):
         rows = json.loads(self.call(['snapshots', '--json', '--tag', 'homecontrol,router-hdd'])) or []
         if not isinstance(rows, list) or any(not re.fullmatch(r'[0-9a-f]{64}', row.get('id', '')) for row in rows):

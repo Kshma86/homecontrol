@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "services": {
+    "backend": {
+      "image": "sha256:9a14ec530ae5eeea0bb55917c21feadd15d3e64004a098d205cdab4db758afd8",
+      "health": "healthy",
+      "restart_count": 0
+    },
+    "frontend": {
+      "image": "sha256:44aa5592bd56bfaf3eb8547d12707ee9b219fd3909a751afce5428091c55d375",
+      "health": "healthy",
+      "restart_count": 0
+    }
+  },
+  "backend_hashes": 174,
+  "unrelated_containers_unchanged": 14,
+  "promoted_compose_verified": true,
+  "checks_changed_production": false
+}

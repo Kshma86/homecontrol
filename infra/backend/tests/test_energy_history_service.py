@@ -235,7 +235,7 @@ class P1EnergyHistoryTest(unittest.TestCase):
         self.assertEqual(result[1]['coverage'], [.0111])
 
     def test_bad_time_version_identity_and_counter_reset_break_continuity(self):
-        for middle in (p1(None, receipt=20), p1(20, serial='new'), p1(20, version=2)):
+        for middle in (p1(None, receipt=20), p1(20, serial='new'), p1(20, version=99)):
             result = p1_hourly_energy([p1(0), middle, p1(40, '100.002')], 0, 3600)
             self.assertEqual(result[0]['values_kwh'], [None])
         result = p1_hourly_energy([p1(0), p1(20, '0')], 0, 3600)
@@ -304,3 +304,10 @@ class P1EnergyHistoryTest(unittest.TestCase):
         self.assertEqual(d['series'][0]['coverage'][-1],.0167)
 
 if __name__=='__main__': unittest.main()
+
+
+class ReaderV2EnergyTest(unittest.TestCase):
+    def test_v2_energy_fields_work_across_upgrade(self):
+        rows=[p1(0),p1(10,imported='101.000',version=2)]
+        result=p1_hourly_energy(rows,0,3600)
+        self.assertEqual(result[0]['values_kwh'],[1.0])

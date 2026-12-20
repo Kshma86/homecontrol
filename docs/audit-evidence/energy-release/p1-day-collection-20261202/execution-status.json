@@ -1,0 +1,9 @@
+{
+  "prepared": true,
+  "production_apply_executed": false,
+  "passwordless_sudo_available": false,
+  "root_required": true,
+  "manual_server_terminal_required": true,
+  "annual_boundary": "08-28",
+  "tariff_prices_pending": true
+}

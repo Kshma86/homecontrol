@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "release": "energy-workbench-20261202",
+  "manifest_sha256": "3821eb096b0499a1e6642fa53f86e5de90ae016dfcb4f52ab51df94c969e8061",
+  "scope": "structure_only",
+  "release_ready": false,
+  "artifact_checks_passed": true,
+  "protected_env_resolved": false,
+  "can_deploy_now": false,
+  "quiet": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 1
+  },
+  "database": {
+    "version": 16,
+    "tables": [
+      {
+        "name": "energy_workbench_event",
+        "present": false,
+        "owner_not_runtime": null,
+        "columns": null,
+        "constraints": null,
+        "indexes": null,
+        "triggers": null,
+        "runtime_select": null,
+        "runtime_insert": null,
+        "runtime_update": null,
+        "runtime_delete": null,
+        "runtime_truncate": null,
+        "runtime_references": null,
+        "runtime_trigger": null,
+        "public_revoked": true
+      },
+      {
+        "name": "energy_workbench_pilot",
+        "present": false,
+        "owner_not_runtime": null,
+        "columns": null,
+        "constraints": null,
+        "indexes": null,
+        "triggers": null,
+        "runtime_select": null,
+        "runtime_insert": null,
+        "runtime_update": null,
+        "runtime_delete": null,
+        "runtime_truncate": null,
+        "runtime_references": null,
+        "runtime_trigger": null,
+        "public_revoked": true
+      }
+    ],
+    "functions": [
+      {
+        "name": "energy_workbench_event_immutable",
+        "present": false,
+        "not_definer": null,
+        "owner_not_runtime": null,
+        "public_revoked": true,
+        "body_sha256": null
+      }
+    ]
+  },
+  "utility": {
+    "daily_balance_kwh": -5.463,
+    "annual_balance_available": true,
+    "annual_reason": "A k\u00e9t \u00f3ra\u00e1ll\u00e1s elt\u00e9r\u0151 id\u0151pontb\u00f3l sz\u00e1rmazik; az egyenleg k\u00f6zel\u00edt\u0151 \u00e9rt\u00e9k.",
+    "phase_covered_seconds": 80489.379,
+    "phase_valid_samples": 7983,
+    "grid_known_buckets": [
+      23,
+      23
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "clock_estimated_samples": 0,
+    "consumer_profiles": {
+      "total": 20,
+      "measurement_only": 2,
+      "switch_candidates": 18,
+      "energy_control_approved": 0
+    }
+  },
+  "checked_at": 1796246518.7603693,
+  "production_changed": false,
+  "operator_mode": "legacy_shared",
+  "individual_attribution": false,
+  "device_control_enabled": false
+}

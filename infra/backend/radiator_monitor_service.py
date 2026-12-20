@@ -5,10 +5,9 @@ import json
 import math
 import threading
 import time
+from radiator_binding import load as load_binding, monitor_matches
 
 
-THERMOSTAT_ADDRESS = '0xa4c1385b77eef48c'
-WINDOW_ADDRESS = '0xa4c138e8978f6832'
 MAX_SAMPLE_AGE = 7200  # Battery thermostat; measurements are not continuous telemetry.
 
 
@@ -42,9 +41,9 @@ def build_decision(values, window_sample, *, thermostat_online, window_online, t
         and 5 <= actual['occupied_heating_setpoint'] <= 30 and choice(actual.get('system_mode'), {'off', 'auto', 'heat'})
         and choice(actual.get('running_state'), {'idle', 'heat'}) and actual.get('fault_status') == 'none')
     if window_state == 'open':
-        state, reason, desired_mode, desired_target = 'window_blocked', 'A konyhai ablak nyitva: a HC szüneteltetné a fűtést.', 'off', None
+        state, reason, desired_mode, desired_target = 'window_blocked', 'A kiválasztott ablak nyitva: a HC szüneteltetné a fűtést.', 'off', None
     elif window_state == 'unknown':
-        state, reason, desired_mode, desired_target = 'unknown', 'A konyhai ablak állapota nem igazolt; nincs visszaengedési javaslat.', None, None
+        state, reason, desired_mode, desired_target = 'unknown', 'A kiválasztott ablak állapota nem igazolt; nincs visszaengedési javaslat.', None, None
     elif not thermostat_ready:
         state, reason, desired_mode, desired_target = 'unknown', 'A termosztát állapota hiányos, régi, hibás vagy nem igazolt.', None, None
     else:
@@ -81,9 +80,10 @@ def build_decision(values, window_sample, *, thermostat_online, window_online, t
 
 
 class RadiatorMonitorService:
-    def __init__(self, fetch_all, fetch_one, execute_one, radio_status):
+    def __init__(self, fetch_all, fetch_one, execute_one, radio_status, *, binding_config=None):
         self.fetch_all, self.fetch_one, self.execute_one = fetch_all, fetch_one, execute_one
         self.radio_status = radio_status
+        self.binding_config = load_binding() if binding_config is None else deepcopy(binding_config)
         self._lock = threading.Lock()
         self._tick_lock = threading.Lock()
         self._checked_at = None
@@ -110,19 +110,21 @@ class RadiatorMonitorService:
             self._tick_lock.release()
 
     def _tick(self):
-        schema = self.fetch_one("select to_regclass('hc.radiator_monitor') as relation")
+        schema = self.fetch_one("select to_regclass('hc.radiator_monitor') as relation") if self.binding_config else None
         config = self.fetch_one('''select r.*,e.name,e.topic_base,d.ext_id,d.model,
-            w.name as window_name,wd.ext_id as window_ext_id
+            d.platform,w.name as window_name,wd.ext_id as window_ext_id,
+            w.topic_base as window_topic_base,wd.platform as window_platform
             from hc.radiator_monitor r join hc.entity e on e.id=r.thermostat_entity_id
             join hc.device d on d.id=e.device_id join hc.entity w on w.id=r.window_entity_id
             join hc.device wd on wd.id=w.device_id
             where r.id=1 and e.is_active=true and d.is_active=true and w.is_active=true and wd.is_active=true''') if schema and schema.get('relation') else None
-        if not config:
+        if not self.binding_config or not monitor_matches(config, self.binding_config):
             with self._lock:
                 self._snapshot = {'ok': True, 'monitor_only': True, 'command_sent': False, 'registered': False,
                                   'message': 'A radiátormonitor regisztrációja még nem történt meg.',
                                   'events': [], 'history': []}
                 self._checked_at = time.monotonic()
+                self._signature = self._history_at = None
             return
         rows = self.fetch_all('select key,ts,v_bool,v_num,v_text,v_json,meta from hc.entity_state where entity_id=%s', (config['thermostat_entity_id'],))
         values = {r['key']: self.sample(r) for r in rows}
@@ -161,7 +163,7 @@ class RadiatorMonitorService:
         snapshot = {'ok': True, 'registered': True, 'monitor_only': True, 'command_sent': False,
                     'checked_at': datetime.now(timezone.utc), 'target_temperature': float(config['target_temperature']),
                     'thermostat': {k: config.get(k) for k in ('name', 'topic_base', 'ext_id', 'model')},
-                    'radio': radio, 'window': {'name': 'Konyhai ablak', 'ext_id': config['window_ext_id'], **window, **window_radio},
+                    'radio': radio, 'window': {'name': config['window_name'], 'ext_id': config['window_ext_id'], **window, **window_radio},
                     'values': values, 'decision': decision, 'events': events, 'history': history,
                     'sample_max_age_seconds': MAX_SAMPLE_AGE}
         with self._lock:

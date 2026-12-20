@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "compose_unchanged": true,
+  "runtime": {
+    "homecontrol-backend": {
+      "id_unchanged": true,
+      "image_unchanged": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-frontend": {
+      "id_unchanged": true,
+      "image_unchanged": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-ingest": {
+      "id_unchanged": true,
+      "image_unchanged": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-ha-growatt-poller": {
+      "id_unchanged": true,
+      "image_unchanged": true,
+      "healthy": true,
+      "restart_count": 0
+    }
+  },
+  "backend_sources_unchanged": true,
+  "estimated_monitor_still_available": true,
+  "strict_physical_site_disabled": true,
+  "original_sources_unchanged": 785,
+  "offline_lab_image": "sha256:48042137aa8fc16555be3422dfb27e87051e044769ff91fd841171b316c763e7",
+  "offline_lab_image_files_verified": 9,
+  "logger_configuration_changed": false,
+  "router_configuration_changed": false,
+  "production_mqtt_published": false
+}

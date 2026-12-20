@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "live_readonly": true,
+  "static_injection": false,
+  "api_injection": false,
+  "tariff_or_archive_written": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "capability": true,
+      "contract_read": true,
+      "history_read": true,
+      "no_financial_defaults": true,
+      "archive_without_preview_disabled": true,
+      "no_overflow": true,
+      "javascript_errors": [],
+      "blocked_telemetry": [
+        "/api/page-usage/event"
+      ]
+    },
+    {
+      "width": 390,
+      "capability": true,
+      "contract_read": true,
+      "history_read": true,
+      "no_financial_defaults": true,
+      "archive_without_preview_disabled": true,
+      "no_overflow": true,
+      "javascript_errors": [],
+      "blocked_telemetry": [
+        "/api/page-usage/event"
+      ]
+    }
+  ]
+}

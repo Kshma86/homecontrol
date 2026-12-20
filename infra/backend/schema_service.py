@@ -56,6 +56,9 @@ alter table hc.power_wall_policy
   add column if not exists auto_climate_on_at timestamptz;
 
 alter table hc.power_wall_policy
+  add column if not exists scheduler_mode text not null default 'random'
+    check (scheduler_mode in ('random', 'window'));
+alter table hc.power_wall_policy
   add column if not exists scheduler_enabled boolean not null default false;
 alter table hc.power_wall_policy
   add column if not exists scheduler_window_start time not null default '20:00';

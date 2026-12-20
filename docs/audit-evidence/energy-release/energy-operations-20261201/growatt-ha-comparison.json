@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-01T09:44:45.455555+00:00",
+  "compared_with": "2026-12-01T09:33:38.650779+00:00",
+  "metrics": [
+    {
+      "metric_key": "output_power_w",
+      "before": 1231.5,
+      "after": 1249.7,
+      "ha_updated_before": "2026-12-01T09:32:50.558334+00:00",
+      "ha_updated_after": "2026-12-01T09:43:13.378672+00:00",
+      "ha_timestamp_advanced": true,
+      "numeric": true
+    },
+    {
+      "metric_key": "energy_today_kwh",
+      "before": 1.70000004768372,
+      "after": 1.89999997615814,
+      "ha_updated_before": "2026-12-01T09:32:50.557652+00:00",
+      "ha_updated_after": "2026-12-01T09:43:13.378175+00:00",
+      "ha_timestamp_advanced": true,
+      "numeric": true
+    },
+    {
+      "metric_key": "lifetime_energy_kwh",
+      "before": 26532.8,
+      "after": 26533.0,
+      "ha_updated_before": "2026-12-01T09:32:50.557715+00:00",
+      "ha_updated_after": "2026-12-01T09:43:13.378221+00:00",
+      "ha_timestamp_advanced": true,
+      "numeric": true
+    }
+  ],
+  "physical_timestamp_claimed": false,
+  "all_ha_timestamps_advanced": true
+}

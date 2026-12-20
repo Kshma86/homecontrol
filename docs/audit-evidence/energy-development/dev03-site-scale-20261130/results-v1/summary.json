@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "production_changed": false,
+  "clusters_sequential": true,
+  "source_isolation": {
+    "container_id": "3701174ec8cb7ff3ef021a916455a8a43f4febb9102bb17936887348f5bcba05",
+    "network": "none",
+    "tmpfs_only": true,
+    "ports_published": false,
+    "production_mounts": false
+  }
+}

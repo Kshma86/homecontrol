@@ -1,0 +1,14 @@
+{
+  "release": "forecast-coverage-recovery-20261203",
+  "artifact_checks_passed": true,
+  "manifest_sha256": "d2973fb24dc0a0409b4e6879d4e06493b056e4752d24472b9acce09762867a39",
+  "checks": {
+    "helper_tests": 38,
+    "inherited_core_image_tests": 73,
+    "inherited_critical_image_tests": 99,
+    "inherited_frontend_tests": 678,
+    "candidate_images_unchanged": true
+  },
+  "production_changed": false,
+  "root_full_preflight_pending": true
+}

@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "profiles": {
+    "backend-unit": {
+      "ok": true,
+      "tests": 289,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "source_files_verified": 860,
+      "role": "backend",
+      "python": "3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]",
+      "modules": [
+        "test_energy_adapters",
+        "test_energy_balance",
+        "test_energy_history_service",
+        "test_energy_power",
+        "test_energy_provenance_storage",
+        "test_energy_readiness",
+        "test_energy_sample_contract",
+        "test_energy_site",
+        "test_energy_site_aggregation",
+        "test_energy_site_api",
+        "test_energy_storage"
+      ]
+    },
+    "ingest-unit": {
+      "ok": true,
+      "tests": 249,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "source_files_verified": 860,
+      "role": "ingest",
+      "python": "3.11.16 (main, Sep 19 2026, 01:04:43) [GCC 14.2.0]",
+      "modules": [
+        "test_energy_adapters",
+        "test_energy_balance",
+        "test_energy_power",
+        "test_energy_provenance_storage",
+        "test_energy_readiness",
+        "test_energy_sample_contract",
+        "test_energy_site",
+        "test_energy_site_aggregation",
+        "test_energy_storage"
+      ]
+    },
+    "test_energy_site_aggregate_postgres": {
+      "ok": true,
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "source_files_verified": 860,
+      "role": "backend",
+      "python": "3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]",
+      "modules": [
+        "test_energy_site_aggregate_postgres"
+      ],
+      "isolation": {
+        "container_id": "7691b6205d7d646eccf51a164e64e28e95ecb3013db78902431469ba709d5068",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_energy_site_postgres": {
+      "ok": true,
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "source_files_verified": 860,
+      "role": "backend",
+      "python": "3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]",
+      "modules": [
+        "test_energy_site_postgres"
+      ],
+      "isolation": {
+        "container_id": "3d449aea365835c2ef82f35381eebb272a1e2195fb28be0c608828849e4b36fc",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_energy_provenance_postgres": {
+      "ok": true,
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "source_files_verified": 860,
+      "role": "backend",
+      "python": "3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]",
+      "modules": [
+        "test_energy_provenance_postgres"
+      ],
+      "isolation": {
+        "container_id": "87c2111d14f83f89f1b00af952672c8d899aa9792ed3712cf943b80282876ce8",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "baseline_candidate": "dev06-rollup-contention-20261130",
+  "monthly_sql_execution_ms": 5702.688,
+  "pending_probe_plan_nodes": [
+    {
+      "Subplan Name": "SubPlan 1",
+      "Actual Loops": 2229,
+      "Actual Total Time": 2.555,
+      "Index Name": "ix_energy_site_unprocessed_rollup"
+    }
+  ],
+  "annual_read_and_explain_exceeded_30s": true,
+  "native_annual_read_time_not_recorded": true,
+  "production_changed": false
+}

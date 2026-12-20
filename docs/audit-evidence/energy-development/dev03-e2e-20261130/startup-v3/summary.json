@@ -1,0 +1,107 @@
+{
+  "ok": false,
+  "production_changed": false,
+  "containers": {
+    "mqtt": {
+      "id": "46e7b407970f2d2be7b1867b9ed396a767b8df22f7df12f0fe83a02c82b1d06a",
+      "image": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "backend": {
+      "id": "2880f3ca4319ba5cb3b277d8c330fef5b302d4d19f3458816f12e1d16be623bd",
+      "image": "sha256:29977c94e248f5ffcf75e68a17c5d64197a4e30ab224b6cd31956fc83573add2",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "ingest": {
+      "id": "5fe3bb0c6d663482c310cd0bb775d426daa50cdc08ab0ba74ffbc98afbfc8948",
+      "image": "sha256:737bf23df31fd1b3c29fe30a578e399e8a45ecf2f786eaf0bf8eb4313df33268",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    }
+  },
+  "database": {
+    "container_id": "3d80c07b14e59ff441f8a7a1a1c12f5cded287bd05345e027ed386d531ebc8a1",
+    "network": "none",
+    "ports_published": false,
+    "host_mounts": false,
+    "tmpfs_only": true,
+    "image_id": "sha256:f992505e18f114c1e5102ac4dcf00f791b44462f6a423d899320f0bbf80e386f"
+  },
+  "schema": {
+    "baseline": {
+      "action": "apply",
+      "version": "hc-r1-058-v1",
+      "state": "created",
+      "matched": true,
+      "applied": true,
+      "pending": false,
+      "fresh_install_allowed": true,
+      "differences": {}
+    },
+    "startup": {
+      "action": "apply",
+      "applied": [
+        "059",
+        "060",
+        "hc07-initial-v1"
+      ],
+      "pending": [],
+      "initial_seed_requested": true,
+      "ready": true,
+      "readiness_errors": {}
+    },
+    "privileges": {
+      "applied": true,
+      "pending": false,
+      "roles": [
+        "hc_app",
+        "hc_lab"
+      ],
+      "policy": "hc39-v1",
+      "granted_relations": 78,
+      "public_acl_existing_logins_preserved": [
+        "postgres"
+      ]
+    },
+    "synthetic_063_contact_prerequisite": true,
+    "migrations": [
+      "062_hc33_ingest_sample_identity.sql",
+      "063_radiator_monitor.sql",
+      "064_radiator_manual_commands.sql",
+      "065_utility_meters.sql",
+      "066_utility_electricity_dual.sql",
+      "067_irrigation_rain.sql",
+      "068_utility_p1_recording.sql",
+      "069_utility_p1_thinning.sql",
+      "070_utility_p1_source.sql",
+      "071_utility_p1_reader_units.sql",
+      "072_ice_bath_sensor.sql",
+      "073_retire_summer_kitchen_socket.sql",
+      "074_socket_history_policy.sql",
+      "075_power_wall_window.sql",
+      "076_play_christmas.sql",
+      "077_play_weekdays.sql",
+      "078_play_weekly_times.sql",
+      "079_energy_p1_provenance.sql",
+      "080_energy_site_ledger.sql",
+      "081_energy_site_hour_rollup.sql"
+    ],
+    "app_role": [
+      "hc_app",
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "error": "('acceptance.py', 'Traceback (most recent call last):\\n  File \"/lab/acceptance.py\", line 14, in <module>\\n    else:raise RuntimeError(\\'HTTP worker did not become live\\')\\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nRuntimeError: HTTP worker did not become live\\n', '')",
+  "cleanup_verified": true
+}

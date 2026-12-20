@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "mapping": {
+    "test_database_runtime_postgres": [
+      "HC15",
+      "hc15_runtime_test"
+    ],
+    "test_about_inventory_postgres": [
+      "HC48",
+      "hc48_inventory_test"
+    ],
+    "test_baseline_postgres": [
+      "HC38",
+      "hc38_schema_test"
+    ],
+    "test_combustion_safety_state_postgres": [
+      "HC06",
+      "hc06_state_test"
+    ],
+    "test_db_privileges_postgres": [
+      "HC39",
+      "hc39_privilege_test"
+    ],
+    "test_irrigation_admission_postgres": [
+      "HC04",
+      "hc04_admission_test"
+    ],
+    "test_irrigation_recovery_postgres": [
+      "HC03",
+      "hc03_recovery_test"
+    ],
+    "test_process_binding_postgres": [
+      "HC3536",
+      "hc3536_test"
+    ],
+    "test_scheduler_audit_postgres": [
+      "HC08",
+      "hc08_audit_test"
+    ],
+    "test_scheduler_feedback_postgres": [
+      "HC08",
+      "hc08_audit_test"
+    ],
+    "test_startup_schema_postgres": [
+      "HC07",
+      "hc07_schema_test"
+    ],
+    "test_p1_source_postgres": [
+      "P1_SOURCE",
+      "hc_p1_source_test"
+    ],
+    "test_utility_postgres": [
+      "UTILITY",
+      "hc_utility_test"
+    ],
+    "test_energy_provenance_postgres": [
+      "ENERGY_PROVENANCE",
+      "hc_energy_provenance_test"
+    ],
+    "test_energy_site_aggregate_postgres": [
+      "ENERGY_SITE_AGGREGATE",
+      "hc_energy_site_aggregate_test"
+    ],
+    "test_energy_site_postgres": [
+      "ENERGY_SITE",
+      "hc_energy_site_test"
+    ],
+    "test_mower_firmware_operations_postgres": [
+      "MOWER",
+      "hc_mower_test"
+    ],
+    "test_mower_firmware_postgres": [
+      "MOWER",
+      "hc_mower_test"
+    ],
+    "test_mower_parameters_postgres": [
+      "MOWER",
+      "hc_mower_test"
+    ],
+    "test_mower_firmware_sessions_postgres": [
+      "MOWER",
+      "hc_mower_test"
+    ]
+  },
+  "profiles": {
+    "test_db_privileges_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_db_privileges_postgres",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_01_role_attributes_and_no_memberships",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_02_plan_reapply_preserve_operator_configuration_and_trigger_state",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_03_reader_schema_preview_and_row_limit",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_04_privileged_catalog_read_denied",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_05_signaling_other_role_is_denied_and_target_survives",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_06_reader_cannot_assume_application_role",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_07_reader_database_acls_enforce_read_only_even_when_transaction_flag_is_off",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_08_app_sequence_dml_and_validation_triggers",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_09_app_cannot_do_schema_or_journal_or_role_administration",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_10_former_lazy_paths_only_validate_with_restricted_app",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_11_missing_schema_check_fails_without_repair_and_can_retry",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_12_admin_and_runtime_dsns_are_rejected_by_lab",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_13_privilege_drift_is_rejected_on_next_connection",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_14_timeout_rolls_back_and_next_connection_works",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_15_checksum_mismatch_is_refused_before_changes",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_16_public_read_grant_fails_closed",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_17_direct_column_grant_is_unsafe_and_failed_repair_is_atomic",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_18_security_definer_access_is_rejected_before_user_query",
+          "tests.test_db_privileges_postgres.SqlLabIsolationTest.test_connection_error_does_not_expose_credentials",
+          "tests.test_db_privileges_postgres.SqlLabIsolationTest.test_http_endpoints_report_missing_reader_as_unavailable",
+          "tests.test_db_privileges_postgres.SqlLabIsolationTest.test_missing_reader_dsn_never_connects_or_falls_back"
+        ]
+      },
+      "isolation": {
+        "container_id": "598acf44c6603653661b5957cf797a9a15937585c7124a9e94d2d8ccc2aa41c7",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    }
+  },
+  "total_tests": 21
+}

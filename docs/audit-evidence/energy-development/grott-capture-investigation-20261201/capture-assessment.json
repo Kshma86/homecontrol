@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-01T14:54:23.562150+00:00",
+  "public_ui_route_entries_parsed": 60,
+  "capture_or_mirror_named_routes": [],
+  "diagnostics_route": {
+    "name": "diagnostics",
+    "path": "diagnostics",
+    "module": "./index-f9EoLXZ-.js"
+  },
+  "diagnostic_terms": {
+    "ping": true,
+    "traceroute": true,
+    "pingCount": true,
+    "pingPacketSize": true,
+    "maxTTL": true,
+    "packetCapture": false,
+    "trafficCapture": false,
+    "portMirror": false,
+    "tcpdump": false,
+    "pcap": false
+  },
+  "generic_capture_occurrences": {
+    "update_store": "Error.captureStackTrace only; not packet capture",
+    "su_ui_library": "DOM event capture, focus and drag handling; not packet capture"
+  },
+  "trafficSeparation_is_not_capture": true,
+  "public_ui_assessment": "No packet capture or port mirror feature found in examined capabilities, route map and diagnostic module. Hidden firmware functions not ruled out.",
+  "capture_available_verified": false,
+  "logger_identity_verified": false,
+  "router_configuration_changed": false,
+  "capture_started": false
+}

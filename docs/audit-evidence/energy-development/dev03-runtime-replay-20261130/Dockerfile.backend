@@ -1,0 +1,9 @@
+FROM sha256:bf83b1198f9781a3266266af1cc36625224f3e29671f936a114b9010cea35525
+USER root
+RUN rm -rf /app /src
+COPY . /src
+WORKDIR /src/infra/backend
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/src/infra/backend:/src/apps/hc_ingest:/src/scripts HOME=/tmp PYTHONUNBUFFERED=1
+USER 1000:1000
+HEALTHCHECK NONE
+CMD ["gunicorn", "--config", "gunicorn_conf.py", "--bind", "127.0.0.1:5000", "--workers", "1", "--threads", "8", "--timeout", "600", "--access-logfile", "-", "--error-logfile", "-", "wsgi:app"]

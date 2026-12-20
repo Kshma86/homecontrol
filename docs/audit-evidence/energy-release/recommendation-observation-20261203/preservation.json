@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "original_files_unchanged": 785,
+  "sealed_parents_verified": [
+    "docs/audit-evidence/energy-development/planning-only-20261203",
+    "docs/audit-evidence/energy-release/planning-only-20261203",
+    "docs/audit-evidence/energy-release/planning-only-20261203-execution",
+    "docs/audit-evidence/energy-release/pc-planning-trial-20261203"
+  ],
+  "restored_backend_files": 175,
+  "restored_frontend_files": 255,
+  "production_changed": false
+}

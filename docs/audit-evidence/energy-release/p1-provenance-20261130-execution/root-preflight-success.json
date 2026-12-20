@@ -1,0 +1,28 @@
+{
+  "origin": "user_supplied_root_terminal",
+  "command": "sudo python3 -B /srv/docker/homecontrol/docs/audit-evidence/energy-release/p1-provenance-20261130/release.py preflight",
+  "package_seal_sha256": "3792171ae8de872d2e0d0dd86388cd4bd7d9bcb958ad57445b970e4e39caa27c",
+  "result": {
+    "ok": true,
+    "release": "p1-provenance-20261130",
+    "manifest_sha256": "508914ab55e6a0ec716a1da8e43d3c1c6388f5bc7971046fbeb4fbba6e778e9d",
+    "checked_at": 1796063899.5010893,
+    "scope": "full_preflight",
+    "release_ready": true,
+    "protected_env_resolved": true,
+    "can_deploy_now": false,
+    "quiet": null,
+    "database": {
+      "version": 16,
+      "provenance_absent": true,
+      "view_absent": true,
+      "parent_append_only": true,
+      "source": "esp-p1-1",
+      "samples": 97606,
+      "bytes": 109985792
+    },
+    "production_changed": false
+  },
+  "production_changed": false,
+  "live_deploy_executed": false
+}

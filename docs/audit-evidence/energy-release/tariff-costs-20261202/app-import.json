@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "actual_app_import": true,
+  "tariff_routes": [
+    "/api/utility/energy-cost/capabilities",
+    "/api/utility/energy-cost/contracts/<contract_id>",
+    "/api/utility/energy-cost/contracts/<contract_id>",
+    "/api/utility/energy-cost/contracts/<contract_id>/archives",
+    "/api/utility/energy-cost/contracts/<contract_id>/archives/<result_id>",
+    "/api/utility/energy-cost/contracts/<contract_id>/archives/<result_id>/verify",
+    "/api/utility/energy-cost/contracts/<contract_id>/archives/history",
+    "/api/utility/energy-cost/contracts/<contract_id>/estimate",
+    "/api/utility/energy-cost/p1-days/catalogue"
+  ],
+  "product_worker_startup": false
+}

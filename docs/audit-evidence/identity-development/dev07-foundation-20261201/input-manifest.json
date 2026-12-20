@@ -1,0 +1,26 @@
+{
+  "source_baseline": "estimated-balance-20261201; period-tests do not change production code",
+  "source_sha256": {
+    "infra/backend/ada_p1_service.py": "284f59be8874afc20195f5d1bec73be25412a05eb1b9d36aca9f8b33c459973c",
+    "infra/backend/api_route_modules.py": "b019ba75aad223506cc661bc04180049f25caa9693676f85e8864e3bcb72a5d0",
+    "infra/backend/app.py": "b87e0918b3afbd3eb12535587fdd05168b531a0b2dd1758c1b56bf2bb6554515",
+    "infra/backend/deployment_policy.py": "b8f4c1156c430599464fd68237a383863eeb0c32e0977c095138b2dae6b04adc",
+    "infra/backend/electricity_saldo_service.py": "7fd1df6bc746f09cc09a33fee5f3e98096146183aaff5c1d2fd158f1ca14f628",
+    "infra/backend/health_routes.py": "49f83566e7a3639b07da83f3649934e7bdaae5d9259dfc3eb568aa1bdc7a4953",
+    "infra/backend/mower_bringup_read.py": "93c90d47ab32c1a03e889becf5d290ac59f3c46eb731e8b74d80e288ee7309c2",
+    "infra/backend/mower_firmware_routes.py": "2a9899103498dfdc109c91254d8d1c1ce571c6f2dfb1228be77ac5e9c2bd761c",
+    "infra/backend/mower_motor_test_routes.py": "136a706808e4011ac35c4a20cf9925ef5f77b60a0d35a372d0000dae1f4a618b",
+    "infra/backend/mower_operator_auth.py": "73933f397c2bff1822836435b0c58832ea9ebf0d822c27d05e3b994a6cab96bc",
+    "infra/backend/mower_parameters_routes.py": "b8d469ba696162aac7f1f79041d922de250d2e3f17c3e702b62d9326ca583b2b",
+    "infra/backend/mower_service_read.py": "906d5f5831bad60580e5e4757b5054661b87456e233c66c2793b0ba3d25d2b0f",
+    "infra/backend/mower_v3_routes.py": "018066b1e7fcd0bfef6ca14db7d7b4dcb355ec04c687bbc12295c1847bc8dc6f",
+    "infra/backend/network_monitor_routes.py": "42f64ead699022a24bf06e215a14d0d04d0353f2da43cc54fc764414a4336a84",
+    "infra/backend/p1_phase_service.py": "1970bd4ad3e8c5b17edf3f3ffb6f6eebc4f5f50212f7463a6996d690d6ffee90",
+    "infra/backend/p1_recording_service.py": "6114c5f776de58b43d622ac1b1a1cf8a9e72cd36879fd554c51508cbf0090a7c",
+    "infra/backend/p1_source_service.py": "e13c99a44c07663cf2cc1cd1de4e923693bf69afee9871da3ae9495fdf6c709c",
+    "infra/backend/utility_routes.py": "e72385a0ea71419b62c47a0228b3503cd7292568da79d312f54fea321cc1906c",
+    "infra/frontend/nginx.conf": "cbb0704c5346c1a38dafc02ad721a6ffb6f2fa06051949652ef772e34cd1d31a"
+  },
+  "source_files": 19,
+  "production_application_source_changed": false
+}

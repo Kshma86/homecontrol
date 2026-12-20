@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-01T13:00:24.207184+00:00",
+  "matches": [
+    {
+      "expected_inverter_matched": true,
+      "device_type": "min",
+      "logger_serial_available": true,
+      "logger_serial_prefix": "XGD",
+      "network_identifiers": [
+        {
+          "field": "tcpServerIp",
+          "ip": "47.254.147.170",
+          "address_private": false
+        }
+      ],
+      "record_time_original": "2026-12-01 13:55:36",
+      "lost": true,
+      "inverter_status": 1,
+      "ac_lifetime_kwh": 26538
+    }
+  ],
+  "credentials_exported": false,
+  "logger_configuration_changed": false,
+  "read_only": true
+}

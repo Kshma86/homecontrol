@@ -1,0 +1,11 @@
+# Éles szerkesztő UI-átvétel – 2026-12-02
+
+A valódi, éles frontend/API Chromium-próbája 1440 és 390 px szélességgel sikeres. Nincs statikus vagy API-injektálás, proxyzás, óraátírás vagy szintetikus eszköz. Az izolált, korlátozott böngészőkonténer a meglévő helyi image-ből indult és eltávolításra került. Indítás előtt 26 GB elérhető RAM és 70 GB szabad tárhely igazolt.
+
+Mindkét nézetben mind a 19 profil szerkesztője HTTP200/no-store; még nincs mentett tervezet. Lusta listabetöltés és szerkesztőbetöltés, üres mezők/ismeretlen kapcsolók, kezdetben tiltott mentés/szimuláció, helyi prioritás+indok szerkesztése, újratöltés elutasításakor helyi adatmegőrzés és jóváhagyásakor eldobás sikeres. Típusszűrés2/17, kazánkeresés, frissítés és kilógásmentesség igazolt. A mentés és a szimuláció író útját ebben az éles próbában nem futtattuk: azokat a korábbi valódi API/SQL jelöltlabor igazolta. Minden író kérés és idegen origin hálózati szinten blokkolt; csak a meglévő page-usage esemény próbált írni, ez sem ment ki. JavaScript-hiba nincs. A korábban ismert, független /api/ai/status503 külön rögzített, nem új szerkesztőhiba.
+
+A browser-final/browser-result.json és hat képernyőkép a sikeres próba. Az első próba tesztszelektor-hibája külön megőrzött: a nyitott panel két beágyazott summary eleme miatt szigorú Playwright-lokátorütközés történt; a lokátor pontosítása után a teljes próba sikeres. Ez nem alkalmazásváltoztatás vagy termékhiba. A korábbi két screenshot a kezdeti próbából maradt.
+
+Az új postcheck.json gépi ellenőrzés is sikeres: a megfelelő image-ek/runtime-források/séma/editor és Utility rendben, 19profil/0tervezet/0vezérlésre engedélyezett, site kikapcsolt. Napi szaldó1,434kWh, 4240fázisminta /43149,575s. Eredeti785forrás és a három előző bizonyítékcsomag hash-e változatlan.
+
+A szűk kiadás kezdeti éles API/UI-átvétele teljesült. Hosszabb üzemi megfigyelés, tényleges fogyasztói profilok kitöltése és teljes EN-04/fizikai átvétel nyitott. Következő önálló fejlesztési pont EN-03 tarifa/költségmodell: elsőként konfigurált díjakból reprodukálható, mérési időszakhoz kötött becslés; konkrét szerződés és díj nélkül nincs kitalált ár vagy szolgáltatói számlaállítás. Grott és auth továbbra is félretett.

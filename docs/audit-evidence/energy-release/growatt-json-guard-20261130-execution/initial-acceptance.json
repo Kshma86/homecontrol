@@ -1,0 +1,34 @@
+{
+  "schema": "hc.growatt.initial-acceptance.v1",
+  "ok": true,
+  "deployed_at": "2026-11-30T13:36:05.271921283Z",
+  "initial_acceptance_at": "2026-11-30T13:38:11.448630+00:00",
+  "deployment_receipt_sha256": "36ce1da90c6fc26744198cee94f359ff66a43a6be8f957a262c0594ec11ee71d",
+  "observation_sha256": "2f979aeb131533ba642480a6c5efe99bf57a5b1b49990e8df719c78a6c16ca0f",
+  "candidate_image_id": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+  "candidate_source_sha256": "73c11f9c731d1964c8bea2c99238261c7ccb55f7f33c13aa683880bd8ee6e9af",
+  "compose_sha256": "9c9ed95057b5643b3984c55312f96a001fd1c8a941b37d7d0fb0c50eaffbdd62",
+  "cycles_observed": 3,
+  "published_counts": [
+    26,
+    26,
+    26
+  ],
+  "configured_counts": [
+    27,
+    27,
+    27
+  ],
+  "fetch_errors": [],
+  "healthy": true,
+  "ready": true,
+  "restart_count": 0,
+  "other_containers_unchanged": true,
+  "api_follows_latest_publish": true,
+  "backup": "root-only state directory; exact original hash verified by root deployment helper before promotion",
+  "live_rollback_executed": false,
+  "extended_observation_complete": false,
+  "production_database_schema_changes": false,
+  "physical_control_commands": false,
+  "original_workspace_source_files_unchanged": 785
+}

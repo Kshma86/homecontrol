@@ -364,3 +364,29 @@ hozzáadja a korlátokat, az ADA negyedórás számításait és az adapterálla
 a fáziskártyákon az áram is megjelenik. Ez a bővítés már éles.
 A negyedórás előrevetítés külön becslés; a teljes rögzítő ezeket a kapott
 adatokat is elmenti minden új élő mintából.
+
+## Havi gázcsempék — 2026-12-15
+
+A felső gázcsempék a beállított havi diktálási naphoz (jelenleg 9-e) igazodnak:
+legutóbbi óraállás, előző lezárt havi fogyasztás, aktuális havi fogyasztás az
+utolsó időközi leolvasásig, következő/esedékes diktálás. A korábbi teljes
+időszaki összeg és lefedettségnapok kikerültek ebből a csempesorból.
+A forduló rövid hónapban a hónap utolsó napjára esik. Pontos fordulós leolvasás
+hiányában csak két ismert leolvasás között becsülünk, látható ≈ jelöléssel;
+adatrésen és az utolsó leolvasáson túl nincs kivetítés. Új időközi adat nélkül
+az aktuális hónapnál nem nulla, hanem adathiány jelenik meg.
+
+A havi csempék függetlenek a régi éves/időszaki előzményszűrőtől. Rögzítés,
+óraállások, mérőcsere-kezelés, emlékeztető és történeti grafikon nem változik.
+A végleges frontendforrás, 27 teszt, asztali/mobil ellenőrzés és élesítési
+bizonylatok: `maintenance/utility-gas-monthly-20261215/`.
+
+
+### Napi átlag a havi gázcsempéken — 2026-12-15
+
+Mindkét havi fogyasztási csempe mutatja a saját időszakának napi átlagát
+(m³/nap). Lezárt hónapnál a teljes diktálási ciklus napjai, aktuális hónapnál
+csak az utolsó időközi leolvasásig eltelt napok az osztó. Adat nélkül nincs
+kivetített átlag; becsült forduló esetén az átlag is ≈ jelölést kap.
+Aktuális frontend és ellenőrzési bizonylatok:
+`maintenance/utility-gas-daily-average-20261215/`.

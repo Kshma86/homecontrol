@@ -775,17 +775,19 @@ class AdminService:
               ) as is_outdoor,
               date_trunc('{bucket}', m.ts) as ts,
               round(avg(m.v_num) filter (where m.key = 'temperature')::numeric, 2) as temperature,
+              round(avg(m.v_num) filter (where m.key = 'probe_temperature')::numeric, 2) as probe_temperature,
               round(avg(m.v_num) filter (where m.key = 'humidity')::numeric, 2) as humidity,
-              round(avg(m.v_num) filter (where m.key = 'pressure_hpa')::numeric, 1) as pressure_hpa
+              round(avg(m.v_num) filter (where m.key = 'pressure_hpa')::numeric, 1) as pressure_hpa,
+              d.ext_id as device_ext_id
             from hc.measurement m
             join hc.entity e on e.id = m.entity_id
             join hc.device d on d.id = e.device_id
             left join hc.temperature_sensor_policy tsp on tsp.entity_id = e.id
-            where m.key in ('temperature', 'humidity', 'pressure_hpa')
+            where m.key in ('temperature', 'probe_temperature', 'humidity', 'pressure_hpa')
               and m.ts >= now() - interval '{interval_text}'
               and lower(e.name) not in ('moisture_01', 'moisture_02', 'moisture_03')
               and lower(d.name) not in ('moisture_01', 'moisture_02', 'moisture_03')
-            group by e.id, e.name, d.name, d.location, tsp.is_outdoor, date_trunc('{bucket}', m.ts)
+            group by e.id, e.name, d.name, d.location, d.ext_id, tsp.is_outdoor, date_trunc('{bucket}', m.ts)
             order by e.name, date_trunc('{bucket}', m.ts)
             """
         )
@@ -799,6 +801,7 @@ class AdminService:
                     "device_name": row["device_name"],
                     "location": row["location"],
                     "is_outdoor": row["is_outdoor"],
+                    "device_ext_id": row["device_ext_id"],
                     "samples": [],
                 },
             )
@@ -807,6 +810,7 @@ class AdminService:
                 {
                     "ts": row["ts"],
                     "temperature": row["temperature"],
+                    "probe_temperature": row["probe_temperature"],
                     "humidity": row["humidity"],
                     "pressure_hpa": row["pressure_hpa"],
                     "absolute_humidity_g_m3": absolute_humidity,
@@ -816,6 +820,7 @@ class AdminService:
         sensors = []
         for sensor in sensors_by_id.values():
             latest_temp = next((item["temperature"] for item in reversed(sensor["samples"]) if item["temperature"] is not None), None)
+            latest_probe_temp = next((item["probe_temperature"] for item in reversed(sensor["samples"]) if item["probe_temperature"] is not None), None)
             latest_humidity = next((item["humidity"] for item in reversed(sensor["samples"]) if item["humidity"] is not None), None)
             latest_pressure = next((item["pressure_hpa"] for item in reversed(sensor["samples"]) if item["pressure_hpa"] is not None), None)
             latest_absolute_humidity = next((item["absolute_humidity_g_m3"] for item in reversed(sensor["samples"]) if item["absolute_humidity_g_m3"] is not None), None)
@@ -824,6 +829,7 @@ class AdminService:
                 {
                     **sensor,
                     "latest_temperature": latest_temp,
+                    "latest_probe_temperature": latest_probe_temp,
                     "latest_humidity": latest_humidity,
                     "latest_pressure_hpa": latest_pressure,
                     "latest_absolute_humidity_g_m3": latest_absolute_humidity,

@@ -1,0 +1,880 @@
+{
+  "engine": "functions.exec V8 evaluator; not Node/React/JSX/build",
+  "adaptations": [
+    "ESM import/export strip",
+    "JSON fixture injection",
+    "synchronous test/assert and JSON-wire clone adapters"
+  ],
+  "profiles": {
+    "home-energy-flow": {
+      "tests": 20,
+      "failures": 0,
+      "cases": [
+        {
+          "name": "legacy snapshots preserve source readings without inventing a common physical-time balance",
+          "ok": true
+        },
+        {
+          "name": "export and simultaneous exchange preserve both measured directions",
+          "ok": true
+        },
+        {
+          "name": "real zero solar power remains available at night",
+          "ok": true
+        },
+        {
+          "name": "inconsistent asynchronous power never becomes a fabricated zero household load",
+          "ok": true
+        },
+        {
+          "name": "battery display is not proof of storage topology or household balance",
+          "ok": true
+        },
+        {
+          "name": "malformed readings, wrong units, retained and missing values are never converted to zero",
+          "ok": true
+        },
+        {
+          "name": "P1 expires locally without another response; failed refresh immediately stops its flow",
+          "ok": true
+        },
+        {
+          "name": "solar respects presence and per sensor provenance, with throttled state timestamps",
+          "ok": true
+        },
+        {
+          "name": "missing, offline and obsolete solar sources pause the solar and household paths",
+          "ok": true
+        },
+        {
+          "name": "daily data is discarded across Budapest midnight and stale full day solar cannot masquerade as today",
+          "ok": true
+        },
+        {
+          "name": "annual rollover respects Budapest summer midnight",
+          "ok": true
+        },
+        {
+          "name": "invalid server time cannot crash the dashboard or expose undated annual balances",
+          "ok": true
+        },
+        {
+          "name": "transport delay, cached responses and wrong browser clocks cannot rejuvenate measurements",
+          "ok": true
+        },
+        {
+          "name": "Hungarian power and energy formatting keeps real zero and unknown separate",
+          "ok": true
+        },
+        {
+          "name": "daily home uses the same explicit common-period contract as history, not saldo or daily PV",
+          "ok": true
+        },
+        {
+          "name": "daily household balance rejects stale, failed, wrong-day, shifted and storage contexts",
+          "ok": true
+        },
+        {
+          "name": "saldo alone cannot establish a daily household balance",
+          "ok": true
+        },
+        {
+          "name": "daily estimate waits for current day energy even while current solar power is valid",
+          "ok": true
+        },
+        {
+          "name": "phase currents use fresh measured A rows, preserving zero and ignoring ADA calculated currents",
+          "ok": true
+        },
+        {
+          "name": "battery display toggle cannot change a configured daily household balance or measured zero",
+          "ok": true
+        }
+      ]
+    },
+    "energy-power": {
+      "tests": 87,
+      "failures": 0,
+      "cases": [
+        {
+          "name": "power contract: common_physical_time",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_measured_zero",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_unknown",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_estimated",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_simulated",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_retained",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_replayed",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_invalid",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_crc_validated_False",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_value_None",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_value_True",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_value_-1",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_unit_kWh",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_wrong_device_id",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_wrong_adapter_id",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_wrong_measurement_point",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_wrong_configuration_version",
+          "ok": true
+        },
+        {
+          "name": "power contract: production_wrong_topology",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_measured_zero",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_unknown",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_estimated",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_simulated",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_retained",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_replayed",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_invalid",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_crc_validated_False",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_value_None",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_value_True",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_value_-1",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_unit_kWh",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_wrong_device_id",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_wrong_adapter_id",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_wrong_measurement_point",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_wrong_configuration_version",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_import_wrong_topology",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_measured_zero",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_unknown",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_estimated",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_simulated",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_retained",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_replayed",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_invalid",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_crc_validated_False",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_value_None",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_value_True",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_value_-1",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_unit_kWh",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_wrong_device_id",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_wrong_adapter_id",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_wrong_measurement_point",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_wrong_configuration_version",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_export_wrong_topology",
+          "ok": true
+        },
+        {
+          "name": "power contract: night_zero",
+          "ok": true
+        },
+        {
+          "name": "power contract: export_surplus",
+          "ok": true
+        },
+        {
+          "name": "power contract: contradictory",
+          "ok": true
+        },
+        {
+          "name": "power contract: storage",
+          "ok": true
+        },
+        {
+          "name": "power contract: unknown_topology",
+          "ok": true
+        },
+        {
+          "name": "power contract: unknown_pv_time",
+          "ok": true
+        },
+        {
+          "name": "power contract: pv_time_differs",
+          "ok": true
+        },
+        {
+          "name": "power contract: grid_time_differs",
+          "ok": true
+        },
+        {
+          "name": "power contract: old_physical_new_receipt",
+          "ok": true
+        },
+        {
+          "name": "power contract: age_boundary",
+          "ok": true
+        },
+        {
+          "name": "power contract: age_expired",
+          "ok": true
+        },
+        {
+          "name": "power contract: future_receipt_stays_invalid",
+          "ok": true
+        },
+        {
+          "name": "power contract: physical_after_receipt",
+          "ok": true
+        },
+        {
+          "name": "power contract: future_observation",
+          "ok": true
+        },
+        {
+          "name": "power contract: upstream_after_observation",
+          "ok": true
+        },
+        {
+          "name": "power contract: pre_revision",
+          "ok": true
+        },
+        {
+          "name": "power contract: meter_identity_changed",
+          "ok": true
+        },
+        {
+          "name": "power contract: known_simulator",
+          "ok": true
+        },
+        {
+          "name": "power contract: wrong_dimension",
+          "ok": true
+        },
+        {
+          "name": "power contract: missing_role",
+          "ok": true
+        },
+        {
+          "name": "power contract: bad_role",
+          "ok": true
+        },
+        {
+          "name": "power contract: source_alias",
+          "ok": true
+        },
+        {
+          "name": "power contract: same_physical_point",
+          "ok": true
+        },
+        {
+          "name": "power contract: wrong_grid_binding",
+          "ok": true
+        },
+        {
+          "name": "power contract: wrong_direction",
+          "ok": true
+        },
+        {
+          "name": "power contract: negative_elapsed",
+          "ok": true
+        },
+        {
+          "name": "power contract: absent",
+          "ok": true
+        },
+        {
+          "name": "home recomputes common physical power and all displayed watts from the same contract",
+          "ok": true
+        },
+        {
+          "name": "battery display preference cannot change physical topology",
+          "ok": true
+        },
+        {
+          "name": "physical age expires locally and transport time counts, independent of browser wall clock",
+          "ok": true
+        },
+        {
+          "name": "unmarked cloned cached and failed payloads cannot supply a household power",
+          "ok": true
+        },
+        {
+          "name": "wire time and malformed schema cannot shift physical freshness",
+          "ok": true
+        },
+        {
+          "name": "unknown PV suppresses the shared house while preserving qualified grid readings",
+          "ok": true
+        },
+        {
+          "name": "known contradiction is not clamped into a zero home flow",
+          "ok": true
+        },
+        {
+          "name": "invalid missing values and non-finite clocks stay unknown without throwing",
+          "ok": true
+        }
+      ]
+    },
+    "energy-storage": {
+      "tests": 79,
+      "failures": 0,
+      "cases": [
+        {
+          "name": "AC storage: ac_charging",
+          "ok": true
+        },
+        {
+          "name": "AC storage: ac_discharging",
+          "ok": true
+        },
+        {
+          "name": "AC storage: idle",
+          "ok": true
+        },
+        {
+          "name": "AC storage: night_supply",
+          "ok": true
+        },
+        {
+          "name": "AC storage: grid_charging",
+          "ok": true
+        },
+        {
+          "name": "AC storage: pv_charge_and_export",
+          "ok": true
+        },
+        {
+          "name": "AC storage: direction_conflict",
+          "ok": true
+        },
+        {
+          "name": "AC storage: contradictory_house",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_origin_unknown",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_origin_estimated",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_origin_simulated",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_measured_at_None",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_measured_at_1795953552.0",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_received_at_1795953603.0",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_measured_at_1795953602.0",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_unit_kWh",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_value_None",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_value_True",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_value_-1",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_retained_True",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_replayed_True",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_invalid_True",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_crc_validated_False",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_configuration_version_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_device_id_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_source_id_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_adapter_id_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_measurement_point_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_direction_import",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_charge_missing",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_origin_unknown",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_origin_estimated",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_origin_simulated",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_measured_at_None",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_measured_at_1795953552.0",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_received_at_1795953603.0",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_measured_at_1795953602.0",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_unit_kWh",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_value_None",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_value_True",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_value_-1",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_retained_True",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_replayed_True",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_invalid_True",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_crc_validated_False",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_configuration_version_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_device_id_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_source_id_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_adapter_id_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_measurement_point_other",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_direction_import",
+          "ok": true
+        },
+        {
+          "name": "AC storage: battery_discharge_missing",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_port_time_mismatch",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_pair_different_time_than_grid",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_meter_mismatch",
+          "ok": true
+        },
+        {
+          "name": "AC storage: unknown_pv_independent_storage_grid",
+          "ok": true
+        },
+        {
+          "name": "AC storage: unknown_grid_independent_storage",
+          "ok": true
+        },
+        {
+          "name": "AC storage: expired",
+          "ok": true
+        },
+        {
+          "name": "AC storage: boundary_age",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_alias_production_source_id",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_alias_production_device_id",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_alias_production_measurement_point",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_alias_grid_import_source_id",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_alias_grid_import_device_id",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_alias_grid_import_measurement_point",
+          "ok": true
+        },
+        {
+          "name": "AC storage: binding_storage_direction",
+          "ok": true
+        },
+        {
+          "name": "AC storage: hybrid_dc_rejected",
+          "ok": true
+        },
+        {
+          "name": "AC storage: missing_storage_model",
+          "ok": true
+        },
+        {
+          "name": "AC storage: storage_topology_not_display_pref",
+          "ok": true
+        },
+        {
+          "name": "AC storage: missing_binding",
+          "ok": true
+        },
+        {
+          "name": "AC storage: missing_channel",
+          "ok": true
+        },
+        {
+          "name": "AC storage: no_implicit_v1_upgrade",
+          "ok": true
+        },
+        {
+          "name": "storage consumer computes charge subtraction and discharge addition without wire balance trust",
+          "ok": true
+        },
+        {
+          "name": "display checkbox cannot disable a configured physical storage balance",
+          "ok": true
+        },
+        {
+          "name": "missing or expired storage measurements pause storage and household while preserving valid grid",
+          "ok": true
+        },
+        {
+          "name": "independent valid storage survives unknown PV without fabricating household power",
+          "ok": true
+        },
+        {
+          "name": "bidirectional conflict never animates two invented battery directions",
+          "ok": true
+        },
+        {
+          "name": "storage-disabled unmarked cloned failed and expired responses provide no battery power",
+          "ok": true
+        },
+        {
+          "name": "instantaneous storage is never integrated or mixed into a legacy daily house total",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "tests": 186,
+  "ok": true,
+  "source_sha256": {
+    "infra/frontend/package-lock.json": "efe5532016df143c2183dddcbd4a9d2d41d6d171c8753d1702c517cec46f499d",
+    "infra/frontend/package.json": "b56142cdb867bbb4be3125522c36dcdfdaa6bb0b38173ed77ba197ca4381672f",
+    "infra/frontend/src/contextReads.mjs": "8e8ef131970c1457940a2187342d5f1987659030ecf0a3d29d1c42303d96d860",
+    "infra/frontend/src/features/admin/radiatorManualModel.mjs": "c406d2693331855f8ec88bbefc98a069c86d32a1ba2fc0abf20efd327ad39b16",
+    "infra/frontend/src/features/admin/radiatorMonitorModel.mjs": "cae6b12462c743c4016ec78680c8f8756269e59b2dc911d82e9259484c5b90fc",
+    "infra/frontend/src/features/ai/aiImages.mjs": "6e900823df2d219c2025520dd0b02aff1e26f59077534b4c548544627cd11d54",
+    "infra/frontend/src/features/ai/aiPowerState.mjs": "5a03867b44712ec0a59c3cb5a8247434812d54c776ed6cdbc285a55498552570",
+    "infra/frontend/src/features/backup/backupJobState.mjs": "39d1081b393e608e663fd12128910f1698caac73e33e6283ae903b9d2265575e",
+    "infra/frontend/src/features/energy/energyBalance.mjs": "95c85142fa4418b7d3a7f289050f32e187d03aba3463b87ca107dec2b2ca65aa",
+    "infra/frontend/src/features/energy/energyPowerModel.mjs": "fb7c2be02f3953c373a4d0f65e40d5386083f5dcffe6cee0e0ee91ea36fbf4dc",
+    "infra/frontend/src/features/energy/energyReadinessModel.mjs": "c98c0050ae69e00a2e075b1166a7071b3642898f28de44426c4f715396f49e92",
+    "infra/frontend/src/features/energy/energySiteModel.mjs": "13a579e680c3c5046747918e7017824510b79d98a3fdbe75c248bc3005b74723",
+    "infra/frontend/src/features/home/energyFlowModel.mjs": "f9c277dca8d35781eaec1644adfb0850b5757ccb8db682af49d4e31f4345b096",
+    "infra/frontend/src/features/irrigation/irrigationRain.mjs": "86aef33885d9f91eef007aa4f62b42ec40f98bf34839e2df45e89ddf788fcc6b",
+    "infra/frontend/src/features/irrigation/irrigationSolar.mjs": "5294769866fe27042716be93a75bdbd191aa70fe1d493a4d6364cbfac11bf809",
+    "infra/frontend/src/features/irrigation/irrigationSolarPolicy.mjs": "47976e9d7e41883c1bd689eca885b5f2dc6be2973d68a52171a40fdf9b8e3ce6",
+    "infra/frontend/src/features/irrigation/nanoConfiguration.mjs": "ae5664e7e8a453fb28665b14f8a8085ea0b4bd5a05c80efac5d27d6075f8df8a",
+    "infra/frontend/src/features/irrigation/nanoControl.mjs": "07b2d1b5472a4da97ce61f8c0be7b95e225a4f0abc8d78cfe678f22caa4ee122",
+    "infra/frontend/src/features/irrigation/nanoObservation.mjs": "a04ad41c5a3ea3168163ade2d10cb0798d88207a46b9ba8ef25cd5c65bb03201",
+    "infra/frontend/src/features/irrigation/nanoProtection.mjs": "78eb515e35f7e16fac1490788952f8f160221b94d30070a7847e20381b07cf7b",
+    "infra/frontend/src/features/irrigation/nanoSeason.mjs": "1d026229e14f51102aad8a3f295b437611a129d3ad41dc124940f9e559e345ac",
+    "infra/frontend/src/features/irrigation/nanoValve.mjs": "37d216cf94b11ee04e202ffecbbf15770b0dc717903332f10206bbbd3015139e",
+    "infra/frontend/src/features/irrigation/nanoWatchdog.mjs": "9efe072785e6000f2a44141b8d7db78a1272b9aa665647a55b94ff2c3d67be2e",
+    "infra/frontend/src/features/mower/mowerBringupModel.mjs": "acc5995908436844558ffff1ee4a264874f6eeaf6eddfc0069a798da336fae2f",
+    "infra/frontend/src/features/mower/mowerFirmwareModel.mjs": "9b85fc5ec1a8bcc4c789f9bea12e81d695ab503d2e011a84097965eb8e5ff441",
+    "infra/frontend/src/features/mower/mowerMotorTestModel.mjs": "8c8a17e01e52a98fd38a6fad10cca6cc38a6488cf1f9a7b397a721ca49d10b20",
+    "infra/frontend/src/features/mower/mowerParametersModel.mjs": "5e1efe4640b937d4ffca039daa531569fc17cc14ce0cd059afa3f186cb2a2977",
+    "infra/frontend/src/features/mower/mowerServiceModel.mjs": "dcc73c4c785920f0602912b3b36a43bdb2d8e8ed7b39da8dd025584c5c31c161",
+    "infra/frontend/src/features/mower/mowerUpdateModel.mjs": "aa5ba2b74036d2470e24916605d2f3c53ff31bfe2bb106a4632f520cdf762b5c",
+    "infra/frontend/src/features/mower/mowerV3Controls.mjs": "9a83c33aab421ae84855f62cd048c8db39d54fd65bbe71254cbd94cb4bc3c83e",
+    "infra/frontend/src/features/mower/mowerV3Model.mjs": "1a272d6daa3956f0c87de15c02fcab4566a2c19dd30ad9bd89ad581c7db15f5e",
+    "infra/frontend/src/features/powerWall/energyHistoryModel.mjs": "ac4382722b61e5b1cc93c696480c5bc3099a12c2487a1c5814167a887971b4e8",
+    "infra/frontend/src/features/utility/p1LiveModel.mjs": "5e2cbcaf180e9b104380c0e76b53ab1daba99c881b04b2ebacbe1b76a819a24f",
+    "infra/frontend/src/features/utility/utilityModel.mjs": "da26b7e7532f34ab6f3c419884e6bb2eabcdb03893b7c3c4c40a848d05a3d9cc",
+    "infra/frontend/src/observationClock.mjs": "496447b6b79028de6affc7040377373a58c559c4d4731d2a0a005959eb306f9d",
+    "infra/frontend/tests/ai-images.test.mjs": "613fa09c9cf794c64386389089a5699363879184322047a722108723a5bcac50",
+    "infra/frontend/tests/ai-power.test.mjs": "ae86a92553d48f2b865d51fc8e361663d7decf6820448fed1301325c0568e87c",
+    "infra/frontend/tests/api-client.test.mjs": "df91b7182693b0e8b944c5b685fb930ee2c847406f935cc6098a03da7f5a2753",
+    "infra/frontend/tests/backup-jobs.test.mjs": "d4053c4d15001f3dba71ccd28653841b535988e2ba919ff5297bb299cb91fba2",
+    "infra/frontend/tests/chart-primitives.test.mjs": "944aee6320fc66ddfac59387cc10c9fab684a4c7c481c823d5529904cba0b574",
+    "infra/frontend/tests/context-reads.test.mjs": "0a888ff720d9367ed94a3e4f486cb96915f2b5dddfede712b2c7e4601a8a1df0",
+    "infra/frontend/tests/electricity-saldo.test.mjs": "6f62fa26548ea6ac7744072d7496b905cd0e413fed8d23bce26fb18af01c726e",
+    "infra/frontend/tests/energy-balance.test.mjs": "3592b26a8420cff58c2a838a1a9f4ec30e4eec17472c93fc41c6c34394306423",
+    "infra/frontend/tests/energy-history.test.mjs": "c46f51b7dd15cdd67eeda158c8baf7c032ffbe0c6a2049c23f3f88697b8b3d12",
+    "infra/frontend/tests/energy-power-render.test.mjs": "372bdf41d14916638dfe63bba0b21fb8535630e9e58a82ea205914fc4c25952b",
+    "infra/frontend/tests/energy-power.test.mjs": "32d0435b2d5e48ad8392008c0aef50c2f09420d2f0008f4c31ce6fd7bd561d6f",
+    "infra/frontend/tests/energy-readiness-render.test.mjs": "4ecc70ff98ee7440cae400f21fff20a5d2f907d32f291f4ae8ab14a8e692e39f",
+    "infra/frontend/tests/energy-readiness.test.mjs": "abfdc41c864fca5c7b19eb668c4a3f84c5f243953f9fce75bbad3fed3624f4b5",
+    "infra/frontend/tests/energy-site-render.test.mjs": "5935928701ac5619f03478c5f9444f71b3835364bfe7786bc5f74d141cb9eba3",
+    "infra/frontend/tests/energy-site.test.mjs": "e5c7532b78747e895420b9214bae58c0c7af7ee5fae98cb0d247fce3004d0e67",
+    "infra/frontend/tests/energy-storage.test.mjs": "4af7216b5d8bef4dbe184124e77e8625ba7c43943db5eed14b8c491a740ef628",
+    "infra/frontend/tests/energy-summary.test.mjs": "7e8f77bfed4b9e3516900b35ac92164a4717a51713a3cd048035724b011d0496",
+    "infra/frontend/tests/fixtures/energySiteFixture.mjs": "b9154f9d6d23b1277128437f084bb1e0704f19a39f4a179876cddd3106f69f4a",
+    "infra/frontend/tests/fixtures/energy_balance_v1.json": "1352ea30074fe4a22311345510f620cfdd0e6fc99efc70c440932a25e03e3bd2",
+    "infra/frontend/tests/fixtures/energy_power_v1.json": "6af6ca77806b3056f87f42dcda10607ccac719b666df0ca41f129ae25dd79aa1",
+    "infra/frontend/tests/fixtures/energy_readiness_v1.json": "a4ee2aebb0917ba037ce6a4f649364dad06679246c57543a6d3baff3f7255bb2",
+    "infra/frontend/tests/fixtures/energy_storage_v1.json": "39538cc8cbeb6cdcd5880ad8e1512d9b35975a63a2a71d5abe644ed7335a56f6",
+    "infra/frontend/tests/fixtures/mower-parameters-schema.json": "905c8fb76fcbba975fc5714a36f1258f718da0e4535e1d36ce13a524ae943b69",
+    "infra/frontend/tests/fixtures/rover-motor-test.initial.json": "7fcaa77ddc95bf9b7387a6f6c4daae5d701855f343cf18341b9d8ef4ec02e060",
+    "infra/frontend/tests/fixtures/x10-map-state.json": "b2a51d19a58a809f1058c3b052ce3ab706803d839b3254a162bb8a898134b2a1",
+    "infra/frontend/tests/helpers/api-hooks-harness.mjs": "2c289a3d27f117f145a74a1d3a2e1e73eb6e1a6e85b104c590f5387c68582437",
+    "infra/frontend/tests/home-energy-flow.test.mjs": "339c4c57e1d7551bc93405e00de8bed1d67fa29e7fc2762e4aa09e747b056516",
+    "infra/frontend/tests/irrigation-clock.test.mjs": "d88c83011e111c1580738b540e8fa21d14b73889ac9abcb3f4a372c620945998",
+    "infra/frontend/tests/irrigation-configuration.test.mjs": "1e9a1752e62020ef6ab9bc7d5856718ae678232bb9458dd0d9ac99ae13902e80",
+    "infra/frontend/tests/irrigation-control.test.mjs": "f8fcbda6a2b27a6ec3b72b735feb7839caed6f2327d26cfc72154ea77e5b1c3d",
+    "infra/frontend/tests/irrigation-observation.test.mjs": "8751d6bfbc7c87e13ece0418526d9373a7b5a65093439f5e89524c4fda25ee2b",
+    "infra/frontend/tests/irrigation-protection.test.mjs": "4783c62f277c463f7dba1bdff13b582a08fe7d254c047dcb80eaa2ba7c645b96",
+    "infra/frontend/tests/irrigation-rain.test.mjs": "e06131918ba5efbd892e09d0963aa92af2e06e44f2070a6413b7bd5cfdb06d0a",
+    "infra/frontend/tests/irrigation-season.test.mjs": "79b0fe051f2036aa95af4a445b1b7cd2a170e3b2d4afff7cd6602faf6cf5f984",
+    "infra/frontend/tests/irrigation-solar-policy.test.mjs": "89ad3bc1990f28dc7fc7fd8c0615e2dd2bdb85ae21d547ce12b524d082caacf0",
+    "infra/frontend/tests/irrigation-solar.test.mjs": "fd8c1f3ec9c55a6b8e89bc135714c4bc6a3decbee7a0350ff73b053568611e58",
+    "infra/frontend/tests/irrigation-valve.test.mjs": "e7c7f7441cfbab53e00000de66a9d729eb2b5d23b8d8086670576ebdd6fedabc",
+    "infra/frontend/tests/irrigation-watchdog.test.mjs": "356cae937bc4e2c56ec0b30444785ae6ba739bc3cdbf87d4a22bbf98bac34949",
+    "infra/frontend/tests/mower-bringup.test.mjs": "e450e24031e5874c556261d8c91f652683ef17ecd49b7f8317339e149213c210",
+    "infra/frontend/tests/mower-firmware-storage.test.mjs": "c729e0fc89b39f4ab56ec55cd653ecbe02709961a2c3d5e5d035dd2c3193fe7c",
+    "infra/frontend/tests/mower-firmware.test.mjs": "f6854c9216e55b16567aad9a4f86cbd92ff4dfb44c0d272c6ed655497f52998d",
+    "infra/frontend/tests/mower-manual-hook.test.mjs": "e94b1c4f1109d857e43079b178aae840cf7be708fb1b00f41ea6c0bd4c15e798",
+    "infra/frontend/tests/mower-motor-test-config.test.mjs": "7900673bb3ccf71da17e58c0a72329cfc2eb497fbe07744b537ed2bffce99f40",
+    "infra/frontend/tests/mower-motor-test-model.test.mjs": "11bf60f631a5954e7db9531e7bb259cbcd433610555a7d672c8094922528208a",
+    "infra/frontend/tests/mower-parameters-hook.test.mjs": "1825c157c3004b8065ff16c8f0878fe92cf7d2e41faaef4e2c512d91c096d70d",
+    "infra/frontend/tests/mower-parameters-ui.test.mjs": "08cd61b649501d032dd1b243c281e17eafae608a59fd7559a3473b016f70bb00",
+    "infra/frontend/tests/mower-parameters.test.mjs": "949d69c3321c137e6ac818f756d856eff7a45c87abb53b0ba850fd6cc40b5889",
+    "infra/frontend/tests/mower-service.test.mjs": "2b6e5426ad82c8a325ce7e0716a63692856ce1c85f927492ddeaf62b4fe4262b",
+    "infra/frontend/tests/mower-snapshot-hook.test.mjs": "f8a8c2020b3f76fb6b991e8a810559f35036fd290824938e9beb8ab87f9a2f75",
+    "infra/frontend/tests/mower-update-session.test.mjs": "32762baf028eac6fa390a3e37b5bca5eb5a66cbd7b65e6bfb659f2df455f24c3",
+    "infra/frontend/tests/mower-v3.test.mjs": "29adaf235e9db070adc9adabe1f2f940f3a0ae196f27e8a81f1b06de0df7a252",
+    "infra/frontend/tests/opening-sensors.test.mjs": "ae6ec8ff03e5cdc2486ecce6bf53dadc32e0c0148556d06b0ee14302842a7000",
+    "infra/frontend/tests/p1-live.test.mjs": "e500425e944add7bd1696300be3da299108c622378bf93a88f61c218d0f36a96",
+    "infra/frontend/tests/p1-phase-stats.test.mjs": "03a4720d129cdb10b08bf6a8270483b234f2600aa7982401bbac998cb6fdb680",
+    "infra/frontend/tests/p1-refresh-lifecycle.test.mjs": "47e96f372770e62cc8437bda443deaad67a9fd2ca3631a6439bb5c1f61bda754",
+    "infra/frontend/tests/p1-source.test.mjs": "78c739434341bc62ae450032cbc380879793b20995531435dd235a267fdc326b",
+    "infra/frontend/tests/process-bindings.test.mjs": "6f1aa33b24e3c5dfe12293b30903417fa5bfe8a4da1551a1c628b89df50bfca6",
+    "infra/frontend/tests/radiator-manual.test.mjs": "2cef4820feb86877d0958c9f496842bab55f247d1fc47a5afc03bd0ec19fcb94",
+    "infra/frontend/tests/radiator-monitor.test.mjs": "7c2c2cb3d27c76c50e75ab24406a1e6974c16976944cfaf96cc14b00a34038e4",
+    "infra/frontend/tests/ssd-diagnostics.test.mjs": "8b634007082578e952704237b9590bda3b6cc92bf7def05ef677c57488d2f0d1",
+    "infra/frontend/tests/utility-growatt.test.mjs": "95f906a635efbbfd952b55383833f29d62ecf708016136c9b1b5bbb9a63c7d61",
+    "infra/frontend/tests/utility-history-state.test.mjs": "a90194606dfbaac1633c0df4ed00a7b6b9350a49c5030987e2b136b4202e53db",
+    "infra/frontend/tests/utility-p1.test.mjs": "c4d45c9b996c39f8ea387a472bd3d2f3e8a14931efafb85eb21d6461d3045924",
+    "infra/frontend/tests/utility.test.mjs": "1f21a7e88a6391fa3e901f01cd1cc43251fbe43537d278daee3c2d878ea82c6d",
+    "infra/frontend/tests/verify-configuration-fixture.mjs": "e66bddfe9d426550349c34da90b153bbfc952d95f5333cbe43db799db34464c4",
+    "infra/frontend/tests/x10-consumables.test.mjs": "8c7320904792500d29fd60243b67899fb26cfb909382a208487c5fd6678c2147",
+    "infra/frontend/tests/x10-maintenance.test.mjs": "498d977ea7c79128edc8088a26e20d5f228c0f6699925979f519d311ce047db5",
+    "infra/frontend/tests/x10-map.test.mjs": "05f6ed20aa031f47086fd2b64358ca825a33e8ca9cf60f5bf7c82de9a82cac3f"
+  },
+  "harness_sha256": "9c2f0da03f612552bceeeeb49eab83eaf61540dedacbaeaa7af1ed83e0a94395"
+}

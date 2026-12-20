@@ -1,0 +1,58 @@
+{
+  "schema": "hc.growatt.release-status.v1",
+  "candidate_image_built": true,
+  "candidate_image_tests": 25,
+  "previous_image_tests": 18,
+  "old_image_retested_after_candidate": 18,
+  "preflight_negative_tests": 4,
+  "compose_patch_roundtrip_verified": true,
+  "structure_preflight": {
+    "ok": true,
+    "release_ready": false,
+    "protected_env_resolved": false
+  },
+  "full_preflight": {
+    "ok": true,
+    "scope": "full_preflight",
+    "protected_env_resolved": true,
+    "release_ready": true,
+    "production_changed": false,
+    "evidence_source": "user-pasted server console output",
+    "evidence_file": "operator-full-preflight.json"
+  },
+  "remaining": [
+    "Extended observation through the next day; verify freshness/errors and preserve rollback image/state",
+    "Close DEV-09 only within the observed deployment scope after the required observation window"
+  ],
+  "production_changed": true,
+  "release_ready": true,
+  "source_application_files_in_image_changed": 1,
+  "preflight_history": [
+    {
+      "evidence_source": "agent execution during release preparation",
+      "result": {
+        "ok": false,
+        "exit_code": 2,
+        "release_ready": false,
+        "reason": "Protected Compose env files require root; sudo -n requests a password"
+      }
+    },
+    {
+      "evidence_source": "user-pasted server console output",
+      "evidence_file": "operator-full-preflight.json",
+      "result": {
+        "ok": true,
+        "scope": "full_preflight",
+        "protected_env_resolved": true,
+        "release_ready": true,
+        "production_changed": false
+      }
+    }
+  ],
+  "deployed": true,
+  "initial_acceptance_passed": true,
+  "extended_observation_complete": false,
+  "deployment_evidence": "../growatt-json-guard-20261130-execution/deployment-receipt.json",
+  "initial_acceptance_evidence": "../growatt-json-guard-20261130-execution/initial-acceptance.json",
+  "cutover_authorized": true
+}

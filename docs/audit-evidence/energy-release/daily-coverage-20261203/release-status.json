@@ -1,0 +1,20 @@
+{
+  "release": "daily-coverage-20261203",
+  "artifact_checks_passed": true,
+  "manifest_sha256": "40435e647b455f95424e6ba98df95c573a2cab7323dbe24fd7ad2a03459de6e1",
+  "checks": {
+    "core_image_tests": 96,
+    "critical_image_tests": 99,
+    "frontend_tests": 686,
+    "helper_tests": 38,
+    "real_http_sql_browser_viewports": [
+      1440,
+      390
+    ],
+    "readonly_live_daily_probe": true,
+    "restored_backend_files": 174,
+    "restored_frontend_files": 248
+  },
+  "production_changed": false,
+  "root_full_preflight_pending": true
+}

@@ -1,0 +1,13 @@
+{
+  "parent_release": "forecast-coverage-20261202",
+  "candidate_images_unchanged": true,
+  "manifest_changed_keys": [
+    "release"
+  ],
+  "helper_tests": 38,
+  "host_python": "3.10.12",
+  "fix": "normalize_postgresql_fractional_timestamp_precision_without_changing_instant",
+  "control_limits_weakened": false,
+  "separate_state_directory": true,
+  "production_changed": false
+}

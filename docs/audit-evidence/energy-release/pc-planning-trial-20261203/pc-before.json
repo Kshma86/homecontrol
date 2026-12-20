@@ -1,0 +1,63 @@
+{
+  "context": {
+    "issues": [
+      "transition_not_bracketed"
+    ],
+    "observation": {
+      "domain_reservations": [],
+      "entity_id": 123,
+      "history_limit": 1001,
+      "history_rows_examined": 0,
+      "is_on": true,
+      "issues": [
+        "transition_not_bracketed"
+      ],
+      "last_changed_at": null,
+      "last_changed_earliest_at": null,
+      "manual_override_active": false,
+      "observed_at": "2026-12-03T10:53:06.377394+01:00",
+      "override_basis": "current_hc_play_light_channel",
+      "time_basis": "bracketed_received_switch_observations"
+    },
+    "profile": {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 123,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 123,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": null,
+      "name": "PC",
+      "platform": "tuya",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    }
+  },
+  "draft": null,
+  "history": [],
+  "ok": true,
+  "readiness": {
+    "missing": [
+      "draft_required"
+    ],
+    "ready": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "original_source_files_unchanged": 785,
+  "previous_evidence_verified": {
+    "tariff-model-20261202": 13,
+    "tariff-store-20261202": 14,
+    "tariff-p1-20261202": 24,
+    "tariff-annual-20261202": 26,
+    "tariff-api-20261202": 27,
+    "tariff-ui-20261202": 166,
+    "tariff-integration-20261202": 51,
+    "consumer-constraints-20261202": 150,
+    "consumer-constraints-20261202-full-preflight": 3,
+    "consumer-constraints-20261202-execution": 4,
+    "consumer-constraints-20261202-ui-acceptance": 14
+  },
+  "parent_payload_files_unchanged": 17,
+  "parent_payload_files_changed": [
+    "backend/energy_tariff_integration.py",
+    "backend/energy_tariff_api.py",
+    "backend/tests/test_energy_tariff_store.py"
+  ],
+  "app_hook_unchanged": true,
+  "frontend_unchanged_from": "tariff-ui-20261202",
+  "production_changed": false
+}

@@ -1,0 +1,608 @@
+{
+  "complete": true,
+  "ok": true,
+  "profiles": [
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 1,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 1,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ],
+      "existing_automation": [
+        "scheduler_enabled"
+      ],
+      "existing_policy": {
+        "max_off_minutes": 90,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "min_on_minutes": 12,
+        "scheduler_mode": "random",
+        "window_end": "06:00",
+        "window_start": "20:00"
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 1",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 2,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 2,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 2",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 3,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 3,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 3",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 4,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 4,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 4",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 5,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 5,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 5",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 6,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 6,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 6",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 7,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 7,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 7",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 8,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 8,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 8",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 9,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 9,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 9",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 10,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 10,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 10",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 11,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 11,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 11",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 12,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 12,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 12",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 13,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 13,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 13",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 14,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 14,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 14",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 15,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 15,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 15",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 16,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 16,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 16",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 17,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 17,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "switch_candidate",
+      "location": "Labor",
+      "name": "Labor aljzat 17",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 866,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 866,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "no_switch_mapping"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "measurement_only",
+      "location": "Kazán",
+      "name": "Kazán fogyasztásmérő",
+      "platform": "wifi",
+      "power_mapping": true,
+      "switch_command_supported": false,
+      "switch_mapping": false
+    },
+    {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 867,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 867,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "no_switch_mapping"
+      ],
+      "existing_automation": [],
+      "existing_policy": {
+        "max_off_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "min_on_minutes": null,
+        "scheduler_mode": null,
+        "window_end": null,
+        "window_start": null
+      },
+      "kind": "measurement_only",
+      "location": "Labor",
+      "name": "Másik mérő",
+      "platform": "wifi",
+      "power_mapping": true,
+      "switch_command_supported": false,
+      "switch_mapping": false
+    }
+  ],
+  "read_only": true,
+  "schema": "hc.energy.consumer.inventory.v1",
+  "summary": {
+    "energy_control_approved": 0,
+    "measurement_only": 2,
+    "switch_candidates": 17,
+    "total": 19
+  }
+}

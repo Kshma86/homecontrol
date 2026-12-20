@@ -1,0 +1,10 @@
+{
+  "ip": "192.168.1.47",
+  "checked_at": "2026-12-01T13:04:43.692038+00:00",
+  "scope": "single_existing_neighbour_http_root",
+  "configuration_changed": false,
+  "login_attempted": false,
+  "identity_verified": false,
+  "http_response_received": false,
+  "error_type": "URLError"
+}

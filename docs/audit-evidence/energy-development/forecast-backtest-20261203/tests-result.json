@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "new_tests": 38,
+  "existing_provider_tests": 10,
+  "total": 48,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "current_backend_image": "sha256:1f0e93bd06cc599ab6de134c4ebc44b92841c71d86aabde545ea7c5d32caa8f7",
+  "no_network": true
+}

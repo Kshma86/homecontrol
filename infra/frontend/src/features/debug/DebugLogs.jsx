@@ -1,3 +1,4 @@
+import NetworkMonitor from "./NetworkMonitor";
 import { useEffect, useState } from "react";
 import { Activity, Bug, RefreshCw } from "lucide-react";
 import { IconButton } from "../../uiPrimitives";
@@ -61,15 +62,19 @@ export default function DebugLogs({ setToast }) {
 
   if (loading && !sources.length) {
     return (
+      <>
+      <NetworkMonitor />
       <section className="loading">
         <Activity size={22} />
         <span>Loading debug logs...</span>
       </section>
+      </>
     );
   }
 
   return (
     <>
+      <NetworkMonitor />
       <section className="stats-head">
         <div>
           <h2>DEBUG</h2>

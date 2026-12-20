@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "original_files_unchanged": 785,
+  "sealed_parents_verified": [
+    "docs/audit-evidence/energy-development/daily-coverage-20261203",
+    "docs/audit-evidence/energy-release/daily-coverage-20261203",
+    "docs/audit-evidence/energy-release/daily-coverage-20261203-execution"
+  ],
+  "backend_files_unchanged": 174,
+  "restored_frontend_files": 251,
+  "production_changed": false
+}

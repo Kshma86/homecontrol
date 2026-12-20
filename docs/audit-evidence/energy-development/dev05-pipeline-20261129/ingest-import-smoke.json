@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "modules": [
+    "p1_ingest",
+    "energy_sample_contract",
+    "energy_adapters",
+    "energy_provenance_storage",
+    "p1_provenance_contract"
+  ],
+  "source": "isolated restored ingest context only",
+  "backend_application_imported": false,
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]"
+}

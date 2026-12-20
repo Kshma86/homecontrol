@@ -1,0 +1,10 @@
+{
+  "source": "user_server_terminal",
+  "independent_root_execution": false,
+  "local_manifest_matches": true,
+  "sealed_release_files_verified": 150,
+  "seal_mismatches": 0,
+  "deployment_performed": false,
+  "deployment_authorization_received": false,
+  "can_deploy_now_applies_to_checked_at_only": true
+}

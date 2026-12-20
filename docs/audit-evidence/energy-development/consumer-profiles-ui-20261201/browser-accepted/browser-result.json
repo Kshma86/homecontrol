@@ -1,0 +1,75 @@
+{
+  "read_only": true,
+  "static_injection": true,
+  "profile_api_injection": true,
+  "profile_data_source": "actual PostgreSQL read-only inventory snapshot",
+  "production_changed": false,
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "profiles": 19,
+      "measurement_only": 2,
+      "switch_candidates": 17,
+      "lazy_load": true,
+      "filters": true,
+      "search": true,
+      "error_hides_previous": true,
+      "recovery": true,
+      "empty_state": true,
+      "collapsed_reader_unmounted": true,
+      "overflow": false,
+      "meter_text": "Kazán fogyasztásmérő\n\nKazán · Csak mérés\n\nTeljesítménymérés\nBeállítva\nEnergiamérés\nBeállítva\nKapcsolási út\nNem elérhető\nMeglévő automatika\nNincs bekapcsolva\n\nEnergiaütemezéshez nincs jóváhagyva\n\nA biztonságos működési korlátok még nincsenek ellenőrizve\nNincs kapcsolási kötés",
+      "profile_requests": 5
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "profiles": 19,
+      "measurement_only": 2,
+      "switch_candidates": 17,
+      "lazy_load": true,
+      "filters": true,
+      "search": true,
+      "error_hides_previous": true,
+      "recovery": true,
+      "empty_state": true,
+      "collapsed_reader_unmounted": true,
+      "overflow": false,
+      "meter_text": "Kazán fogyasztásmérő\n\nKazán · Csak mérés\n\nTeljesítménymérés\nBeállítva\nEnergiamérés\nBeállítva\nKapcsolási út\nNem elérhető\nMeglévő automatika\nNincs bekapcsolva\n\nEnergiaütemezéshez nincs jóváhagyva\n\nA biztonságos működési korlátok még nincsenek ellenőrizve\nNincs kapcsolási kötés",
+      "profile_requests": 5
+    }
+  ],
+  "page_errors": [],
+  "http_errors": [
+    {
+      "path": "/api/ai/status",
+      "status": 503,
+      "expected": false
+    },
+    {
+      "path": "/api/power-wall/consumer-profiles",
+      "status": 503,
+      "expected": true
+    },
+    {
+      "path": "/api/ai/status",
+      "status": 503,
+      "expected": false
+    },
+    {
+      "path": "/api/power-wall/consumer-profiles",
+      "status": 503,
+      "expected": true
+    }
+  ],
+  "blocked_writes": [
+    "/api/page-usage/event",
+    "/api/page-usage/event"
+  ],
+  "ok": true
+}

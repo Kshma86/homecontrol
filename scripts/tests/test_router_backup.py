@@ -246,7 +246,7 @@ class RouterWorkers(unittest.TestCase):
         names = ('backup_runner_impl.py', 'backup_archive_worker.sh', 'backup_weekly_worker.sh',
                  'backup_check_worker.sh', 'backup_config_sync_worker.sh', 'backup_offsite_worker.sh',
                  'backup_job_state.py', 'deployment_policy_cli.py', 'router_restic.py', 'router_operation_log.py',
-                 'backup_maintenance_worker.sh')
+                 'backup_maintenance_worker.sh', 'weekly_restore.py', 'restore_archive.py')
         for name in names:
             shutil.copyfile(BASE / 'scripts' / name, self.project / 'scripts' / name)
         shutil.copyfile(BASE / 'scripts/export_config_snapshot.py', self.project / 'scripts/export_config_snapshot.py')
@@ -270,12 +270,13 @@ class RouterWorkers(unittest.TestCase):
         for key in list(self.settings):
             if key.startswith('include_'): self.settings[key] = False
         self.settings['include_apps'] = True
+        self.settings['include_postgres'] = True
         atomic_json(self.backups / 'backup_settings.json', self.settings)
         self.trace = self.root / 'trace'
         bin_dir = self.root / 'bin'; bin_dir.mkdir()
         fake = bin_dir / 'fake'
         fake.write_text('''#!/usr/bin/env python3
-import json,os,sys
+import json,os,sys,shutil
 from pathlib import Path
 name=Path(sys.argv[0]).name; args=sys.argv[1:]
 with open(os.environ['HC_TEST_TRACE'],'a') as stream: stream.write(json.dumps([name]+args)+'\\n')
@@ -288,8 +289,21 @@ if name=='restic':
    print('synthetic private source diagnostic',file=sys.stderr)
    raise SystemExit(int(os.environ.get('HC_TEST_FAIL_RESTIC_CODE','1')))
   print(json.dumps({'message_type':'summary','snapshot_id':'a'*64}))
+ elif 'restore' in args:
+  if os.environ.get('HC_TEST_FAIL_RESTORE'): raise SystemExit(1)
+  archive=Path(args[args.index('--include')+1])
+  target=Path(args[args.index('--target')+1])/archive.relative_to('/')
+  target.parent.mkdir(parents=True,exist_ok=True)
+  if os.environ.get('HC_TEST_CORRUPT_RESTORE'): target.write_bytes(b'corrupt')
+  else: shutil.copyfile(archive,target)
  elif 'forget' in args and os.environ.get('HC_TEST_FAIL_RETENTION'): raise SystemExit(1)
+ elif 'check' in args and os.environ.get('HC_TEST_FAIL_CHECK'): raise SystemExit(1)
  else: print('[]')
+elif name=='docker' and args[0]=='inspect': print('sha256:'+'a'*64)
+elif name=='docker' and args[0]=='run':
+ if os.environ.get('HC_TEST_FAIL_RESTORE_DB'): raise SystemExit(1)
+ sys.stdin.buffer.read()
+ print(json.dumps({'hc_tables':2,'entities':3}))
 else: print('{}')
 ''')
         fake.chmod(0o700)
@@ -320,6 +334,36 @@ else: print('{}')
         commands = [json.loads(line) for line in self.trace.read_text().splitlines()]
         self.assertFalse(any(row[0] == 'ssh' or '/api/ai/' in ' '.join(row) for row in commands))
         self.assertFalse((self.backups / 'ai-power-state.json').exists())
+
+    def test_weekly_restores_pinned_archive_and_database_after_verified_retention(self):
+        result, state = self.run_job()
+        self.assertEqual(result.returncode, 0, (self.backups / 'backup.log').read_text())
+        self.assertEqual(state['targets']['restic_restore']['state'], 'succeeded')
+        self.assertIn('restic_restore', state['required_targets'])
+        commands = [json.loads(line) for line in self.trace.read_text().splitlines()]
+        operations = [next(op for op in ['backup','check','forget','restore'] if op in row)
+                      for row in commands if row[0]=='restic' and any(op in row for op in ['backup','check','forget','restore'])]
+        self.assertEqual(operations, ['backup','check','forget','check','restore'])
+        restore = next(row for row in commands if row[0]=='restic' and 'restore' in row)
+        self.assertEqual(restore[restore.index('restore')+1], 'a'*64)
+        db = next(row for row in commands if row[0]=='docker' and row[1]=='run')
+        self.assertEqual(db[db.index('--network')+1], 'none')
+        self.assertIn('--read-only', db); self.assertIn('--memory-swap', db)
+        self.assertTrue(any(row[:3]==['docker','rm','-f'] for row in commands))
+        proof=read_json(self.backups/'restore-smoke-result.json')
+        self.assertTrue(proof['ok']); self.assertEqual(proof['database'], 'restore_verified')
+        self.assertTrue((self.backups/'restore-proofs'/(state['run_id']+'.json')).is_file())
+
+    def test_weekly_restore_failures_keep_backups_but_fail_the_job(self):
+        for flag in ['HC_TEST_FAIL_RESTORE','HC_TEST_CORRUPT_RESTORE','HC_TEST_FAIL_RESTORE_DB']:
+            with self.subTest(flag=flag):
+                result,state=self.run_job(**{flag:'1'})
+                self.assertEqual(result.returncode,1)
+                self.assertEqual(state['targets']['restic']['state'],'succeeded')
+                self.assertEqual(state['targets']['restic_retention']['state'],'succeeded')
+                self.assertEqual(state['targets']['restic_restore']['state'],'failed')
+                self.assertFalse(read_json(self.backups/'restore-smoke-result.json')['ok'])
+                self.assertTrue(list(self.backups.glob('*.tar.gz')))
 
     def test_restic_failure_preserves_local_archive_and_previous_success(self):
         result, state = self.run_job()
@@ -354,14 +398,27 @@ else: print('{}')
         commands = [json.loads(line) for line in self.trace.read_text().splitlines()]
         self.assertFalse(any(row[0] == 'restic' and 'forget' in row for row in commands))
 
-    def test_daily_retention_failure_is_reported_even_for_optional_remote(self):
+    def test_daily_backup_checks_structure_without_full_read_or_retention(self):
+        result, state = self.run_job('local', HC_TEST_FAIL_RETENTION='1')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(state['targets']['restic_check']['state'], 'succeeded')
+        self.assertIn('restic_check', state['required_targets'])
+        self.assertNotIn('restic_retention', state['targets'])
+        commands = [json.loads(line) for line in self.trace.read_text().splitlines()]
+        checks = [row for row in commands if row[0] == 'restic' and 'check' in row]
+        self.assertEqual(len(checks), 1)
+        self.assertNotIn('--read-data', checks[0])
+        self.assertFalse(any(row[0] == 'restic' and ('forget' in row or '--prune' in row) for row in commands))
+
+    def test_daily_structure_check_failure_is_reported_even_for_optional_remote(self):
         self.settings['restic_required'] = False
         atomic_json(self.backups / 'backup_settings.json', self.settings)
-        result, state = self.run_job('local', HC_TEST_FAIL_RETENTION='1')
+        result, state = self.run_job('local', HC_TEST_FAIL_CHECK='1')
         self.assertEqual(result.returncode, 1)
         self.assertEqual(state['targets']['local_archive']['state'], 'succeeded')
         self.assertEqual(state['targets']['restic']['state'], 'succeeded')
-        self.assertEqual(state['targets']['restic_retention']['state'], 'failed')
+        self.assertEqual(state['targets']['restic_check']['state'], 'failed')
+        self.assertTrue(list(self.backups.glob('*.tar.gz')))
 
     def test_failed_git_still_runs_local_and_router_backup(self):
         hook = self.remote / 'hooks/pre-receive'

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "fixture_sha256": "7222f159578e36ad6978e259b89dda83477770e5fb40c5f1afad3b60e1bc2ea2",
+  "script_sha256": "16c372bc86c31c903fc490012ef1cc1bdf99981960a2111791ec0b498b4b0aef",
+  "sql_preview_sha256": "9611a7b727783a8f2de957e28e3c8feeb005aab760e633ef483d748395bb9d06",
+  "mode": "0o600",
+  "synthetic_lab_only": true,
+  "database_contacted": false,
+  "sql_executed": false
+}

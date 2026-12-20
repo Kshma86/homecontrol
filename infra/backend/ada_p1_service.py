@@ -98,11 +98,11 @@ def payload_value(payload, key):
     return value
 
 
-def rows_from_payload(payload):
+def rows_from_payload(payload, fields=FIELDS):
     if not isinstance(payload, dict):
         raise ValueError('Expected ADA JSON object')
     rows = []
-    for spec in FIELDS:
+    for spec in fields:
         value = payload_value(payload, spec['key'])
         row = {k: v for k, v in spec.items() if k != 'numeric'}
         row.update(value=None, status='missing')
@@ -133,7 +133,8 @@ def rows_from_payload(payload):
 
 class AdaP1Service(TopicMonitorState):
     """One adapter namespace, sanitized snapshot and short-lived chart values in RAM."""
-    def __init__(self, mqtt_host=None, mqtt_port=None, topic=None, clock=time.time, monotonic=time.monotonic):
+    def __init__(self, mqtt_host=None, mqtt_port=None, topic=None, clock=time.time, monotonic=time.monotonic, fields=FIELDS):
+        self.fields = fields
         self.topic = os.environ.get('ADA_P1_MQTT_TOPIC', ADA_PREFIX + '#') if topic is None else topic
         self.valid_topic = (self.topic == ADA_PREFIX + '#' or
                             (isinstance(self.topic, str) and self.topic.startswith('homecontrol/tele/p1/')
@@ -187,7 +188,7 @@ class AdaP1Service(TopicMonitorState):
             # Only a document containing actual supported meter fields is a sample.
             if not isinstance(payload, dict) or not MEASUREMENT_KEYS.intersection(payload):
                 return
-            rows = rows_from_payload(payload)
+            rows = rows_from_payload(payload, self.fields)
         except (ValueError, UnicodeError, RecursionError, TypeError):
             with self.lock:
                 if msg.topic == self.sample_topic:

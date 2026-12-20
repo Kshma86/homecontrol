@@ -1,0 +1,21 @@
+{
+  "read_only": true,
+  "static_injection": true,
+  "profile_api_injection": true,
+  "profile_data_source": "actual PostgreSQL read-only inventory snapshot",
+  "production_changed": false,
+  "viewports": [],
+  "page_errors": [],
+  "http_errors": [
+    {
+      "path": "/api/ai/status",
+      "status": 503,
+      "expected": false
+    }
+  ],
+  "blocked_writes": [
+    "/api/page-usage/event"
+  ],
+  "ok": false,
+  "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('details.consumer-profiles').getByLabel('Eszköztípus', { exact: true })\n"
+}

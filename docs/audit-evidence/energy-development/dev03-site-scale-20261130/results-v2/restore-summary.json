@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "all_row_hashes_match": true,
+  "grants_match": true,
+  "indexes_match": true,
+  "hc_app_readers": [
+    {
+      "window": "year",
+      "read_seconds": 1.294,
+      "state": "available",
+      "coverage_seconds": 31532400.0,
+      "partial": true,
+      "house_kwh": 21897.5,
+      "grid_balance_kwh": -4379.5,
+      "queries": [
+        {
+          "returned_rows": 1,
+          "seconds": 0.001,
+          "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+        },
+        {
+          "returned_rows": 26277,
+          "seconds": 0.829,
+          "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+        }
+      ],
+      "physical_fixture_only": true
+    },
+    {
+      "window": "year",
+      "read_seconds": 0.023,
+      "state": "available",
+      "coverage_seconds": 604800.0,
+      "partial": true,
+      "house_kwh": 420.0,
+      "grid_balance_kwh": -84.0,
+      "queries": [
+        {
+          "returned_rows": 1,
+          "seconds": 0.0,
+          "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+        },
+        {
+          "returned_rows": 504,
+          "seconds": 0.014,
+          "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+        }
+      ],
+      "physical_fixture_only": true
+    }
+  ],
+  "source_append_only": true,
+  "new_cluster_restore": true,
+  "production_changed": false
+}

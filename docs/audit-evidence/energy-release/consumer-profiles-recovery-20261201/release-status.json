@@ -1,0 +1,15 @@
+{
+  "artifact_checks_passed": true,
+  "release_ready": false,
+  "protected_env_resolved": false,
+  "production_changed_by_recovery_preparation": false,
+  "previous_deploy_failed": "daily_saldo_missing",
+  "previous_images_observed_restored": true,
+  "backend_tests": 113,
+  "helper_tests": 19,
+  "frontend_tests_reused": 602,
+  "actual_http_sql_lab": true,
+  "rollback_reapply_lab": true,
+  "full_preflight_pending": true,
+  "prior_rollback_root_receipt_pending": true
+}

@@ -1,0 +1,5 @@
+{
+  "source": "/tmp/hc-p1-frontend-20261130",
+  "cache": "/srv/docker/homecontrol/maintenance/utility-p1-fields-20261116/frontend/source/.npm-cache",
+  "node_image_id": "sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85"
+}

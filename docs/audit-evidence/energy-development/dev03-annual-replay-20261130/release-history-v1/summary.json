@@ -1,0 +1,278 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "containers": {
+    "mqtt": {
+      "id": "29b31b7c256e347780aa18e05bc398eca33a577a91630e52ce97e2760b2c885b",
+      "image": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only fixture and schema source; application imports verified from /app",
+      "user": "1000:1000",
+      "cmd": [
+        "-c",
+        "printf 'listener 1883 127.0.0.1\nallow_anonymous true\npersistence false\nlog_dest stdout\n' > /tmp/lab.conf; exec /usr/sbin/mosquitto -c /tmp/lab.conf"
+      ]
+    },
+    "backend": {
+      "id": "b5285ce188bdc235a399e30018aaa8f279509fc10503550d03e037363b994ffe",
+      "image": "sha256:08f15a897d4c87e2e2a8f7e3de8973c47fe1723bfd5f6147f893de4ca6f303a5",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only fixture and schema source; application imports verified from /app",
+      "user": "10001:10001",
+      "cmd": [
+        "gunicorn",
+        "--config",
+        "gunicorn_conf.py",
+        "--bind",
+        "0.0.0.0:5000",
+        "--workers",
+        "1",
+        "--threads",
+        "8",
+        "--timeout",
+        "600",
+        "--access-logfile",
+        "-",
+        "--error-logfile",
+        "-",
+        "wsgi:app"
+      ]
+    },
+    "ingest": {
+      "id": "833b2fc28db80abb183f155a9997300fbec14e84f91042b04b0a4418ea2d19e1",
+      "image": "sha256:11489bfcfd9edacc557104393ed3670b0b159d64f60792e3665121953e93974b",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only fixture and schema source; application imports verified from /app",
+      "user": "root",
+      "cmd": [
+        "python",
+        "mqtt_ingest_multi.py"
+      ]
+    }
+  },
+  "profile": "history",
+  "baked_sources": {
+    "backend": {
+      "runtime_files_verified": 144,
+      "all_locked_versions_match": true,
+      "application_imports_from_app": true,
+      "pip": "26.2.2"
+    },
+    "ingest": {
+      "runtime_files_verified": 21,
+      "all_locked_versions_match": true,
+      "application_imports_from_app": true,
+      "pip": "26.2.2"
+    }
+  },
+  "database": {
+    "container_id": "aba01cfca5e689a312ed1c3928164456f759dfafe637e9c39c50f40148c5363a",
+    "network": "none",
+    "ports_published": false,
+    "host_mounts": false,
+    "tmpfs_only": true,
+    "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+  },
+  "schema": {
+    "ok": true,
+    "synthetic_historical_restore_fixture": true,
+    "rows": 363,
+    "normal_configuration_backdating_still_rejected": true,
+    "production_changed": false
+  },
+  "acceptance": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "bootstrap_and_workers",
+        "ok": true,
+        "http_requests": 5,
+        "seconds": 0.808
+      },
+      {
+        "name": "pending_http_hides_missing_rollups",
+        "ok": true,
+        "http_requests": 2,
+        "seconds": 0.076
+      },
+      {
+        "name": "mqtt_during_operator_lock",
+        "ok": true,
+        "http_requests": 1,
+        "seconds": 0.31
+      },
+      {
+        "name": "replay_atomic_http_visibility",
+        "ok": true,
+        "http_requests": 1,
+        "seconds": 0.263
+      },
+      {
+        "name": "closed_hours_positive_http",
+        "ok": true,
+        "http_requests": 122,
+        "seconds": 29.805
+      },
+      {
+        "name": "row_budget_rollback",
+        "ok": true,
+        "http_requests": 0,
+        "seconds": 0.161
+      },
+      {
+        "name": "late_pending_http",
+        "ok": true,
+        "http_requests": 119,
+        "seconds": 29.839
+      },
+      {
+        "name": "replay_recovery_http",
+        "ok": true,
+        "http_requests": 123,
+        "seconds": 30.401
+      },
+      {
+        "name": "concurrent_positive_http",
+        "ok": true,
+        "http_requests": 24,
+        "seconds": 0.059
+      }
+    ],
+    "check_count": 9,
+    "http_requests": 397,
+    "evidence": {
+      "bootstrap_and_workers": {
+        "bootstrap_ready": true,
+        "missing_workers": [],
+        "ok": true,
+        "stalled_or_dead_workers": []
+      },
+      "mqtt_during_operator_lock": {
+        "raw_append_seconds": 0.304,
+        "mqtt_while_operator_lock": true,
+        "parent_and_sidecar_committed": true
+      },
+      "replay_atomic_http_visibility": {
+        "processed_samples": 365,
+        "algorithm_version": 1,
+        "revision": "e2e-history-r1"
+      },
+      "closed_hours_positive_http": {
+        "day": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        },
+        "month": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        },
+        "year": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        }
+      },
+      "row_budget_rollback": {
+        "all_raw_marker_counter_hour_rows_preserved": true
+      },
+      "late_pending_http": {
+        "late_raw_is_not_hidden_by_old_rollups": true
+      },
+      "replay_recovery_http": {
+        "day": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        },
+        "month": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        },
+        "year": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        }
+      },
+      "concurrent_positive_http": {
+        "requests": 24,
+        "concurrency": 8,
+        "scope": "bounded smoke"
+      }
+    },
+    "synthetic_historical_restore_fixture": true,
+    "production_changed": false
+  },
+  "docker_healthchecks": {
+    "backend": "healthy",
+    "ingest": "healthy"
+  },
+  "shutdown": {
+    "backend": {
+      "ExitCode": 0,
+      "OOMKilled": false,
+      "Running": false
+    },
+    "ingest": {
+      "ExitCode": 0,
+      "OOMKilled": false,
+      "Running": false
+    }
+  },
+  "restart": {
+    "ok": true,
+    "closed_hours_retained_after_restart": {
+      "month": {
+        "house_kwh": 5,
+        "coverage_seconds": 7200
+      },
+      "year": {
+        "house_kwh": 5,
+        "coverage_seconds": 7200
+      }
+    },
+    "workers": {
+      "bootstrap_ready": true,
+      "missing_workers": [],
+      "ok": true,
+      "stalled_or_dead_workers": []
+    },
+    "six_energy_tables_unchanged": true,
+    "table_hashes": {
+      "energy_site_revision": {
+        "rows": 1,
+        "sha256": "a4e8771a96e6c73fd80720dee7679d4a1871d362330107119055be8c939db7bf"
+      },
+      "energy_site_sample": {
+        "rows": 368,
+        "sha256": "0beb5fdb9f8b58b7f42e545f21555ca196ba8d1eeea26f7f61138c833f310f6f"
+      },
+      "energy_site_counter_rollup": {
+        "rows": 3,
+        "sha256": "eff2eb9f1201274e45094c321ab01b8ede9162b9f03f0ed125bf731b9d5af589"
+      },
+      "energy_site_hour_rollup": {
+        "rows": 6,
+        "sha256": "6913c7ba62964e7daf945807088846adb78005903fd9d3881bf3d831d76caf16"
+      },
+      "utility_p1_sample": {
+        "rows": 1,
+        "sha256": "ee3b54a442db21c8b62926bf5d53b8ea2b7e9b5bd580ec28fee41a6ad5ddeeff"
+      },
+      "utility_p1_provenance": {
+        "rows": 1,
+        "sha256": "6491ccebe4096a51ee84f8a831fd75988111deba08a3df65df74753acd2c1077"
+      }
+    }
+  },
+  "cleanup_verified": true
+}

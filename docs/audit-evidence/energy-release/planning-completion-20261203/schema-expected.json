@@ -1,0 +1,99 @@
+{
+  "version": 16,
+  "tables": [
+    {
+      "name": "energy_joint_plan",
+      "present": true,
+      "owner_not_runtime": true,
+      "columns": [
+        [
+          "plan_id",
+          "uuid",
+          true,
+          null
+        ],
+        [
+          "entity_low",
+          "bigint",
+          true,
+          null
+        ],
+        [
+          "entity_high",
+          "bigint",
+          true,
+          null
+        ],
+        [
+          "document",
+          "jsonb",
+          true,
+          null
+        ],
+        [
+          "document_sha256",
+          "text",
+          true,
+          null
+        ],
+        [
+          "request_sha256",
+          "text",
+          true,
+          null
+        ],
+        [
+          "actor",
+          "text",
+          true,
+          null
+        ],
+        [
+          "created_at",
+          "timestamp with time zone",
+          true,
+          "clock_timestamp()"
+        ]
+      ],
+      "constraints": [
+        "CHECK ((document_sha256 ~ '^[0-9a-f]{64}$'::text))",
+        "CHECK ((entity_high > entity_low))",
+        "CHECK (((jsonb_typeof(document) = 'object'::text) AND (octet_length((document)::text) <= 1000000)))",
+        "CHECK (((length(actor) >= 1) AND (length(actor) <= 160)))",
+        "CHECK ((request_sha256 ~ '^[0-9a-f]{64}$'::text))",
+        "FOREIGN KEY (entity_high) REFERENCES hc.entity(id)",
+        "FOREIGN KEY (entity_low) REFERENCES hc.entity(id)",
+        "PRIMARY KEY (plan_id)"
+      ],
+      "indexes": [
+        "CREATE INDEX energy_joint_plan_pair_created ON hc.energy_joint_plan USING btree (entity_low, entity_high, created_at DESC, plan_id DESC)",
+        "CREATE UNIQUE INDEX energy_joint_plan_pkey ON hc.energy_joint_plan USING btree (plan_id)"
+      ],
+      "triggers": [
+        [
+          "O",
+          58,
+          "CREATE TRIGGER energy_joint_plan_immutable BEFORE DELETE OR UPDATE OR TRUNCATE ON hc.energy_joint_plan FOR EACH STATEMENT EXECUTE FUNCTION hc.energy_joint_plan_immutable()"
+        ]
+      ],
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": false,
+      "runtime_delete": false,
+      "runtime_truncate": false,
+      "runtime_references": false,
+      "runtime_trigger": false,
+      "public_revoked": true
+    }
+  ],
+  "functions": [
+    {
+      "name": "energy_joint_plan_immutable",
+      "present": true,
+      "not_definer": true,
+      "owner_not_runtime": true,
+      "public_revoked": true,
+      "body_sha256": "58804e9a44f6fbd0ab1f97ff601769d24ea6a0146a0525650bb27c46cb6ec679"
+    }
+  ]
+}

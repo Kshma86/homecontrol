@@ -1,0 +1,30 @@
+{
+  "ok": false,
+  "live": true,
+  "injection": false,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/page-usage/event",
+      "allowed": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/energy-workbench/joint/simulate",
+      "allowed": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "positive_joint_result": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "positive_joint_result": true
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at /lab/browser.cjs:21:684"
+}

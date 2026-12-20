@@ -1,0 +1,17 @@
+[
+  {
+    "server": "139.78.100.163",
+    "clock_changed": false,
+    "ok": false,
+    "error_type": "TimeoutError"
+  },
+  {
+    "server": "ntp.ubuntu.com",
+    "clock_changed": false,
+    "ok": true,
+    "offset_seconds": 22.774484157562256,
+    "roundtrip_seconds": 0.04476499557495117,
+    "stratum": 2,
+    "checked_at_epoch": 1796114729.6042805
+  }
+]

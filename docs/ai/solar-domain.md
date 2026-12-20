@@ -152,3 +152,65 @@ Important `current` priority fields:
   whether they belong in `current`, charts, or only raw `state`.
 - Preserve `json_ready()` conversion because this payload contains datetimes and
   database numeric values.
+
+
+## Dashboard observation estimate (deployed 2026-12-01)
+
+The energy-estimate frontend source is preserved in
+`maintenance/home-energy-estimate-20261201/frontend/`, based on all 221 verified
+frontend files from the estimated-balance release. The subsequent deployed
+frontend is `maintenance/shelly-boiler-meter-20261201/frontend/`; its narrow
+Power Wall change preserves all home-energy-estimate source and tests. The original workspace app
+source is historical; do not rebuild production from that older tree.
+
+`HomeEnergyFlow` reads `/api/power-wall/energy-monitor` through the shared context
+cache. A fresh explicit observation configuration with `grid_pv_no_storage`
+topology authorizes an approximate instantaneous house load, PV + P1 import -
+P1 export, only while the physical power endpoint explicitly reports disabled.
+Active physical contracts retain their existing validation and never fall back
+to this estimate on failure. Missing, stale, retained, malformed, contradictory
+or failed source reads produce no instantaneous estimate; a real zero is valid.
+The optional battery display switch cannot authorize a topology.
+
+Observation config may authorize instantaneous power before historical common
+coverage exists. Daily house/grid energy uses the validated monitor's own
+partial interval, never daily PV minus unrelated P1 totals. It is labelled
+approximate with the observed interval in the SVG description and tooltips.
+Response age and day rollover use server timestamps plus the original monotonic
+transport receipt; the browser wall clock cannot refresh old observations.
+Strict physical APIs, backend, ingest, database and device controls are unchanged.
+Release receipt, tests, image/file hashes and desktop/mobile browser evidence
+are in `maintenance/home-energy-estimate-20261201/`.
+
+## Internet gap and daily register (2026-12-04)
+
+The HA Growatt path depends on cloud connectivity. After Dec3 reconnection the
+9.9 kWh plant daily register reached HC, but the history's 2-hour gap rule left
+only 7.7 kWh allocated to hours. The deployed day-only reported_daily_total
+evidence now displays 9.9 separately, with 2.2 kWh unallocated to hours. It never
+fills the hourly curve or the physical house balance, and never replaces a
+rolling-window sum with a daily register. A same-day early zero and no invalid
+readings/decreases are required. The source's physical time is not proven by
+receipt time; display explicitly says last reported daily counter.
+See maintenance/growatt-reconnect-20261204/README.md and postcheck.json.
+
+## Dashboard daily household consumption (2026-12-15)
+
+The Home Ház lower energy row displays estimated consumption from installation-
+local midnight until current readings: today's PV generation register + P1
+daily import - P1 daily export. It uses the already validated live
+`plant_energy_today_kwh` / `energy_today_kwh` rather than unnecessarily requiring
+`reported_daily_total` from the hourly-history response. A validated historical
+reported daily total remains a fallback. The P1 midnight baseline, matching
+local date, source freshness and configured no-storage topology remain required.
+
+The row shows ≈ kWh; the midnight-to-current explanation remains in its tooltip.
+The extra `Ma 00:00-tól` line was removed at the user's request; current frontend
+source and deployment receipts: `maintenance/dashboard-house-label-20261215/`.
+It never substitutes the short common
+observation period from Utility. The previous partial-period dashboard change
+is superseded. Cloud delay still makes the daily counter formula an estimate;
+strict physical balance, Utility observation panels, instantaneous watts, storage
+configuration and stored measurements are unchanged. Current full frontend,
+50 focused tests and desktop/mobile arithmetic checks:
+`maintenance/dashboard-daily-house-20261215/`.

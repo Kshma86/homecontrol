@@ -1,0 +1,19 @@
+{
+  "available": true,
+  "can_create_control_session": false,
+  "can_issue_energy_commands": false,
+  "daily_coverage": true,
+  "forecast": true,
+  "individual_attribution": false,
+  "joint_simulation": true,
+  "live_manager_enabled": true,
+  "mode": "legacy_shared",
+  "ok": true,
+  "pilot_control_available": true,
+  "planning_only": true,
+  "recommendation_archive": true,
+  "recommendation_observation": true,
+  "schema": "hc.energy.workbench.capability.v1",
+  "shadow_manager": true,
+  "simulation": true
+}

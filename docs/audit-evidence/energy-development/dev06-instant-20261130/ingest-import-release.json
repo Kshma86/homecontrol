@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "source": "/tmp/hc-energy-dev06-instant-release-20261130",
+  "isolated_ingest_only": true,
+  "modules": {
+    "energy_counter": {
+      "path": "apps/hc_ingest/energy_counter.py",
+      "sha256": "265ab316443a1f65e3c064c034cc7c5c2d20fac8d2f4dffe280f16fde90f8e8c"
+    },
+    "energy_site_aggregation": {
+      "path": "apps/hc_ingest/energy_site_aggregation.py",
+      "sha256": "5f360f3ddf00e2ed76df2d74db821312ed972cba3d6850251626fa4314a827f0"
+    },
+    "energy_site_contract": {
+      "path": "apps/hc_ingest/energy_site_contract.py",
+      "sha256": "8d7f780a37f16ed2ef68c5331152afcaf6ebb50ca9b9c6735b622177cef8fe60"
+    },
+    "energy_site_storage": {
+      "path": "apps/hc_ingest/energy_site_storage.py",
+      "sha256": "5772330ee2d44b156d90437a68c21f84f90c537b626264aca05aa63c67d01ca7"
+    },
+    "energy_adapters": {
+      "path": "apps/hc_ingest/energy_adapters.py",
+      "sha256": "c43f54d682ffae2f499fbe498bf06de18c7a365d1c390b4bfac6c8a5cfb1788b"
+    },
+    "energy_sample_contract": {
+      "path": "apps/hc_ingest/energy_sample_contract.py",
+      "sha256": "a1a9f9b910d5866e3ff84154e5902611c2ef4534bbc1e6d4c1dd3174574003f8"
+    },
+    "energy_provenance_storage": {
+      "path": "apps/hc_ingest/energy_provenance_storage.py",
+      "sha256": "c8ef36e5720cb784e73b2ccd16a06d569c71e3d52368bc7114dd32997f0200f6"
+    },
+    "p1_provenance_contract": {
+      "path": "apps/hc_ingest/p1_provenance_contract.py",
+      "sha256": "5a9034dab0a84568c99cc38954cb10d4eb7be62108eef66b9abc81207e29b68c"
+    }
+  },
+  "production_changed": false,
+  "image_built": false
+}

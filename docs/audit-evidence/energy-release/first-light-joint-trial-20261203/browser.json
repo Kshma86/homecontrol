@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "live": true,
+  "injection": false,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/page-usage/event",
+      "allowed": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/energy-workbench/joint/simulate",
+      "allowed": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "positive_joint_result": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "positive_joint_result": true
+    }
+  ],
+  "pc_on": true,
+  "pc_unchanged": true,
+  "light_history_unchanged": true,
+  "control_approval": false,
+  "js_errors": [],
+  "scenarios_checked": 52,
+  "baseline": {
+    "additional_import_kwh": 0.06599999999999977,
+    "high_power_additional_import_kwh": 0.104,
+    "high_power_peak_additional_w": 200,
+    "load_kwh": 0.066,
+    "lost_export_kwh": 0,
+    "peak_additional_w": 128,
+    "runs": [
+      {
+        "end": "2026-12-04T17:00:00+00:00",
+        "entity_id": 4,
+        "start": "2026-12-04T15:00:00+00:00",
+        "uncertainty_w": 1,
+        "watts": 1
+      },
+      {
+        "end": "2026-12-03T20:15:00+00:00",
+        "entity_id": 123,
+        "start": "2026-12-03T19:45:00+00:00",
+        "uncertainty_w": 72,
+        "watts": 128
+      }
+    ]
+  },
+  "recommended": {
+    "additional_import_kwh": 0.0019999999999997797,
+    "high_power_additional_import_kwh": 0.0040000000000000036,
+    "high_power_peak_additional_w": 200,
+    "load_kwh": 0.066,
+    "lost_export_kwh": 0.064,
+    "peak_additional_w": 128,
+    "runs": [
+      {
+        "end": "2026-12-04T17:00:00+00:00",
+        "entity_id": 4,
+        "start": "2026-12-04T15:00:00+00:00",
+        "uncertainty_w": 1,
+        "watts": 1
+      },
+      {
+        "end": "2026-12-04T08:30:00+00:00",
+        "entity_id": 123,
+        "start": "2026-12-04T08:00:00+00:00",
+        "uncertainty_w": 72,
+        "watts": 128
+      }
+    ]
+  }
+}

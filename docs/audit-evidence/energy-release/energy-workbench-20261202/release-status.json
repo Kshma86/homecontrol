@@ -1,0 +1,27 @@
+{
+  "release": "energy-workbench-20261202",
+  "artifact_checks_passed": true,
+  "manifest_sha256": "3821eb096b0499a1e6642fa53f86e5de90ae016dfcb4f52ab51df94c969e8061",
+  "development_seal_sha256": "cd346c5092d53168e44b5a65a4f0cdf09aea411f17e41eb6187685feb12c37c9",
+  "checks": {
+    "core_image_tests": 51,
+    "critical_image_tests": 99,
+    "frontend_tests": 675,
+    "helper_tests": 21,
+    "backend_source_hashes": 173,
+    "frontend_assets": 77,
+    "browser_widths": [
+      1440,
+      390
+    ],
+    "postgresql_lab": true,
+    "migration_fault_atomicity": true,
+    "previous_image_reads_retained_stream": true,
+    "original_sources_unchanged": 785
+  },
+  "production_changed": false,
+  "root_full_preflight_pending": true,
+  "physical_pilot_test_pending": true,
+  "active_control_window_must_be_clear": true,
+  "built_at": "2026-12-02T21:23:49.630633+00:00"
+}

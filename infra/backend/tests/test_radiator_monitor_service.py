@@ -12,6 +12,9 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from radiator_monitor_service import RadiatorMonitorService, build_decision
 
+BINDING = dict(thermostat={'topic_base': 'zigbee/0x1111111111111111'},
+               window={'topic_base': 'zigbee/0x2222222222222222'}, manual_control_enabled=False)
+
 
 def sample(value, ts=1000, retained=False):
     return {'value': value, 'ts': ts, 'meta': {'retained': retained}}
@@ -96,7 +99,10 @@ class RadiatorDecisionTest(unittest.TestCase):
 class RadiatorWorkerTest(unittest.TestCase):
     def setUp(self):
         self.config = dict(thermostat_entity_id=1, window_entity_id=2, target_temperature=20,
-                           name='TRV', ext_id='trv', window_ext_id='window', model='TRV-ZBT', topic_base='zigbee/trv')
+                           name='TRV', ext_id='0x1111111111111111', window_ext_id='0x2222222222222222',
+                           model='TRV-ZBT', topic_base=BINDING['thermostat']['topic_base'],
+                           window_name='Másik szoba ablaka', window_topic_base=BINDING['window']['topic_base'],
+                           platform='zigbee', window_platform='zigbee', monitor_only=True)
         self.previous = None
         self.writes = []
         self.values = {k: sample(v) for k, v in dict(local_temperature=18.7, occupied_heating_setpoint=20,
@@ -118,7 +124,8 @@ class RadiatorWorkerTest(unittest.TestCase):
             self.previous = json.loads(params[1])
             self.writes.append(self.previous)
             return {'id': len(self.writes)}
-        self.service = RadiatorMonitorService(all_rows, one, execute, lambda ext: {'radio_online': True})
+        self.service = RadiatorMonitorService(all_rows, one, execute, lambda ext: {'radio_online': True},
+                                             binding_config=BINDING)
         self.addCleanup(patch.stopall)
         patch('radiator_monitor_service.time.time', return_value=1001).start()
 
@@ -127,7 +134,7 @@ class RadiatorWorkerTest(unittest.TestCase):
         self.service.tick()
         self.assertEqual(len(self.writes), 1)
         restarted = RadiatorMonitorService(self.service.fetch_all, self.service.fetch_one,
-                                            self.service.execute_one, self.service.radio_status)
+                                            self.service.execute_one, self.service.radio_status, binding_config=BINDING)
         restarted.tick()
         self.assertEqual(len(self.writes), 1)
         self.values['system_mode'] = sample('auto')
@@ -174,6 +181,28 @@ class RadiatorWorkerTest(unittest.TestCase):
         self.assertFalse(result['registered'])
         self.assertNotIn('decision', result)
         self.assertNotIn('values', result)
+
+    def test_wrong_device_or_window_topic_disables_monitor_without_writes(self):
+        for field in ('ext_id', 'topic_base', 'window_ext_id', 'window_topic_base', 'model', 'platform'):
+            before = len(self.writes)
+            original = self.config[field]
+            self.config[field] = 'wrong'
+            self.service.tick()
+            self.assertFalse(self.service.state_payload()['registered'])
+            self.assertEqual(len(self.writes), before)
+            self.config[field] = original
+
+    def test_window_name_comes_from_inventory(self):
+        self.service.tick()
+        self.assertEqual(self.service.state_payload()['window']['name'], 'Másik szoba ablaka')
+
+    def test_unconfigured_installation_performs_no_database_or_device_io(self):
+        with patch('radiator_monitor_service.load_binding', return_value=None):
+            forbidden = Mock(side_effect=AssertionError('Unconfigured I/O'))
+            service = RadiatorMonitorService(forbidden, forbidden, forbidden, forbidden)
+        service.tick()
+        self.assertFalse(service.state_payload()['registered'])
+        forbidden.assert_not_called()
 
     def test_module_and_route_have_no_device_command_path(self):
         module = Path(__file__).resolve().parents[1]/'radiator_monitor_service.py'

@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-01T11:59:40.307Z",
+  "candidate_preview": true,
+  "production_changed": false,
+  "monitor_from_read_only_candidate_query": true,
+  "baseline_other_api": true,
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "estimate_visible": true,
+      "own_period_visible": true,
+      "strict_diagnostics_retained": true,
+      "legend_balance_unchanged": true,
+      "monitor_horizontal_overflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "estimate_visible": true,
+      "own_period_visible": true,
+      "strict_diagnostics_retained": true,
+      "legend_balance_unchanged": true,
+      "monitor_horizontal_overflow": false
+    }
+  ],
+  "page_errors": [],
+  "http_errors": [
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    },
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    }
+  ],
+  "blocked_writes": [
+    {
+      "path": "/api/page-usage/event",
+      "method": "POST"
+    },
+    {
+      "path": "/api/page-usage/event",
+      "method": "POST"
+    }
+  ],
+  "ok": true
+}

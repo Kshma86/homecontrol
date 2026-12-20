@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "estimate_accepted": true,
+  "revision": "hc-observed-no-storage-20261201",
+  "boundary_id": "hc-house-ac",
+  "topology": "grid_pv_no_storage",
+  "p1_source_id": "esp-p1-1",
+  "pv_entity_id": 220,
+  "pv_topic": "homecontrol/tele/growatt/cloud"
+}

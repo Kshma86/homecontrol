@@ -1,0 +1,223 @@
+{
+  "schema": "hc.energy.readiness.v1",
+  "ok": true,
+  "profile": "grid_pv_no_storage",
+  "generated_at": "2026-12-01T09:45:28.605000+00:00",
+  "state": "inspected",
+  "configuration": {
+    "revision": "hc-house-draft-20261201",
+    "boundary_id": "hc-house-ac",
+    "topology": "grid_pv_no_storage",
+    "effective_from": "2026-12-01T09:44:07.155607+00:00"
+  },
+  "features": {
+    "recording": true,
+    "power": false,
+    "aggregation": false
+  },
+  "streams": [
+    {
+      "role": "production",
+      "kind": "energy_counter",
+      "configured": true,
+      "present": true,
+      "binding": {
+        "source_id": "growatt-mod5000tl3-xh",
+        "device_id": "growatt-mod5000tl3-xh",
+        "measurement_point": "pv-ac",
+        "metric": "pv_ac_energy_total"
+      },
+      "input_eligible": false,
+      "blockers": [
+        "unverified_origin",
+        "physical_time_unverified"
+      ],
+      "evidence": {
+        "origin": "unknown",
+        "authentication": "unknown",
+        "crc_validated": null,
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "measured_at": null,
+        "received_at": "2026-12-01T09:45:28.603616+00:00",
+        "physical_age_seconds": null,
+        "receipt_age_seconds": 0.001384,
+        "max_age_seconds": 7200
+      }
+    },
+    {
+      "role": "grid_import",
+      "kind": "energy_counter",
+      "configured": true,
+      "present": true,
+      "binding": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "measurement_point": "grid-ac",
+        "metric": "active_import_energy_total"
+      },
+      "input_eligible": false,
+      "blockers": [
+        "invalid_time"
+      ],
+      "evidence": {
+        "origin": "measured",
+        "authentication": "unknown",
+        "crc_validated": true,
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "measured_at": "2026-12-01T09:44:50+00:00",
+        "received_at": "2026-12-01T09:44:44.994692+00:00",
+        "physical_age_seconds": 38.605,
+        "receipt_age_seconds": 43.610308,
+        "max_age_seconds": 60
+      }
+    },
+    {
+      "role": "grid_export",
+      "kind": "energy_counter",
+      "configured": true,
+      "present": true,
+      "binding": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "measurement_point": "grid-ac",
+        "metric": "active_export_energy_total"
+      },
+      "input_eligible": false,
+      "blockers": [
+        "invalid_time"
+      ],
+      "evidence": {
+        "origin": "measured",
+        "authentication": "unknown",
+        "crc_validated": true,
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "measured_at": "2026-12-01T09:44:50+00:00",
+        "received_at": "2026-12-01T09:44:44.994692+00:00",
+        "physical_age_seconds": 38.605,
+        "receipt_age_seconds": 43.610308,
+        "max_age_seconds": 60
+      }
+    },
+    {
+      "role": "production",
+      "kind": "power",
+      "configured": true,
+      "present": true,
+      "binding": {
+        "source_id": "growatt-mod5000tl3-xh",
+        "device_id": "growatt-mod5000tl3-xh",
+        "measurement_point": "pv-ac",
+        "metric": "pv_ac_output_power"
+      },
+      "input_eligible": false,
+      "blockers": [
+        "unverified_origin",
+        "physical_time_unverified"
+      ],
+      "evidence": {
+        "origin": "unknown",
+        "authentication": "unknown",
+        "crc_validated": null,
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "measured_at": null,
+        "received_at": "2026-12-01T09:45:28.603616+00:00",
+        "physical_age_seconds": null,
+        "receipt_age_seconds": 0.001384,
+        "max_age_seconds": 40
+      }
+    },
+    {
+      "role": "grid_import",
+      "kind": "power",
+      "configured": true,
+      "present": true,
+      "binding": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_import"
+      },
+      "input_eligible": false,
+      "blockers": [
+        "invalid_time"
+      ],
+      "evidence": {
+        "origin": "measured",
+        "authentication": "unknown",
+        "crc_validated": true,
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "measured_at": "2026-12-01T09:44:50+00:00",
+        "received_at": "2026-12-01T09:44:44.994692+00:00",
+        "physical_age_seconds": 38.605,
+        "receipt_age_seconds": 43.610308,
+        "max_age_seconds": 40
+      }
+    },
+    {
+      "role": "grid_export",
+      "kind": "power",
+      "configured": true,
+      "present": true,
+      "binding": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_export"
+      },
+      "input_eligible": false,
+      "blockers": [
+        "invalid_time"
+      ],
+      "evidence": {
+        "origin": "measured",
+        "authentication": "unknown",
+        "crc_validated": true,
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "measured_at": "2026-12-01T09:44:50+00:00",
+        "received_at": "2026-12-01T09:44:44.994692+00:00",
+        "physical_age_seconds": 38.605,
+        "receipt_age_seconds": 43.610308,
+        "max_age_seconds": 40
+      }
+    }
+  ],
+  "summary": {
+    "counter_inputs_eligible": false,
+    "power_inputs_eligible": false,
+    "common_physical_time": false,
+    "power_balance_eligible": false,
+    "power_balance_reason": "unverified_origin",
+    "power_api_enabled": false,
+    "historical_coverage_checked": false,
+    "physical_acceptance_verified": false,
+    "release_verified": false
+  },
+  "inspection_source": "fresh_mqtt_packets_normalized_in_memory",
+  "runtime_features_changed": false,
+  "database_written": false,
+  "raw_packets_saved": false,
+  "mqtt_published": false,
+  "source_packet_errors": [],
+  "received_source_count": 2,
+  "configuration_applied": false,
+  "features_scope": "diagnostic_configuration_only_not_runtime",
+  "runtime_features": {
+    "recording": false,
+    "power": false,
+    "aggregation": false
+  },
+  "runtime_site_state": "disabled",
+  "physical_boundary_verified": false
+}

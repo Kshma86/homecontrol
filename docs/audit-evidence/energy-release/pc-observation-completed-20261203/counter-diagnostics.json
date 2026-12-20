@@ -1,0 +1,67 @@
+{
+  "metrics": [
+    {
+      "metric_key": "current_a",
+      "is_enabled": true
+    },
+    {
+      "metric_key": "energy_calc_kwh",
+      "is_enabled": true
+    },
+    {
+      "metric_key": "energy_kwh",
+      "is_enabled": true
+    },
+    {
+      "metric_key": "lag_sec",
+      "is_enabled": true
+    },
+    {
+      "metric_key": "power_w",
+      "is_enabled": true
+    },
+    {
+      "metric_key": "recv_ts",
+      "is_enabled": true
+    },
+    {
+      "metric_key": "src_ts",
+      "is_enabled": true
+    },
+    {
+      "metric_key": "switch_state",
+      "is_enabled": true
+    },
+    {
+      "metric_key": "voltage_v",
+      "is_enabled": true
+    }
+  ],
+  "period": [
+    {
+      "key": "power_w",
+      "rows": 116,
+      "first": "2026-12-03 11:15:01.110628+01:00",
+      "last": "2026-12-03 11:44:49.294430+01:00",
+      "minimum": 105.6,
+      "maximum": 157.4,
+      "retained": 0
+    }
+  ],
+  "recent": [
+    {
+      "key": "energy_kwh",
+      "rows": 6,
+      "first": "2026-12-03 07:59:35.018647+01:00",
+      "last": "2026-12-03 11:05:14.256260+01:00"
+    },
+    {
+      "key": "power_w",
+      "rows": 618,
+      "first": "2026-12-03 07:03:47.404254+01:00",
+      "last": "2026-12-03 11:50:20.736045+01:00"
+    }
+  ],
+  "ok": true,
+  "read_only": true
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "release": "site-foundation-20261130",
+  "manifest_sha256": "5798bbcaf50c20dfe46fddf4df72287eb9964eb1f6bd86cbf08160510981b809",
+  "checked_at": 1796111130.6042962,
+  "scope": "full_preflight",
+  "release_ready": true,
+  "protected_env_resolved": true,
+  "can_deploy_now": true,
+  "quiet": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 0
+  },
+  "database": {
+    "version": 16,
+    "provenance_present": true,
+    "view_present": true,
+    "site_absent": true,
+    "parent_append_only": true,
+    "source": "esp-p1-1",
+    "samples": 102195,
+    "bytes": 114155520
+  },
+  "production_changed": false
+}

@@ -1,0 +1,22 @@
+test_input_drift_before_write (test_collect.ApplyFlow) ... ok
+test_postcommit_failure_preserves_committed_checkpoint (test_collect.ApplyFlow) ... ok
+test_receipt_only_after_readback (test_collect.ApplyFlow) ... ok
+test_transaction_failure_preserves_intent_without_success (test_collect.ApplyFlow) ... ok
+test_acceptance_before_engine_or_state (test_collect.Guards) ... ok
+test_changed_report (test_collect.Guards) ... ok
+test_day_pinned (test_collect.Guards) ... ok
+test_delimiter_collision (test_collect.Guards) ... ok
+test_exact_reviewed_input (test_collect.Guards) ... ok
+test_plan_content_pinned (test_collect.Guards) ... ok
+test_plan_pinned (test_collect.Guards) ... ok
+test_rehashed_report_still_rejected (test_collect.Guards) ... ok
+test_root_before_engine_or_state (test_collect.Guards) ... ok
+test_snapshot_must_succeed (test_collect.Guards) ... ok
+test_source_pinned (test_collect.Guards) ... ok
+test_sql_nul (test_collect.Guards) ... ok
+test_wrong_plan_before_engine_or_state (test_collect.Guards) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.037s
+
+OK

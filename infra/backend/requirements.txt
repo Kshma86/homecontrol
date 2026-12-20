@@ -6,3 +6,4 @@ gunicorn==23.0.0
 websocket-client==1.8.0
 pyelftools==0.32
 Pillow==13.0.0
+tplinkrouterc6u==5.43.0

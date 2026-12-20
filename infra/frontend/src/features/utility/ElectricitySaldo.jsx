@@ -3,6 +3,7 @@ import { ArrowDownUp, RefreshCw } from "lucide-react";
 import { usePolledContext } from "../../apiClient";
 import { Card, IconButton } from "../../uiPrimitives";
 import { quantity } from "./utilityModel.mjs";
+import SaldoTrend from "./SaldoTrend";
 
 const stamp = value => new Date(value).toLocaleString("hu-HU", { timeZone: "Europe/Budapest", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
 const balance = item => item?.balance_kwh == null ? "Nincs adat" : `${item.estimated ? "≈ " : ""}${new Intl.NumberFormat("hu-HU", { maximumFractionDigits: 3, signDisplay: "always" }).format(item.balance_kwh)} kWh`;
@@ -42,6 +43,7 @@ export function ElectricitySaldoContent({ data, loading = false, error = "", onR
                 <div><dt>Aktuális · 2.8.0</dt><dd>{quantity(item.current_export_kwh, "kWh")}</dd></div>
               </dl>
             </details>}
+            <SaldoTrend period={period.key} points={data.trends?.[period.key]} />
           </Card>;
         })}
       </div>

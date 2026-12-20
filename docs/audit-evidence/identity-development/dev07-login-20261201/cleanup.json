@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "lab_containers_remaining": [],
+  "lab_networks_remaining": [],
+  "database_storage": "tmpfs_removed_with_container",
+  "production_changed": false
+}

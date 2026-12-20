@@ -12,9 +12,13 @@ import tempfile
 import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'infra/backend'))
-from backup_protocol import RUN_ID, read_json, target
+from backup_protocol import RUN_ID, read_json, target, atomic_json
 from router_backup import DEFAULTS, RouterRepository
 from router_operation_log import OperationLog
+
+
+class VerificationFailed(RuntimeError):
+    pass
 
 
 class RetentionFailed(RuntimeError):
@@ -100,13 +104,37 @@ def main():
                     detail += '; private diagnostic write failed'
                 state('restic', 'failed', detail)
                 raise
-            state('restic_retention', 'running')
-            try:
-                repo.retention()
-                state('restic_retention', 'succeeded')
-            except Exception:
-                state('restic_retention', 'failed', 'Snapshot created; retention failed')
-                raise RetentionFailed('Snapshot created; retention failed')
+            if os.environ.get('HC_BACKUP_MODE') == 'local':
+                # Daily backups never forget/prune: preserve all recovery points.
+                state('restic_check', 'running')
+                try:
+                    repo.check_structure()
+                    state('restic_check', 'succeeded', 'Repository structure verified; payloads not read')
+                except Exception:
+                    state('restic_check', 'failed', 'Snapshot created; repository structure check failed')
+                    raise VerificationFailed('Snapshot created; repository structure check failed')
+            else:
+                state('restic_retention', 'running')
+                try:
+                    repo.retention()
+                    state('restic_retention', 'succeeded')
+                except Exception:
+                    state('restic_retention', 'failed', 'Snapshot created; retention failed')
+                    raise RetentionFailed('Snapshot created; retention failed')
+            if os.environ.get('HC_BACKUP_MODE') == 'weekly':
+                state('restic_restore', 'running')
+                try:
+                    from weekly_restore import restore_proof
+                    proof = restore_proof(repo, snapshot_id, archive, receipt)
+                    atomic_json(args.root / 'restore-smoke-result.json', proof, 0o600)
+                    atomic_json(args.root / 'restore-proofs' / (run_id + '.json'), proof, 0o600)
+                    state('restic_restore', 'succeeded', 'Pinned archive checksums and isolated PostgreSQL restore verified')
+                except Exception as error:
+                    failed = {'ok': False, 'snapshot_id': snapshot_id, 'error': type(error).__name__}
+                    atomic_json(args.root / 'restore-smoke-result.json', failed, 0o600)
+                    atomic_json(args.root / 'restore-proofs' / (run_id + '.json'), failed, 0o600)
+                    state('restic_restore', 'failed', 'Snapshot created; isolated restore proof failed')
+                    raise VerificationFailed('Snapshot created; isolated restore proof failed')
             print(json.dumps({'ok': True, 'snapshot_id': snapshot_id}))
         elif args.action == 'check':
             state('restic_check', 'running')
@@ -141,4 +169,4 @@ if __name__ == '__main__':
     except Exception as error:
         # Avoid echoing server messages, user-provided credentials or raw command output.
         print('Router operation failed ({}). Check the target settings, credentials and repository.'.format(type(error).__name__), file=sys.stderr)
-        raise SystemExit(2 if isinstance(error, RetentionFailed) else 1)
+        raise SystemExit(2 if isinstance(error, (RetentionFailed, VerificationFailed)) else 1)

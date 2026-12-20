@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "checked_at": "2026-12-01T16:05:21.510061+00:00",
+  "scope": "retrospective_current_configuration_stored_midnight_window",
+  "local_day": "2026-12-01",
+  "boundary_utc": "2026-11-30T23:00:00+00:00",
+  "cutoff_utc": "2026-11-30T23:10:00+00:00",
+  "stored_p1_rows": 95,
+  "before_midnight_rows": 35,
+  "after_midnight_rows": 60,
+  "p1_origin_counts": {
+    "measured": 95
+  },
+  "p1_daily": {
+    "balance_kwh": -0.02,
+    "import_kwh": 0.02,
+    "export_kwh": 0.0,
+    "estimated": true,
+    "partial": true,
+    "reason": "A k\u00e9t \u00f3ra\u00e1ll\u00e1s elt\u00e9r\u0151 id\u0151pontb\u00f3l sz\u00e1rmazik; az egyenleg k\u00f6zel\u00edt\u0151 \u00e9rt\u00e9k.",
+    "start": null,
+    "end": null,
+    "observed_start": "2026-12-01T00:04:42.996611+01:00",
+    "observed_end": "2026-12-01T00:09:52.951829+01:00"
+  },
+  "estimated_monitor": {
+    "state": "insufficient_evidence",
+    "available": false,
+    "estimated": true,
+    "partial": true,
+    "physical_balance_verified": false,
+    "sample_counts": {
+      "p1": 95,
+      "pv": 2
+    },
+    "period": null,
+    "channels_kwh": null,
+    "house_kwh": null,
+    "excluded": {
+      "p1": 0,
+      "pv": 0
+    }
+  },
+  "read_only_transaction_verified": true,
+  "live_midnight_observation": false,
+  "physical_balance_verified": false,
+  "production_changed": false
+}

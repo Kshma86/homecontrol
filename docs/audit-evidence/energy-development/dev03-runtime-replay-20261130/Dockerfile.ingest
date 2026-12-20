@@ -1,0 +1,9 @@
+FROM sha256:737bf23df31fd1b3c29fe30a578e399e8a45ecf2f786eaf0bf8eb4313df33268
+USER root
+RUN rm -rf /app /src
+COPY . /src
+WORKDIR /src/apps/hc_ingest
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/src/apps/hc_ingest:/src/infra/backend:/src/scripts HOME=/tmp PYTHONUNBUFFERED=1
+USER 1000:1000
+HEALTHCHECK NONE
+CMD ["python", "mqtt_ingest_multi.py"]

@@ -1,0 +1,23 @@
+{
+  "functional_issue_confirmed": true,
+  "site_activation_performed": false,
+  "production_changed": false,
+  "current_utility_site_activation_dependency": false,
+  "p1_policy_unchanged_in_site_release": true,
+  "direct_exclusion_condition": "provenance_version=1 and source_time > received_at",
+  "synthetic_28_second_lead_reproduces_exclusion": true,
+  "today_all_samples_excluded_by_future_time_condition": true,
+  "other_flags": {
+    "crc_invalid": 0,
+    "retained": 0,
+    "replayed": 0,
+    "invalid_timestamp": 0
+  },
+  "host_time_sync_unconfirmed": true,
+  "relative_clock_offset_verified": true,
+  "which_clock_is_inaccurate_established": false,
+  "http_200_does_not_establish_usable_results": true,
+  "site_activation_would_resolve_this": false,
+  "common_physical_house_balance_prerequisites_still_missing": true,
+  "repair_applied": false
+}

@@ -1,0 +1,11 @@
+--- a/infra/docker-compose.yml
++++ b/infra/docker-compose.yml
+@@ -343,7 +343,7 @@
+       "network_mode": "host",
+       "restart": "unless-stopped",
+       "pull_policy": "never",
+-      "image": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93",
++      "image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+       "env_file": [
+         {
+           "path": "/srv/docker/homecontrol/infra/ssh/hc-f10-20261031-r12/compose-env/homecontrol-ha-growatt-poller.env",

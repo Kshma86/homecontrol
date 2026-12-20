@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "backend_sources": 173,
+  "image_configs_unchanged": true,
+  "base_layers_preserved": true,
+  "candidate_image": "sha256:63528f249e7644604c5ec43d12ad88f688e27116c2c1fc9f033d1a84f5662f26"
+}

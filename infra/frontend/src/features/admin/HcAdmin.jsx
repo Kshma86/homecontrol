@@ -703,6 +703,7 @@ export default function HcAdmin({ snapshot, reload, setToast, skin, setSkin }) {
             <button
               className={skin === option.value ? `skin-card ${option.value} active` : `skin-card ${option.value}`}
               type="button"
+              aria-pressed={skin === option.value}
               onClick={() => {
                 setSkin(option.value);
                 setToast(`Skin selected: ${option.label}`);

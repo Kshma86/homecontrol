@@ -1,0 +1,10 @@
+{
+  "checked_at_utc": "2026-12-02T08:54:44.801978+00:00",
+  "original_source_hashes_verified": 785,
+  "original_release_seal_unchanged": true,
+  "recovery_release_seal_verified": true,
+  "compose_sha256": "09e41cf3836d3e28b8592143dc8e6cb68a476b507d8cd77824f9a48e4cdbce33",
+  "recovery_deploy_executed_by_agent": false,
+  "recovery_local_blocker": "sudo_password_required",
+  "prior_deploy_rollback_observed_via_running_images": true
+}

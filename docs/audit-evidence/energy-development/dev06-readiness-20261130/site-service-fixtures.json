@@ -1,0 +1,2182 @@
+{
+  "schema": "hc.energy.site.pipeline.references.v1",
+  "synthetic_physical_pv_reference": true,
+  "cases": [
+    {
+      "id": "complete_physical_reference",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "day",
+        "generated_at": "2026-11-29T12:05:00+00:00",
+        "requested": {
+          "start": "2026-11-28T23:00:00+00:00",
+          "end": "2026-11-29T12:05:00+00:00",
+          "seconds": 47100.0
+        },
+        "state": "available",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795953660.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_export": {
+                "value": 0.5,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_import": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "production": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": 2.5,
+            "self_consumption_kwh": 1.5,
+            "self_consumption_ratio": 0.75,
+            "self_sufficiency_ratio": 0.6,
+            "grid_balance_kwh": -0.5,
+            "house_reason": null,
+            "ratio_reason": null,
+            "grid_reason": null,
+            "complete": true
+          },
+          "start": 1795953600.0,
+          "end": 1795953660.0,
+          "coverage_seconds": 60.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795953660.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 0.5,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -0.5,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795953660.0,
+          "coverage_seconds": 60.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 2.5,
+        "self_consumption_kwh": 1.5,
+        "self_consumption_ratio": 0.75,
+        "self_sufficiency_ratio": 0.6,
+        "grid_balance_kwh": -0.5,
+        "house_reason": null,
+        "ratio_reason": null,
+        "grid_reason": null,
+        "complete": true
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "unknown_pv",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "day",
+        "generated_at": "2026-11-29T12:05:00+00:00",
+        "requested": {
+          "start": "2026-11-28T23:00:00+00:00",
+          "end": "2026-11-29T12:05:00+00:00",
+          "seconds": 47100.0
+        },
+        "state": "insufficient_evidence",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": null,
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": null,
+            "house_reason": "invalid_contract",
+            "ratio_reason": "invalid_contract",
+            "grid_reason": "invalid_contract",
+            "complete": false
+          },
+          "start": null,
+          "end": null,
+          "coverage_seconds": 0,
+          "partial": true,
+          "common_run_count": 0
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795953660.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 0.5,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -0.5,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795953660.0,
+          "coverage_seconds": 60.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 2,
+            "unknown_origin": 2,
+            "unknown_time": 2
+          }
+        },
+        "allocation_estimated": true
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "storage",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "day",
+        "generated_at": "2026-11-29T12:05:00+00:00",
+        "requested": {
+          "start": "2026-11-28T23:00:00+00:00",
+          "end": "2026-11-29T12:05:00+00:00",
+          "seconds": 47100.0
+        },
+        "state": "insufficient_evidence",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795953660.0,
+            "topology": "storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_export": {
+                "value": 0.5,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_import": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "production": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -0.5,
+            "house_reason": "storage_unsupported",
+            "ratio_reason": "storage_unsupported",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795953660.0,
+          "coverage_seconds": 60.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795953660.0,
+            "topology": "storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 0.5,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -0.5,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795953660.0,
+          "coverage_seconds": 60.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "storage_unsupported",
+        "ratio_reason": "storage_unsupported",
+        "grid_reason": null,
+        "complete": false
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "new_revision_old_samples",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "day",
+        "generated_at": "2026-11-29T12:05:00+00:00",
+        "requested": {
+          "start": "2026-11-28T23:00:00+00:00",
+          "end": "2026-11-29T12:05:00+00:00",
+          "seconds": 47100.0
+        },
+        "state": "insufficient_evidence",
+        "configuration": {
+          "revision": "r2",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": null,
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": null,
+            "house_reason": "invalid_contract",
+            "ratio_reason": "invalid_contract",
+            "grid_reason": "invalid_contract",
+            "complete": false
+          },
+          "start": null,
+          "end": null,
+          "coverage_seconds": 0,
+          "partial": true,
+          "common_run_count": 0
+        },
+        "grid": {
+          "input": null,
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": null,
+            "house_reason": "invalid_contract",
+            "ratio_reason": "invalid_contract",
+            "grid_reason": "invalid_contract",
+            "complete": false
+          },
+          "start": null,
+          "end": null,
+          "coverage_seconds": 0,
+          "partial": true,
+          "common_run_count": 0
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 2,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 2,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 2,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      }
+    },
+    {
+      "id": "measured_zero",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "day",
+        "generated_at": "2026-11-29T12:05:00+00:00",
+        "requested": {
+          "start": "2026-11-28T23:00:00+00:00",
+          "end": "2026-11-29T12:05:00+00:00",
+          "seconds": 47100.0
+        },
+        "state": "available",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795953660.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_export": {
+                "value": 0.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_import": {
+                "value": 0.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "production": {
+                "value": 0.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": 0.0,
+            "self_consumption_kwh": 0.0,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": 0.0,
+            "house_reason": null,
+            "ratio_reason": "zero_denominator",
+            "grid_reason": null,
+            "complete": true
+          },
+          "start": 1795953600.0,
+          "end": 1795953660.0,
+          "coverage_seconds": 60.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795953660.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 0.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 0.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795953660.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": 0.0,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795953660.0,
+          "coverage_seconds": 60.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 0.0,
+        "self_consumption_kwh": 0.0,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": 0.0,
+        "house_reason": null,
+        "ratio_reason": "zero_denominator",
+        "grid_reason": null,
+        "complete": true
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": 0.0,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "gap_latest_run",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "day",
+        "generated_at": "2026-11-29T12:05:00+00:00",
+        "requested": {
+          "start": "2026-11-28T23:00:00+00:00",
+          "end": "2026-11-29T12:05:00+00:00",
+          "seconds": 47100.0
+        },
+        "state": "available",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953780.0,
+            "end": 1795953840.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_export": {
+                "value": 0.5,
+                "unit": "kWh",
+                "start": 1795953780.0,
+                "end": 1795953840.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_import": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953780.0,
+                "end": 1795953840.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "production": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795953780.0,
+                "end": 1795953840.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": 2.5,
+            "self_consumption_kwh": 1.5,
+            "self_consumption_ratio": 0.75,
+            "self_sufficiency_ratio": 0.6,
+            "grid_balance_kwh": -0.5,
+            "house_reason": null,
+            "ratio_reason": null,
+            "grid_reason": null,
+            "complete": true
+          },
+          "start": 1795953780.0,
+          "end": 1795953840.0,
+          "coverage_seconds": 60.0,
+          "partial": true,
+          "common_run_count": 2
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953780.0,
+            "end": 1795953840.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953780.0,
+                "end": 1795953840.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 0.5,
+                "unit": "kWh",
+                "start": 1795953780.0,
+                "end": 1795953840.0,
+                "covered_seconds": 60.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -0.5,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953780.0,
+          "end": 1795953840.0,
+          "coverage_seconds": 60.0,
+          "partial": true,
+          "common_run_count": 2
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 2.5,
+        "self_consumption_kwh": 1.5,
+        "self_consumption_ratio": 0.75,
+        "self_sufficiency_ratio": 0.6,
+        "grid_balance_kwh": -0.5,
+        "house_reason": null,
+        "ratio_reason": null,
+        "grid_reason": null,
+        "complete": true
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -0.5,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "disabled",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "day",
+        "generated_at": "2026-11-29T12:05:00+00:00",
+        "requested": {
+          "start": "2026-11-28T23:00:00+00:00",
+          "end": "2026-11-29T12:05:00+00:00",
+          "seconds": 47100.0
+        },
+        "state": "disabled",
+        "configuration": null,
+        "house": null,
+        "grid": null,
+        "quality": {},
+        "allocation_estimated": true
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      }
+    },
+    {
+      "id": "hourly_complete",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "month",
+        "generated_at": "2026-11-29T14:00:01+00:00",
+        "requested": {
+          "start": "2026-10-31T23:00:00+00:00",
+          "end": "2026-11-29T14:00:01+00:00",
+          "seconds": 2473201.0
+        },
+        "state": "available",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795960800.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_export": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_import": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "production": {
+                "value": 4.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": 5.0,
+            "self_consumption_kwh": 3.0,
+            "self_consumption_ratio": 0.75,
+            "self_sufficiency_ratio": 0.6,
+            "grid_balance_kwh": -1.0,
+            "house_reason": null,
+            "ratio_reason": null,
+            "grid_reason": null,
+            "complete": true
+          },
+          "start": 1795953600.0,
+          "end": 1795960800.0,
+          "coverage_seconds": 7200.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795960800.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -1.0,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795960800.0,
+          "coverage_seconds": 7200.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true,
+        "aggregation": {
+          "algorithm_version": 1,
+          "resolution_seconds": 3600,
+          "completed_until": "2026-11-29T14:00:00+00:00",
+          "quality_scope": "processed_samples_in_current_revision",
+          "source": "hour_rollup",
+          "current_hour_included": false,
+          "streams": {
+            "grid_export": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "grid_import": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "production": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            }
+          }
+        }
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 5.0,
+        "self_consumption_kwh": 3.0,
+        "self_consumption_ratio": 0.75,
+        "self_sufficiency_ratio": 0.6,
+        "grid_balance_kwh": -1.0,
+        "house_reason": null,
+        "ratio_reason": null,
+        "grid_reason": null,
+        "complete": true
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -1.0,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "hourly_unknown_pv",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "month",
+        "generated_at": "2026-11-29T14:00:01+00:00",
+        "requested": {
+          "start": "2026-10-31T23:00:00+00:00",
+          "end": "2026-11-29T14:00:01+00:00",
+          "seconds": 2473201.0
+        },
+        "state": "insufficient_evidence",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": null,
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": null,
+            "house_reason": "invalid_contract",
+            "ratio_reason": "invalid_contract",
+            "grid_reason": "invalid_contract",
+            "complete": false
+          },
+          "start": null,
+          "end": null,
+          "coverage_seconds": 0,
+          "partial": true,
+          "common_run_count": 0
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795960800.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -1.0,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795960800.0,
+          "coverage_seconds": 7200.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 121,
+            "unknown_origin": 121,
+            "unknown_time": 121
+          }
+        },
+        "allocation_estimated": true,
+        "aggregation": {
+          "algorithm_version": 1,
+          "resolution_seconds": 3600,
+          "completed_until": "2026-11-29T14:00:00+00:00",
+          "quality_scope": "processed_samples_in_current_revision",
+          "source": "hour_rollup",
+          "current_hour_included": false,
+          "streams": {
+            "grid_export": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "grid_import": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "production": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            }
+          }
+        }
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -1.0,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "hourly_dirty_pv",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "month",
+        "generated_at": "2026-11-29T14:00:01+00:00",
+        "requested": {
+          "start": "2026-10-31T23:00:00+00:00",
+          "end": "2026-11-29T14:00:01+00:00",
+          "seconds": 2473201.0
+        },
+        "state": "aggregate_rebuild_required",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": null,
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": null,
+            "house_reason": "invalid_contract",
+            "ratio_reason": "invalid_contract",
+            "grid_reason": "invalid_contract",
+            "complete": false
+          },
+          "start": null,
+          "end": null,
+          "coverage_seconds": 0,
+          "partial": true,
+          "common_run_count": 0
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795960800.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -1.0,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795960800.0,
+          "coverage_seconds": 7200.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true,
+        "aggregation": {
+          "algorithm_version": 1,
+          "resolution_seconds": 3600,
+          "completed_until": "2026-11-29T14:00:00+00:00",
+          "quality_scope": "processed_samples_in_current_revision",
+          "source": "hour_rollup",
+          "current_hour_included": false,
+          "streams": {
+            "grid_export": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "grid_import": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "production": {
+              "unprocessed": false,
+              "dirty": true,
+              "started": true
+            }
+          }
+        }
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -1.0,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "hourly_unprocessed_grid",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "month",
+        "generated_at": "2026-11-29T14:00:01+00:00",
+        "requested": {
+          "start": "2026-10-31T23:00:00+00:00",
+          "end": "2026-11-29T14:00:01+00:00",
+          "seconds": 2473201.0
+        },
+        "state": "aggregate_incomplete",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": null,
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": null,
+            "house_reason": "invalid_contract",
+            "ratio_reason": "invalid_contract",
+            "grid_reason": "invalid_contract",
+            "complete": false
+          },
+          "start": null,
+          "end": null,
+          "coverage_seconds": 0,
+          "partial": true,
+          "common_run_count": 0
+        },
+        "grid": {
+          "input": null,
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": null,
+            "house_reason": "invalid_contract",
+            "ratio_reason": "invalid_contract",
+            "grid_reason": "invalid_contract",
+            "complete": false
+          },
+          "start": null,
+          "end": null,
+          "coverage_seconds": 0,
+          "partial": true,
+          "common_run_count": 0
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true,
+        "aggregation": {
+          "algorithm_version": 1,
+          "resolution_seconds": 3600,
+          "completed_until": "2026-11-29T14:00:00+00:00",
+          "quality_scope": "processed_samples_in_current_revision",
+          "source": "hour_rollup",
+          "current_hour_included": false,
+          "streams": {
+            "grid_export": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "grid_import": {
+              "unprocessed": true,
+              "dirty": false,
+              "started": true
+            },
+            "production": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            }
+          }
+        }
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      }
+    },
+    {
+      "id": "hourly_context_boundary",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "month",
+        "generated_at": "2026-11-29T14:00:01+00:00",
+        "requested": {
+          "start": "2026-10-31T23:00:00+00:00",
+          "end": "2026-11-29T14:00:01+00:00",
+          "seconds": 2473201.0
+        },
+        "state": "available",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795957200.0,
+            "end": 1795960800.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_export": {
+                "value": 0.5,
+                "unit": "kWh",
+                "start": 1795957200.0,
+                "end": 1795960800.0,
+                "covered_seconds": 3600.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_import": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795957200.0,
+                "end": 1795960800.0,
+                "covered_seconds": 3600.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "production": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795957200.0,
+                "end": 1795960800.0,
+                "covered_seconds": 3600.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": 2.5,
+            "self_consumption_kwh": 1.5,
+            "self_consumption_ratio": 0.75,
+            "self_sufficiency_ratio": 0.6,
+            "grid_balance_kwh": -0.5,
+            "house_reason": null,
+            "ratio_reason": null,
+            "grid_reason": null,
+            "complete": true
+          },
+          "start": 1795957200.0,
+          "end": 1795960800.0,
+          "coverage_seconds": 3600.0,
+          "partial": true,
+          "common_run_count": 2
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795960800.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -1.0,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795960800.0,
+          "coverage_seconds": 7200.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true,
+        "aggregation": {
+          "algorithm_version": 1,
+          "resolution_seconds": 3600,
+          "completed_until": "2026-11-29T14:00:00+00:00",
+          "quality_scope": "processed_samples_in_current_revision",
+          "source": "hour_rollup",
+          "current_hour_included": false,
+          "streams": {
+            "grid_export": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "grid_import": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "production": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            }
+          }
+        }
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": 2.5,
+        "self_consumption_kwh": 1.5,
+        "self_consumption_ratio": 0.75,
+        "self_sufficiency_ratio": 0.6,
+        "grid_balance_kwh": -0.5,
+        "house_reason": null,
+        "ratio_reason": null,
+        "grid_reason": null,
+        "complete": true
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -1.0,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    },
+    {
+      "id": "hourly_partial_coverage",
+      "payload": {
+        "schema": "hc.energy.site.balance.v1",
+        "ok": true,
+        "window": "month",
+        "generated_at": "2026-11-29T14:00:01+00:00",
+        "requested": {
+          "start": "2026-10-31T23:00:00+00:00",
+          "end": "2026-11-29T14:00:01+00:00",
+          "seconds": 2473201.0
+        },
+        "state": "insufficient_evidence",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "effective_from": "2026-11-29T00:00:00Z",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "channels": {
+            "grid_export": {
+              "metric": "active_export_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "grid_import": {
+              "metric": "active_import_energy_total",
+              "source_id": "esp-p1-1"
+            },
+            "production": {
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            }
+          }
+        },
+        "house": {
+          "input": null,
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": null,
+            "house_reason": "invalid_contract",
+            "ratio_reason": "invalid_contract",
+            "grid_reason": "invalid_contract",
+            "complete": false
+          },
+          "start": null,
+          "end": null,
+          "coverage_seconds": 0,
+          "partial": true,
+          "common_run_count": 0
+        },
+        "grid": {
+          "input": {
+            "schema": "hc.energy.balance.v1",
+            "unit": "kWh",
+            "start": 1795953600.0,
+            "end": 1795960800.0,
+            "topology": "grid_pv_no_storage",
+            "boundary_id": "lab-house-ac",
+            "configuration_version": "lab-site-r1",
+            "channels": {
+              "grid_import": {
+                "value": 2.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              },
+              "grid_export": {
+                "value": 1.0,
+                "unit": "kWh",
+                "start": 1795953600.0,
+                "end": 1795960800.0,
+                "covered_seconds": 7200.0,
+                "origin": "measured",
+                "time_basis": "physical",
+                "boundary_id": "lab-house-ac",
+                "configuration_version": "lab-site-r1"
+              }
+            }
+          },
+          "balance": {
+            "schema": "hc.energy.balance.v1",
+            "house_kwh": null,
+            "self_consumption_kwh": null,
+            "self_consumption_ratio": null,
+            "self_sufficiency_ratio": null,
+            "grid_balance_kwh": -1.0,
+            "house_reason": "missing_input",
+            "ratio_reason": "missing_input",
+            "grid_reason": null,
+            "complete": false
+          },
+          "start": 1795953600.0,
+          "end": 1795960800.0,
+          "coverage_seconds": 7200.0,
+          "partial": true,
+          "common_run_count": 1
+        },
+        "quality": {
+          "grid_export": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "grid_import": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          },
+          "production": {
+            "excluded_samples": 0,
+            "unknown_origin": 0,
+            "unknown_time": 0
+          }
+        },
+        "allocation_estimated": true,
+        "aggregation": {
+          "algorithm_version": 1,
+          "resolution_seconds": 3600,
+          "completed_until": "2026-11-29T14:00:00+00:00",
+          "quality_scope": "processed_samples_in_current_revision",
+          "source": "hour_rollup",
+          "current_hour_included": false,
+          "streams": {
+            "grid_export": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "grid_import": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            },
+            "production": {
+              "unprocessed": false,
+              "dirty": false,
+              "started": true
+            }
+          }
+        }
+      },
+      "expected_house": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": null,
+        "house_reason": "invalid_contract",
+        "ratio_reason": "invalid_contract",
+        "grid_reason": "invalid_contract",
+        "complete": false
+      },
+      "expected_grid": {
+        "schema": "hc.energy.balance.v1",
+        "house_kwh": null,
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "grid_balance_kwh": -1.0,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "grid_reason": null,
+        "complete": false
+      }
+    }
+  ]
+}

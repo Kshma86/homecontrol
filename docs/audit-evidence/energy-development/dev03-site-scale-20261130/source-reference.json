@@ -1,0 +1,18 @@
+{
+  "schema": "hc.energy.scale-source.v1",
+  "source_candidate": "dev03-site-scale-20261130",
+  "source_manifest_sha256": "bea2b667b7a92bed5e1ee48dff302c64c7634b6a9940a9b363b52eac6501818f",
+  "source_files": 860,
+  "application_source_changed": true,
+  "restoration_package": ".",
+  "production_changed": false,
+  "new_application_image_built": false,
+  "baseline_candidate": "dev06-rollup-contention-20261130",
+  "changed_files": [
+    "docs/energy-site-aggregation-v1.md",
+    "infra/backend/energy_site_aggregate_service.py",
+    "infra/backend/tests/test_energy_site_aggregate_postgres.py"
+  ],
+  "parent_restoration_package": "../dev06-rollup-contention-20261130",
+  "parent_source_manifest_sha256": "fa94a9144dbfcfb9a0a3b28777490f5b2da5748f10268904f88472ceaa657668"
+}

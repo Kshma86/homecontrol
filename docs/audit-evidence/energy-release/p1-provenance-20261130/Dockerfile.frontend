@@ -1,0 +1,2 @@
+FROM sha256:f4e29bbd80545f6bcc193759cab3683f5b6d321c55e7f92e91ec08cf77d56c91
+COPY dist/ /usr/share/nginx/html/

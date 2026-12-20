@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "real_http_sql": true,
+  "api_injection": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "rows": 7,
+      "selectors": true,
+      "partial_missing_ambiguous_invalid_and_zero": true,
+      "sql_unchanged": true,
+      "writes": [],
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "rows": 7,
+      "selectors": true,
+      "partial_missing_ambiguous_invalid_and_zero": true,
+      "sql_unchanged": true,
+      "writes": [],
+      "errors": [],
+      "overflow": false
+    }
+  ],
+  "production_changed": false
+}

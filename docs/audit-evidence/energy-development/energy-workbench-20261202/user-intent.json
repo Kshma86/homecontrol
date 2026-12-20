@@ -1,0 +1,14 @@
+{
+  "implement_five_functions": true,
+  "grott_deferred": true,
+  "auth_deferred": true,
+  "prices_later": true,
+  "annual_boundary": "08-28",
+  "pilot": {
+    "entity_id": 867,
+    "name": "Második fényfüzér",
+    "user_confirmed_empty_socket": true,
+    "physical_test_not_yet_performed": true
+  },
+  "production_changed_by_this_work": false
+}

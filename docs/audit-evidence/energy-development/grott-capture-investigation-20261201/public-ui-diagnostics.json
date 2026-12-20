@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-12-01T14:53:28.550141+00:00",
+  "source": "actual_diagnostics_network_map_system_log_route_modules",
+  "files": [
+    {
+      "path": "/webpages/js/index-f9EoLXZ-.js",
+      "status": 200,
+      "wire_bytes": 1729,
+      "wire_sha256": "c5175de6de6f76396818a72c0a37b8bdd94ddfa5d85e4a4ff9148479e81819fd",
+      "bytes": 4587,
+      "sha256": "edf2afa5653e7835f675f4046d5a27888b488d8ce965dd23405643b76e8aaabb",
+      "scratch_file": "92b119f832e2.txt",
+      "capture_keyword_matches": [],
+      "javascript_dependencies": [
+        "./ModuleContainer.vue_vue_type_script_setup_true_lang-DOPeq_TW.js",
+        "./index-b8RV1R8F.js",
+        "./save-CqsllvyR.js",
+        "./su-DRmzJKUp.js",
+        "./update-store-Pbk0eK_8.js",
+        "./vendor-BmAq5deY.js"
+      ],
+      "interesting_ui_strings": [
+        "diagnostics.diag",
+        "diagnostics.diagInstruction",
+        "diagnostics.diagTools",
+        "diagnostics.ipDomain",
+        "diagnostics.maxTTL",
+        "diagnostics.pingCount",
+        "diagnostics.pingPacketSize",
+        "diagnostics.resultDisplayArea",
+        "diagnostics.traceroute"
+      ]
+    },
+    {
+      "path": "/webpages/js/index-Bfd0h-Nz.js",
+      "status": 200,
+      "wire_bytes": 2722,
+      "wire_sha256": "8dc8704145df3408dc268036cdf88f5eac903f7106c1624595c65ad71cacdb75",
+      "bytes": 6242,
+      "sha256": "2a14128885db587070a5badc44965cb994cac721b7f461efdf2d28d40719e084",
+      "scratch_file": "a834592a77d9.txt",
+      "capture_keyword_matches": [],
+      "javascript_dependencies": [
+        "./CloudServer.vue_vue_type_script_setup_true_lang-BduMtCUx.js",
+        "./ThirdFingRepo-CzIt1JZt.js",
+        "./easyMesh-DfqoUCdk.js",
+        "./index-B5Wr1-Ki.js",
+        "./index-B6_dsfAh.js",
+        "./index-CcQGdrD7.js",
+        "./index-D4Q8dSyF.js",
+        "./index-DP0gDUcZ.js",
+        "./index-Ddwz5zvx.js",
+        "./index-DkSIn070.js",
+        "./index-GRU7vLnp.js",
+        "./onlineUpdate-DWAIKqSH.js",
+        "./su-DRmzJKUp.js",
+        "./tpLinkCloud-DJM-DMdK.js",
+        "./update-store-Pbk0eK_8.js",
+        "./upgradeToken-BNeQiXGD.js",
+        "./vendor-BmAq5deY.js"
+      ],
+      "interesting_ui_strings": []
+    },
+    {
+      "path": "/webpages/js/index-DMI2fq4s.js",
+      "status": 200,
+      "wire_bytes": 5482,
+      "wire_sha256": "e56c3300f06405df253d65970cb2b8a9ab49ea64252d9a82371582022f1251f9",
+      "bytes": 15676,
+      "sha256": "00f7de3d630b34bf481d3ded881d8c24529430afabbeaae665e8e0be383a3432",
+      "scratch_file": "be01e2359ece.txt",
+      "capture_keyword_matches": [],
+      "javascript_dependencies": [
+        "./CurrentTime.vue_vue_type_script_setup_true_lang-Ddb4-pKm.js",
+        "./ModuleContainer.vue_vue_type_script_setup_true_lang-DOPeq_TW.js",
+        "./RefreshButton.vue_vue_type_script_setup_true_lang-BL6FjGMP.js",
+        "./_plugin-vue_export-helper-BCo6x5W8.js",
+        "./index-8XCBZ35W.js",
+        "./index-b8RV1R8F.js",
+        "./save-CqsllvyR.js",
+        "./su-DRmzJKUp.js",
+        "./time-1nyW1hJq.js",
+        "./time-DvbBXqtF.js",
+        "./update-store-Pbk0eK_8.js",
+        "./useCombineLoading-DaADYvwB.js",
+        "./useDialog-Dn8Q-xmp.js",
+        "./useLoading-BeCZSiex.js",
+        "./useLocalInterval-DW6OGHGk.js",
+        "./useLocalTimeout-DmX2KNJ8.js",
+        "./vendor-BmAq5deY.js"
+      ],
+      "interesting_ui_strings": []
+    }
+  ],
+  "login_attempted": false,
+  "router_configuration_changed": false
+}

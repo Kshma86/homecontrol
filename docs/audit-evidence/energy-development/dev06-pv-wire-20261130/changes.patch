@@ -1,0 +1,186 @@
+--- a/apps/ha-growatt-poller/ha_growatt_poller.py
++++ b/apps/ha-growatt-poller/ha_growatt_poller.py
+@@ -3,6 +3,7 @@
+ from worker_health import WorkerHealth
+ 
+ import json
++import math
+ import os
+ import signal
+ import socket
+@@ -89,9 +90,11 @@
+     if text == "" or text.lower() in {"unknown", "unavailable", "none", "nan"}:
+         return None
+     try:
+-        return float(text)
++        numeric = float(text)
+     except ValueError:
+         return text
++    # A single non-finite sensor must not poison the entire JSON snapshot.
++    return numeric if math.isfinite(numeric) else None
+ 
+ 
+ def now_iso() -> str:
+@@ -126,6 +129,8 @@
+ 
+ 
+ def build_payload(states, entity_map, *, observed_at: datetime) -> Dict[str, Any]:
++    if observed_at.tzinfo is None or observed_at.utcoffset() is None:
++        raise ValueError("Observation time must include a UTC offset")
+     observed = observed_at.isoformat()
+     payload: Dict[str, Any] = {"source": "home_assistant", "sample_time": observed}
+     meta = {}
+@@ -139,13 +144,15 @@
+         payload[key] = value
+         attrs = state.get("attributes")
+         attrs = attrs if isinstance(attrs, dict) else {}
++        last_updated = state.get("last_updated")
++        last_updated = last_updated if isinstance(last_updated, str) else None
+         meta[key] = {
+             "entity_id": entity_id,
+-            "unit": attrs.get("unit_of_measurement"),
+-            "friendly_name": attrs.get("friendly_name"),
+-            "last_updated": state.get("last_updated"),
++            "unit": attrs.get("unit_of_measurement") if isinstance(attrs.get("unit_of_measurement"), str) else None,
++            "friendly_name": attrs.get("friendly_name") if isinstance(attrs.get("friendly_name"), str) else None,
++            "last_updated": last_updated,
+             "observed_at": observed,
+-            "ha_state_age_seconds": ha_state_age(state.get("last_updated"), observed_at),
++            "ha_state_age_seconds": ha_state_age(last_updated, observed_at),
+         }
+     payload["entity_count"] = len(meta)
+     payload["meta"] = meta
+@@ -163,7 +170,7 @@
+ 
+ 
+ def publish_json(client: mqtt.Client, topic: str, payload: Dict[str, Any], retain: bool = False):
+-    client.publish(topic, json.dumps(payload, ensure_ascii=False, sort_keys=True), qos=MQTT_QOS, retain=retain)
++    client.publish(topic, json.dumps(payload, ensure_ascii=False, sort_keys=True, allow_nan=False), qos=MQTT_QOS, retain=retain)
+ 
+ 
+ def main():
+--- a/apps/ha-growatt-poller/tests/test_ha_growatt_poller.py
++++ b/apps/ha-growatt-poller/tests/test_ha_growatt_poller.py
+@@ -172,6 +172,94 @@
+         args, options = calls[0]
+         self.assertEqual(args[0], 'fixture/telemetry'); self.assertEqual(json.loads(args[1]), payload)
+         self.assertEqual(options, dict(qos=1, retain=True))
++
++    def test_nonfinite_sensor_does_not_poison_healthy_metrics_or_json(self):
++        for bad in ('Infinity', '-inf', '+NaN', '-nan', '1e999', '-1e999',
++                    float('inf'), float('-inf'), float('nan')):
++            with self.subTest(bad=bad):
++                payload = poller.build_payload({'sensor.power': state(value=bad),
++                    'sensor.energy': state('sensor.energy', '0')}, MAP, observed_at=NOW)
++                self.assertEqual(payload['entity_count'], 1)
++                self.assertEqual(payload['energy_kwh'], 0)
++                self.assertNotIn('power_w', payload)
++                self.assertNotIn('power_w', payload['meta'])
++                self.assertEqual(json.loads(json.dumps(payload, allow_nan=False)), payload)
++
++    def test_malformed_metadata_cannot_insert_nonfinite_json_values(self):
++        source = state()
++        source['attributes'] = {'unit_of_measurement': float('inf'),
++                                'friendly_name': {'nested': float('nan')}}
++        source['last_updated'] = [float('-inf')]
++        payload = poller.build_payload({'sensor.power': source}, MAP, observed_at=NOW)
++        self.assertEqual(payload['power_w'], 42)
++        for key in ('unit', 'friendly_name', 'last_updated', 'ha_state_age_seconds'):
++            self.assertIsNone(payload['meta']['power_w'][key])
++        self.assertEqual(json.loads(json.dumps(payload, allow_nan=False)), payload)
++
++    def test_publisher_rejects_nonfinite_json_before_any_mqtt_call(self):
++        calls = []
++        client = SimpleNamespace(publish=lambda *a, **kw: calls.append((a, kw)))
++        for payload in ({'power_w': float('inf')}, {'meta': {'nested': float('nan')}}):
++            with self.subTest(payload=payload), self.assertRaises(ValueError):
++                poller.publish_json(client, 'fixture/telemetry', payload)
++        self.assertEqual(calls, [])
++
++    def test_naive_observation_time_is_rejected(self):
++        with self.assertRaises(ValueError):
++            poller.build_payload({'sensor.power': state()}, MAP, observed_at=NOW.replace(tzinfo=None))
++
++    def adapt_wire(self, payload):
++        from energy_adapters import GrowattMetric, Reception, SourceBinding, adapt_growatt
++        binding = SourceBinding('fixture-pv', 'fixture-inverter', 'site-growatt',
++            'fixture/telemetry', 'inverter-ac', 'fixture-1', 'grid_pv_no_storage')
++        reception = Reception('fixture/telemetry', NOW+timedelta(seconds=2), 'fixture-receiver')
++        metrics = (GrowattMetric('power_w', 'sensor.power', 'pv_power', 'power', 'generation',
++                                'W', 'inverter-ac', 'ha_state'),
++                   GrowattMetric('energy_kwh', 'sensor.energy', 'pv_total', 'energy_counter',
++                                'generation', 'kWh', 'inverter-ac', 'ha_state'))
++        calls = []
++        poller.publish_json(SimpleNamespace(publish=lambda *a, **kw: calls.append(a)),
++                            'fixture/telemetry', payload)
++        return adapt_growatt(calls[0][1], binding=binding, reception=reception, metrics=metrics)
++
++    def test_actual_producer_json_adapter_preserves_observation_without_physical_claim(self):
++        from energy_sample_contract import Authentication, Origin
++        energy = state('sensor.energy', '12.5', age=86400)
++        energy['attributes']['unit_of_measurement'] = 'kWh'
++        payload = poller.build_payload({'sensor.power': state(value='0'),
++                                      'sensor.energy': energy}, MAP, observed_at=NOW)
++        power, counter = self.adapt_wire(payload)
++        self.assertEqual(power.value, 0)
++        self.assertEqual(str(counter.value), '12.5')
++        self.assertEqual(counter.upstream_updated_at, NOW-timedelta(days=1))
++        for sample in (power, counter):
++            self.assertFalse(sample.invalid)
++            self.assertEqual(sample.observed_at, NOW)
++            self.assertEqual(sample.received_at, NOW+timedelta(seconds=2))
++            self.assertIsNone(sample.measured_at)
++            self.assertEqual(sample.origin, Origin.UNKNOWN)
++            self.assertEqual(sample.authentication, Authentication.UNKNOWN)
++            self.assertFalse(sample.eligible_measured_input(now=sample.received_at, max_age_seconds=60))
++
++    def test_actual_producer_json_adapter_keeps_good_counter_when_power_is_infinite(self):
++        energy = state('sensor.energy', '12.5')
++        energy['attributes']['unit_of_measurement'] = 'kWh'
++        payload = poller.build_payload({'sensor.power': state(value='1e999'),
++                                      'sensor.energy': energy}, MAP, observed_at=NOW)
++        power, counter = self.adapt_wire(payload)
++        self.assertIsNone(power.value)
++        self.assertFalse(power.invalid)
++        self.assertEqual(str(counter.value), '12.5')
++        self.assertFalse(counter.invalid)
++
++    def test_actual_producer_json_adapter_does_not_accept_a_malformed_unit(self):
++        source = state()
++        source['attributes']['unit_of_measurement'] = {'bad': float('inf')}
++        payload = poller.build_payload({'sensor.power': source}, MAP, observed_at=NOW)
++        power, _ = self.adapt_wire(payload)
++        self.assertTrue(power.invalid)
++        self.assertIsNone(power.value)
++        self.assertFalse(power.eligible_measured_input(now=power.received_at, max_age_seconds=60))
+ 
+     def test_actual_ingest_mapping_keeps_ha_metrics_and_existing_json_meta(self):
+         source = Path(__file__).resolve().parents[2]/'hc_ingest/mqtt_ingest_multi.py'
+--- a/docs/energy-sample-contract-v1.md
++++ b/docs/energy-sample-contract-v1.md
+@@ -65,3 +65,25 @@
+ ## DEV-05 pipeline update
+ 
+ The preceding storage-preparation section records the earlier candidate stage. The current isolated candidate now wires raw provenance into the recorder, atomic parent/sidecar insertion, thinning/checkpoints, history/saldo/phase readers, live history and browser curve continuity. See `energy-p1-provenance-v1.md` for the current implementation, mixed-version expansion order and remaining real-DB/API/Node/build gates. This still does not mean any production code or database has been changed.
++
++## HA Growatt JSON producer — DEV-06 PV wire correction
++
++The existing HA `/api/states` snapshot remains observation-only. `sample_time`
++and per-metric `observed_at` record the time after the HTTP read; `last_updated`
++is an HA state update, never the inverter measurement time. The actual producer
++→ JSON publisher → Energy adapter test keeps origin unknown, physical time null,
++and publisher authentication unknown. No physical balance eligibility is added.
++
++Numeric NaN/infinity/overflow states are omitted with their metadata, preserving
++healthy metrics (including zero) and accurate `entity_count`. Text states remain
++compatible. Non-string unit/name/update metadata becomes null; a missing unit
++still invalidates a numeric Energy input. The JSON publisher uses `allow_nan=False`
++as a final guard and sends nothing if unexpected non-finite data remains. An
++observation datetime without a UTC offset is rejected. No keys, topic/QoS/retain
++settings, physical timestamps or origin claims are added. Missing readings are
++not replaced with zero or replayed from an earlier snapshot.
++
++Deployment inventory supplied by the user: **Growatt MOD 5000TL3-XH**, no battery
++currently. Logger/local interface and the actual HA integration/provider are not
++yet identified. Model identification alone does not establish register mappings,
++a local data path, physical sample age or synchronized measurements.

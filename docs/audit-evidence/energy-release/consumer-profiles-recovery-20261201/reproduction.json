@@ -1,0 +1,41 @@
+{
+  "row_count": 8122,
+  "opening": {
+    "at": "2026-12-01 00:04:42.996611+01:00",
+    "imported": "30112.194",
+    "exported": "30921.054",
+    "identity": [
+      "440182130006954",
+      "AUX1030330006954"
+    ],
+    "counter_times": {
+      "imported": "2026-12-01 00:02:43.009908+01:00",
+      "exported": "2026-12-01 00:04:42.996611+01:00"
+    }
+  },
+  "closing": {
+    "at": "2026-12-01 22:40:21.669322+01:00",
+    "imported": "30127.504",
+    "exported": "30926.208",
+    "identity": [
+      "440182130006954",
+      "AUX1030330006954"
+    ],
+    "counter_times": {
+      "imported": "2026-12-01 22:40:01.757588+01:00",
+      "exported": "2026-12-01 22:40:21.669322+01:00"
+    }
+  },
+  "balance": {
+    "import_kwh": null,
+    "export_kwh": null,
+    "balance_kwh": null,
+    "estimated": false,
+    "partial": false,
+    "reason": "A mai adatokban m\u00e9r\u0151v\u00e1lt\u00e1s vagy sz\u00e1ml\u00e1l\u00f3-visszaes\u00e9s l\u00e1tszik; nem sz\u00e1molhat\u00f3 \u00f6ssze biztons\u00e1gosan.",
+    "integrity_error": true
+  },
+  "nonmonotonic_pairs": [],
+  "identity_mismatches": 5502,
+  "integrity_rows": []
+}

@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "stdout": "{\"ok\":false,\"error\":\"TypeError: Cannot read properties of undefined (reading 'status')\\n    at /lab/browser.cjs:17:352\"}\n",
+  "stderr": ""
+}

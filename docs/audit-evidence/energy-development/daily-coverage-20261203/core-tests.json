@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "tests": 96,
+  "new_tests": 23,
+  "parent_tests": 73,
+  "candidate_image_tested": true,
+  "production_changed": false
+}

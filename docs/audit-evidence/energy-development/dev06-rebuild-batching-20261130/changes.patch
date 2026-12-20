@@ -1,0 +1,240 @@
+--- a/apps/hc_ingest/energy_site_aggregation.py
++++ b/apps/hc_ingest/energy_site_aggregation.py
+@@ -65,6 +65,10 @@
+ 
+ def aggregate_sample(cur, config, sample_id, raw):
+     """Caller holds the aggregate lock and owns the parent sample transaction."""
++    _aggregate_sample(cur, config, sample_id, raw)
++
++
++def _aggregate_sample(cur, config, sample_id, raw, replay_states=None):
+     require_transaction(cur)
+     doc = config.document
+     role = next((r for r,c in doc['channels'].items()
+@@ -73,10 +77,17 @@
+         return
+     channel = doc['channels'][role]
+     key = (doc['revision'],config.digest,doc['boundary_id'],channel['source_id'],channel['metric'],ALGORITHM_VERSION)
+-    cur.execute('''select cursor_state,last_received_at,last_sample_id,dirty from hc.energy_site_counter_rollup
+-      where revision=%s and configuration_sha256=%s and boundary_id=%s and source_id=%s and metric=%s and algorithm_version=%s
+-      for update''',key)
+-    row = cur.fetchone()
++    if replay_states is None:
++        cur.execute('''select cursor_state,last_received_at,last_sample_id,dirty from hc.energy_site_counter_rollup
++          where revision=%s and configuration_sha256=%s and boundary_id=%s and source_id=%s and metric=%s and algorithm_version=%s
++          for update''',key)
++        row = cur.fetchone()
++    else:
++        # A rebuild has deleted this revision's cursors while holding the same
++        # transaction lock as live aggregation. Only three channel cursors are
++        # retained; repeatedly updating their SQL rows creates growing work in
++        # one long transaction. Live writes still use the locked SQL cursor.
++        row = replay_states.get(key)
+     receipt = datetime.fromisoformat(raw['received_at'].replace('Z','+00:00'))
+     state = row[0] if row else empty_counter_state()
+     dirty = bool(row and row[3])
+@@ -107,6 +118,15 @@
+                 last_received_at=greatest(hc.energy_site_hour_rollup.last_received_at,excluded.last_received_at)''',
+                 (*key,part['bucket_start'],part['energy_kwh'],part['coverage_seconds'],part['first_at'],part['last_at'],part['run_token'],part['last_received_at']))
+     last_receipt,last_id = max((receipt,str(sample_id)),(row[1],str(row[2]))) if row else (receipt,str(sample_id))
++    row = (next_state, last_receipt, last_id, dirty)
++    if replay_states is None:
++        _store_counter(cur, key, row)
++    else:
++        replay_states[key] = row
++
++
++def _store_counter(cur, key, row):
++    next_state, last_receipt, last_id, dirty = row
+     cur.execute('''insert into hc.energy_site_counter_rollup
+       (revision,configuration_sha256,boundary_id,source_id,metric,algorithm_version,cursor_state,last_received_at,last_sample_id,dirty)
+       values(%s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s::uuid,%s)
+@@ -125,7 +145,7 @@
+     cur.execute('delete from hc.energy_site_hour_rollup where revision=%s and configuration_sha256=%s and boundary_id=%s and algorithm_version=%s',params)
+     cur.execute('delete from hc.energy_site_counter_rollup where revision=%s and configuration_sha256=%s and boundary_id=%s and algorithm_version=%s',params)
+     selected=list(doc['channels'].values())
+-    cursor=None;count=0
++    cursor=None;count=0;replay_states={}
+     while True:
+         after_sql=' and (received_at,sample_id)>(%s,%s::uuid)' if cursor else ''
+         cur.execute('''select sample_id,received_at,sample from hc.energy_site_sample
+@@ -140,8 +160,12 @@
+         if count+len(rows)>max_rows:
+             raise ValueError('Rebuild row budget exceeded; roll back this transaction')
+         for sample_id,received_at,raw in rows:
+-            aggregate_sample(cur,config,sample_id,raw)
++            _aggregate_sample(cur,config,sample_id,raw,replay_states)
+         cur.execute('update hc.energy_site_sample set rollup_version=%s where sample_id=any(%s::uuid[])',
+                     (ALGORITHM_VERSION,[str(r[0]) for r in rows]))
+         cursor=(rows[-1][1],str(rows[-1][0]));count+=len(rows)
++    # Publish the final channel cursors in the same all-or-nothing transaction
++    # as hours and markers. Raw-only concurrent writers remain pending.
++    for key, row in replay_states.items():
++        _store_counter(cur, key, row)
+     return dict(processed_samples=count,algorithm_version=ALGORITHM_VERSION,revision=doc['revision'])
+--- a/docs/energy-site-aggregation-v1.md
++++ b/docs/energy-site-aggregation-v1.md
+@@ -39,3 +39,21 @@
+ A minőségszámlálók az aktuális revízió összes feldolgozott mintájára vonatkoznak; ezt az API `quality_scope` és a felület is jelzi. Nem állítunk a kiválasztott hónapra/évre utólag nem vizsgált mintaszámot. A rollup olvasó a DB-válasz időzónáját UTC-re normalizálja; az őszi kétszeres 02:00 külön fizikai óra marad.
+ 
+ Valódi 081/080 vegyesverziós és rollback/jog/concurrency próbák, PG/API/React-build, index-/SQL-terhelés, tartós tároló- és retenciós kapacitás még szükségesek. A SQL-határfake és V8 nem bizonyítja ezeket. A valódi PV-eredet/fizikai idő és a pillanatnyi/tárolós mérleg külön továbbra is nyitott; G20/EN-01/EN-02, DEV-03/08/09 nincs lezárva. Feature kikapcsolása a régi korlátos nyers útra tér vissza, nem gyárt teljes éves mérleget. Éles forrás, séma és runtime nem módosult.
++
++### Bounded replay cursor state (2026-11-30)
++
++Operator replay keeps only the configured three channel cursors in memory and
++writes their final states once, in the same transaction as hours and raw markers.
++Raw pages remain bounded by `batch_size` (1–5000); `max_rows` still aborts the
++whole replay when exceeded. The transaction advisory lock still covers deletion,
++replay, marker updates and final cursor publication. A failing final cursor write
++requires rollback of all derived changes and marker updates. Busy live writers
++continue to retain raw-only evidence; a late row behind the page cursor stays
++pending until a later replay.
++
++The shared counter transition and PostgreSQL numeric hour additions are unchanged;
++no Python Decimal hour accumulation, new algorithm version or schema migration is
++introduced. Live aggregation continues to lock/read/write its SQL cursor for each
++sample. Synthetic before/after hashes and exact SQL equivalence tests cover page
++boundaries, high precision values, reset, meter changes and unknown origin/time.
++A faster weekly replay does not establish a full-year replay or production SLA.
+--- a/infra/backend/energy_site_aggregation.py
++++ b/infra/backend/energy_site_aggregation.py
+@@ -65,6 +65,10 @@
+ 
+ def aggregate_sample(cur, config, sample_id, raw):
+     """Caller holds the aggregate lock and owns the parent sample transaction."""
++    _aggregate_sample(cur, config, sample_id, raw)
++
++
++def _aggregate_sample(cur, config, sample_id, raw, replay_states=None):
+     require_transaction(cur)
+     doc = config.document
+     role = next((r for r,c in doc['channels'].items()
+@@ -73,10 +77,17 @@
+         return
+     channel = doc['channels'][role]
+     key = (doc['revision'],config.digest,doc['boundary_id'],channel['source_id'],channel['metric'],ALGORITHM_VERSION)
+-    cur.execute('''select cursor_state,last_received_at,last_sample_id,dirty from hc.energy_site_counter_rollup
+-      where revision=%s and configuration_sha256=%s and boundary_id=%s and source_id=%s and metric=%s and algorithm_version=%s
+-      for update''',key)
+-    row = cur.fetchone()
++    if replay_states is None:
++        cur.execute('''select cursor_state,last_received_at,last_sample_id,dirty from hc.energy_site_counter_rollup
++          where revision=%s and configuration_sha256=%s and boundary_id=%s and source_id=%s and metric=%s and algorithm_version=%s
++          for update''',key)
++        row = cur.fetchone()
++    else:
++        # A rebuild has deleted this revision's cursors while holding the same
++        # transaction lock as live aggregation. Only three channel cursors are
++        # retained; repeatedly updating their SQL rows creates growing work in
++        # one long transaction. Live writes still use the locked SQL cursor.
++        row = replay_states.get(key)
+     receipt = datetime.fromisoformat(raw['received_at'].replace('Z','+00:00'))
+     state = row[0] if row else empty_counter_state()
+     dirty = bool(row and row[3])
+@@ -107,6 +118,15 @@
+                 last_received_at=greatest(hc.energy_site_hour_rollup.last_received_at,excluded.last_received_at)''',
+                 (*key,part['bucket_start'],part['energy_kwh'],part['coverage_seconds'],part['first_at'],part['last_at'],part['run_token'],part['last_received_at']))
+     last_receipt,last_id = max((receipt,str(sample_id)),(row[1],str(row[2]))) if row else (receipt,str(sample_id))
++    row = (next_state, last_receipt, last_id, dirty)
++    if replay_states is None:
++        _store_counter(cur, key, row)
++    else:
++        replay_states[key] = row
++
++
++def _store_counter(cur, key, row):
++    next_state, last_receipt, last_id, dirty = row
+     cur.execute('''insert into hc.energy_site_counter_rollup
+       (revision,configuration_sha256,boundary_id,source_id,metric,algorithm_version,cursor_state,last_received_at,last_sample_id,dirty)
+       values(%s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s::uuid,%s)
+@@ -125,7 +145,7 @@
+     cur.execute('delete from hc.energy_site_hour_rollup where revision=%s and configuration_sha256=%s and boundary_id=%s and algorithm_version=%s',params)
+     cur.execute('delete from hc.energy_site_counter_rollup where revision=%s and configuration_sha256=%s and boundary_id=%s and algorithm_version=%s',params)
+     selected=list(doc['channels'].values())
+-    cursor=None;count=0
++    cursor=None;count=0;replay_states={}
+     while True:
+         after_sql=' and (received_at,sample_id)>(%s,%s::uuid)' if cursor else ''
+         cur.execute('''select sample_id,received_at,sample from hc.energy_site_sample
+@@ -140,8 +160,12 @@
+         if count+len(rows)>max_rows:
+             raise ValueError('Rebuild row budget exceeded; roll back this transaction')
+         for sample_id,received_at,raw in rows:
+-            aggregate_sample(cur,config,sample_id,raw)
++            _aggregate_sample(cur,config,sample_id,raw,replay_states)
+         cur.execute('update hc.energy_site_sample set rollup_version=%s where sample_id=any(%s::uuid[])',
+                     (ALGORITHM_VERSION,[str(r[0]) for r in rows]))
+         cursor=(rows[-1][1],str(rows[-1][0]));count+=len(rows)
++    # Publish the final channel cursors in the same all-or-nothing transaction
++    # as hours and markers. Raw-only concurrent writers remain pending.
++    for key, row in replay_states.items():
++        _store_counter(cur, key, row)
+     return dict(processed_samples=count,algorithm_version=ALGORITHM_VERSION,revision=doc['revision'])
+--- a/infra/backend/tests/test_energy_site_aggregate_postgres.py
++++ b/infra/backend/tests/test_energy_site_aggregate_postgres.py
+@@ -200,6 +200,65 @@
+         self.assertTrue(loops)
+         self.assertLessEqual(sum(loops),3)
+ 
++    def test_rebuild_matches_live_sql_exactly_across_pages_and_decimal_boundaries(self):
++        from dataclasses import replace
++        seconds=sorted(set(range(0,3661,60))|{3599,3601})
++        samples=[]
++        for second in seconds:
++            for role in self.config.document['channels']:
++                # More than the default Decimal precision; hour additions must
++                # retain PostgreSQL numeric semantics rather than Python sums.
++                value=str(second if second<180 else second-180)+'.123456789012345678901234567890123456789'
++                sample=self.sample(role,second,value)
++                if second==240:sample=replace(sample,origin='unknown',measured_at=None)
++                if second==420:sample=replace(sample,meter_id='replacement-meter')
++                samples.append(sample)
++        self.append(samples)
++        def snapshot():
++            return [self.conn.execute('select row_to_json(t)::text from hc.'+table+' t order by '+order).fetchall()
++                for table,order in [('energy_site_sample','sample_id'),
++                  ('energy_site_counter_rollup','revision,source_id,metric,algorithm_version'),
++                  ('energy_site_hour_rollup','revision,source_id,metric,algorithm_version,bucket_start')]]
++        before=snapshot()
++        for batch in (1,7,5000):
++            with self.subTest(batch_size=batch),self.conn.transaction(),self.conn.cursor() as cur:
++                rebuild_site_rollups(cur,self.config,batch_size=batch)
++            self.assertEqual(snapshot(),before)
++        state=self.conn.execute('select cursor_state from hc.energy_site_counter_rollup limit 1').fetchone()[0]
++        self.assertEqual(state['unknown_origin'],1);self.assertEqual(state['unknown_time'],1)
++
++    def test_rebuild_counter_sql_work_is_bounded_by_channels(self):
++        samples=[self.sample(role,second,str(second)) for second in range(0,601,60) for role in self.config.document['channels']]
++        self.append(samples,aggregate=False)
++        calls=[]
++        with self.conn.transaction(),self.conn.cursor() as cur:
++            class CountCursor:
++                def __getattr__(self,name):return getattr(cur,name)
++                def execute(self,sql,params=None):
++                    if 'hc.energy_site_counter_rollup' in sql:calls.append(sql)
++                    return cur.execute(sql,params)
++            result=rebuild_site_rollups(CountCursor(),self.config,batch_size=2)
++        self.assertEqual(result['processed_samples'],len(samples))
++        self.assertEqual(sum(sql.startswith('select ') for sql in calls),0)
++        self.assertEqual(sum(sql.startswith('insert ') for sql in calls),3)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_counter_rollup').fetchone()[0],3)
++
++    def test_final_cursor_write_failure_rolls_back_hours_markers_and_cursors(self):
++        self.append([self.sample('grid_import',0,0),self.sample('grid_import',60,1)])
++        self.append([self.sample('grid_import',120,2)],aggregate=False)
++        def snapshot():
++            return [self.conn.execute('select row_to_json(t)::text from hc.'+table+' t order by 1').fetchall()
++                for table in ('energy_site_sample','energy_site_counter_rollup','energy_site_hour_rollup')]
++        before=snapshot()
++        self.conn.execute("""create function hc.reject_final_cursor_test() returns trigger language plpgsql as $$
++          begin raise exception 'synthetic final cursor failure'; end $$;
++          create trigger reject_final_cursor_test before insert on hc.energy_site_counter_rollup for each row execute function hc.reject_final_cursor_test()""")
++        try:
++            with self.assertRaises(self.psycopg.errors.RaiseException),self.conn.transaction(),self.conn.cursor() as cur:
++                rebuild_site_rollups(cur,self.config,batch_size=1)
++            self.assertEqual(snapshot(),before)
++        finally:self.conn.execute('drop trigger reject_final_cursor_test on hc.energy_site_counter_rollup;drop function hc.reject_final_cursor_test()')
++
+     def test_retry_does_not_double_energy_or_coverage(self):
+         samples=[self.sample('grid_import',0,0),self.sample('grid_import',60,1)]
+         self.append(samples);self.append(samples)

@@ -5,6 +5,7 @@ import { StatBarChartPanel } from "../../chartPrimitives";
 import { Card, IconButton, Table } from "../../uiPrimitives";
 import { announceUtilityChange, budapestToday, historyRows, meterDraft, quantity, readingDraft } from "./utilityModel.mjs";
 import UtilityP1 from "./UtilityP1";
+import GrowattProductionTile from "./GrowattProductionTile";
 import EnergyHistory from "../powerWall/EnergyHistory";
 
 export function MeterForm({ meter, onSave, onCancel, busy, embedded = false }) {
@@ -325,6 +326,7 @@ export default function Utility({ setToast }) {
     {error && <div className="error-box" role="alert">{error}</div>}
     {loading && <p role="status">Adatok betöltése…</p>}
     <UtilityP1 meterTiles={<>
+      <GrowattProductionTile />
       {meterTiles(gasMeters)}
       {gasMeter && meterKpis(gasMeter)}
     </>}>

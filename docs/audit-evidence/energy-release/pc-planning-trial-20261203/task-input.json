@@ -1,0 +1,10 @@
+{
+  "entity_id": 123,
+  "power_basis": "estimated",
+  "watts": 128,
+  "uncertainty_w": 72,
+  "run_seconds": 1800,
+  "earliest_start": "2026-12-03T10:15:00.000Z",
+  "deadline": "2026-12-04T09:00:00+00:00",
+  "control_allowed": false
+}

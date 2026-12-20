@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "receipt_origin": "user_supplied_not_agent_root_execution",
+  "manifest_sha256_matches": true,
+  "manifest_sha256": "5798bbcaf50c20dfe46fddf4df72287eb9964eb1f6bd86cbf08160510981b809",
+  "sealed_files_verified": {
+    "site-foundation-20261130": 79,
+    "dev03-annual-replay-20261130": 121
+  },
+  "compose_matches_release_baseline": true,
+  "sealed_preparation_status_retained": true,
+  "production_changed": false
+}

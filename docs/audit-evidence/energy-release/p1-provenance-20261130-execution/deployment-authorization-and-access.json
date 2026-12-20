@@ -1,0 +1,17 @@
+{
+  "release": "p1-provenance-20261130",
+  "authorized_at_recorded_utc": "2026-11-30T18:52:08.225970+00:00",
+  "authorization_origin": "user_message",
+  "authorization_text": "élesítsd akkor",
+  "maintenance_window_authorized": true,
+  "scope": "Only the sealed P1 provenance/readers/UI release: three images and migration 079.",
+  "command": "sudo python3 -B /srv/docker/homecontrol/docs/audit-evidence/energy-release/p1-provenance-20261130/release.py deploy --accept-maintenance-window",
+  "agent_attempt_used_sudo_noninteractive": true,
+  "agent_attempt_exit_code": 1,
+  "agent_attempt_error": "sudo: a password is required",
+  "release_helper_executed": false,
+  "live_deploy_executed": false,
+  "production_changed": false,
+  "package_seal_sha256": "3792171ae8de872d2e0d0dd86388cd4bd7d9bcb958ad57445b970e4e39caa27c",
+  "remaining": "User must start the already-authorized command in their own server terminal; password must stay in that terminal. Await final JSON, then verify actual runtime."
+}

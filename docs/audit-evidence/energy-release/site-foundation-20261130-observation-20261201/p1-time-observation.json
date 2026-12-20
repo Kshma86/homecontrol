@@ -1,0 +1,64 @@
+{
+  "today": {
+    "rows": 3388,
+    "crc_false": 0,
+    "replayed_true": 0,
+    "retained_true": 0,
+    "invalid_timestamp": 0,
+    "max_delta_seconds": 27.794719,
+    "min_delta_seconds": 26.432434,
+    "future_source_time": 3388
+  },
+  "latest": [
+    {
+      "origin": "measured",
+      "replayed": false,
+      "retained": false,
+      "received_at": "2026-12-01T09:38:02.224392+01:00",
+      "source_time": "2026-12-01T09:38:30+01:00",
+      "crc_validated": true,
+      "delta_seconds": 27.775608,
+      "invalid_fields": [],
+      "source_timestamp": "261201093830W",
+      "provenance_version": 1
+    },
+    {
+      "origin": "measured",
+      "replayed": false,
+      "retained": false,
+      "received_at": "2026-12-01T09:37:52.209196+01:00",
+      "source_time": "2026-12-01T09:38:20+01:00",
+      "crc_validated": true,
+      "delta_seconds": 27.790804,
+      "invalid_fields": [],
+      "source_timestamp": "261201093820W",
+      "provenance_version": 1
+    },
+    {
+      "origin": "measured",
+      "replayed": false,
+      "retained": false,
+      "received_at": "2026-12-01T09:37:42.205281+01:00",
+      "source_time": "2026-12-01T09:38:10+01:00",
+      "crc_validated": true,
+      "delta_seconds": 27.794719,
+      "invalid_fields": [],
+      "source_timestamp": "261201093810W",
+      "provenance_version": 1
+    },
+    {
+      "origin": "measured",
+      "replayed": false,
+      "retained": false,
+      "received_at": "2026-12-01T09:37:32.276389+01:00",
+      "source_time": "2026-12-01T09:38:00+01:00",
+      "crc_validated": true,
+      "delta_seconds": 27.723611,
+      "invalid_fields": [],
+      "source_timestamp": "261201093800W",
+      "provenance_version": 1
+    }
+  ],
+  "checked_at": "2026-12-01T09:38:08.999018+01:00",
+  "server_timezone": "Europe/Budapest"
+}

@@ -1,0 +1,16 @@
+{
+  "pc_is_on": true,
+  "pc_sessions": 0,
+  "pc_latest_control": {
+    "can_stop": false,
+    "can_start": false,
+    "interruptible": false,
+    "ack_timeout_seconds": null
+  },
+  "pc_draft_revisions": 1,
+  "pc_recommendations": 1,
+  "pc_active_power_schedules": 0,
+  "unrelated_containers_unchanged": 14,
+  "compose_unchanged": true,
+  "application_restarted": false
+}

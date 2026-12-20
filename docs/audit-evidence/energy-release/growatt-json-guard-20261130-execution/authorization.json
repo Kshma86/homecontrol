@@ -1,0 +1,8 @@
+{
+  "schema": "hc.growatt.deployment-authorization.v1",
+  "date": "2026-11-30",
+  "user_instruction": "ok csin\u00e1ld",
+  "scope": "execute the documented single-poller release now, including the brief data collection interruption and startup-failure rollback",
+  "agent_sudo_attempt": "sudo -n requires a password; no deployment performed by that attempt",
+  "production_changed": false
+}

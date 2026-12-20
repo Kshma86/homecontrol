@@ -1,0 +1,11 @@
+{
+  "artifact_checks_passed": true,
+  "manifest_sha256": "e2d221fa2f77eb4d931e2388e2cb681f5a35f9312f7fb80a1e3d359334bab775",
+  "backend_tests": 141,
+  "critical_tests": 99,
+  "frontend_tests": 725,
+  "helper_tests": 38,
+  "full_http_sql_browser": true,
+  "root_preflight_complete": false,
+  "production_changed": false
+}

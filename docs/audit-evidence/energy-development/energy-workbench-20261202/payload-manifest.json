@@ -1,0 +1,22 @@
+{
+  "files": {
+    "backend/app.py": "c3a819cc386b2a46a0cb43b431ee110d8a1db65908c22c1a69af9c1c0e9e2623",
+    "backend/energy_forecast.py": "a513f23db8a13af97f0eaf8ace999a8541eaeb6cb707144c78f578571a5da0b5",
+    "backend/energy_manager.py": "4834f2c0578944ba19ff28c1f2e63a5cac40f853226db6434dafbab823df8ae5",
+    "backend/energy_optimizer.py": "7fc103b7edeefa024aa803ed34759e013aabb3bdf59240283d1214a669f57589",
+    "backend/energy_outcome.py": "b5c3bbd790597067d801064010ccb61623e68d8381b83778849ef0c0a4dda229",
+    "backend/energy_pilot.py": "99885dbca2716c5f385caa0d1fcc0e2917d1e65e96839e8ed87b9fb3e37c1770",
+    "backend/energy_shadow_runner.py": "79ce7e58dcbe486b18f21bd246fd1a995b9b6a84dd7673a9c474161a1f6d9b7d",
+    "backend/energy_workbench.sql": "acd044bdc1407a62ed5e950c5bef9f95c78909935ef1ce288e15bd3ccc4ff01d",
+    "backend/energy_workbench_api.py": "31123bd374cb28018173ecd4764848e83ff84c01ee2898e9ca547196485c15a7",
+    "backend/energy_workbench_provider.py": "d617ae120948e3ef8d015869c4550463d2e45e861958d547ab7ae7f7d9a4dae3",
+    "backend/energy_workbench_store.py": "6b56dd2a6c384d6d7ef094c5aa4df4c916fd87572ff35e12684f4c68e806e5cf",
+    "backend/tests/test_energy_workbench.py": "9389dcf0f86037f93da3d3e52384373e2334ace6e46abcb9234f78067c5b2915",
+    "frontend/src/features/powerWall/ConsumerConstraintEditor.jsx": "d3f6cd581144495f3d0ebe90e37bda122b9db3a2a5b3bdd72b92163a836bd7d5",
+    "frontend/src/features/utility/EnergyWorkbench.jsx": "85c0522d2ab72624ebaf9c1a49ca5afbc6d696005f1001a4cde2399a7b480f32",
+    "frontend/src/features/utility/Utility.jsx": "6d1f750cce41c85d01381ad7ffad584cbbfd768faa8097a08ae5b03a177d4813",
+    "frontend/src/features/utility/energyWorkbenchModel.mjs": "e9bf247f23f41c62ca1fd2e411f425aa91c82c763ccb794cf7feabd04c3db857",
+    "frontend/src/styles.css": "66acce3d5b7669f48f030694a88ccc395ddbd3219b6e0f7aed527b095217b5d7",
+    "frontend/tests/energy-workbench-model.test.mjs": "63c8e4875f152a743acae4f47c875c3ea0d3794627aa1f5c4f22da2e5771ec0f"
+  }
+}

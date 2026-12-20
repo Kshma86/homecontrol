@@ -1,0 +1,49 @@
+--- a/infra/frontend/src/features/home/energyFlowModel.mjs
++++ b/infra/frontend/src/features/home/energyFlowModel.mjs
+@@ -44,7 +44,7 @@
+   return null;
+ }
+ 
+-export function energyFlowModel({ p1, solar, saldo, history, historyError = "", power, powerError = "", p1Error = "", solarError = "", saldoError = "", batteryEnabled = false, now }) {
++export function energyFlowModel({ p1, solar, saldo, history, historyError = "", power, powerError = "", p1Error = "", solarError = "", saldoError = "", now }) {
+   const p1Elapsed = responseElapsedMs(p1, now);
+   const receiptAge = energyNumber(p1?.receipt_age_sec);
+   const gridFresh = !p1Error && p1?.status === "received" && p1?.retained === false && !p1?.error
+@@ -87,8 +87,8 @@
+   const dailyBalance = historyEnergyBalance(history);
+   const historyFresh = !historyError && history?.window === "day" && Number.isFinite(historyElapsed)
+     && historyElapsed <= 120000 && Number.isFinite(historyNow) && sameDay(historyNow, history.start);
+-  const todayHome = !storageConfigured && !batteryEnabled && historyFresh ? dailyBalance.house_kwh : null;
+-  const todayHomeReason = storageConfigured ? "storage_history_unsupported" : batteryEnabled ? "storage_unsupported"
++  const todayHome = !storageConfigured && historyFresh ? dailyBalance.house_kwh : null;
++  const todayHomeReason = storageConfigured ? "storage_history_unsupported"
+     : historyFresh ? dailyBalance.house_reason : "missing_input";
+   const todayGrid = historyFresh ? dailyBalance.grid_balance_kwh : null;
+   const todayGridReason = historyFresh ? dailyBalance.grid_reason : "missing_input";
+--- a/infra/frontend/tests/home-energy-flow.test.mjs
++++ b/infra/frontend/tests/home-energy-flow.test.mjs
+@@ -130,7 +130,7 @@
+ test("daily household balance rejects stale, failed, wrong-day, shifted and storage contexts", () => {
+   for (const alter of [i=>i.now=120001, i=>i.historyError="network", i=>i.history.window="rolling",
+     i=>i.history.generated_at="2026-11-25T00:00:00Z", i=>i.history.balance_input.start+=1,
+-    i=>i.history.balance_input.topology="storage", i=>i.batteryEnabled=true,
++    i=>i.history.balance_input.topology="storage",
+     i=>i.history.balance_input.channels.production.covered_seconds-=1,
+     i=>i.history.balance_input.channels.production.origin="unknown"]) {
+     const input = fixture();addHistory(input);alter(input);
+@@ -168,3 +168,15 @@
+   input.p1.rows[3].unit = "kW"; input.p1.rows[4].status = "missing";
+   assert.deepEqual(energyFlowModel(input).phaseCurrents, [null, null, null]);
+ });
++
++test("battery display toggle cannot change a configured daily household balance or measured zero", () => {
++  for (const values of [[2,1,.5],[0,0,0]]) {
++    const input=fixture();addHistory(input,...values);
++    const hidden=energyFlowModel({...input,batteryEnabled:false});
++    const shown=energyFlowModel({...input,batteryEnabled:true});
++    assert.equal(shown.todayHome,hidden.todayHome);assert.equal(shown.todayHomeReason,hidden.todayHomeReason);
++    assert.equal(shown.todayGrid,hidden.todayGrid);assert.equal(shown.todayHome,values[0]+values[1]-values[2]);
++    input.history.balance_input.topology="storage";
++    for (const batteryEnabled of [false,true]) assert.equal(energyFlowModel({...input,batteryEnabled}).todayHome,null);
++  }
++});

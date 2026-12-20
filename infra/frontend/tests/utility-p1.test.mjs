@@ -86,3 +86,24 @@ test("combined phase card includes phase current and adapter fields are escaped"
   assert.match(html, /&lt;script&gt;test&lt;\/script&gt;/);
   assert.doesNotMatch(html, /<script>/);
 });
+
+test("Reader and ADA phase currents share compact display without losing fractions", () => {
+  for (const phase of [1, 2, 3]) {
+    const current = {key: `current_phase_l${phase}`, label: `L${phase} áram`, unit: "A", status: "received", group: "Fázisadatok"};
+    for (const [value, expected] of [["003", "3 A"], ["3.000", "3 A"], ["000", "0 A"],
+      ["0.000", "0 A"], ["003.1200", "3,12 A"], ["0.0000100", "0,00001 A"]]) {
+      assert.equal(p1Value({...current, value}), expected);
+      assert.ok(render({status: "received", received_at: new Date(now).toISOString(), rows: [{...current, value}]}).includes(`data-phase="${phase}" data-metric="current">${expected}`));
+    }
+    assert.equal(p1Value({...current, value: null, status: "missing"}), "Nincs adat");
+    assert.equal(p1Value({...current, value: "bad", status: "invalid"}), "Hibás érték");
+  }
+});
+
+test("Reader limiter uses reported kW while ADA unspecified units remain explicit", () => {
+  const limiter = {key: "limiter_threshold", label: "Limiter határérték", value: "90.000", unit: "kW",
+    obis: "0-0:17.0.0.255", group: "Kiolvasott korlátok", status: "received"};
+  assert.equal(p1Value(limiter), "90,000 kW");
+  assert.match(render({status: "received", received_at: new Date(now).toISOString(), rows: [limiter]}), /90,000 kW/);
+  assert.equal(p1Value({...limiter, unit: ""}), "90,000");
+});

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "original_files": 785,
+  "changed": [],
+  "parent_seals_verified": [
+    "/srv/docker/homecontrol/docs/audit-evidence/energy-release/site-foundation-20261130",
+    "/srv/docker/homecontrol/docs/audit-evidence/energy-release/consumer-profiles-recovery-20261201",
+    "/srv/docker/homecontrol/docs/audit-evidence/energy-release/tariff-costs-20261202"
+  ]
+}

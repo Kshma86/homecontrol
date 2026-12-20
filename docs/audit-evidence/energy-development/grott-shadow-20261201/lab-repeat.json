@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "checked_at": "2026-12-01T13:11:17.737506+00:00",
+  "command": "python3 -B docs/audit-evidence/energy-development/grott-shadow-20261201/lab.py --upstream /tmp/hc-grott-shadow-20261201/upstream",
+  "unit_tests": 31,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "synthetic_cli_matched_pairs": 3,
+  "synthetic_cli_failed_pairs": 0,
+  "synthetic_differential_profiles": 2,
+  "network": "none",
+  "production_mounts": false,
+  "real_logger_compatibility_verified": false,
+  "cutover_allowed": false,
+  "production_changed": false
+}

@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-01T09:35:19.867Z",
+  "read_only": true,
+  "viewports": [],
+  "page_errors": [],
+  "http_errors": [
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    }
+  ],
+  "blocked_writes": [
+    {
+      "path": "/api/page-usage/event",
+      "method": "POST"
+    }
+  ],
+  "api_gets": {
+    "/api/deployment/status": 1,
+    "/api/ai/status": 1,
+    "/api/admin/bootstrap": 1,
+    "/api/utility/reminders": 1,
+    "/api/utility/p1/source": 5,
+    "/api/utility": 1,
+    "/api/utility/p1": 5,
+    "/api/utility/p1/recording": 5,
+    "/api/power-wall/energy-balance": 1,
+    "/api/utility/p1/phases": 2,
+    "/api/utility/saldo": 2,
+    "/api/context/solar": 2,
+    "/api/power-wall/energy-history": 2
+  },
+  "ok": false,
+  "failure": "locator.waitFor: Timeout 45000ms exceeded.\nCall log:\n  - waiting for getByText('Mai P1-szaldó', { exact: true }) to be visible\n"
+}

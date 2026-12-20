@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "real_http_sql": true,
+  "api_injection": false,
+  "production_changed": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "pc_stays_on": true,
+      "always_on_reservation_preserved": true,
+      "control_fields_absent": true,
+      "only_energy_inputs_required": true,
+      "simulation": true,
+      "nonexecuting_recommendation_saved": true,
+      "control_session_rejected": true,
+      "sessions": 0,
+      "published": 0,
+      "archive_after_reload": true,
+      "overflow": false,
+      "js_errors": []
+    },
+    {
+      "width": 390,
+      "pc_stays_on": true,
+      "always_on_reservation_preserved": true,
+      "control_fields_absent": true,
+      "only_energy_inputs_required": true,
+      "simulation": true,
+      "nonexecuting_recommendation_saved": true,
+      "control_session_rejected": true,
+      "sessions": 0,
+      "published": 0,
+      "archive_after_reload": true,
+      "overflow": false,
+      "js_errors": []
+    }
+  ]
+}

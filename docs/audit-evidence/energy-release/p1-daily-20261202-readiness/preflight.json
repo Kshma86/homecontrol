@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "source_files_verified": 9,
+  "schema_verified": true,
+  "seed_pin_verified": true,
+  "release": "p1-daily-20261202",
+  "production_changed": false,
+  "interval": "hourly_at_minute_20_UTC",
+  "grace_seconds": 3600,
+  "max_days_per_run": 7,
+  "app_restart_required": false,
+  "root_required_for_install": true
+}

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "tests": 145,
+  "new_power_tests": 20,
+  "existing_tests_executed": 125,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "candidate_image_tested": true
+}

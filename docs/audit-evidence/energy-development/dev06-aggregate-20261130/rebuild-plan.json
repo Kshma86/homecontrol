@@ -1,0 +1,12 @@
+{
+  "schema": "hc.energy.rollup.rebuild-plan.v1",
+  "revision": "lab-site-r1",
+  "configuration_sha256": "ed579b45475d872a47bd961bf6ae86b3593b091f2c0f7de76f6c798d49d76a04",
+  "batch_size": 1000,
+  "max_rows": 1000000,
+  "sql_executed": false,
+  "database_contacted": false,
+  "script_sha256": "443958ed6c94e5b636e6285d13c3876e4f14818fe66d7a33b11e766b15b2f5ca",
+  "io_guard": "Socket/DNS and child processes denied by Python audit hook",
+  "synthetic_fixture_only": true
+}

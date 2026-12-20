@@ -1,0 +1,92 @@
+{
+  "row_count": 8127,
+  "opening": {
+    "at": "2026-12-01 00:04:42.996611+01:00",
+    "imported": "30112.194",
+    "exported": "30921.054",
+    "identity": [
+      "440182130006954",
+      "AUX1030330006954"
+    ],
+    "counter_times": {
+      "imported": "2026-12-01 00:02:43.009908+01:00",
+      "exported": "2026-12-01 00:04:42.996611+01:00"
+    }
+  },
+  "closing": {
+    "at": "2026-12-01 22:41:11.711800+01:00",
+    "imported": "30127.514",
+    "exported": "30926.208",
+    "identity": [
+      "440182130006954",
+      "AUX1030330006954"
+    ],
+    "counter_times": {
+      "imported": "2026-12-01 22:41:11.711800+01:00",
+      "exported": "2026-12-01 22:40:21.669322+01:00"
+    }
+  },
+  "balance": {
+    "import_kwh": 15.32,
+    "export_kwh": 5.154,
+    "balance_kwh": -10.166,
+    "estimated": true,
+    "partial": true,
+    "reason": "A k\u00e9t \u00f3ra\u00e1ll\u00e1s elt\u00e9r\u0151 id\u0151pontb\u00f3l sz\u00e1rmazik; az egyenleg k\u00f6zel\u00edt\u0151 \u00e9rt\u00e9k.",
+    "observed_start": "2026-12-01T00:04:42.996611+01:00",
+    "observed_end": "2026-12-01T22:41:11.711800+01:00",
+    "opening_source": "p1",
+    "opening_bracket": null,
+    "opening_import_kwh": 30112.194,
+    "opening_export_kwh": 30921.054,
+    "current_import_kwh": 30127.514,
+    "current_export_kwh": 30926.208,
+    "registers_asynchronous": true,
+    "data_quality": {
+      "opening": {
+        "origin": "measured",
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "p1-esp-p1-1",
+        "measurement_point": "unconfigured",
+        "configuration_version": "source-selection-10",
+        "topology": "unknown",
+        "origin_evidence": "reader_metadata",
+        "crc_validated": true,
+        "crc_evidence": "reader_reported",
+        "authentication": "unknown",
+        "principal_id": null,
+        "channel_id": "p1-mqtt-unverified-publisher",
+        "data_path": "unknown",
+        "retained": false,
+        "replayed": false,
+        "provenance_version": 1
+      },
+      "closing": {
+        "origin": "measured",
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "p1-esp-p1-1",
+        "measurement_point": "unconfigured",
+        "configuration_version": "source-selection-10",
+        "topology": "unknown",
+        "origin_evidence": "reader_metadata",
+        "crc_validated": true,
+        "crc_evidence": "reader_reported",
+        "authentication": "unknown",
+        "principal_id": null,
+        "channel_id": "p1-mqtt-unverified-publisher",
+        "data_path": "unknown",
+        "retained": false,
+        "replayed": false,
+        "provenance_version": 1
+      },
+      "scope": "endpoint_evidence_only"
+    },
+    "current_import_at": "2026-12-01T22:41:11.711800+01:00",
+    "current_export_at": "2026-12-01T22:40:21.669322+01:00"
+  },
+  "nonmonotonic_pairs": [],
+  "identity_mismatches": 0,
+  "integrity_rows": []
+}

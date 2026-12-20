@@ -1,0 +1,10 @@
+{
+  "mode": "offline_shadow",
+  "no_cutover": true,
+  "logger_ip": "192.0.2.10",
+  "binding": {
+    "profile": "T06NNNNXMOD",
+    "inverter_serial": "LABINV0001",
+    "logger_serial": "LABLOG0001"
+  }
+}

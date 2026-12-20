@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "permission_denied": true,
+  "protected_env_related": true,
+  "sudo_password_required": true,
+  "production_changed": false,
+  "raw_output_withheld": true
+}

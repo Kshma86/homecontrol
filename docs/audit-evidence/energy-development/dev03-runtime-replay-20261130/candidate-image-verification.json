@@ -1,0 +1,105 @@
+{
+  "production_changed": false,
+  "source_manifest_sha256": "f662e7d3b7bff00e8670a8b5f1369ac97873b07f09c53295d4a1ba4d5717c2e6",
+  "images": {
+    "backend": {
+      "source_files_verified": 860,
+      "legacy_app_absent": true,
+      "python": "3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]",
+      "requirements": {
+        "blinker": "1.9.0",
+        "click": "8.5.0",
+        "flask": "3.1.3",
+        "flask-sock": "0.7.0",
+        "gunicorn": "23.0.0",
+        "h11": "0.16.0",
+        "itsdangerous": "2.2.0",
+        "jinja2": "3.1.6",
+        "markupsafe": "3.0.4",
+        "packaging": "26.3",
+        "paho-mqtt": "2.1.0",
+        "pillow": "13.0.0",
+        "pip": "26.3",
+        "psycopg": "3.2.1",
+        "psycopg-binary": "3.2.1",
+        "pyelftools": "0.32",
+        "simple-websocket": "1.1.0",
+        "typing-extensions": "4.16.0",
+        "websocket-client": "1.8.0",
+        "werkzeug": "3.1.9",
+        "wsproto": "1.3.2",
+        "certifi": "2026.11.20",
+        "charset-normalizer": "3.5.3",
+        "idna": "3.20",
+        "macaddress": "2.0.2",
+        "pycryptodome": "4.6.0",
+        "requests": "2.34.2",
+        "tplinkrouterc6u": "5.43.0",
+        "urllib3": "2.8.0"
+      },
+      "dependency_differences": {
+        "pip": {
+          "expected": "26.2.2",
+          "actual": "26.3"
+        }
+      },
+      "module_paths": {
+        "aggregation": "/src/infra/backend/energy_site_aggregation.py",
+        "storage": "/src/infra/backend/energy_site_storage.py"
+      },
+      "baked_sources": true,
+      "id": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "cmd": [
+        "gunicorn",
+        "--config",
+        "gunicorn_conf.py",
+        "--bind",
+        "127.0.0.1:5000",
+        "--workers",
+        "1",
+        "--threads",
+        "8",
+        "--timeout",
+        "600",
+        "--access-logfile",
+        "-",
+        "--error-logfile",
+        "-",
+        "wsgi:app"
+      ],
+      "working_dir": "/src/infra/backend",
+      "user": "1000:1000"
+    },
+    "ingest": {
+      "source_files_verified": 860,
+      "legacy_app_absent": true,
+      "python": "3.11.16 (main, Sep 19 2026, 01:04:43) [GCC 14.2.0]",
+      "requirements": {
+        "packaging": "26.3",
+        "paho-mqtt": "2.1.0",
+        "pip": "26.3",
+        "psycopg2-binary": "2.9.13",
+        "setuptools": "84.2.1",
+        "wheel": "0.46.3"
+      },
+      "dependency_differences": {
+        "pip": {
+          "expected": "26.2.2",
+          "actual": "26.3"
+        }
+      },
+      "module_paths": {
+        "aggregation": "/src/apps/hc_ingest/energy_site_aggregation.py",
+        "storage": "/src/apps/hc_ingest/energy_site_storage.py"
+      },
+      "baked_sources": true,
+      "id": "sha256:3c88a2928060bcd8e3e2412c7f368019b255769ddec347256d53c5fcbecf50d4",
+      "cmd": [
+        "python",
+        "mqtt_ingest_multi.py"
+      ],
+      "working_dir": "/src/apps/hc_ingest",
+      "user": "1000:1000"
+    }
+  }
+}

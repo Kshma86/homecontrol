@@ -1,0 +1,17 @@
+{
+  "services": {
+    "backend": {
+      "image": "sha256:e9763cd3e4324603012045d8a03c4554c667d7c4dbef80ebfc9d78621ea6474a",
+      "environment": {
+        "LAB_DSN": "host=db dbname=constraints user=hc_app connect_timeout=3",
+        "PYTHONPATH": "/app:/lab",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "ENERGY_CONSUMER_DRAFTS_ENABLED": "1",
+        "ENERGY_CONSUMER_OPERATOR_MODE": "legacy_shared"
+      }
+    },
+    "frontend": {
+      "image": "sha256:a2c27cc330ad6a2df35ae838197df5b8e2053513e8bcec9d39b6e457fa40c8e4"
+    }
+  }
+}

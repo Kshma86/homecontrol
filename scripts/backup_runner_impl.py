@@ -33,8 +33,9 @@ def required_targets(mode, settings):
     if mode=='check': return ['restic_check'] if settings['restic_enabled'] else []
     targets=['local_archive']
     if mode=='weekly' or settings['restic_required']: targets.append('restic')
+    if mode=='local' and settings['restic_required'] and is_router(settings): targets.append('restic_check')
     if mode=='weekly':
-        if is_router(settings): targets.append('secrets_bundle')
+        if is_router(settings): targets.extend(['secrets_bundle', 'restic_retention', 'restic_restore'])
         else: targets.append('gitea_dump')
         if settings['git_enabled']:
             targets.extend(git_targets or ['git_offsite'])

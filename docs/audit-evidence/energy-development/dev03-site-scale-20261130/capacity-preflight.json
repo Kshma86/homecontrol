@@ -1,0 +1,17 @@
+{
+  "available_memory_bytes": 27397640192,
+  "host_cpus": 4,
+  "docker_memory_bytes": 33417957376,
+  "load_average": [
+    "0.37",
+    "0.64",
+    "0.66"
+  ],
+  "tmp_free_bytes": 74767142912,
+  "pg_memory_limit_gib": 10,
+  "pg_data_tmpfs_limit_gib": 8,
+  "client_memory_limit_gib": 1,
+  "cpus_per_container": 1,
+  "source_and_restore_clusters_simultaneous": false,
+  "production_changed": false
+}

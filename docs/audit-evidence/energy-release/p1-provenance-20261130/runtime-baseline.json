@@ -1,0 +1,278 @@
+{
+  "homecontrol-backend": {
+    "id": "834b1d47bbd3ec528c8693b5c6c3ef6c46ca820fc13413aef2088c9592fa1ecc",
+    "image": "sha256:10d45f0a284971b1cfbee15b91750e3383847c63f99a419eedc51f13d9d6fa05",
+    "started_at": "2026-11-29T13:12:23.711536229Z",
+    "health": "healthy",
+    "restart_count": 0,
+    "working_dir": "/app",
+    "cmd": [
+      "gunicorn",
+      "--config",
+      "gunicorn_conf.py",
+      "--bind",
+      "0.0.0.0:5000",
+      "--workers",
+      "1",
+      "--threads",
+      "8",
+      "--timeout",
+      "600",
+      "--access-logfile",
+      "-",
+      "--error-logfile",
+      "-",
+      "wsgi:app"
+    ],
+    "feature_flags": {
+      "P1_RECORDING_ENABLED": null,
+      "ENERGY_SITE_ENABLED": null,
+      "ENERGY_SITE_POWER_ENABLED": null,
+      "ENERGY_SITE_AGGREGATION_ENABLED": null,
+      "HC_ENABLE_SAFETY_WORKER": null
+    },
+    "environment_keys": [
+      "AI_NODE_BROADCAST",
+      "AI_NODE_HOST",
+      "AI_NODE_MAC",
+      "AI_NODE_NAME",
+      "AI_NODE_NET_IFACE",
+      "AI_NODE_OLLAMA_URL",
+      "AI_NODE_OPENWEBUI_URL",
+      "AI_NODE_POWER_ENTITY_ID",
+      "AI_NODE_POWER_OFF_DELAY_SEC",
+      "AI_NODE_SSH_KEY",
+      "AI_NODE_SSH_PORT",
+      "AI_NODE_SSH_TIMEOUT",
+      "AI_NODE_SSH_USER",
+      "AI_NODE_STACK_DIR",
+      "AI_NODE_STATUS_TIMEOUT",
+      "AI_SERVER_TIMEOUT",
+      "AI_SERVER_URL",
+      "CLIMATE_BASE_TOPIC",
+      "DATABASE_URL",
+      "DOCKER_SOCKET",
+      "GPG_KEY",
+      "GREE_CLIMATE_IP",
+      "GREE_CLIMATE_MAC",
+      "GREE_CLIMATE_NAME",
+      "GREE_CLIMATE_PORT",
+      "HC_HOST_OPS_SOCKET",
+      "HC_SCHEDULER_CONFIRMATION_TIMEOUT_SECONDS",
+      "HC_SCHEDULER_FEEDBACK_MAX_AGE_SECONDS",
+      "HC_V2_EXECUTION_ALLOW_CLIMATE",
+      "HC_V2_EXECUTION_ALLOW_IRRIGATION",
+      "HC_V2_EXECUTION_ALLOW_X10",
+      "HC_V2_EXECUTION_ENABLED",
+      "HOME",
+      "LANG",
+      "MOWER_BASE_TOPIC",
+      "MOWER_OPERATOR_PASSWORD_HASH",
+      "MOWER_OPERATOR_SESSION_SECRET",
+      "MOWER_REMOTE_URL",
+      "MOWER_V3_MOTOR_TEST_ENABLED",
+      "MOWER_V3_READ_ONLY",
+      "MOWER_V3_REMOTE_URL",
+      "MQTT_AUTH_REQUIRED",
+      "MQTT_FLOOD_CRITICAL_PER_MINUTE",
+      "MQTT_FLOOD_RECOVERY_SECONDS",
+      "MQTT_FLOOD_SUSTAIN_SECONDS",
+      "MQTT_FLOOD_WARNING_PER_MINUTE",
+      "MQTT_HOST",
+      "MQTT_PASSWORD_FILE",
+      "MQTT_PORT",
+      "MQTT_USERNAME",
+      "OPENWEATHER_API_KEY",
+      "OPENWEATHER_LANG",
+      "OPENWEATHER_LAT",
+      "OPENWEATHER_LON",
+      "OPENWEATHER_POLL_SECONDS",
+      "OPENWEATHER_UNITS",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONUNBUFFERED",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION",
+      "ROVER_API_TOKEN",
+      "ROVER_API_TOKEN_FILE",
+      "SQL_LAB_DATABASE_URL",
+      "TZ",
+      "X10_BASE_TOPIC",
+      "X10_MAP_DIR",
+      "ZIGBEE2MQTT_DATABASE_PATH"
+    ],
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/run/homecontrol-hostops",
+        "Destination": "/run/hc-host-ops",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/infra/ssh/hc-containers-20261103-r23/mqtt/credentials/backend.password",
+        "Destination": "/run/secrets/hc-mqtt.password",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/apps",
+        "Destination": "/srv/docker/homecontrol/apps",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/backups",
+        "Destination": "/srv/docker/homecontrol/backups",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/docs",
+        "Destination": "/srv/docker/homecontrol/docs",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/homeassistant",
+        "Destination": "/srv/docker/homecontrol/homeassistant",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/infra",
+        "Destination": "/srv/docker/homecontrol/infra",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/restore_staging",
+        "Destination": "/srv/docker/homecontrol/restore_staging",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/scripts",
+        "Destination": "/srv/docker/homecontrol/scripts",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/backups/ai-backup.lock",
+        "Destination": "/srv/docker/homecontrol/backups/ai-backup.lock",
+        "RW": true
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/backups/ai-control",
+        "Destination": "/srv/docker/homecontrol/backups/ai-control",
+        "RW": true
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/backups/homecontrol-backup.lock",
+        "Destination": "/srv/docker/homecontrol/backups/homecontrol-backup.lock",
+        "RW": true
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/infra/private",
+        "Destination": "/srv/docker/homecontrol/infra/private",
+        "RW": true
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/infra/ssh",
+        "Destination": "/srv/docker/homecontrol/infra/ssh",
+        "RW": false
+      },
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/infra/zigbee2mqtt/data",
+        "Destination": "/srv/docker/homecontrol/infra/zigbee2mqtt/data",
+        "RW": false
+      }
+    ]
+  },
+  "homecontrol-ingest": {
+    "id": "316ee8d3f2b8929c5c9f4396084a7ed0540573eed1623a5d9a4b92a3f8ba540a",
+    "image": "sha256:34c772f3c5446401b699170dc69d20f3daa94e60113591a7159bc85f558807c6",
+    "started_at": "2026-11-25T14:44:05.940691824Z",
+    "health": "healthy",
+    "restart_count": 0,
+    "working_dir": "/app",
+    "cmd": [
+      "python",
+      "mqtt_ingest_multi.py"
+    ],
+    "feature_flags": {
+      "P1_RECORDING_ENABLED": "1",
+      "ENERGY_SITE_ENABLED": null,
+      "ENERGY_SITE_POWER_ENABLED": null,
+      "ENERGY_SITE_AGGREGATION_ENABLED": null,
+      "HC_ENABLE_SAFETY_WORKER": null
+    },
+    "environment_keys": [
+      "CONTACT_DEBOUNCE_SECONDS",
+      "GPG_KEY",
+      "LANG",
+      "MQTT_AUTH_REQUIRED",
+      "MQTT_FLOOD_CRITICAL_PER_MINUTE",
+      "MQTT_FLOOD_RECOVERY_SECONDS",
+      "MQTT_FLOOD_SUSTAIN_SECONDS",
+      "MQTT_FLOOD_WARNING_PER_MINUTE",
+      "MQTT_HOST",
+      "MQTT_PASSWORD_FILE",
+      "MQTT_PORT",
+      "MQTT_USERNAME",
+      "P1_RECORDING_ENABLED",
+      "PATH",
+      "PG_DB",
+      "PG_HOST",
+      "PG_PASSWORD",
+      "PG_PORT",
+      "PG_USER",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION",
+      "TZ"
+    ],
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/srv/docker/homecontrol/infra/ssh/hc-f10-20261031-r12/mqtt/credentials/ingest.password",
+        "Destination": "/run/secrets/hc-mqtt.password",
+        "RW": false
+      }
+    ]
+  },
+  "homecontrol-frontend": {
+    "id": "092685c48b7ef73804bc51ecc25eedc9ff54d8ce2635d91670bc5acce35ee8d5",
+    "image": "sha256:f4e29bbd80545f6bcc193759cab3683f5b6d321c55e7f92e91ec08cf77d56c91",
+    "started_at": "2026-11-28T20:09:55.19972351Z",
+    "health": "healthy",
+    "restart_count": 0,
+    "working_dir": "/",
+    "cmd": [
+      "nginx",
+      "-g",
+      "daemon off;"
+    ],
+    "feature_flags": {
+      "P1_RECORDING_ENABLED": null,
+      "ENERGY_SITE_ENABLED": null,
+      "ENERGY_SITE_POWER_ENABLED": null,
+      "ENERGY_SITE_AGGREGATION_ENABLED": null,
+      "HC_ENABLE_SAFETY_WORKER": null
+    },
+    "environment_keys": [
+      "ACME_VERSION",
+      "DYNPKG_RELEASE",
+      "NGINX_VERSION",
+      "NJS_RELEASE",
+      "NJS_VERSION",
+      "PATH",
+      "PKG_RELEASE"
+    ],
+    "mounts": []
+  }
+}

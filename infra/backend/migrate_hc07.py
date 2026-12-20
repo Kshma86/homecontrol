@@ -73,7 +73,9 @@ def apply_one(conn, version, body, checksum):
     conn.execute('insert into hc.startup_schema_migration(version,checksum) values(%s,%s)', (version, checksum))
 
 
-def migrate(conn, sql_dir, *, apply=False, seed_initial=False):
+def migrate(conn, sql_dir, *, apply=False, seed_initial=False, seed_blank=False):
+    if seed_initial and seed_blank:
+        raise StartupSchemaError('Choose only one first-install seed')
     scripts = load_files(sql_dir)
     with conn.transaction():
         if not apply:
@@ -84,14 +86,17 @@ def migrate(conn, sql_dir, *, apply=False, seed_initial=False):
             conn.execute('select pg_advisory_xact_lock(%s)', (LOCK_KEY,))
         core_prerequisites(conn)
         applied = recorded(conn)
-        selected = MIGRATIONS if seed_initial else MIGRATIONS[:2]
+        selected = MIGRATIONS[:2] + (MIGRATIONS[2:3] if seed_initial else MIGRATIONS[3:4] if seed_blank else ())
         pending = [version for version, _, _ in selected if version not in applied]
-        if seed_initial and MIGRATIONS[2][0] not in applied:
+        if seed_initial and MIGRATIONS[3][0] in applied or seed_blank and MIGRATIONS[2][0] in applied:
+            raise StartupSchemaError('A different first-install seed was already applied')
+        if (seed_initial or seed_blank) and selected[-1][0] not in applied:
             for table in ('irrigation_pilot_config', 'irrigation_solar_pump_config', 'scheduler_config',
                           'climate_schedule_rule', 'domain_season_active'):
                 if conn.execute('select to_regclass(%s)', ('hc.' + table,)).fetchone()[0]:
                     if conn.execute('select 1 from hc.' + table + ' limit 1').fetchone():
-                        raise StartupSchemaError('Initial seed refused for an existing installation; restore missing configuration explicitly instead.')
+                        raise StartupSchemaError(('Initial seed' if seed_initial else 'Blank seed') +
+                                                 ' refused for an existing installation; restore missing configuration explicitly instead.')
         if apply:
             conn.execute(JOURNAL_SQL)
             for version, _, checksum in selected:
@@ -99,7 +104,8 @@ def migrate(conn, sql_dir, *, apply=False, seed_initial=False):
                     apply_one(conn, version, scripts[version], checksum)
         errors = readiness(conn)
         return dict(action='apply' if apply else 'plan', applied=pending if apply else [], pending=[] if apply else pending,
-                    initial_seed_requested=seed_initial, ready=not errors, readiness_errors=errors)
+                    initial_seed_requested=seed_initial, blank_seed_requested=seed_blank,
+                    ready=not errors, readiness_errors=errors)
 
 
 def main():
@@ -108,6 +114,7 @@ def main():
     mode.add_argument('--plan', action='store_true')
     mode.add_argument('--apply', action='store_true')
     parser.add_argument('--seed-initial', action='store_true', help='Explicit once-only insert-only first-install defaults')
+    parser.add_argument('--seed-blank', action='store_true', help='Explicit once-only device-free new-household defaults')
     parser.add_argument('--sql-dir', type=Path, default=Path(__file__).resolve().parents[1] / 'db')
     args = parser.parse_args()
     url = os.environ.get('DATABASE_URL', '')
@@ -115,7 +122,8 @@ def main():
         parser.error('DATABASE_URL is required; never pass credentials on the command line')
     try:
         with psycopg.connect(url, autocommit=True) as conn:
-            result = migrate(conn, args.sql_dir, apply=args.apply, seed_initial=args.seed_initial)
+            result = migrate(conn, args.sql_dir, apply=args.apply, seed_initial=args.seed_initial,
+                             seed_blank=args.seed_blank)
         print(json.dumps(result, indent=2))
         return 0 if result['ready'] else 2
     except StartupSchemaError as exc:

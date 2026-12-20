@@ -1,0 +1,7 @@
+Normalized form: *-*-* *:20:00 UTC
+    Next elapse: Wed 2026-12-02 21:20:00 CET
+       (in UTC): Wed 2026-12-02 20:20:00 UTC
+       From now: 26min left
+       Iter. #2: Wed 2026-12-02 22:20:00 CET
+       (in UTC): Wed 2026-12-02 21:20:00 UTC
+       From now: 1h 26min left

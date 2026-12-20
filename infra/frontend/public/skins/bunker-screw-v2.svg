@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <radialGradient id="well"><stop stop-color="#050805"/><stop offset=".7" stop-color="#080b07"/><stop offset=".82" stop-color="#3f2a13"/><stop offset=".9" stop-color="#8d5528"/><stop offset="1" stop-color="#2a2314" stop-opacity="0"/></radialGradient>
+    <linearGradient id="washer" x2=".8" y2="1"><stop stop-color="#e4c384"/><stop offset=".22" stop-color="#95835c"/><stop offset=".55" stop-color="#51452d"/><stop offset=".8" stop-color="#a48148"/><stop offset="1" stop-color="#1b190f"/></linearGradient>
+    <radialGradient id="head" cx=".35" cy=".24" r=".8"><stop stop-color="#e7c68a"/><stop offset=".34" stop-color="#b29a66"/><stop offset=".65" stop-color="#77613a"/><stop offset=".85" stop-color="#534024"/><stop offset="1" stop-color="#1e1a10"/></radialGradient>
+  </defs>
+  <circle cx="20" cy="21" r="20" fill="url(#well)"/>
+  <circle cx="20" cy="22" r="13" fill="#000" opacity=".8"/>
+  <circle cx="20" cy="20" r="14" fill="url(#washer)" stroke="#14180e" stroke-width="1"/>
+  <circle cx="20" cy="20" r="10.8" fill="url(#head)" stroke="#c5ac74" stroke-width=".6"/>
+  <path d="M11 23 27 15" fill="none" stroke="#ead5a2" stroke-width="2.7"/>
+  <path d="M11 22 27 14" fill="none" stroke="#181a11" stroke-width="2.3"/>
+  <path d="m14 11 2 3m9 12 2 1m-15-9 2-1m14 5-2-2" stroke="#f1d49a" stroke-opacity=".3" stroke-width=".6"/>
+  <path d="m7 13 3-3 2 2-1 2zm19 17 5-1-2 3-3-1zM9 29l2-3 3 2-1 3z" fill="#8e4a20" opacity=".8"/>
+</svg>

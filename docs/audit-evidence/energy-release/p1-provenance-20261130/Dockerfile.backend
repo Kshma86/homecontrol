@@ -1,0 +1,2 @@
+FROM sha256:10d45f0a284971b1cfbee15b91750e3383847c63f99a419eedc51f13d9d6fa05
+COPY ada_p1_service.py electricity_saldo_service.py energy_adapters.py energy_history_service.py energy_provenance_storage.py energy_sample_contract.py p1_phase_service.py p1_provenance_contract.py p1_source_service.py /app/

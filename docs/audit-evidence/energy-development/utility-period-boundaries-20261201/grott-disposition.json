@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-01T16:06:13.832486+00:00",
+  "source": "explicit_user_answers_and_request_to_record_then_continue_other_work",
+  "task": "DEV-10",
+  "status": "Halasztott",
+  "offline_preparation_verified": true,
+  "real_logger_compatibility_verified": false,
+  "logger_identity_verified": false,
+  "real_logger_records": 0,
+  "topology": "ONT directly cabled to BE550",
+  "spare_managed_switch_available": false,
+  "isp_router_admin_access_available": false,
+  "isp_equipment_excluded_by_user": true,
+  "existing_passive_capture_point_verified": false,
+  "current_cloud_path_retained": true,
+  "cutover_allowed": false,
+  "reopen_condition": "An accessible passive capture point becomes available, or user explicitly accepts a separately prepared alternative test with its real operating impact."
+}

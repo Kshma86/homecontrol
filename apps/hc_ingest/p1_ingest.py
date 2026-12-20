@@ -7,7 +7,8 @@ import math
 import re
 import uuid
 
-from p1_fields import MAX_BYTES, rows_from_payload
+from p1_fields import MAX_BYTES, FIELDS, rows_from_payload
+from p1_contract import TOPIC_SOURCE, ESP_TOPIC, decode, normalize_esp, esp_fields, ESP_RECORDING_VERSION
 from p1_policy import CONTEXT_FIELDS, STATE_FIELDS, POLICY_VERSION, same, select_fields
 
 P1_TOPIC = 'homecontrol/tele/p1/ada-1/dsmr/00_70_07_E6_36_94'
@@ -34,10 +35,12 @@ def source_time(stamp):
 
 
 def sample_from_message(topic, raw, received_at):
-    if topic != P1_TOPIC or len(raw) > MAX_BYTES or not math.isfinite(received_at):
+    if topic not in TOPIC_SOURCE or len(raw) > MAX_BYTES or not math.isfinite(received_at):
         raise ValueError('Invalid P1 envelope')
     payload = json.loads(raw, parse_float=Decimal, object_pairs_hook=unique_keys)
-    rows = rows_from_payload(payload)
+    if topic == ESP_TOPIC:
+        payload = normalize_esp(decode(raw), FIELDS)
+    rows = rows_from_payload(payload, esp_fields(FIELDS) if topic == ESP_TOPIC else FIELDS)
     # Store precisely the display contract, never the incoming object or credentials.
     values = {row['key']: row['value'] for row in rows}
     invalid = [row['key'] for row in rows if row['status'] == 'invalid']
@@ -49,13 +52,13 @@ def sample_from_message(topic, raw, received_at):
     stamp = values.get('timestamp')
     return dict(sample_id=str(identity), received_at=datetime.fromtimestamp(received_at, timezone.utc),
                 source_time=source_time(stamp), source_timestamp=stamp,
-                topic=topic, contract_version=CONTRACT_VERSION,
+                topic=topic, contract_version=ESP_RECORDING_VERSION if topic == ESP_TOPIC else CONTRACT_VERSION,
                 field_values=json.dumps(values, ensure_ascii=False), invalid_fields=invalid,
                 payload_hash=fingerprint)
 
 
 def persist_p1(cur, topic, raw, retained, received_at):
-    if topic != P1_TOPIC:
+    if topic not in TOPIC_SOURCE:
         return 'unrelated'
     if retained:
         return 'retained_skipped'
@@ -89,7 +92,7 @@ class P1Recorder:
         self.mode = 'full'
 
     def persist(self, cur, topic, raw, retained, received_at):
-        if topic != P1_TOPIC:
+        if topic not in TOPIC_SOURCE:
             return 'unrelated'
         if retained:
             return 'retained_skipped'
@@ -165,3 +168,46 @@ class P1Recorder:
         self.previous, self.configuration = previous, config
         self.mode = 'thinned' if enabled else 'full'
         return 'stored'
+
+
+class SelectedP1Recorder(P1Recorder):
+    """Serialize source changes with inserts; discard queued pre-switch messages.
+
+    The ingest owns an autocommit connection. An explicit short transaction
+    keeps the selection row locked through all recorder reads and inserts.
+    The legacy adapter_key names the existing physical meter's time series;
+    the original topic identifies the actual transport for every stored row.
+    """
+    def reset(self):
+        super().reset()
+        self.source_revision = None
+
+    def persist_selected(self, cur, topic, raw, retained, received_at):
+        if topic not in TOPIC_SOURCE:
+            return 'unrelated'
+        if retained:
+            return 'retained_skipped'
+        cur.execute('BEGIN')
+        try:
+            cur.execute('''select source_id,revision,updated_at from hc.utility_p1_source
+                           where singleton for share''')
+            row = cur.fetchone()
+            if not row:
+                raise RuntimeError('P1 source migration 070 is required')
+            source, revision, switched_at = row
+            if TOPIC_SOURCE[topic] != source or received_at < switched_at.timestamp():
+                result = 'source_skipped'
+            else:
+                if self.source_revision != revision:
+                    self.reset()
+                    self.source_revision = revision
+                result = self.persist(cur, topic, raw, retained, received_at)
+            cur.execute('COMMIT')
+            return result
+        except Exception:
+            self.reset()
+            try:
+                cur.execute('ROLLBACK')
+            except Exception:
+                pass
+            raise

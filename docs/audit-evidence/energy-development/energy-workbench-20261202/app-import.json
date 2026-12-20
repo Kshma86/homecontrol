@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "routes": [
+    "/api/energy-workbench/capabilities",
+    "/api/energy-workbench/consumers/<int:entity>",
+    "/api/energy-workbench/consumers/<int:entity>/outcomes",
+    "/api/energy-workbench/consumers/<int:entity>/recommendations",
+    "/api/energy-workbench/consumers/<int:entity>/sessions",
+    "/api/energy-workbench/consumers/<int:entity>/simulate",
+    "/api/energy-workbench/consumers/<int:entity>/tick",
+    "/api/energy-workbench/forecast",
+    "/api/energy-workbench/pilot",
+    "/api/energy-workbench/pilot/arm"
+  ],
+  "worker_hook_registered": true,
+  "workers_started": false
+}

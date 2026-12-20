@@ -1,0 +1,2647 @@
+{
+  "schema": "hc.identity.route_inventory.v1",
+  "method": "AST only; registration calls from app.py; not a live runtime url_map",
+  "routes": [
+    {
+      "source": "infra/backend/app.py",
+      "line": 1457,
+      "handler": "root",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1462,
+      "handler": "admin_index",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/admin",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1138,
+      "handler": "about_state",
+      "registration_function": "register_system_routes",
+      "registration_called_from_app": true,
+      "path": "/api/about",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 865,
+      "handler": "admin_bootstrap",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/bootstrap",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 897,
+      "handler": "admin_containers",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/containers",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 914,
+      "handler": "admin_container_restart",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/containers/<container_key>/restart",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1014,
+      "handler": "create_device_with_entity",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/devices",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1023,
+      "handler": "update_device_with_entity",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/devices/<int:device_id>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 928,
+      "handler": "host_operation_job",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/host-jobs/<job_id>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1006,
+      "handler": "create_metric",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/metrics",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 893,
+      "handler": "admin_parameters",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/parameters",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1042,
+      "handler": "radiator_monitor",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/api/admin/radiator-monitor",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1057,
+      "handler": "radiator_manual_command",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/api/admin/radiator-monitor/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 869,
+      "handler": "admin_season_profiles",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/season-profiles",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 873,
+      "handler": "admin_update_season_profile",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/season-profiles/<domain>/<profile>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 882,
+      "handler": "admin_activate_season_profile",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/season-profiles/<domain>/activate",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 939,
+      "handler": "admin_host_shutdown",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/admin/shutdown",
+      "methods": [
+        "DELETE",
+        "GET",
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 285,
+      "handler": "ai_chat",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/chat",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 301,
+      "handler": "ai_config",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/config",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 306,
+      "handler": "ai_config_save",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/config",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 312,
+      "handler": "ai_models",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/models",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 317,
+      "handler": "ai_model_pull",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/models/pull",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 323,
+      "handler": "ai_model_pull_status",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/models/pull/status",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 261,
+      "handler": "ai_node_command",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/node/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 247,
+      "handler": "ai_node_status",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/node/status",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 251,
+      "handler": "ai_node_wake",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/node/wake",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 234,
+      "handler": "ai_restart",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/restart",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 229,
+      "handler": "ai_status",
+      "registration_function": "register_ai_routes",
+      "registration_called_from_app": true,
+      "path": "/api/ai/status",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 380,
+      "handler": "backup_state",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 447,
+      "handler": "compare_backup_member",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/<path:backup_name>/compare",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 439,
+      "handler": "get_backup_contents",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/<path:backup_name>/contents",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 394,
+      "handler": "create_backup_now",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/create",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 403,
+      "handler": "request_full_ai_backup",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/full-ai",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 420,
+      "handler": "gitea_config_commit",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/gitea/commit",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 430,
+      "handler": "gitea_config_restore",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/gitea/restore",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 412,
+      "handler": "gitea_config_status",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/gitea/status",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 455,
+      "handler": "restore_backup",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/restore",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 372,
+      "handler": "api_backup_restore_recover",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/restore/recover",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 384,
+      "handler": "update_backup_settings",
+      "registration_function": "register_backup_routes",
+      "registration_called_from_app": true,
+      "path": "/api/backup/settings",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 496,
+      "handler": "gree_climate_command",
+      "registration_function": "register_climate_routes",
+      "registration_called_from_app": true,
+      "path": "/api/climate/gree/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 492,
+      "handler": "gree_climate_parameter_history",
+      "registration_function": "register_climate_routes",
+      "registration_called_from_app": true,
+      "path": "/api/climate/gree/parameter-history",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 488,
+      "handler": "gree_climate_power_history",
+      "registration_function": "register_climate_routes",
+      "registration_called_from_app": true,
+      "path": "/api/climate/gree/power-history",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 505,
+      "handler": "gree_climate_schedules",
+      "registration_function": "register_climate_routes",
+      "registration_called_from_app": true,
+      "path": "/api/climate/gree/schedules",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 513,
+      "handler": "gree_climate_schedule_create",
+      "registration_function": "register_climate_routes",
+      "registration_called_from_app": true,
+      "path": "/api/climate/gree/schedules",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 533,
+      "handler": "gree_climate_schedule_delete",
+      "registration_function": "register_climate_routes",
+      "registration_called_from_app": true,
+      "path": "/api/climate/gree/schedules/<int:schedule_id>",
+      "methods": [
+        "DELETE"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 522,
+      "handler": "gree_climate_schedule_update",
+      "registration_function": "register_climate_routes",
+      "registration_called_from_app": true,
+      "path": "/api/climate/gree/schedules/<int:schedule_id>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 474,
+      "handler": "gree_climate_state",
+      "registration_function": "register_climate_routes",
+      "registration_called_from_app": true,
+      "path": "/api/climate/gree/state",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 478,
+      "handler": "climate_window_guard_config",
+      "registration_function": "register_climate_routes",
+      "registration_called_from_app": true,
+      "path": "/api/climate/gree/window-guard",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 591,
+      "handler": "combustion_safety_acknowledge",
+      "registration_function": "register_combustion_safety_routes",
+      "registration_called_from_app": true,
+      "path": "/api/combustion-safety/acknowledge",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 582,
+      "handler": "combustion_safety_config",
+      "registration_function": "register_combustion_safety_routes",
+      "registration_called_from_app": true,
+      "path": "/api/combustion-safety/config",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 598,
+      "handler": "combustion_safety_preview_light",
+      "registration_function": "register_combustion_safety_routes",
+      "registration_called_from_app": true,
+      "path": "/api/combustion-safety/preview-light",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 578,
+      "handler": "combustion_safety_state",
+      "registration_function": "register_combustion_safety_routes",
+      "registration_called_from_app": true,
+      "path": "/api/combustion-safety/state",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 39,
+      "handler": "context_snapshot",
+      "registration_function": "register_context_routes",
+      "registration_called_from_app": true,
+      "path": "/api/context",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 56,
+      "handler": "context_section",
+      "registration_function": "register_context_routes",
+      "registration_called_from_app": true,
+      "path": "/api/context/<section>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 66,
+      "handler": "context_ai_summary",
+      "registration_function": "register_context_routes",
+      "registration_called_from_app": true,
+      "path": "/api/context/ai/summary",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 78,
+      "handler": "context_events",
+      "registration_function": "register_context_routes",
+      "registration_called_from_app": true,
+      "path": "/api/context/events",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 72,
+      "handler": "context_invalidate",
+      "registration_function": "register_context_routes",
+      "registration_called_from_app": true,
+      "path": "/api/context/invalidate",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1146,
+      "handler": "debug_log_sources",
+      "registration_function": "register_system_routes",
+      "registration_called_from_app": true,
+      "path": "/api/debug/logs",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1150,
+      "handler": "debug_container_log",
+      "registration_function": "register_system_routes",
+      "registration_called_from_app": true,
+      "path": "/api/debug/logs/<path:container_ref>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/network_monitor_routes.py",
+      "line": 13,
+      "handler": "network_snapshot",
+      "registration_function": "register_network_monitor_routes",
+      "registration_called_from_app": true,
+      "path": "/api/debug/network",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/network_monitor_routes.py",
+      "line": 31,
+      "handler": "network_credentials",
+      "registration_function": "register_network_monitor_routes",
+      "registration_called_from_app": true,
+      "path": "/api/debug/network/credentials/<target_id>",
+      "methods": [
+        "DELETE",
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/network_monitor_routes.py",
+      "line": 20,
+      "handler": "network_history",
+      "registration_function": "register_network_monitor_routes",
+      "registration_called_from_app": true,
+      "path": "/api/debug/network/history",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/network_monitor_routes.py",
+      "line": 30,
+      "handler": "network_credentials",
+      "registration_function": "register_network_monitor_routes",
+      "registration_called_from_app": true,
+      "path": "/api/debug/network/retry/<target_id>",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/deployment_policy.py",
+      "line": 137,
+      "handler": "deployment_status",
+      "registration_function": "install_routes",
+      "registration_called_from_app": true,
+      "path": "/api/deployment/status",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1142,
+      "handler": "documentation_state",
+      "registration_function": "register_system_routes",
+      "registration_called_from_app": true,
+      "path": "/api/documentation",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1128,
+      "handler": "homecontrol_statistics",
+      "registration_function": "register_system_routes",
+      "registration_called_from_app": true,
+      "path": "/api/homecontrol/statistics",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1046,
+      "handler": "irrigation_command",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1040,
+      "handler": "start_irrigation_manual",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/manual/start",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1081,
+      "handler": "stop_irrigation_manual",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/manual/stop",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1052,
+      "handler": "irrigation_nano_config",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/nano-config",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1087,
+      "handler": "irrigation_pilot_state",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/pilot",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1091,
+      "handler": "update_irrigation_pilot_config",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/pilot/config",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1097,
+      "handler": "create_irrigation_pilot_decision",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/pilot/evaluate",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1417,
+      "handler": "irrigation_pump_current_live_socket",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/pump-current/live",
+      "methods": [
+        "GET"
+      ],
+      "transport": "websocket",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1070,
+      "handler": "create_irrigation_schedule",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/schedules",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1076,
+      "handler": "delete_irrigation_schedule",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/schedules/<int:schedule_id>",
+      "methods": [
+        "DELETE"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1064,
+      "handler": "update_irrigation_schedule",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/schedules/<int:schedule_id>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1058,
+      "handler": "update_irrigation_solar_pump_config",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/solar-pump/config",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1107,
+      "handler": "irrigation_state",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/state",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1111,
+      "handler": "irrigation_statistics",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/statistics",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1102,
+      "handler": "fetch_irrigation_weather",
+      "registration_function": "register_irrigation_routes",
+      "registration_called_from_app": true,
+      "path": "/api/irrigation/weather/fetch",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 107,
+      "handler": "mower_command",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 150,
+      "handler": "mower_firmware_action",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/firmware/<action>",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 137,
+      "handler": "mower_firmware_status",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/firmware/status",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 142,
+      "handler": "mower_firmware_upload",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/firmware/upload",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 132,
+      "handler": "mower_mission_action",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/mission/<action>",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 118,
+      "handler": "mower_mission_deploy",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/mission/deploy",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 113,
+      "handler": "mower_mission_status",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/mission/status",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 165,
+      "handler": "mower_notes_state",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/notes",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 169,
+      "handler": "mower_notes_create",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/notes",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 190,
+      "handler": "mower_notes_delete",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/notes/<int:note_id>",
+      "methods": [
+        "DELETE"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 179,
+      "handler": "mower_notes_update",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/notes/<int:note_id>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 155,
+      "handler": "mower_route_status",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/route",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 160,
+      "handler": "mower_route_action",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/route/<action>",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 103,
+      "handler": "mower_state",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/state",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_bringup_read.py",
+      "line": 221,
+      "handler": "mower_bringup_snapshot",
+      "registration_function": "register_mower_bringup_read",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/bringup/snapshot",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_v3_routes.py",
+      "line": 74,
+      "handler": "mower_v3_command",
+      "registration_function": "register_mower_v3_controls",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "add_url_rule"
+    },
+    {
+      "source": "infra/backend/mower_v3_routes.py",
+      "line": 77,
+      "handler": "mower_v3_command_result",
+      "registration_function": "register_mower_v3_controls",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/command/<id_>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 54,
+      "handler": "jobs",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/jobs",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 50,
+      "handler": "save_job",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/jobs",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 64,
+      "handler": "job",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/jobs/<job_id>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 84,
+      "handler": "create_session",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/jobs/<job_id>/session",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 59,
+      "handler": "saved_request",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/jobs/requests/<request_id>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 99,
+      "handler": "action_request",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/operations/requests/<request_id>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 46,
+      "handler": "preflight",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/preflight",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 42,
+      "handler": "releases",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/releases",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 74,
+      "handler": "current_session",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/session",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 79,
+      "handler": "session_request",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/sessions/requests/<request_id>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 104,
+      "handler": "session_action",
+      "registration_function": "register_mower_firmware_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/firmware/sessions/requests/<session_id>/<action>",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_v3_routes.py",
+      "line": 86,
+      "handler": "mower_v3_manual",
+      "registration_function": "register_mower_v3_controls",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/manual",
+      "methods": [
+        "GET"
+      ],
+      "transport": "websocket",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_motor_test_routes.py",
+      "line": 53,
+      "handler": "apply",
+      "registration_function": "register_motor_test_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/motor-test/apply",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_motor_test_routes.py",
+      "line": 34,
+      "handler": "configuration",
+      "registration_function": "register_motor_test_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/motor-test/config",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_motor_test_routes.py",
+      "line": 38,
+      "handler": "save_configuration",
+      "registration_function": "register_motor_test_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/motor-test/config",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_motor_test_routes.py",
+      "line": 30,
+      "handler": "initial",
+      "registration_function": "register_motor_test_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/motor-test/initial",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_motor_test_routes.py",
+      "line": 62,
+      "handler": "reconcile",
+      "registration_function": "register_motor_test_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/motor-test/reconcile",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_motor_test_routes.py",
+      "line": 48,
+      "handler": "status",
+      "registration_function": "register_motor_test_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/motor-test/status",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_v3_routes.py",
+      "line": 27,
+      "handler": "mower_v3_operator",
+      "registration_function": "register_mower_v3_controls",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/operator",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_v3_routes.py",
+      "line": 33,
+      "handler": "mower_v3_login",
+      "registration_function": "register_mower_v3_controls",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/operator/login",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_v3_routes.py",
+      "line": 53,
+      "handler": "mower_v3_logout",
+      "registration_function": "register_mower_v3_controls",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/operator/logout",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 48,
+      "handler": "drafts",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/drafts",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 52,
+      "handler": "latest",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/drafts/<key>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 68,
+      "handler": "save",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/drafts/<key>",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 56,
+      "handler": "history",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/drafts/<key>/history",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 60,
+      "handler": "request_status",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/drafts/<key>/requests/<id_>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 64,
+      "handler": "revision",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/drafts/<key>/revisions/<int:revision>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 87,
+      "handler": "export",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/drafts/<key>/revisions/<int:revision>/export.<format_>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 80,
+      "handler": "import_data",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/import",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 44,
+      "handler": "schema",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/schema",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 75,
+      "handler": "validate",
+      "registration_function": "register_mower_parameter_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/parameters/validate",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_service_read.py",
+      "line": 200,
+      "handler": "mower_service_snapshot",
+      "registration_function": "register_mower_service_read",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/service/snapshot",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 93,
+      "handler": "mower_v3_snapshot",
+      "registration_function": "register_mower_routes",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/snapshot",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/mower_v3_routes.py",
+      "line": 75,
+      "handler": "mower_v3_stop",
+      "registration_function": "register_mower_v3_controls",
+      "registration_called_from_app": true,
+      "path": "/api/mower/v3/stop",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "add_url_rule"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 974,
+      "handler": "notes_state",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/notes",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 979,
+      "handler": "notes_create",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/notes",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 999,
+      "handler": "notes_delete",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/notes/<int:note_id>",
+      "methods": [
+        "DELETE"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 988,
+      "handler": "notes_update",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/notes/<int:note_id>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 199,
+      "handler": "page_usage_event",
+      "registration_function": "register_page_usage_routes",
+      "registration_called_from_app": true,
+      "path": "/api/page-usage/event",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 218,
+      "handler": "page_usage_summary",
+      "registration_function": "register_page_usage_routes",
+      "registration_called_from_app": true,
+      "path": "/api/page-usage/summary",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 1134,
+      "handler": "performance_state",
+      "registration_function": "register_system_routes",
+      "registration_called_from_app": true,
+      "path": "/api/performance",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1086,
+      "handler": "peripheral_health",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/api/peripherals/health",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 685,
+      "handler": "play_state",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/play",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 689,
+      "handler": "play_save",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/play/<slot>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 699,
+      "handler": "play_command",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/play/<slot>/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 837,
+      "handler": "power_wall_command",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 792,
+      "handler": "power_wall_display_name",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/display-name",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 733,
+      "handler": "power_wall_energy_balance",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/energy-balance",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 743,
+      "handler": "power_wall_energy_history",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/energy-history",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 727,
+      "handler": "power_wall_energy_monitor",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/energy-monitor",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 721,
+      "handler": "power_wall_energy_power",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/energy-power",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 715,
+      "handler": "power_wall_energy_readiness",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/energy-readiness",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 757,
+      "handler": "power_wall_history",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/history",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 770,
+      "handler": "power_wall_policy",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/policy",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 808,
+      "handler": "power_wall_scheduler_policy",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/scheduler",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 823,
+      "handler": "power_wall_scheduler_sessions",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/scheduler/sessions",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 711,
+      "handler": "power_wall_state",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/power-wall/state",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 961,
+      "handler": "process_bindings",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/process-bindings",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 965,
+      "handler": "update_process_binding",
+      "registration_function": "register_admin_routes",
+      "registration_called_from_app": true,
+      "path": "/api/process-bindings/<process_key>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 554,
+      "handler": "scheduler_config_update",
+      "registration_function": "register_scheduler_routes",
+      "registration_called_from_app": true,
+      "path": "/api/scheduler/config",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 550,
+      "handler": "scheduler_state",
+      "registration_function": "register_scheduler_routes",
+      "registration_called_from_app": true,
+      "path": "/api/scheduler/state",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 665,
+      "handler": "solar_state",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/solar/state",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 350,
+      "handler": "sql_lab_preview",
+      "registration_function": "register_sql_lab_routes",
+      "registration_called_from_app": true,
+      "path": "/api/sql-lab/preview",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 344,
+      "handler": "sql_lab_query",
+      "registration_function": "register_sql_lab_routes",
+      "registration_called_from_app": true,
+      "path": "/api/sql-lab/query",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 337,
+      "handler": "sql_lab_schema",
+      "registration_function": "register_sql_lab_routes",
+      "registration_called_from_app": true,
+      "path": "/api/sql-lab/schema",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 669,
+      "handler": "tuya_command",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/tuya/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 661,
+      "handler": "tuya_state",
+      "registration_function": "register_energy_routes",
+      "registration_called_from_app": true,
+      "path": "/api/tuya/state",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/utility_routes.py",
+      "line": 14,
+      "handler": "utility_snapshot",
+      "registration_function": "register_utility_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/utility_routes.py",
+      "line": 22,
+      "handler": "utility_create_meter",
+      "registration_function": "register_utility_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/meters",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/utility_routes.py",
+      "line": 26,
+      "handler": "utility_update_meter",
+      "registration_function": "register_utility_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/meters/<int:meter_id>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/utility_routes.py",
+      "line": 30,
+      "handler": "utility_create_reading",
+      "registration_function": "register_utility_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/meters/<int:meter_id>/readings",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/utility_routes.py",
+      "line": 38,
+      "handler": "utility_delete_reading",
+      "registration_function": "register_utility_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/meters/<int:meter_id>/readings/<int:reading_id>",
+      "methods": [
+        "DELETE"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/utility_routes.py",
+      "line": 34,
+      "handler": "utility_update_reading",
+      "registration_function": "register_utility_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/meters/<int:meter_id>/readings/<int:reading_id>",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/p1_source_service.py",
+      "line": 152,
+      "handler": "p1_snapshot",
+      "registration_function": "register_p1_source_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/p1",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/p1_phase_service.py",
+      "line": 136,
+      "handler": "p1_phase_statistics",
+      "registration_function": "register_p1_phase_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/p1/phases",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/p1_recording_service.py",
+      "line": 63,
+      "handler": "p1_recording_status",
+      "registration_function": "register_p1_recording_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/p1/recording",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/p1_recording_service.py",
+      "line": 67,
+      "handler": "p1_recording_update",
+      "registration_function": "register_p1_recording_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/p1/recording",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/p1_source_service.py",
+      "line": 160,
+      "handler": "p1_source",
+      "registration_function": "register_p1_source_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/p1/source",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/p1_source_service.py",
+      "line": 164,
+      "handler": "p1_source_update",
+      "registration_function": "register_p1_source_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/p1/source",
+      "methods": [
+        "PUT"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/utility_routes.py",
+      "line": 18,
+      "handler": "utility_reminders",
+      "registration_function": "register_utility_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/reminders",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/electricity_saldo_service.py",
+      "line": 350,
+      "handler": "electricity_saldo",
+      "registration_function": "register_electricity_saldo_routes",
+      "registration_called_from_app": true,
+      "path": "/api/utility/saldo",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 568,
+      "handler": "v2_simulate_scheduler",
+      "registration_function": "register_scheduler_routes",
+      "registration_called_from_app": true,
+      "path": "/api/v2/simulate/scheduler",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 639,
+      "handler": "xiaomi_x10_cache",
+      "registration_function": "register_robot_routes",
+      "registration_called_from_app": true,
+      "path": "/api/xiaomi-x10/cache",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 630,
+      "handler": "xiaomi_x10_command",
+      "registration_function": "register_robot_routes",
+      "registration_called_from_app": true,
+      "path": "/api/xiaomi-x10/command",
+      "methods": [
+        "POST"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1379,
+      "handler": "xiaomi_x10_live_socket",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/api/xiaomi-x10/live",
+      "methods": [
+        "GET"
+      ],
+      "transport": "websocket",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 626,
+      "handler": "xiaomi_x10_map",
+      "registration_function": "register_robot_routes",
+      "registration_called_from_app": true,
+      "path": "/api/xiaomi-x10/map",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 643,
+      "handler": "xiaomi_x10_map_file",
+      "registration_function": "register_robot_routes",
+      "registration_called_from_app": true,
+      "path": "/api/xiaomi-x10/maps/<path:filename>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 622,
+      "handler": "xiaomi_x10_rooms",
+      "registration_function": "register_robot_routes",
+      "registration_called_from_app": true,
+      "path": "/api/xiaomi-x10/rooms",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/api_route_modules.py",
+      "line": 618,
+      "handler": "xiaomi_x10_state",
+      "registration_function": "register_robot_routes",
+      "registration_called_from_app": true,
+      "path": "/api/xiaomi-x10/state",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1433,
+      "handler": "health",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/health",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/health_routes.py",
+      "line": 8,
+      "handler": "health_live",
+      "registration_function": "register_health_routes",
+      "registration_called_from_app": true,
+      "path": "/health/live",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/health_routes.py",
+      "line": 14,
+      "handler": "health_ready",
+      "registration_function": "register_health_routes",
+      "registration_called_from_app": true,
+      "path": "/health/ready",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/health_routes.py",
+      "line": 20,
+      "handler": "health_workers",
+      "registration_function": "register_health_routes",
+      "registration_called_from_app": true,
+      "path": "/health/workers",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 113,
+      "handler": "static",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/static/<path:filename>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "flask_default_static"
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1467,
+      "handler": "static_files",
+      "registration_function": null,
+      "registration_called_from_app": true,
+      "path": "/static/<path:path>",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    }
+  ],
+  "unregistered_route_definitions": [
+    {
+      "source": "infra/backend/ada_p1_service.py",
+      "line": 248,
+      "handler": "utility_p1_snapshot",
+      "registration_function": "register_ada_p1_routes",
+      "registration_called_from_app": false,
+      "path": "/api/utility/p1",
+      "methods": [
+        "GET"
+      ],
+      "transport": "http",
+      "kind": "decorator"
+    }
+  ],
+  "unresolved": [],
+  "duplicate_explicit_rules": [],
+  "path_shape_overlaps": [
+    {
+      "transport": "http",
+      "path_shape": "/static/<path:*>",
+      "method": "GET"
+    }
+  ],
+  "hooks": [
+    {
+      "source": "infra/backend/app.py",
+      "line": 1179,
+      "handler": "admit_long_request",
+      "hook": "before_request",
+      "receiver": "app",
+      "registration_function": null
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1189,
+      "handler": "release_long_request",
+      "hook": "teardown_request",
+      "receiver": "app",
+      "registration_function": null
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1202,
+      "handler": "_start_worker_once",
+      "hook": "before_request",
+      "receiver": "app",
+      "registration_function": null
+    },
+    {
+      "source": "infra/backend/app.py",
+      "line": 1212,
+      "handler": "_record_api_request",
+      "hook": "after_request",
+      "receiver": "app",
+      "registration_function": null
+    },
+    {
+      "source": "infra/backend/deployment_policy.py",
+      "line": 141,
+      "handler": "enforce_deployment_policy",
+      "hook": "before_request",
+      "receiver": "app",
+      "registration_function": "install_routes"
+    },
+    {
+      "source": "infra/backend/mower_firmware_routes.py",
+      "line": 13,
+      "handler": "uncached",
+      "hook": "after_request",
+      "receiver": "blueprint",
+      "registration_function": "register_mower_firmware_routes"
+    },
+    {
+      "source": "infra/backend/mower_motor_test_routes.py",
+      "line": 11,
+      "handler": "uncached",
+      "hook": "after_request",
+      "receiver": "bp",
+      "registration_function": "register_motor_test_routes"
+    },
+    {
+      "source": "infra/backend/mower_parameters_routes.py",
+      "line": 12,
+      "handler": "uncached",
+      "hook": "after_request",
+      "receiver": "blueprint",
+      "registration_function": "register_mower_parameter_routes"
+    },
+    {
+      "source": "infra/backend/network_monitor_routes.py",
+      "line": 7,
+      "handler": "network_no_store",
+      "hook": "after_request",
+      "receiver": "app",
+      "registration_function": "register_network_monitor_routes"
+    }
+  ],
+  "input_sha256": {
+    "infra/backend/ada_p1_service.py": "284f59be8874afc20195f5d1bec73be25412a05eb1b9d36aca9f8b33c459973c",
+    "infra/backend/api_route_modules.py": "b019ba75aad223506cc661bc04180049f25caa9693676f85e8864e3bcb72a5d0",
+    "infra/backend/app.py": "b87e0918b3afbd3eb12535587fdd05168b531a0b2dd1758c1b56bf2bb6554515",
+    "infra/backend/deployment_policy.py": "b8f4c1156c430599464fd68237a383863eeb0c32e0977c095138b2dae6b04adc",
+    "infra/backend/electricity_saldo_service.py": "7fd1df6bc746f09cc09a33fee5f3e98096146183aaff5c1d2fd158f1ca14f628",
+    "infra/backend/health_routes.py": "49f83566e7a3639b07da83f3649934e7bdaae5d9259dfc3eb568aa1bdc7a4953",
+    "infra/backend/mower_bringup_read.py": "93c90d47ab32c1a03e889becf5d290ac59f3c46eb731e8b74d80e288ee7309c2",
+    "infra/backend/mower_firmware_routes.py": "2a9899103498dfdc109c91254d8d1c1ce571c6f2dfb1228be77ac5e9c2bd761c",
+    "infra/backend/mower_motor_test_routes.py": "136a706808e4011ac35c4a20cf9925ef5f77b60a0d35a372d0000dae1f4a618b",
+    "infra/backend/mower_operator_auth.py": "73933f397c2bff1822836435b0c58832ea9ebf0d822c27d05e3b994a6cab96bc",
+    "infra/backend/mower_parameters_routes.py": "b8d469ba696162aac7f1f79041d922de250d2e3f17c3e702b62d9326ca583b2b",
+    "infra/backend/mower_service_read.py": "906d5f5831bad60580e5e4757b5054661b87456e233c66c2793b0ba3d25d2b0f",
+    "infra/backend/mower_v3_routes.py": "018066b1e7fcd0bfef6ca14db7d7b4dcb355ec04c687bbc12295c1847bc8dc6f",
+    "infra/backend/network_monitor_routes.py": "42f64ead699022a24bf06e215a14d0d04d0353f2da43cc54fc764414a4336a84",
+    "infra/backend/p1_phase_service.py": "1970bd4ad3e8c5b17edf3f3ffb6f6eebc4f5f50212f7463a6996d690d6ffee90",
+    "infra/backend/p1_recording_service.py": "6114c5f776de58b43d622ac1b1a1cf8a9e72cd36879fd554c51508cbf0090a7c",
+    "infra/backend/p1_source_service.py": "e13c99a44c07663cf2cc1cd1de4e923693bf69afee9871da3ae9495fdf6c709c",
+    "infra/backend/utility_routes.py": "e72385a0ea71419b62c47a0228b3503cd7292568da79d312f54fea321cc1906c"
+  },
+  "summary": {
+    "route_definitions": 193,
+    "explicit_method_rules": 196,
+    "websocket_routes": 3,
+    "source_files": 18,
+    "unresolved": 0,
+    "duplicates": 0,
+    "path_shape_overlaps": 1,
+    "framework_implicit_static_routes": 1
+  },
+  "production_changed": false
+}

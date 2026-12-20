@@ -1,0 +1,7 @@
+{
+  "services": {
+    "homecontrol-ha-growatt-poller": {
+      "image": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93"
+    }
+  }
+}

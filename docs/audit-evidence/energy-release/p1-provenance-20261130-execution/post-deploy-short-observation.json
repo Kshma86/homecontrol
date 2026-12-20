@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "scope": "short_post_deploy_observation",
+  "interval_seconds": 165.5,
+  "sidecar_rows_before": 7,
+  "database": {
+    "checked_at": "2026-11-30T19:56:54.292587+01:00",
+    "sidecar_rows": 24,
+    "newest_sidecar_received_at": "2026-11-30T19:56:53.306532+01:00",
+    "newest_sidecar_age_seconds": 0.986055,
+    "authentication_counts": {
+      "unknown": 24
+    }
+  },
+  "runtime": {
+    "backend": {
+      "healthy": true,
+      "restart_count": 0,
+      "same_container": true
+    },
+    "hc_ingest": {
+      "healthy": true,
+      "restart_count": 0,
+      "same_container": true
+    },
+    "frontend": {
+      "healthy": true,
+      "restart_count": 0,
+      "same_container": true
+    }
+  },
+  "longer_observation_complete": false,
+  "checks_changed_production": false,
+  "growatt_runtime_recheck_performed": false
+}

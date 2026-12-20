@@ -1,0 +1,17 @@
+{
+  "host_memory_available_kib_at_preflight": 26741812,
+  "load_average_at_preflight": [
+    "0.48",
+    "0.48",
+    "0.61"
+  ],
+  "cpus": 4,
+  "docker_memory_bytes": 33417957376,
+  "running_containers_at_preflight": 15,
+  "each_lab_container_memory_bytes": 536870912,
+  "each_lab_container_cpus": 1,
+  "each_lab_container_pids_limit": 128,
+  "pg_data_tmpfs_mebibytes": 256,
+  "sequential_profiles": true,
+  "production_changed": false
+}

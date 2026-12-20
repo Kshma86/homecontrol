@@ -1,0 +1,2 @@
+FROM sha256:34c772f3c5446401b699170dc69d20f3daa94e60113591a7159bc85f558807c6
+COPY energy_adapters.py energy_provenance_storage.py energy_sample_contract.py mqtt_ingest_multi.py p1_ingest.py p1_provenance_contract.py /app/

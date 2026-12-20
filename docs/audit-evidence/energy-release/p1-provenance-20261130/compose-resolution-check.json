@@ -1,0 +1,7 @@
+{
+  "test": "actual_compose_raw_environment_resolution",
+  "synthetic_variables": 6,
+  "values_preserved": false,
+  "production_inputs_used": false,
+  "production_changed": false
+}

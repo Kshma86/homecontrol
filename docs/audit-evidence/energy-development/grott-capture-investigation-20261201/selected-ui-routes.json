@@ -1,0 +1,17 @@
+[
+  {
+    "name": "networkMap",
+    "path": "",
+    "module": "./index-Bfd0h-Nz.js"
+  },
+  {
+    "name": "diagnostics",
+    "path": "diagnostics",
+    "module": "./index-f9EoLXZ-.js"
+  },
+  {
+    "name": "sysLog",
+    "path": "sysLog",
+    "module": "./index-DMI2fq4s.js"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "production_changed": false,
+  "runtime": {
+    "homecontrol-backend": {
+      "same_container_id": true,
+      "same_image": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-ingest": {
+      "same_container_id": true,
+      "same_image": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-frontend": {
+      "same_container_id": true,
+      "same_image": true,
+      "healthy": true,
+      "restart_count": 0
+    }
+  },
+  "growatt_runtime_recheck_performed": false,
+  "removed_lab_container_ids_verified": 22,
+  "empty_lab_labels_verified": [
+    "energy-annual-replay-20261130",
+    "energy-release-staging-20261130",
+    "energy-release-frontend-20261130",
+    "energy-site-ui-20261130",
+    "energy-release-lab-full-20261130",
+    "energy-release-lab-history-20261130",
+    "energy-release-lab-off-20261130"
+  ],
+  "lab_cleanup_verified": true
+}

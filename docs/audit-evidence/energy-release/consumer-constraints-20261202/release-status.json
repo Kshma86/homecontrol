@@ -1,0 +1,16 @@
+{
+  "artifact_checks_passed": true,
+  "manifest_sha256": "7ab2c73bb42a65dcf7e8fee4d061eae93aeab588cfcdd2596c1a595ce6f7fb8f",
+  "image_domain_tests": 85,
+  "critical_utility_image_tests": 99,
+  "frontend_tests": 616,
+  "helper_tests": 20,
+  "backend_sources_verified": 151,
+  "image_source_overlay": false,
+  "lab_deploy_rollback_reapply_passed": true,
+  "root_preflight_complete": false,
+  "production_changed": false,
+  "operator_mode": "legacy_shared",
+  "individual_attribution": false,
+  "physical_site_activation": false
+}

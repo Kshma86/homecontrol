@@ -1,0 +1,7 @@
+{
+  "container_id": "500a694eb2cc99fc37faf666308b30ad293757775fa29c0f9fec7a472780cbb6",
+  "network": "none",
+  "tmpfs_only": true,
+  "ports_published": false,
+  "production_mounts": false
+}

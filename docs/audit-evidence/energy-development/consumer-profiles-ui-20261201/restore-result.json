@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "source_files_verified": 228,
+  "payload_files": 7,
+  "independent_inodes": true,
+  "final_tests": 602,
+  "final_build": true,
+  "source": "/tmp/hc-consumer-profiles-ui-restored-final-20261201"
+}

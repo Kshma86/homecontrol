@@ -1,0 +1,11 @@
+{
+  "backend/energy_tariff_model.py": "23eca844e4d175848111302084a52374b2124a30325e1a5b80bf3e8f9b9fa2bf",
+  "backend/energy_tariff_p1.py": "632e5da08683d151ecc639ced2e9b859585628b8f26c05f5f22c0058917a1691",
+  "backend/energy_tariff_p1_provider.py": "912cd2ec8e2b03ee0371293e9055f6acc74659f2418a7ef01cf0776446784dbf",
+  "backend/energy_tariff_store.py": "31578ba16f4e719c0fd7d93ec91ab15da4fd758e314be6e8b20e693496f2151e",
+  "backend/tests/test_energy_tariff_model.py": "2d4ffcbfbb08346c5b0839bb7524d83344cbaf0a75db68758c4c8264142b7e9b",
+  "backend/tests/test_energy_tariff_p1.py": "9921efba51a3188074aebc6bc60f6f4589a11ddd9ab273ff855b957eb3d33ba8",
+  "backend/tests/test_energy_tariff_p1_provider.py": "81067e2d26a9ab13658541a604837ee4317a4c27d23b82351d7b1c8c332d5afe",
+  "backend/tests/test_energy_tariff_store.py": "a9ed0844653ffe8e426212c5b7c653136febb2cf761f2f026a4941e98694612a",
+  "db/energy_tariff_snapshot.sql": "674d130c3f916fc682bd0272fdf2286a5abe7d1fdf618815532e4c8ffa133321"
+}

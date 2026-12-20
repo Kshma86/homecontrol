@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "lab_only": true,
+  "synthetic_prices_and_p1": true,
+  "production_changed": false,
+  "full_built_frontend": true,
+  "static_injection": false,
+  "cost_api_injection": false,
+  "non_cost_gets_proxied_to_live": true,
+  "transport_failure_injected": true,
+  "viewports": [],
+  "error": "locator.waitFor: Error: strict mode violation: locator('details.energy-cost').getByRole('region', { name: 'Költségbecslés eredménye' }).getByText('75,00 HUF', { exact: true }) resolved to 2 elements:\n    1) <dd>75,00 HUF</dd> aka getByText('HUF').nth(1)\n    2) <dd>75,00 HUF</dd> aka getByText('HUF').nth(4)\n\nCall log:\n  - waiting for locator('details.energy-cost').getByRole('region', { name: 'Költségbecslés eredménye' }).getByText('75,00 HUF', { exact: true }) to be visible\n\n    at /lab/browser.cjs:40:75"
+}

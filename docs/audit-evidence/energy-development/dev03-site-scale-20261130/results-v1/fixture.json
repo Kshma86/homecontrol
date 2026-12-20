@@ -1,0 +1,111 @@
+{
+  "annual": {
+    "boundary_id": "lab-house-ac",
+    "channels": {
+      "grid_export": {
+        "metric": "active_export_energy_total",
+        "source_id": "esp-p1-1"
+      },
+      "grid_import": {
+        "metric": "active_import_energy_total",
+        "source_id": "esp-p1-1"
+      },
+      "production": {
+        "metric": "pv_total",
+        "source_id": "lab-growatt"
+      }
+    },
+    "effective_from": "2026-12-31T23:00:00+00:00",
+    "revision": "lab-scale-annual-r1",
+    "schema": "hc.energy.site.v1",
+    "sources": [
+      {
+        "adapter": "esp",
+        "data_path": "local",
+        "device_id": "esp-p1-1",
+        "measurement_point": "grid-ac",
+        "metrics": [],
+        "source_id": "esp-p1-1",
+        "topic": "homecontrol/tele/p1/esp-p1-1/telemetry"
+      },
+      {
+        "adapter": "growatt",
+        "data_path": "cloud",
+        "device_id": "lab-inverter",
+        "measurement_point": "pv-ac",
+        "metrics": [
+          {
+            "direction": "generation",
+            "entity_id": "sensor.lab_total",
+            "key": "lifetime_energy_kwh",
+            "kind": "energy_counter",
+            "measurement_point": "pv-ac",
+            "method": "ha_state",
+            "metric": "pv_total",
+            "unit": "kWh"
+          }
+        ],
+        "source_id": "lab-growatt",
+        "topic": "homecontrol/tele/growatt/cloud"
+      }
+    ],
+    "topology": "grid_pv_no_storage"
+  },
+  "weekly": {
+    "boundary_id": "lab-house-ac",
+    "channels": {
+      "grid_export": {
+        "metric": "active_export_energy_total",
+        "source_id": "esp-p1-1"
+      },
+      "grid_import": {
+        "metric": "active_import_energy_total",
+        "source_id": "esp-p1-1"
+      },
+      "production": {
+        "metric": "pv_total",
+        "source_id": "lab-growatt"
+      }
+    },
+    "effective_from": "2027-12-31T23:00:00+00:00",
+    "revision": "lab-scale-replay-r2",
+    "schema": "hc.energy.site.v1",
+    "sources": [
+      {
+        "adapter": "esp",
+        "data_path": "local",
+        "device_id": "esp-p1-1",
+        "measurement_point": "grid-ac",
+        "metrics": [],
+        "source_id": "esp-p1-1",
+        "topic": "homecontrol/tele/p1/esp-p1-1/telemetry"
+      },
+      {
+        "adapter": "growatt",
+        "data_path": "cloud",
+        "device_id": "lab-inverter",
+        "measurement_point": "pv-ac",
+        "metrics": [
+          {
+            "direction": "generation",
+            "entity_id": "sensor.lab_total",
+            "key": "lifetime_energy_kwh",
+            "kind": "energy_counter",
+            "measurement_point": "pv-ac",
+            "method": "ha_state",
+            "metric": "pv_total",
+            "unit": "kWh"
+          }
+        ],
+        "source_id": "lab-growatt",
+        "topic": "homecontrol/tele/growatt/cloud"
+      }
+    ],
+    "topology": "grid_pv_no_storage"
+  },
+  "annual_now": "2027-12-31T22:59:59+00:00",
+  "annual_hours": 8759,
+  "weekly_now": "2028-01-08T00:00:00+00:00",
+  "raw_rows_before_concurrent_append": 1090085,
+  "annual_rollups_are_analytical_fixture": true
+}

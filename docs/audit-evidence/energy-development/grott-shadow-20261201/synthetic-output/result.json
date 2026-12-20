@@ -1,0 +1,146 @@
+{
+  "schema": "hc.grott.shadow.inspection.v1",
+  "checked_at": "2026-12-01T12:58:48.439517+00:00",
+  "capture_kind": "operator_supplied_file_unverified",
+  "input_origin_verified": false,
+  "live_capture_performed": false,
+  "production_changed": false,
+  "profile": "T06NNNNXMOD",
+  "decoded_records": 3,
+  "duplicate_records": 0,
+  "ignored_non_measurement_records": 0,
+  "inspection_ok": true,
+  "frame_errors": {},
+  "transport": {
+    "packets": 3,
+    "logger_tcp_packets": 3,
+    "complete_frames": 3,
+    "transport_errors": {},
+    "incomplete_streams": 0
+  },
+  "comparison": {
+    "schema": "hc.grott.shadow.comparison.v1",
+    "matched_pairs": 3,
+    "failed_pairs": 0,
+    "unmatched_records": 0,
+    "excluded_records": 0,
+    "duplicate_records": 0,
+    "conflicting_reference_times": 0,
+    "invalid_reference_records": 0,
+    "conflicting_shadow_times": 0,
+    "max_absolute_differences": {
+      "output_power_w": 0.0,
+      "energy_today_kwh": 0.0,
+      "lifetime_energy_kwh": 0.0
+    },
+    "clock_anomaly_records": 0,
+    "numeric_pairs_passed": true,
+    "time_matching": "same_original_naive_device_record_time_only",
+    "physical_balance_verified": false,
+    "cutover_allowed": false,
+    "cutover_blockers": [
+      "real_logger_profile_and_time_verification_required",
+      "sustained_shadow_observation_required",
+      "separate_release_acceptance_required"
+    ]
+  },
+  "observation_started": true,
+  "physical_balance_verified": false,
+  "cutover_allowed": false,
+  "status": "offline_records_decoded_unverified",
+  "events": [
+    {
+      "schema": "hc.grott.shadow.v1",
+      "profile": "T06NNNNXMOD",
+      "upstream_commit": "fb52e2d4ff3065f60db45a7c2c82f2ad7e9f8463",
+      "wire_sha256": "152a679417d3bfff1e819e6238204fb830b4ba246240c8c96970f893cf96a777",
+      "received_at": "2026-12-01T11:00:00+00:00",
+      "source_time_original": "2026-12-01T12:00:00",
+      "source_timezone_assumption": "Europe/Budapest",
+      "candidate_record_utc": "2026-12-01T11:00:00+00:00",
+      "measured_at": null,
+      "origin": "unknown",
+      "authentication": "unknown",
+      "data_path": "local",
+      "crc_validated": true,
+      "crc_scope": "wire_frame_modbus_crc16",
+      "buffered": false,
+      "inverter_identity_matches": true,
+      "logger_identity_matches": true,
+      "metrics": {
+        "output_power_w": 0.0,
+        "energy_today_kwh": 6.7,
+        "lifetime_energy_kwh": 26537.8
+      },
+      "blockers": [
+        "physical_origin_unverified",
+        "device_clock_and_timezone_unverified",
+        "profile_not_verified_on_this_logger"
+      ],
+      "physical_balance_verified": false,
+      "cutover_allowed": false
+    },
+    {
+      "schema": "hc.grott.shadow.v1",
+      "profile": "T06NNNNXMOD",
+      "upstream_commit": "fb52e2d4ff3065f60db45a7c2c82f2ad7e9f8463",
+      "wire_sha256": "975c6959118200494d3980f736899db69bad14632b06032dd3f59cbc406bdab5",
+      "received_at": "2026-12-01T11:05:00+00:00",
+      "source_time_original": "2026-12-01T12:05:00",
+      "source_timezone_assumption": "Europe/Budapest",
+      "candidate_record_utc": "2026-12-01T11:05:00+00:00",
+      "measured_at": null,
+      "origin": "unknown",
+      "authentication": "unknown",
+      "data_path": "local",
+      "crc_validated": true,
+      "crc_scope": "wire_frame_modbus_crc16",
+      "buffered": false,
+      "inverter_identity_matches": true,
+      "logger_identity_matches": true,
+      "metrics": {
+        "output_power_w": 1250.5,
+        "energy_today_kwh": 6.8,
+        "lifetime_energy_kwh": 26537.9
+      },
+      "blockers": [
+        "physical_origin_unverified",
+        "device_clock_and_timezone_unverified",
+        "profile_not_verified_on_this_logger"
+      ],
+      "physical_balance_verified": false,
+      "cutover_allowed": false
+    },
+    {
+      "schema": "hc.grott.shadow.v1",
+      "profile": "T06NNNNXMOD",
+      "upstream_commit": "fb52e2d4ff3065f60db45a7c2c82f2ad7e9f8463",
+      "wire_sha256": "b95bd1e551627e68c494604b8c900d9a02500aab5b9a5f4ca46a070e67d395ac",
+      "received_at": "2026-12-01T11:10:00+00:00",
+      "source_time_original": "2026-12-01T12:10:00",
+      "source_timezone_assumption": "Europe/Budapest",
+      "candidate_record_utc": "2026-12-01T11:10:00+00:00",
+      "measured_at": null,
+      "origin": "unknown",
+      "authentication": "unknown",
+      "data_path": "local",
+      "crc_validated": true,
+      "crc_scope": "wire_frame_modbus_crc16",
+      "buffered": false,
+      "inverter_identity_matches": true,
+      "logger_identity_matches": true,
+      "metrics": {
+        "output_power_w": 3000.0,
+        "energy_today_kwh": 6.9,
+        "lifetime_energy_kwh": 26538.0
+      },
+      "blockers": [
+        "physical_origin_unverified",
+        "device_clock_and_timezone_unverified",
+        "profile_not_verified_on_this_logger"
+      ],
+      "physical_balance_verified": false,
+      "cutover_allowed": false
+    }
+  ]
+}

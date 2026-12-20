@@ -44,7 +44,7 @@ from sql_lab_database import SqlLabDatabase
 from energy_device_service import EnergyDeviceService
 from utility_service import UtilityService
 from utility_routes import register_utility_routes
-from ada_p1_service import AdaP1Service, register_ada_p1_routes
+from p1_source_service import P1SourceSettings, P1SourceMonitor, register_p1_source_routes
 from p1_recording_service import P1RecordingService, register_p1_recording_routes
 from p1_phase_service import P1PhaseService, register_p1_phase_routes
 from electricity_saldo_service import ElectricitySaldoService, register_electricity_saldo_routes
@@ -73,6 +73,7 @@ from mower_firmware_operations_store import MowerFirmwareOperationsStore
 from mower_firmware_updates import MowerFirmwareUpdates
 from page_usage_service import PageUsageService
 from power_wall_service import PowerWallService
+from play_service import PlayService
 from process_binding_service import ProcessBindingService
 from climate_fan_coordination import ClimateFanCoordinator
 from robot_service import RobotService
@@ -853,6 +854,10 @@ def get_process_binding_service():
     return _process_binding_service
 
 
+def get_play_service():
+    return PlayService(DB_RUNTIME, get_power_wall_service())
+
+
 def get_power_wall_service():
     global _power_wall_service
     if _power_wall_service is None:
@@ -1003,8 +1008,9 @@ def get_ai_node_service():
 
 
 register_utility_routes(app, get_service=lambda: UtilityService(lambda: db_conn(dict_row)), json_ready=json_ready)
-p1_service = AdaP1Service(MQTT_HOST, MQTT_PORT)
-register_ada_p1_routes(app, p1_service)
+p1_source_settings = P1SourceSettings(lambda: db_conn(dict_row))
+p1_service = P1SourceMonitor(MQTT_HOST, MQTT_PORT, p1_source_settings)
+register_p1_source_routes(app, p1_source_settings, p1_service)
 register_p1_recording_routes(app, get_service=lambda: P1RecordingService(lambda: db_conn(dict_row)))
 
 
@@ -1172,7 +1178,7 @@ _REQUEST_CAPACITY = RequestCapacity()
 
 @app.before_request
 def admit_long_request():
-    category = _REQUEST_CAPACITY.category(request.path, request.headers.get('Upgrade', ''))
+    category = _REQUEST_CAPACITY.category(request.path, request.headers.get('Upgrade', ''), request.method)
     if category:
         if not _REQUEST_CAPACITY.acquire(category):
             return jsonify({'ok': False, 'code': 'capacity_exhausted',
@@ -1311,6 +1317,7 @@ register_energy_routes(
     app,
     get_context_service=get_context_service,
     get_power_wall_service=get_power_wall_service,
+    get_play_service=get_play_service,
     invalidate_context_sections=invalidate_context_sections,
     context_command_meta=context_command_meta,
     normalize_text=normalize_text,
@@ -1337,6 +1344,36 @@ register_system_routes(
     get_system_status_service=get_system_status_service,
     json_ready=json_ready,
 )
+
+
+from network_monitor_service import NetworkMonitorService
+from network_monitor_routes import register_network_monitor_routes
+def network_p1_snapshot():
+    value = p1_service.snapshot()
+    value.pop('rows', None)
+    value.pop('live_history', None)
+    # Reuse both existing MQTT observers; do not open another broker connection.
+    with p1_service.lock:
+        value['readers'] = {source: {
+            'topic': child.topic, 'mqtt_connected': p1_service.connected,
+            'received_at_unix': child.received_at,
+            'receipt_age_sec': max(0, child.monotonic() - child.received_mono) if child.received_mono is not None else None,
+            'retained': child.retained, 'payload_error': bool(child.payload_error),
+            'current_connection_sample': child.sample_generation == p1_service.connection_generation,
+        } for source, child in p1_service.monitors.items()}
+        if p1_service.diagnostics:
+            diagnostics, received, generation = p1_service.diagnostics
+            value['hc_reader_diagnostics'] = dict(diagnostics)
+            value['hc_reader_diagnostics_age_sec'] = max(0, time.time() - received)
+            value['hc_reader_diagnostics_current_connection'] = generation == p1_service.connection_generation
+    return value
+
+
+_network_monitor_service = NetworkMonitorService(p1_snapshot=network_p1_snapshot)
+import atexit
+atexit.register(_network_monitor_service.close)
+_network_monitor_service.start_history()
+register_network_monitor_routes(app, get_service=lambda: _network_monitor_service)
 
 
 @sock.route("/api/xiaomi-x10/live")

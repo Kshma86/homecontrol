@@ -4,6 +4,7 @@ import os
 import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+from p1_contract import SUPPORTED_RECORDING_VERSIONS
 
 GAP_SECONDS = 40
 MAX_ROWS = 100000
@@ -47,7 +48,7 @@ def statistics(rows, start, end, limits):
         stamp = row['received_at'].timestamp()
         source = row['source_time'].timestamp() if row.get('source_time') else None
         identity = (row.get('meter_serial_number'), row.get('cosem_logical_device_name'))
-        broken = bool(row.get('continuity_break')) or row['contract_version'] != 1
+        broken = bool(row.get('continuity_break')) or row['contract_version'] not in SUPPORTED_RECORDING_VERSIONS
         if previous:
             dt = stamp-previous['stamp']
             broken = broken or dt < 0 or dt > GAP_SECONDS or identity != previous['identity']
@@ -58,7 +59,7 @@ def statistics(rows, start, end, limits):
         before, before_updates = list(values), list(updated)
         invalid = row.get('invalid_fields') or ()
         for i,phase in enumerate(PHASES):
-            if row['contract_version'] != 1:
+            if row['contract_version'] not in SUPPORTED_RECORDING_VERSIONS:
                 continue
             if row.get(f'{phase}_stored') or row.get('recording_mode') != 'thinned':
                 values[i] = None if f'current_phase_{phase}' in invalid else current(row.get(phase))

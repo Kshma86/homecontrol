@@ -91,11 +91,11 @@ def payload_value(payload, key):
     return value
 
 
-def rows_from_payload(payload):
+def rows_from_payload(payload, fields=FIELDS):
     if not isinstance(payload, dict):
         raise ValueError('Expected ADA JSON object')
     rows = []
-    for spec in FIELDS:
+    for spec in fields:
         value = payload_value(payload, spec['key'])
         row = {k: v for k, v in spec.items() if k != 'numeric'}
         row.update(value=None, status='missing')

@@ -1,0 +1,469 @@
+--- a/apps/hc_ingest/p1_provenance_contract.py
++++ b/apps/hc_ingest/p1_provenance_contract.py
+@@ -1,8 +1,12 @@
+ """Shared P1 evidence/read policy; no application, DB, environment or live I/O."""
++import math
+ from energy_adapters import SourceBinding, Reception, adapt_ada, adapt_esp
+ from energy_provenance_storage import COLUMNS, P1Provenance, read_origin
+ from energy_sample_contract import utc
+ from p1_contract import TOPIC_SOURCE, ESP_TOPIC
++
++# Utility receipt-time estimates only; physical/site readers retain zero tolerance.
++UTILITY_CLOCK_LEAD_SECONDS = 60.0
+ 
+ 
+ def default_binding(topic, configuration_version='legacy-unconfigured-v1'):
+@@ -27,7 +31,9 @@
+                 provenance_version=1 if known else None)
+ 
+ 
+-def usable_row(row):
++def usable_row(row, *, max_clock_lead_seconds=0):
++    if max_clock_lead_seconds not in (0, UTILITY_CLOCK_LEAD_SECONDS):
++        raise ValueError("Unsupported P1 clock policy")
+     p = row_provenance(row)
+     if p['provenance_version'] == 1:
+         if 'timestamp' in (row.get('invalid_fields') or ()):
+@@ -36,8 +42,10 @@
+         if row.get('source_timestamp') is not None and stamp is None:
+             return False
+         try:
+-            if stamp is not None and receipt is not None and stamp > receipt:
+-                return False
++            if stamp is not None and receipt is not None:
++                lead = clock_lead_seconds(row)
++                if lead is None or lead > max_clock_lead_seconds:
++                    return False
+         except TypeError:
+             return False
+     return (p['origin'] not in ('simulated', 'estimated') and p.get('crc_validated') is not False
+@@ -49,18 +57,68 @@
+     return tuple(p.get(key) for key in COLUMNS) + (row.get('topic'),)
+ 
+ 
+-def summary(rows):
++def summary(rows, *, utility_clock_policy=False):
+     origins = dict.fromkeys(('measured','estimated','simulated','unknown'),0)
+     authentication = dict.fromkeys(('authenticated','unauthenticated','unknown'),0)
+-    excluded = unknown_time = 0
++    excluded = unknown_time = clock_ahead = accepted_clock_ahead = 0
++    maximum_lead = 0.0
+     for row in rows:
+         p = row_provenance(row)
+         origins[p['origin']] += 1
+         authentication[p['authentication'] if p.get('authentication') in authentication else 'unknown'] += 1
+         unknown_time += int(row.get('source_time') is None)
+-        excluded += int(not usable_row(row))
++        accepted = usable_utility_row(row) if utility_clock_policy else usable_row(row)
++        excluded += int(not accepted)
++        lead = clock_lead_seconds(row)
++        if lead is not None and lead > 0:
++            clock_ahead += 1
++            accepted_clock_ahead += int(accepted)
++            maximum_lead = max(maximum_lead, lead)
+     return dict(origin_counts=origins, authentication_counts=authentication,
+                 excluded_samples=excluded, unknown_measurement_time_samples=unknown_time, legacy_unknown_allowed=True,
+                 unknown_origin_present=origins['unknown']>0, scope='queried_rows_only',
++                clock_ahead_of_receipt_samples=clock_ahead,
++                receipt_time_estimated_samples=accepted_clock_ahead,
++                max_clock_lead_seconds=maximum_lead,
++                clock_lead_tolerance_seconds=UTILITY_CLOCK_LEAD_SECONDS if utility_clock_policy else 0,
+                 publisher_identity_verified=bool(sum(origins.values())) and
+                     authentication['authenticated']==sum(origins.values()))
++
++
++def clock_lead_seconds(row):
++    """Report original clock difference; never rewrite source or receipt evidence."""
++    stamp, receipt = row.get('source_time'), row.get('received_at')
++    try:
++        if stamp is None or receipt is None:
++            return None
++        difference = stamp-receipt
++        value = difference.total_seconds() if hasattr(difference, 'total_seconds') else float(difference)
++        return value if math.isfinite(value) else None
++    except (TypeError, AttributeError, OverflowError):
++        return None
++
++
++def usable_utility_row(row):
++    """Allow a bounded device-clock lead for explicitly receipt-based estimates.
++
++    This is not permission for physical time alignment or site activation.
++    Bad CRC/origin/invalid time/retained/replayed guards remain identical.
++    """
++    return usable_row(row, max_clock_lead_seconds=UTILITY_CLOCK_LEAD_SECONDS)
++
++
++def utility_source_time(row):
++    lead = clock_lead_seconds(row)
++    if lead is not None and 0 < lead <= UTILITY_CLOCK_LEAD_SECONDS:
++        return row.get('received_at')
++    return row.get('source_time')
++
++
++def utility_row_context(row):
++    lead = clock_lead_seconds(row)
++    basis = 'receipt_clock_skew' if lead is not None and 0 < lead <= UTILITY_CLOCK_LEAD_SECONDS else 'source'
++    return (*row_context(row), basis)
++
++
++def utility_summary(rows):
++    return summary(rows, utility_clock_policy=True)
+--- a/infra/backend/electricity_saldo_service.py
++++ b/infra/backend/electricity_saldo_service.py
+@@ -4,7 +4,8 @@
+ from zoneinfo import ZoneInfo
+ from utility_service import period_bounds
+ from p1_contract import SUPPORTED_RECORDING_VERSIONS
+-from p1_provenance_contract import usable_row, row_context, row_provenance, summary as provenance_summary
++from p1_provenance_contract import clock_lead_seconds
++from p1_provenance_contract import usable_utility_row as usable_row, utility_row_context as row_context, row_provenance, utility_summary as provenance_summary
+ 
+ ZONE = ZoneInfo('Europe/Budapest')
+ KEYS = ('active_import_energy_total', 'active_export_energy_total')
+@@ -51,7 +52,8 @@
+         return None
+     times = row.get('_counter_times', dict(imported=row['received_at'], exported=row['received_at']))
+     return dict(at=max(times.values()), imported=imported, exported=exported,
+-                counter_times=times, estimated=len(set(times.values())) > 1,
++                counter_times=times, estimated=len(set(times.values())) > 1 or (clock_lead_seconds(row) or 0) > 0,
++                time_basis='receipt', clock_lead_seconds=clock_lead_seconds(row),
+                 identity=(row.get('meter_serial'), row.get('logical_device')), origin='p1',
+                 provenance=row_provenance(row), provenance_context=row_context(row))
+ 
+@@ -274,7 +276,7 @@
+                             (latest['received_at']-timedelta(seconds=ENERGY_HOLD_SECONDS),now,MAX_DAILY_ROWS+1))
+                 tail=cur.fetchall()
+                 reconstructed=counter_rows(tail) if len(tail)<=MAX_DAILY_ROWS else []
+-                closing=point(reconstructed[-1]) if reconstructed else None
++                closing=point(reconstructed[-1]) if reconstructed and usable_row(tail[-1]) else None
+             else:
+                 closing=None
+             cur.execute(f'select {COLUMNS} from hc.utility_p1_sample_with_provenance where {REAL} and received_at>=%s and received_at<=%s order by received_at,sample_id limit %s',
+--- a/infra/backend/energy_history_service.py
++++ b/infra/backend/energy_history_service.py
+@@ -6,7 +6,8 @@
+ from zoneinfo import ZoneInfo
+ from energy_balance import energy_balance, history_balance_input
+ from p1_contract import SUPPORTED_RECORDING_VERSIONS
+-from p1_provenance_contract import usable_row, row_context, summary as provenance_summary
++from p1_provenance_contract import utility_source_time
++from p1_provenance_contract import usable_utility_row as usable_row, utility_row_context as row_context, utility_summary as provenance_summary
+ 
+ HOUR = 3600
+ COUNTER_GAP = 2 * HOUR
+@@ -32,7 +33,7 @@
+             previous, last_context = [None, None], None
+             continue
+         try:
+-            stamp, receipt = epoch(row['source_time']), epoch(row['received_at'])
++            stamp, receipt = epoch(utility_source_time(row)), epoch(row['received_at'])
+             if not math.isfinite(stamp) or not math.isfinite(receipt) or row['contract_version'] not in SUPPORTED_RECORDING_VERSIONS:
+                 previous, last_context = [None, None], None
+                 continue
+--- a/infra/backend/p1_phase_service.py
++++ b/infra/backend/p1_phase_service.py
+@@ -5,7 +5,7 @@
+ from datetime import datetime, timedelta, timezone
+ from zoneinfo import ZoneInfo
+ from p1_contract import SUPPORTED_RECORDING_VERSIONS
+-from p1_provenance_contract import usable_row, row_context, summary as provenance_summary
++from p1_provenance_contract import usable_utility_row as usable_row, utility_row_context as row_context, utility_summary as provenance_summary
+ 
+ GAP_SECONDS = 40
+ MAX_ROWS = 100000
+--- a/infra/backend/p1_provenance_contract.py
++++ b/infra/backend/p1_provenance_contract.py
+@@ -1,8 +1,12 @@
+ """Shared P1 evidence/read policy; no application, DB, environment or live I/O."""
++import math
+ from energy_adapters import SourceBinding, Reception, adapt_ada, adapt_esp
+ from energy_provenance_storage import COLUMNS, P1Provenance, read_origin
+ from energy_sample_contract import utc
+ from p1_contract import TOPIC_SOURCE, ESP_TOPIC
++
++# Utility receipt-time estimates only; physical/site readers retain zero tolerance.
++UTILITY_CLOCK_LEAD_SECONDS = 60.0
+ 
+ 
+ def default_binding(topic, configuration_version='legacy-unconfigured-v1'):
+@@ -27,7 +31,9 @@
+                 provenance_version=1 if known else None)
+ 
+ 
+-def usable_row(row):
++def usable_row(row, *, max_clock_lead_seconds=0):
++    if max_clock_lead_seconds not in (0, UTILITY_CLOCK_LEAD_SECONDS):
++        raise ValueError("Unsupported P1 clock policy")
+     p = row_provenance(row)
+     if p['provenance_version'] == 1:
+         if 'timestamp' in (row.get('invalid_fields') or ()):
+@@ -36,8 +42,10 @@
+         if row.get('source_timestamp') is not None and stamp is None:
+             return False
+         try:
+-            if stamp is not None and receipt is not None and stamp > receipt:
+-                return False
++            if stamp is not None and receipt is not None:
++                lead = clock_lead_seconds(row)
++                if lead is None or lead > max_clock_lead_seconds:
++                    return False
+         except TypeError:
+             return False
+     return (p['origin'] not in ('simulated', 'estimated') and p.get('crc_validated') is not False
+@@ -49,18 +57,68 @@
+     return tuple(p.get(key) for key in COLUMNS) + (row.get('topic'),)
+ 
+ 
+-def summary(rows):
++def summary(rows, *, utility_clock_policy=False):
+     origins = dict.fromkeys(('measured','estimated','simulated','unknown'),0)
+     authentication = dict.fromkeys(('authenticated','unauthenticated','unknown'),0)
+-    excluded = unknown_time = 0
++    excluded = unknown_time = clock_ahead = accepted_clock_ahead = 0
++    maximum_lead = 0.0
+     for row in rows:
+         p = row_provenance(row)
+         origins[p['origin']] += 1
+         authentication[p['authentication'] if p.get('authentication') in authentication else 'unknown'] += 1
+         unknown_time += int(row.get('source_time') is None)
+-        excluded += int(not usable_row(row))
++        accepted = usable_utility_row(row) if utility_clock_policy else usable_row(row)
++        excluded += int(not accepted)
++        lead = clock_lead_seconds(row)
++        if lead is not None and lead > 0:
++            clock_ahead += 1
++            accepted_clock_ahead += int(accepted)
++            maximum_lead = max(maximum_lead, lead)
+     return dict(origin_counts=origins, authentication_counts=authentication,
+                 excluded_samples=excluded, unknown_measurement_time_samples=unknown_time, legacy_unknown_allowed=True,
+                 unknown_origin_present=origins['unknown']>0, scope='queried_rows_only',
++                clock_ahead_of_receipt_samples=clock_ahead,
++                receipt_time_estimated_samples=accepted_clock_ahead,
++                max_clock_lead_seconds=maximum_lead,
++                clock_lead_tolerance_seconds=UTILITY_CLOCK_LEAD_SECONDS if utility_clock_policy else 0,
+                 publisher_identity_verified=bool(sum(origins.values())) and
+                     authentication['authenticated']==sum(origins.values()))
++
++
++def clock_lead_seconds(row):
++    """Report original clock difference; never rewrite source or receipt evidence."""
++    stamp, receipt = row.get('source_time'), row.get('received_at')
++    try:
++        if stamp is None or receipt is None:
++            return None
++        difference = stamp-receipt
++        value = difference.total_seconds() if hasattr(difference, 'total_seconds') else float(difference)
++        return value if math.isfinite(value) else None
++    except (TypeError, AttributeError, OverflowError):
++        return None
++
++
++def usable_utility_row(row):
++    """Allow a bounded device-clock lead for explicitly receipt-based estimates.
++
++    This is not permission for physical time alignment or site activation.
++    Bad CRC/origin/invalid time/retained/replayed guards remain identical.
++    """
++    return usable_row(row, max_clock_lead_seconds=UTILITY_CLOCK_LEAD_SECONDS)
++
++
++def utility_source_time(row):
++    lead = clock_lead_seconds(row)
++    if lead is not None and 0 < lead <= UTILITY_CLOCK_LEAD_SECONDS:
++        return row.get('received_at')
++    return row.get('source_time')
++
++
++def utility_row_context(row):
++    lead = clock_lead_seconds(row)
++    basis = 'receipt_clock_skew' if lead is not None and 0 < lead <= UTILITY_CLOCK_LEAD_SECONDS else 'source'
++    return (*row_context(row), basis)
++
++
++def utility_summary(rows):
++    return summary(rows, utility_clock_policy=True)
+--- a/infra/backend/tests/test_electricity_saldo.py
++++ b/infra/backend/tests/test_electricity_saldo.py
+@@ -124,11 +124,11 @@
+     def fetchone(self):return self.rows[0] if self.rows else None
+ 
+ 
+-def service_fixture(*,meter=None,readings=None,latest=None,daily=None,first=None,boundary=None):
++def service_fixture(*,meter=None,readings=None,latest=None,daily=None,first=None,boundary=None,tail=None):
+     if latest is None:latest=sample(NOW,'29894.678','30853.959')
+     if first is None:first=sample(DAY+timedelta(hours=12),'29882.281','30853.641')
+     readings=readings if readings is not None else [reading('2026-08-05',28826,28866),reading('2026-09-28',29289,30173)]
+-    cursor=Cursor([[meter or METER],readings,[latest],[latest],daily or [first,latest],[first],boundary or [],[]])
++    cursor=Cursor([[meter or METER],readings,[latest],tail if tail is not None else [latest],daily or [first,latest],[first],boundary or [],[]])
+     connection=Mock();connection.cursor.return_value=cursor
+     return ElectricitySaldoService(lambda:nullcontext(connection),now=lambda:NOW),cursor
+ 
+--- a/infra/backend/tests/test_p1_provenance_pipeline.py
++++ b/infra/backend/tests/test_p1_provenance_pipeline.py
+@@ -130,7 +130,7 @@
+ 
+     def test_known_bad_or_future_meter_time_is_excluded_without_fabricating_receipt_time(self):
+         for row in (energy_row(0,provenance_version=1,source_time=None,source_timestamp='bad'),
+-                    energy_row(0,provenance_version=1,source_time=BASE+timedelta(seconds=1))):
++                    energy_row(0,provenance_version=1,source_time=BASE+timedelta(seconds=61))):
+             self.assertFalse(usable_row(row))
+             self.assertIsNone(point(row))
+         legacy=energy_row(0,source_time=None,source_timestamp=None)
+--- /dev/null
++++ b/infra/backend/tests/test_utility_clock_skew.py
+@@ -0,0 +1,82 @@
++"""Regression: valid device clocks slightly ahead must not erase Utility totals."""
++import copy
++import unittest
++from datetime import timedelta
++from test_p1_provenance_pipeline import BASE, energy_row
++from p1_provenance_contract import (usable_row, usable_utility_row, utility_summary,
++                                    utility_source_time, UTILITY_CLOCK_LEAD_SECONDS)
++from energy_history_service import p1_hourly_energy
++from electricity_saldo_service import point, counter_rows, daily_balance
++from p1_phase_service import statistics
++
++
++def rows(lead=28):
++    return [energy_row(t, str(100+t/1000), provenance_version=1, origin='measured',
++                       crc_validated=True, source_timestamp='261201093830W',
++                       source_time=BASE+timedelta(seconds=t+lead)) for t in (0,10,20)]
++
++
++class UtilityClockSkewTests(unittest.TestCase):
++    def test_strict_physical_gate_remains_closed_but_utility_estimates_are_available(self):
++        data=rows();before=copy.deepcopy(data)
++        self.assertTrue(all(not usable_row(r) for r in data))
++        self.assertTrue(all(usable_utility_row(r) for r in data))
++        self.assertEqual(utility_source_time(data[0]),data[0]['received_at'])
++        energy=p1_hourly_energy(data,BASE.timestamp(),BASE.timestamp()+20)
++        self.assertAlmostEqual(energy[0]['values_kwh'][0],.02)
++        self.assertEqual(energy[0]['coverage_seconds'],[20])
++        phases=statistics(data,BASE.timestamp(),BASE.timestamp()+20,[16]*3)
++        self.assertEqual(phases['covered_seconds'],20)
++        self.assertEqual(phases['valid_samples'],3)
++        self.assertEqual([p['average_current_a'] for p in phases['phases']],[1,2,3])
++        reconstructed=counter_rows(data);closing=point(reconstructed[-1])
++        result=daily_balance(data,BASE,closing)
++        self.assertAlmostEqual(result['balance_kwh'],-.02)
++        self.assertTrue(closing['estimated'])
++        self.assertEqual(closing['time_basis'],'receipt')
++        self.assertEqual(data,before)
++
++    def test_policy_is_bounded_and_all_other_evidence_guards_remain(self):
++        self.assertTrue(usable_utility_row(rows(UTILITY_CLOCK_LEAD_SECONDS)[0]))
++        self.assertFalse(usable_utility_row(rows(UTILITY_CLOCK_LEAD_SECONDS+.001)[0]))
++        for extra in ({'crc_validated':False},{'origin':'simulated'},{'origin':'estimated'},
++                      {'retained':True},{'replayed':True},{'invalid_fields':['timestamp']},
++                      {'source_time':None}):
++            value=dict(rows()[0],**extra)
++            with self.subTest(extra=extra):
++                self.assertFalse(usable_utility_row(value))
++                self.assertIsNone(point(value))
++        with self.assertRaises(ValueError):usable_row(rows()[0],max_clock_lead_seconds=3600)
++
++    def test_future_clock_never_draws_energy_in_future_bucket(self):
++        data=rows();end=BASE.timestamp()+3600
++        energy=p1_hourly_energy(data,end-3600,end,bucket_count=2)
++        self.assertAlmostEqual(energy[0]['values_kwh'][0],.02)
++        self.assertIsNone(energy[0]['values_kwh'][1])
++
++    def test_receipt_basis_transition_breaks_interpolation(self):
++        data=rows();data[1]['source_time']=data[1]['received_at'];data[2]['source_time']=data[2]['received_at']
++        result=p1_hourly_energy(data,BASE.timestamp(),BASE.timestamp()+20)
++        self.assertAlmostEqual(result[0]['values_kwh'][0],.01)
++        self.assertEqual(result[0]['coverage_seconds'],[10])
++
++    def test_summary_labels_accepted_skew_separately_from_invalid_rows(self):
++        data=rows()+rows(61)[:1]
++        quality=utility_summary(data)
++        self.assertEqual(quality['clock_ahead_of_receipt_samples'],4)
++        self.assertEqual(quality['receipt_time_estimated_samples'],3)
++        self.assertEqual(quality['excluded_samples'],1)
++        self.assertEqual(quality['clock_lead_tolerance_seconds'],60)
++        self.assertFalse(quality['publisher_identity_verified'])
++
++    def test_bad_latest_counter_does_not_fall_back_to_old_good_value(self):
++        from test_electricity_saldo import service_fixture, sample, NOW
++        bad=sample(NOW,'110','200',provenance_version=1,crc_validated=False)
++        good=sample(NOW-timedelta(seconds=10),'109','200',provenance_version=1,crc_validated=True)
++        service,cursor=service_fixture(latest=bad,tail=[good,bad])
++        result=service.snapshot()
++        self.assertIsNone(result['annual']['balance_kwh'])
++        self.assertIsNone(result['last_sample_at'])
++
++
++if __name__=='__main__':unittest.main()
+--- a/infra/frontend/src/features/powerWall/EnergyHistory.jsx
++++ b/infra/frontend/src/features/powerWall/EnergyHistory.jsx
+@@ -60,6 +60,7 @@
+       </div></div>
+     {old && <p className="energy-history-notice" role="status">{data ? "Legutóbb betöltött adatok · a frissítés késik." : "Az energiaadatok most nem érhetők el."}</p>}
+     {!data ? <p className="chart-empty">{loading ? "Energiaadatok betöltése…" : "Még nincs elérhető mérési adat."}</p> : <>
++      {series.some(s=>s.data_quality?.receipt_time_estimated_samples > 0) && <p className="energy-history-notice" role="status">A mérő és a szerver órája eltér. A P1-görbék fogadási idő alapján becsültek; a nyers mérési idők változatlanok.</p>}
+       {series.some(s=>s.data_quality?.unknown_origin_present) && <p className="energy-history-notice" role="status">A P1-idősor ismeretlen eredetű korábbi adatokat is tartalmaz; eredetük és hitelesítésük nem igazolt.</p>}
+       {series.some(s=>s.data_quality?.excluded_samples > 0) && <p className="energy-history-notice" role="status">Szimulált, becsült, visszajátszott vagy érvénytelen P1-minták kimaradtak a számításból.</p>}
+       <p className="energy-history-notice" role="status">{houseConsumption === null ? balanceReasonText(balance.house_reason) : "Házfogyasztás a közös, megfigyelt időszakra · becsült órás felosztás."} A termelés és a hálózati részösszegek eltérő lefedettségűek lehetnek.</p>
+--- a/infra/frontend/src/features/utility/ElectricitySaldo.jsx
++++ b/infra/frontend/src/features/utility/ElectricitySaldo.jsx
+@@ -24,6 +24,7 @@
+       {data.data_quality?.daily_samples?.unknown_measurement_time_samples > 0 && <p className="utility-help" role="status">Egyes napi minták fizikai mérésideje ismeretlen; az időzítés a fogadási időn alapul.</p>}
+       {data.data_quality?.daily_samples?.excluded_samples > 0 && <p className="utility-help" role="status">Szimulált, becsült, visszajátszott vagy érvénytelen minták kimaradtak a szaldóból.</p>}
+       {data.data_quality?.latest && data.data_quality.latest.authentication !== "authenticated" && <p className="utility-help" role="status">A P1-adatküldő személyazonossága nem igazolt. Az éves egyenleg forrásjelzése a lekérdezett mintákra és határértékekre vonatkozik.</p>}
++      {data.data_quality?.receipt_time_estimated_samples > 0 && <p className="utility-help" role="status">A mérő és a szerver órája eltér. A P1-részösszegek a fogadási idő alapján becsültek; ebből közös fizikai energiamérleg nem igazolható.</p>}
+       <div className="tile-grid stats-tiles utility-saldo-grid">
+         {periods.map(period => {
+           const item = data[period.key];
+--- a/infra/frontend/src/features/utility/P1PhaseStats.jsx
++++ b/infra/frontend/src/features/utility/P1PhaseStats.jsx
+@@ -22,6 +22,7 @@
+     </div></div>
+     {error && <p className="energy-history-notice" role="status">A statisztika frissítése nem sikerült.{data ? " A legutóbb betöltött adatok láthatók." : ""}</p>}
+     {!data ? <p className="chart-empty">{loading ? "Fázisstatisztika betöltése…" : "A fázisstatisztika most nem érhető el."}</p> : <>
++      {data.data_quality?.receipt_time_estimated_samples > 0 && <p className="utility-help" role="status">A mérő és a szerver órája eltér. A P1-részösszegek a fogadási idő alapján becsültek; ebből közös fizikai energiamérleg nem igazolható.</p>}
+       <p className="utility-help utility-phase-coverage" role="status">Mért lefedettség: <strong>{format(data.coverage_percent, "%")}</strong> · {duration(data.covered_seconds)} közös, érvényes mérés.
+         {data.last_sample_at && <> Utolsó mentett minta: {stamp(data.last_sample_at)}.{stale && " Nem friss."}</>}</p>
+       {data.data_quality?.unknown_origin_present && <p className="utility-help" role="status">Ismeretlen eredetű korábbi minták is szerepelnek; eredetük és hitelesítésük nem igazolt.</p>}
+--- a/infra/frontend/tests/electricity-saldo.test.mjs
++++ b/infra/frontend/tests/electricity-saldo.test.mjs
+@@ -50,3 +50,11 @@
+  const html=render({data});assert.equal((html.match(/még nincs elegendő mentett óraállás/g)||[]).length,2);
+  assert.doesNotMatch(html,/saldo-trend-point/);
+ });
++
++test('clock-skew estimates keep numeric results and explain receipt-time uncertainty',()=>{
++ const html=render({data:{...data,data_quality:{receipt_time_estimated_samples:3}}});
++ assert.match(html,/mérő és a szerver órája eltér/);
++ assert.match(html,/fogadási idő alapján becsültek/);
++ assert.match(html,/közös fizikai energiamérleg nem igazolható/);
++ assert.doesNotMatch(html,/NaN|Infinity/);
++});
+--- a/infra/frontend/tests/energy-summary.test.mjs
++++ b/infra/frontend/tests/energy-summary.test.mjs
+@@ -56,3 +56,11 @@
+ test('legacy sums never masquerade as a house total',()=>{
+  assert.match(render(series,{balance_input:null}),/Ház mai fogyasztása · eddig<strong>Nincs adat/);
+ });
++
++test('clock-skew graph totals stay visible without becoming a physical house balance',()=>{
++ const html=render(series.map(s=>({...s,data_quality:{receipt_time_estimated_samples:3}})),{balance_input:null});
++ assert.match(html,/P1-görbék fogadási idő alapján becsültek/);
++ assert.match(html,/nyers mérési idők változatlanok/);
++ assert.match(html,/Ház mai fogyasztása · eddig<strong>Nincs adat/);
++ assert.match(html,/8,468 kWh/);
++});
+--- a/infra/frontend/tests/p1-phase-stats.test.mjs
++++ b/infra/frontend/tests/p1-phase-stats.test.mjs
+@@ -34,3 +34,11 @@
+  assert.match(html,/legutóbb betöltött adatok/);assert.match(html,/125 %/);
+  assert.match(render({loading:true}),/betöltése/);
+ });
++
++test('clock-skew estimates keep numeric results and explain receipt-time uncertainty',()=>{
++ const html=render({data:{...data,data_quality:{receipt_time_estimated_samples:3}}});
++ assert.match(html,/mérő és a szerver órája eltér/);
++ assert.match(html,/fogadási idő alapján becsültek/);
++ assert.match(html,/közös fizikai energiamérleg nem igazolható/);
++ assert.doesNotMatch(html,/NaN|Infinity/);
++});

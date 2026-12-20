@@ -1,0 +1,19 @@
+{
+  "release": "site-foundation-20261130",
+  "deployment_initial_acceptance_passed": true,
+  "containers_healthy": true,
+  "utility_functional_acceptance_passed": false,
+  "affected": [
+    "daily_and_annual_saldo",
+    "current_phase_statistics",
+    "p1_energy_history_curves",
+    "common_house_energy_balance"
+  ],
+  "raw_p1_ingestion_continues": true,
+  "legacy_consumption_and_growatt_series_present": true,
+  "site_features_enabled": false,
+  "root_cause_of_p1_exclusion": "strict_measurement_time_vs_receipt_time_guard_and_27_to_28_second_positive_offset",
+  "next_step": "establish_and_repair_clock_synchronization_then_recheck_semantic_results_before_any_site_activation",
+  "root_clock_accuracy_unproven": true,
+  "production_changed_by_diagnosis": false
+}

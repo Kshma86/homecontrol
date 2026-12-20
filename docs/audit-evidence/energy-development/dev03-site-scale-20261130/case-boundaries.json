@@ -1,0 +1,15 @@
+{
+  "production_changed": false,
+  "dataset_origin": "synthetic SQL/sample-contract fixtures only",
+  "annual_rollups_origin": "analytical constant-rate reference, not a full application replay",
+  "actual_full_rebuild_source_rows": 30244,
+  "million_row_application_rebuild_performed": false,
+  "annual_grid_cadence_seconds": 60,
+  "annual_production_cadence_seconds": 3600,
+  "annual_reader_excludes_open_hour": true,
+  "native_reader_not_full_http_process": true,
+  "physical_pv_time_or_origin_certified": false,
+  "source_and_restore_clusters_simultaneous": false,
+  "source_table_higher_rate_retention_sla_claimed": false,
+  "full_site_release_ready": false
+}

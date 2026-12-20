@@ -1,0 +1,1377 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "source_isolation": {
+    "container_id": "5e62c624762dcd3759ecb9e1a4dec0824662154eb38d7b7ffb8d45107674cc7f",
+    "network": "none",
+    "tmpfs_only": true,
+    "ports_published": false,
+    "production_mounts": false
+  },
+  "dump": {
+    "bytes": 56504018,
+    "sha256": "549b111ac3a9f42be5a240bfa4a080adc0bdb4022ec6adc448993f169c5ba834",
+    "seconds": 20.866
+  },
+  "restore_isolation": {
+    "container_id": "d16e404c9d58d20b70cf396eecc9528301660ba53f7c67a6a25b3cb08682c69d",
+    "network": "none",
+    "tmpfs_only": true,
+    "ports_published": false,
+    "production_mounts": false
+  },
+  "restore_seconds": 28.055,
+  "source": {
+    "ok": true,
+    "actual_application_replay": true,
+    "raw_rows": 1059963,
+    "full_replay_hours": 8760,
+    "hour_rows": 26280,
+    "raw_unchanged": true,
+    "raw_identity": {
+      "rows": 1059963,
+      "sha256": "58a8a0ee378fd5ae577c88ac80309e1d22db0d60c6d9ec5f4a4c07d14ac72976"
+    },
+    "replay_seconds": 957.9961395710707,
+    "sql": {
+      "other": {
+        "calls": 3,
+        "seconds": 0.06460811803117394
+      },
+      "raw_page": {
+        "calls": 213,
+        "seconds": 384.1030142386444
+      },
+      "hour_write": {
+        "calls": 1059960,
+        "seconds": 279.15856384299695
+      },
+      "marker": {
+        "calls": 212,
+        "seconds": 29.36972060520202
+      },
+      "counter_write": {
+        "calls": 3,
+        "seconds": 0.002641265746206045
+      }
+    },
+    "progress": [
+      {
+        "page": 1,
+        "rows_before_page": 0,
+        "seconds": 0.065,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          }
+        }
+      },
+      {
+        "page": 5,
+        "rows_before_page": 20000,
+        "seconds": 17.71,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 4,
+            "seconds": 5.430971045047045
+          },
+          "hour_write": {
+            "calls": 19997,
+            "seconds": 5.2412697854451835
+          },
+          "marker": {
+            "calls": 4,
+            "seconds": 0.5294277891516685
+          }
+        }
+      },
+      {
+        "page": 9,
+        "rows_before_page": 40000,
+        "seconds": 33.807,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 8,
+            "seconds": 10.837016486097127
+          },
+          "hour_write": {
+            "calls": 39997,
+            "seconds": 10.45345694734715
+          },
+          "marker": {
+            "calls": 8,
+            "seconds": 1.0356965749524534
+          }
+        }
+      },
+      {
+        "page": 13,
+        "rows_before_page": 60000,
+        "seconds": 49.453,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 12,
+            "seconds": 15.806482217041776
+          },
+          "hour_write": {
+            "calls": 59997,
+            "seconds": 15.705552553059533
+          },
+          "marker": {
+            "calls": 12,
+            "seconds": 1.5430203801952302
+          }
+        }
+      },
+      {
+        "page": 17,
+        "rows_before_page": 80000,
+        "seconds": 66.093,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 16,
+            "seconds": 21.747808886226267
+          },
+          "hour_write": {
+            "calls": 79997,
+            "seconds": 20.939462235430256
+          },
+          "marker": {
+            "calls": 16,
+            "seconds": 2.070414059329778
+          }
+        }
+      },
+      {
+        "page": 21,
+        "rows_before_page": 100000,
+        "seconds": 82.574,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 20,
+            "seconds": 27.53547927737236
+          },
+          "hour_write": {
+            "calls": 99997,
+            "seconds": 26.16593239409849
+          },
+          "marker": {
+            "calls": 20,
+            "seconds": 2.5758161153644323
+          }
+        }
+      },
+      {
+        "page": 25,
+        "rows_before_page": 120000,
+        "seconds": 99.37,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 24,
+            "seconds": 33.60311799845658
+          },
+          "hour_write": {
+            "calls": 119997,
+            "seconds": 31.420259171864018
+          },
+          "marker": {
+            "calls": 24,
+            "seconds": 3.1071375182364136
+          }
+        }
+      },
+      {
+        "page": 29,
+        "rows_before_page": 140000,
+        "seconds": 115.762,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 28,
+            "seconds": 39.31753337522969
+          },
+          "hour_write": {
+            "calls": 139997,
+            "seconds": 36.67732178512961
+          },
+          "marker": {
+            "calls": 28,
+            "seconds": 3.618509959196672
+          }
+        }
+      },
+      {
+        "page": 33,
+        "rows_before_page": 160000,
+        "seconds": 131.87,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 32,
+            "seconds": 44.78238833020441
+          },
+          "hour_write": {
+            "calls": 159997,
+            "seconds": 41.90424670674838
+          },
+          "marker": {
+            "calls": 32,
+            "seconds": 4.154000537469983
+          }
+        }
+      },
+      {
+        "page": 37,
+        "rows_before_page": 180000,
+        "seconds": 148.411,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 36,
+            "seconds": 50.62481800513342
+          },
+          "hour_write": {
+            "calls": 179997,
+            "seconds": 47.1866948781535
+          },
+          "marker": {
+            "calls": 36,
+            "seconds": 4.681904268683866
+          }
+        }
+      },
+      {
+        "page": 41,
+        "rows_before_page": 200000,
+        "seconds": 165.096,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 40,
+            "seconds": 56.57344409520738
+          },
+          "hour_write": {
+            "calls": 199997,
+            "seconds": 52.45275207422674
+          },
+          "marker": {
+            "calls": 40,
+            "seconds": 5.213788571534678
+          }
+        }
+      },
+      {
+        "page": 45,
+        "rows_before_page": 220000,
+        "seconds": 181.725,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 44,
+            "seconds": 62.5171552982647
+          },
+          "hour_write": {
+            "calls": 219997,
+            "seconds": 57.70187883917242
+          },
+          "marker": {
+            "calls": 44,
+            "seconds": 5.7517064195126295
+          }
+        }
+      },
+      {
+        "page": 49,
+        "rows_before_page": 240000,
+        "seconds": 198.169,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 48,
+            "seconds": 68.27762570232153
+          },
+          "hour_write": {
+            "calls": 239997,
+            "seconds": 62.90425905841403
+          },
+          "marker": {
+            "calls": 48,
+            "seconds": 6.280442957533523
+          }
+        }
+      },
+      {
+        "page": 53,
+        "rows_before_page": 260000,
+        "seconds": 214.727,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 52,
+            "seconds": 74.16409974033013
+          },
+          "hour_write": {
+            "calls": 259997,
+            "seconds": 68.0921189354267
+          },
+          "marker": {
+            "calls": 52,
+            "seconds": 6.829831907525659
+          }
+        }
+      },
+      {
+        "page": 57,
+        "rows_before_page": 280000,
+        "seconds": 231.374,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 56,
+            "seconds": 80.02862323727459
+          },
+          "hour_write": {
+            "calls": 279997,
+            "seconds": 73.31490118824877
+          },
+          "marker": {
+            "calls": 56,
+            "seconds": 7.376097550615668
+          }
+        }
+      },
+      {
+        "page": 61,
+        "rows_before_page": 300000,
+        "seconds": 248.176,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 60,
+            "seconds": 86.15191545640118
+          },
+          "hour_write": {
+            "calls": 299997,
+            "seconds": 78.56234079180285
+          },
+          "marker": {
+            "calls": 60,
+            "seconds": 7.915138885611668
+          }
+        }
+      },
+      {
+        "page": 65,
+        "rows_before_page": 320000,
+        "seconds": 265.827,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 64,
+            "seconds": 93.05449345707893
+          },
+          "hour_write": {
+            "calls": 319997,
+            "seconds": 83.80410450440831
+          },
+          "marker": {
+            "calls": 64,
+            "seconds": 8.463952710619196
+          }
+        }
+      },
+      {
+        "page": 69,
+        "rows_before_page": 340000,
+        "seconds": 282.474,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 68,
+            "seconds": 98.98972843308002
+          },
+          "hour_write": {
+            "calls": 339997,
+            "seconds": 89.00492879888043
+          },
+          "marker": {
+            "calls": 68,
+            "seconds": 9.01814439240843
+          }
+        }
+      },
+      {
+        "page": 73,
+        "rows_before_page": 360000,
+        "seconds": 299.083,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 72,
+            "seconds": 104.76978846034035
+          },
+          "hour_write": {
+            "calls": 359997,
+            "seconds": 94.2757287339773
+          },
+          "marker": {
+            "calls": 72,
+            "seconds": 9.575458344304934
+          }
+        }
+      },
+      {
+        "page": 77,
+        "rows_before_page": 380000,
+        "seconds": 315.932,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 76,
+            "seconds": 110.75495385052636
+          },
+          "hour_write": {
+            "calls": 379997,
+            "seconds": 99.53449445217848
+          },
+          "marker": {
+            "calls": 76,
+            "seconds": 10.132018412230536
+          }
+        }
+      },
+      {
+        "page": 81,
+        "rows_before_page": 400000,
+        "seconds": 332.17,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 80,
+            "seconds": 115.78769028256647
+          },
+          "hour_write": {
+            "calls": 399997,
+            "seconds": 104.83254573657177
+          },
+          "marker": {
+            "calls": 80,
+            "seconds": 10.712150069419295
+          }
+        }
+      },
+      {
+        "page": 85,
+        "rows_before_page": 420000,
+        "seconds": 349.079,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 84,
+            "seconds": 121.73325330764055
+          },
+          "hour_write": {
+            "calls": 419997,
+            "seconds": 110.16948272753507
+          },
+          "marker": {
+            "calls": 84,
+            "seconds": 11.288517431356013
+          }
+        }
+      },
+      {
+        "page": 89,
+        "rows_before_page": 440000,
+        "seconds": 366.493,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 88,
+            "seconds": 128.41382446861826
+          },
+          "hour_write": {
+            "calls": 439997,
+            "seconds": 115.42791857919656
+          },
+          "marker": {
+            "calls": 88,
+            "seconds": 11.842580645345151
+          }
+        }
+      },
+      {
+        "page": 93,
+        "rows_before_page": 460000,
+        "seconds": 384.081,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 92,
+            "seconds": 135.23175435047597
+          },
+          "hour_write": {
+            "calls": 459997,
+            "seconds": 120.67972969915718
+          },
+          "marker": {
+            "calls": 92,
+            "seconds": 12.420434368541464
+          }
+        }
+      },
+      {
+        "page": 97,
+        "rows_before_page": 480000,
+        "seconds": 402.119,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 96,
+            "seconds": 142.51084397616796
+          },
+          "hour_write": {
+            "calls": 479997,
+            "seconds": 125.94118391722441
+          },
+          "marker": {
+            "calls": 96,
+            "seconds": 12.98575252131559
+          }
+        }
+      },
+      {
+        "page": 101,
+        "rows_before_page": 500000,
+        "seconds": 419.448,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 100,
+            "seconds": 148.9465068159625
+          },
+          "hour_write": {
+            "calls": 499997,
+            "seconds": 131.24338543764316
+          },
+          "marker": {
+            "calls": 100,
+            "seconds": 13.538756951224059
+          }
+        }
+      },
+      {
+        "page": 105,
+        "rows_before_page": 520000,
+        "seconds": 437.618,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 104,
+            "seconds": 154.96412277012132
+          },
+          "hour_write": {
+            "calls": 519997,
+            "seconds": 136.51001210440882
+          },
+          "marker": {
+            "calls": 104,
+            "seconds": 14.122953310143203
+          }
+        }
+      },
+      {
+        "page": 109,
+        "rows_before_page": 540000,
+        "seconds": 456.439,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 108,
+            "seconds": 163.13167836982757
+          },
+          "hour_write": {
+            "calls": 539997,
+            "seconds": 141.73613145411946
+          },
+          "marker": {
+            "calls": 108,
+            "seconds": 14.681219402467832
+          }
+        }
+      },
+      {
+        "page": 113,
+        "rows_before_page": 560000,
+        "seconds": 473.68,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 112,
+            "seconds": 169.62003834778443
+          },
+          "hour_write": {
+            "calls": 559997,
+            "seconds": 147.04530842462555
+          },
+          "marker": {
+            "calls": 112,
+            "seconds": 15.237089429283515
+          }
+        }
+      },
+      {
+        "page": 117,
+        "rows_before_page": 580000,
+        "seconds": 491.647,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 116,
+            "seconds": 176.89138331683353
+          },
+          "hour_write": {
+            "calls": 579997,
+            "seconds": 152.30329651152715
+          },
+          "marker": {
+            "calls": 116,
+            "seconds": 15.80505058914423
+          }
+        }
+      },
+      {
+        "page": 121,
+        "rows_before_page": 600000,
+        "seconds": 509.993,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 120,
+            "seconds": 184.56574453716166
+          },
+          "hour_write": {
+            "calls": 599997,
+            "seconds": 157.57554535451345
+          },
+          "marker": {
+            "calls": 120,
+            "seconds": 16.356183605035767
+          }
+        }
+      },
+      {
+        "page": 125,
+        "rows_before_page": 620000,
+        "seconds": 528.726,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 124,
+            "seconds": 192.5421982363332
+          },
+          "hour_write": {
+            "calls": 619997,
+            "seconds": 162.83954803319648
+          },
+          "marker": {
+            "calls": 124,
+            "seconds": 16.93090328015387
+          }
+        }
+      },
+      {
+        "page": 129,
+        "rows_before_page": 640000,
+        "seconds": 546.102,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 128,
+            "seconds": 198.92443583440036
+          },
+          "hour_write": {
+            "calls": 639997,
+            "seconds": 168.06630726647563
+          },
+          "marker": {
+            "calls": 128,
+            "seconds": 17.524788415292278
+          }
+        }
+      },
+      {
+        "page": 133,
+        "rows_before_page": 660000,
+        "seconds": 564.021,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 132,
+            "seconds": 206.05773758911528
+          },
+          "hour_write": {
+            "calls": 659997,
+            "seconds": 173.41808711737394
+          },
+          "marker": {
+            "calls": 132,
+            "seconds": 18.083143767202273
+          }
+        }
+      },
+      {
+        "page": 137,
+        "rows_before_page": 680000,
+        "seconds": 582.14,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 136,
+            "seconds": 213.5397863010876
+          },
+          "hour_write": {
+            "calls": 679997,
+            "seconds": 178.64532112330198
+          },
+          "marker": {
+            "calls": 136,
+            "seconds": 18.635862632887438
+          }
+        }
+      },
+      {
+        "page": 141,
+        "rows_before_page": 700000,
+        "seconds": 601.833,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 140,
+            "seconds": 222.45962754893117
+          },
+          "hour_write": {
+            "calls": 699997,
+            "seconds": 183.92564962385222
+          },
+          "marker": {
+            "calls": 140,
+            "seconds": 19.21182223269716
+          }
+        }
+      },
+      {
+        "page": 145,
+        "rows_before_page": 720000,
+        "seconds": 621.737,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 144,
+            "seconds": 231.62689721072093
+          },
+          "hour_write": {
+            "calls": 719997,
+            "seconds": 189.21562381763943
+          },
+          "marker": {
+            "calls": 144,
+            "seconds": 19.768647810677066
+          }
+        }
+      },
+      {
+        "page": 149,
+        "rows_before_page": 740000,
+        "seconds": 640.66,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 148,
+            "seconds": 239.85477854381315
+          },
+          "hour_write": {
+            "calls": 739997,
+            "seconds": 194.50492175715044
+          },
+          "marker": {
+            "calls": 148,
+            "seconds": 20.319217942655087
+          }
+        }
+      },
+      {
+        "page": 153,
+        "rows_before_page": 760000,
+        "seconds": 658.972,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 152,
+            "seconds": 247.4472822349053
+          },
+          "hour_write": {
+            "calls": 759997,
+            "seconds": 199.79846456297673
+          },
+          "marker": {
+            "calls": 152,
+            "seconds": 20.883666620589793
+          }
+        }
+      },
+      {
+        "page": 157,
+        "rows_before_page": 780000,
+        "seconds": 678.118,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 156,
+            "seconds": 255.92975171864964
+          },
+          "hour_write": {
+            "calls": 779997,
+            "seconds": 205.06285005784594
+          },
+          "marker": {
+            "calls": 156,
+            "seconds": 21.437114354455844
+          }
+        }
+      },
+      {
+        "page": 161,
+        "rows_before_page": 800000,
+        "seconds": 697.683,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 160,
+            "seconds": 264.75156126962975
+          },
+          "hour_write": {
+            "calls": 799997,
+            "seconds": 210.35907058417797
+          },
+          "marker": {
+            "calls": 160,
+            "seconds": 21.994967827340588
+          }
+        }
+      },
+      {
+        "page": 165,
+        "rows_before_page": 820000,
+        "seconds": 716.797,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 164,
+            "seconds": 273.08206451660953
+          },
+          "hour_write": {
+            "calls": 819997,
+            "seconds": 215.61849466571584
+          },
+          "marker": {
+            "calls": 164,
+            "seconds": 22.57065408444032
+          }
+        }
+      },
+      {
+        "page": 169,
+        "rows_before_page": 840000,
+        "seconds": 735.675,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 168,
+            "seconds": 281.2691965138074
+          },
+          "hour_write": {
+            "calls": 839997,
+            "seconds": 220.8866952112876
+          },
+          "marker": {
+            "calls": 168,
+            "seconds": 23.140577145386487
+          }
+        }
+      },
+      {
+        "page": 173,
+        "rows_before_page": 860000,
+        "seconds": 755.247,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 172,
+            "seconds": 290.1662949719466
+          },
+          "hour_write": {
+            "calls": 859997,
+            "seconds": 226.17679347866215
+          },
+          "marker": {
+            "calls": 172,
+            "seconds": 23.6944708423689
+          }
+        }
+      },
+      {
+        "page": 177,
+        "rows_before_page": 880000,
+        "seconds": 774.139,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 176,
+            "seconds": 298.3204997009598
+          },
+          "hour_write": {
+            "calls": 879997,
+            "seconds": 231.4880359042436
+          },
+          "marker": {
+            "calls": 176,
+            "seconds": 24.255071664229035
+          }
+        }
+      },
+      {
+        "page": 181,
+        "rows_before_page": 900000,
+        "seconds": 794.103,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 180,
+            "seconds": 307.57318678405136
+          },
+          "hour_write": {
+            "calls": 899997,
+            "seconds": 236.77228721464053
+          },
+          "marker": {
+            "calls": 180,
+            "seconds": 24.810417276341468
+          }
+        }
+      },
+      {
+        "page": 185,
+        "rows_before_page": 920000,
+        "seconds": 814.32,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 184,
+            "seconds": 317.11238359310664
+          },
+          "hour_write": {
+            "calls": 919997,
+            "seconds": 242.0327354776673
+          },
+          "marker": {
+            "calls": 184,
+            "seconds": 25.36817530938424
+          }
+        }
+      },
+      {
+        "page": 189,
+        "rows_before_page": 940000,
+        "seconds": 834.433,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 188,
+            "seconds": 326.4052629834041
+          },
+          "hour_write": {
+            "calls": 939997,
+            "seconds": 247.37807140289806
+          },
+          "marker": {
+            "calls": 188,
+            "seconds": 25.934301880421117
+          }
+        }
+      },
+      {
+        "page": 193,
+        "rows_before_page": 960000,
+        "seconds": 854.676,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 192,
+            "seconds": 335.9475690475665
+          },
+          "hour_write": {
+            "calls": 959997,
+            "seconds": 252.66343575133942
+          },
+          "marker": {
+            "calls": 192,
+            "seconds": 26.499068189878017
+          }
+        }
+      },
+      {
+        "page": 197,
+        "rows_before_page": 980000,
+        "seconds": 875.36,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 196,
+            "seconds": 345.8618447824847
+          },
+          "hour_write": {
+            "calls": 979997,
+            "seconds": 257.9785546786152
+          },
+          "marker": {
+            "calls": 196,
+            "seconds": 27.048676065634936
+          }
+        }
+      },
+      {
+        "page": 201,
+        "rows_before_page": 1000000,
+        "seconds": 895.49,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 200,
+            "seconds": 355.18234297866
+          },
+          "hour_write": {
+            "calls": 999997,
+            "seconds": 263.3270614845678
+          },
+          "marker": {
+            "calls": 200,
+            "seconds": 27.62958058062941
+          }
+        }
+      },
+      {
+        "page": 205,
+        "rows_before_page": 1020000,
+        "seconds": 915.548,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 204,
+            "seconds": 363.301129513653
+          },
+          "hour_write": {
+            "calls": 1019997,
+            "seconds": 268.5749674718827
+          },
+          "marker": {
+            "calls": 204,
+            "seconds": 28.244974959641695
+          }
+        }
+      },
+      {
+        "page": 209,
+        "rows_before_page": 1040000,
+        "seconds": 934.985,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 208,
+            "seconds": 371.9953077356331
+          },
+          "hour_write": {
+            "calls": 1039997,
+            "seconds": 273.8371130502783
+          },
+          "marker": {
+            "calls": 208,
+            "seconds": 28.795615999493748
+          }
+        }
+      },
+      {
+        "page": 213,
+        "rows_before_page": 1060000,
+        "seconds": 955.713,
+        "sql": {
+          "other": {
+            "calls": 3,
+            "seconds": 0.06460811803117394
+          },
+          "raw_page": {
+            "calls": 212,
+            "seconds": 381.84274570364505
+          },
+          "hour_write": {
+            "calls": 1059960,
+            "seconds": 279.15856384299695
+          },
+          "marker": {
+            "calls": 212,
+            "seconds": 29.36972060520202
+          }
+        }
+      }
+    ],
+    "totals": [
+      [
+        "esp-p1-1",
+        "active_export_energy_total",
+        8760,
+        "4380.00000000000000000000",
+        "31536000.0",
+        false
+      ],
+      [
+        "esp-p1-1",
+        "active_import_energy_total",
+        8760,
+        "8760.00000000000000000000",
+        "31536000.0",
+        false
+      ],
+      [
+        "lab-growatt",
+        "pv_total",
+        8760,
+        "17520.00000000000000000000",
+        "31536000.0",
+        false
+      ]
+    ],
+    "reader": {
+      "window": "year",
+      "read_seconds": 2.068,
+      "state": "available",
+      "coverage_seconds": 31532400.0,
+      "partial": true,
+      "house_kwh": 21897.5,
+      "grid_balance_kwh": -4379.5,
+      "queries": [
+        {
+          "returned_rows": 1,
+          "seconds": 0.0,
+          "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+        },
+        {
+          "returned_rows": 26277,
+          "seconds": 1.64,
+          "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+        }
+      ],
+      "physical_fixture_only": true
+    },
+    "year_reader_closed_hours": 8759,
+    "year_reader_current_hour_excluded": true,
+    "database_bytes": 3243777047,
+    "raw_table_bytes": 2958794752,
+    "hour_table_bytes": 276987904,
+    "row_budget_rollback": true,
+    "production_changed": false,
+    "synthetic_profile_only": true
+  },
+  "restored": {
+    "ok": true,
+    "new_cluster_restore": true,
+    "all_four_table_hashes_grants_indexes_match": true,
+    "raw_append_only": true,
+    "reader": {
+      "window": "year",
+      "read_seconds": 1.287,
+      "state": "available",
+      "coverage_seconds": 31532400.0,
+      "partial": true,
+      "house_kwh": 21897.5,
+      "grid_balance_kwh": -4379.5,
+      "queries": [
+        {
+          "returned_rows": 1,
+          "seconds": 0.0,
+          "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+        },
+        {
+          "returned_rows": 26277,
+          "seconds": 0.826,
+          "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+        }
+      ],
+      "physical_fixture_only": true
+    },
+    "production_changed": false
+  },
+  "lab_cleanup_verified": true
+}

@@ -1,0 +1,2729 @@
+{
+  "schema": "hc.energy.readiness.references.v1",
+  "synthetic": true,
+  "boundary": "actual candidate service with SQL-boundary fake; not HTTP/DB/physical acceptance",
+  "cases": [
+    {
+      "id": "synthetic_eligible",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": true,
+          "common_physical_time": true,
+          "power_balance_eligible": true,
+          "power_balance_reason": null,
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": true,
+        "commonTime": true,
+        "powerBalance": true,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "current_esp_ha_unknown_pv",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:03+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": false,
+            "blockers": [
+              "unverified_origin",
+              "physical_time_unverified"
+            ],
+            "evidence": {
+              "origin": "unknown",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": null,
+              "received_at": "2026-11-29T12:00:02+00:00",
+              "physical_age_seconds": null,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:02+00:00",
+              "physical_age_seconds": 3.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:02+00:00",
+              "physical_age_seconds": 3.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": false,
+            "blockers": [
+              "unverified_origin",
+              "physical_time_unverified"
+            ],
+            "evidence": {
+              "origin": "unknown",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": null,
+              "received_at": "2026-11-29T12:00:02+00:00",
+              "physical_age_seconds": null,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:02+00:00",
+              "physical_age_seconds": 3.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:02+00:00",
+              "physical_age_seconds": 3.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": false,
+          "power_inputs_eligible": false,
+          "common_physical_time": false,
+          "power_balance_eligible": false,
+          "power_balance_reason": "unverified_origin",
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": false,
+        "powerInputs": false,
+        "commonTime": false,
+        "powerBalance": false,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "near_power_expiry",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:39.800000+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 39.8,
+              "receipt_age_seconds": 38.8,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 39.8,
+              "receipt_age_seconds": 38.8,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 39.8,
+              "receipt_age_seconds": 38.8,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 39.8,
+              "receipt_age_seconds": 38.8,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 39.8,
+              "receipt_age_seconds": 38.8,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 39.8,
+              "receipt_age_seconds": 38.8,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": true,
+          "common_physical_time": true,
+          "power_balance_eligible": true,
+          "power_balance_reason": null,
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": true,
+        "commonTime": true,
+        "powerBalance": true,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "different_microsecond_power_times",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00.000001+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 1.999999,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": true,
+          "common_physical_time": false,
+          "power_balance_eligible": false,
+          "power_balance_reason": "physical_time_mismatch",
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": true,
+        "commonTime": false,
+        "powerBalance": false,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "contradictory_balance",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": true,
+          "common_physical_time": true,
+          "power_balance_eligible": false,
+          "power_balance_reason": "contradictory_balance",
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": true,
+        "commonTime": true,
+        "powerBalance": false,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "power_feature_disabled",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": false,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": true,
+          "common_physical_time": true,
+          "power_balance_eligible": true,
+          "power_balance_reason": null,
+          "power_api_enabled": false,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": true,
+        "commonTime": true,
+        "powerBalance": true,
+        "powerApiEnabled": false
+      }
+    },
+    {
+      "id": "disabled",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "disabled",
+        "configuration": null,
+        "features": {
+          "recording": false,
+          "power": false,
+          "aggregation": false
+        },
+        "streams": [],
+        "summary": {
+          "counter_inputs_eligible": false,
+          "power_inputs_eligible": false,
+          "common_physical_time": false,
+          "power_balance_eligible": false,
+          "power_balance_reason": "unconfigured_binding",
+          "power_api_enabled": false,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "disabled",
+        "counterInputs": false,
+        "powerInputs": false,
+        "commonTime": false,
+        "powerBalance": false,
+        "powerApiEnabled": false
+      }
+    },
+    {
+      "id": "unconfigured",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "unconfigured",
+        "configuration": null,
+        "features": {
+          "recording": true,
+          "power": false,
+          "aggregation": false
+        },
+        "streams": [],
+        "summary": {
+          "counter_inputs_eligible": false,
+          "power_inputs_eligible": false,
+          "common_physical_time": false,
+          "power_balance_eligible": false,
+          "power_balance_reason": "unconfigured_binding",
+          "power_api_enabled": false,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "unconfigured",
+        "counterInputs": false,
+        "powerInputs": false,
+        "commonTime": false,
+        "powerBalance": false,
+        "powerApiEnabled": false
+      }
+    },
+    {
+      "id": "unsupported_profile",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "unsupported_profile",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [],
+        "summary": {
+          "counter_inputs_eligible": false,
+          "power_inputs_eligible": false,
+          "common_physical_time": false,
+          "power_balance_eligible": false,
+          "power_balance_reason": "unconfigured_binding",
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "unsupported_profile",
+        "counterInputs": false,
+        "powerInputs": false,
+        "commonTime": false,
+        "powerBalance": false,
+        "powerApiEnabled": false
+      }
+    },
+    {
+      "id": "power_bindings_unconfigured",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": false,
+            "present": false,
+            "binding": null,
+            "input_eligible": false,
+            "blockers": [
+              "unconfigured_binding"
+            ],
+            "evidence": null
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": false,
+            "present": false,
+            "binding": null,
+            "input_eligible": false,
+            "blockers": [
+              "unconfigured_binding"
+            ],
+            "evidence": null
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": false,
+            "present": false,
+            "binding": null,
+            "input_eligible": false,
+            "blockers": [
+              "unconfigured_binding"
+            ],
+            "evidence": null
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": false,
+          "common_physical_time": false,
+          "power_balance_eligible": false,
+          "power_balance_reason": "unconfigured_binding",
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": false,
+        "commonTime": false,
+        "powerBalance": false,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "stale_latest",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": false,
+            "blockers": [
+              "stale_input"
+            ],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T11:59:10+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 52.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": false,
+          "common_physical_time": false,
+          "power_balance_eligible": false,
+          "power_balance_reason": "stale_input",
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": false,
+        "commonTime": false,
+        "powerBalance": false,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "retained_latest",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": false,
+            "blockers": [
+              "retained_input"
+            ],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": true,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": false,
+          "common_physical_time": false,
+          "power_balance_eligible": false,
+          "power_balance_reason": "invalid_measurement",
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": false,
+        "commonTime": false,
+        "powerBalance": false,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "mismatched_source",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": false,
+            "blockers": [
+              "context_mismatch"
+            ],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": false,
+          "common_physical_time": false,
+          "power_balance_eligible": false,
+          "power_balance_reason": "context_mismatch",
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": false,
+        "commonTime": false,
+        "powerBalance": false,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "missing_latest",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": false,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": false,
+            "blockers": [
+              "missing_sample"
+            ],
+            "evidence": null
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": false,
+          "power_inputs_eligible": true,
+          "common_physical_time": true,
+          "power_balance_eligible": true,
+          "power_balance_reason": null,
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": false,
+        "powerInputs": true,
+        "commonTime": true,
+        "powerBalance": true,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "microsecond_server_clock",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02.123000+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.123,
+              "receipt_age_seconds": 1.123,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.123,
+              "receipt_age_seconds": 1.123,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.123,
+              "receipt_age_seconds": 1.123,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.123,
+              "receipt_age_seconds": 1.123,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.123,
+              "receipt_age_seconds": 1.123,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.123,
+              "receipt_age_seconds": 1.123,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": true,
+          "common_physical_time": true,
+          "power_balance_eligible": true,
+          "power_balance_reason": null,
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": true,
+        "commonTime": true,
+        "powerBalance": true,
+        "powerApiEnabled": true
+      }
+    },
+    {
+      "id": "measured_zero",
+      "payload": {
+        "schema": "hc.energy.readiness.v1",
+        "ok": true,
+        "profile": "grid_pv_no_storage",
+        "generated_at": "2026-11-29T12:00:02+00:00",
+        "state": "inspected",
+        "configuration": {
+          "revision": "lab-site-r1",
+          "boundary_id": "lab-house-ac",
+          "topology": "grid_pv_no_storage",
+          "effective_from": "2026-11-29T00:00:00Z"
+        },
+        "features": {
+          "recording": true,
+          "power": true,
+          "aggregation": false
+        },
+        "streams": [
+          {
+            "role": "production",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 7200
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_import_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "energy_counter",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "active_export_energy_total"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": null,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 60
+            }
+          },
+          {
+            "role": "production",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "lab-growatt",
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_import",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_import"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          },
+          {
+            "role": "grid_export",
+            "kind": "power",
+            "configured": true,
+            "present": true,
+            "binding": {
+              "source_id": "esp-p1-1",
+              "device_id": "esp-p1-1",
+              "measurement_point": "grid-ac",
+              "metric": "instantaneous_power_export"
+            },
+            "input_eligible": true,
+            "blockers": [],
+            "evidence": {
+              "origin": "measured",
+              "authentication": "unknown",
+              "crc_validated": true,
+              "retained": false,
+              "replayed": false,
+              "invalid": false,
+              "measured_at": "2026-11-29T12:00:00+00:00",
+              "received_at": "2026-11-29T12:00:01+00:00",
+              "physical_age_seconds": 2.0,
+              "receipt_age_seconds": 1.0,
+              "max_age_seconds": 40
+            }
+          }
+        ],
+        "summary": {
+          "counter_inputs_eligible": true,
+          "power_inputs_eligible": true,
+          "common_physical_time": true,
+          "power_balance_eligible": true,
+          "power_balance_reason": null,
+          "power_api_enabled": true,
+          "historical_coverage_checked": false,
+          "physical_acceptance_verified": false,
+          "release_verified": false
+        }
+      },
+      "expected": {
+        "state": "inspected",
+        "counterInputs": true,
+        "powerInputs": true,
+        "commonTime": true,
+        "powerBalance": true,
+        "powerApiEnabled": true
+      }
+    }
+  ]
+}

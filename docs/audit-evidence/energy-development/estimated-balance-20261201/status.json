@@ -1,0 +1,16 @@
+{
+  "scope": "explicitly_estimated_partial_monitor_before_grott",
+  "decision": "estimated_now_preserve_strict_physical_gate",
+  "backend_tests": 317,
+  "frontend_tests": 575,
+  "helper_tests": 10,
+  "candidate_browser_viewports": [
+    1440,
+    390
+  ],
+  "candidate_real_data_passed": true,
+  "production_changed": false,
+  "root_deployment_pending": true,
+  "physical_balance_verified": false,
+  "grott_started": false
+}

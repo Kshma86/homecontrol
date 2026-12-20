@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "checks": [
+    "late_failure_atomic_rollback",
+    "six_writer_privilege_denials_atomic",
+    "nologin_unprivileged_writer",
+    "commit_and_role_removal",
+    "retry_exact_pin_idempotent",
+    "role_collision_preserved",
+    "sql_literal_injection_roundtrip",
+    "reader_readback_without_insert_right",
+    "actual_image_guarded_pinned_reader"
+  ],
+  "assertions": "real_postgresql_16",
+  "final": {
+    "rows": 1,
+    "role": false
+  },
+  "production_changed": false
+}

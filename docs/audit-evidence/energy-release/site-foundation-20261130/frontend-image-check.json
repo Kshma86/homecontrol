@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "image_id": "sha256:3632f8016b1682e01a69d55a050caf8b1fd9dfc1427d067c417ae8594d5d06c9",
+  "index_sha256": "f1eb34f927a99ff2a22ad86a652a5a29cb6305aeb141b698b9a385f1db0770a8",
+  "dist_files_verified": 76,
+  "no_stale_assets": true,
+  "configuration_unchanged": true,
+  "base_layers_retained": true,
+  "network_none": true,
+  "published_ports": false,
+  "lab_cleanup_verified": true
+}

@@ -17,7 +17,21 @@ export const HOUSE_STATUS_ROOMS = [
   "Garázs",
 ];
 
-export const SENSOR_SNAPSHOT_ROOMS = [...HOUSE_STATUS_ROOMS, "Udvar"];
+export const SENSOR_SNAPSHOT_ROOMS = [...HOUSE_STATUS_ROOMS, "Udvar", "Ice bath"];
+
+export function isIceBathSensor(sensor) {
+  return sensor?.device_ext_id === "0xa4c138dc6d03898b";
+}
+
+export function SensorTemperature({ sensor, iceBath = isIceBathSensor(sensor) }) {
+  if (!iceBath) return unitValue(sensor?.latest_temperature, "C", 1);
+  return (
+    <span className="sensor-temperature-pair">
+      <span>Water {unitValue(sensor?.latest_probe_temperature, "C", 1)}</span>
+      <span>Air {unitValue(sensor?.latest_temperature, "C", 1)}</span>
+    </span>
+  );
+}
 
 export const SENSOR_RANGE_OPTIONS = [
   { value: "1h", label: "1h" },
@@ -141,7 +155,7 @@ export function SensorSnapshotTable({ sensors = [], openingSensors = [] }) {
       columns={[
         { key: "room", label: "Sensor", render: (row) => roomDisplayName(row.room) },
         { key: "window", label: "Window", render: (row) => <OpeningSensorIcons sensors={row.openings} /> },
-        { key: "latest_temperature", label: "Temp", render: (row) => unitValue(row.sensor?.latest_temperature, "C", 1) },
+        { key: "latest_temperature", label: "Temp", render: (row) => <SensorTemperature sensor={row.sensor} iceBath={row.room === "Ice bath"} /> },
         { key: "latest_humidity", label: "RH", render: (row) => unitValue(row.sensor?.latest_humidity, "%", 0) },
         { key: "latest_pressure_hpa", label: "hPa", render: (row) => unitValue(row.sensor?.latest_pressure_hpa, "hPa", 1) },
         { key: "latest_absolute_humidity_g_m3", label: "Abs", render: (row) => unitValue(row.sensor?.latest_absolute_humidity_g_m3, "g/m3", 1) },

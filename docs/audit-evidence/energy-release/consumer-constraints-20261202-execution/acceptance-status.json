@@ -1,0 +1,10 @@
+{
+  "deploy_source": "user_server_terminal",
+  "independent_verify_source": "agent_release_py_verify",
+  "sealed_release_files_verified": 150,
+  "initial_semantic_acceptance_passed": true,
+  "longer_observation_complete": false,
+  "live_browser_acceptance_complete": false,
+  "device_control_enabled": false,
+  "site_activation": false
+}

@@ -1,0 +1,7 @@
+{
+  "backend_test_dependencies": "sha256:29977c94e248f5ffcf75e68a17c5d64197a4e30ab224b6cd31956fc83573add2",
+  "ingest_test_dependencies": "sha256:737bf23df31fd1b3c29fe30a578e399e8a45ecf2f786eaf0bf8eb4313df33268",
+  "postgres": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787",
+  "candidate_application_image_built": false,
+  "source_delivery": "explicit read-only 860-file source mount, runtime source hashes verified"
+}

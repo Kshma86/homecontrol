@@ -1,0 +1,24 @@
+{
+  "baseline_source_sha256": "a5195aa3dc4fcb7b9af4165b7ccc742dc16a99a9761bc9737ff05c4d7157aaed",
+  "candidate_source_sha256": "73c11f9c731d1964c8bea2c99238261c7ccb55f7f33c13aa683880bd8ee6e9af",
+  "baseline_test_names": [
+    "test_27_metric_cycle_has_one_get",
+    "test_actual_ingest_mapping_keeps_ha_metrics_and_existing_json_meta",
+    "test_bad_attributes_do_not_drop_an_otherwise_usable_state",
+    "test_health_stall_allowance_no_longer_scales_with_entity_count",
+    "test_http_json_and_mid_body_timeout_fail_once_and_close_response",
+    "test_invalid_naive_or_future_timestamps_are_unknown_age",
+    "test_main_one_snapshot_one_publish_and_shutdown",
+    "test_main_timeout_then_recovery_keeps_one_attempt_per_cycle_and_monotonic_wait",
+    "test_missing_unknown_and_unavailable_do_not_remove_good_entities",
+    "test_non_list_response_fails_without_entity_fallback",
+    "test_numeric_and_text_coercion_remains_compatible",
+    "test_observation_timestamp_is_taken_after_the_http_read",
+    "test_one_request_filters_only_configured_entities",
+    "test_payload_preserves_original_fields_with_additive_age_metadata",
+    "test_publish_keeps_topic_qos_retain_and_json_contract",
+    "test_separate_entity_ages_do_not_refresh_older_ha_state",
+    "test_timeout_cycle_is_empty_then_next_snapshot_recovers_without_replay",
+    "test_two_metric_aliases_share_the_same_snapshot_without_extra_get"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-01T09:51:00.271235+00:00",
+  "root_apply_authorized": true,
+  "agent_apply_attempted": true,
+  "agent_apply_started": false,
+  "exit_code": 1,
+  "error": "sudo: a password is required",
+  "automatic_approval_rejected": false,
+  "operator_apply_succeeded": true,
+  "root_receipt": "clock-root-receipt.json",
+  "independent_verification": "clock-verification.json"
+}

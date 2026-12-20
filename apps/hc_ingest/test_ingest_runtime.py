@@ -161,7 +161,7 @@ class ConnectionCleanupTest(unittest.TestCase):
         tree=ast.parse(Path(ingest.__file__).read_text())
         main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='main')
         functions=[n for n in main.body if isinstance(n,ast.FunctionDef) and n.name in ('connect_db','close_db')]
-        outer=ast.parse('def factory():\n conn=cur=None\n last_flush_at=0\n contact_drops=0\n').body[0]
+        outer=ast.parse('def factory():\n conn=cur=None\n last_flush_at=0\n contact_drops=0\n p1_recorder=SelectedP1Recorder()\n').body[0]
         outer.body.extend(functions);outer.body.extend(ast.parse('return connect_db,close_db').body)
         module=ast.fix_missing_locations(ast.Module(body=[outer],type_ignores=[]))
         for fail_at in ('role','warmup','none','cursor_close'):

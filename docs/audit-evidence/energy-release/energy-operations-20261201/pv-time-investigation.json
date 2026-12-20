@@ -1,0 +1,21 @@
+{
+  "schema": "hc.growatt.timestamp-investigation.v1",
+  "checked_at": "2026-12-01T09:47:06.322527+00:00",
+  "matched_configured_inverter": true,
+  "ha_device_api_type": "min",
+  "api_time_text": "2026-12-01 10:40:28",
+  "api_calendar_utc": "2026-12-01T02:40:28.404000+00:00",
+  "api_calendar_zone": "Asia/Shanghai",
+  "api_timezone": 8,
+  "api_utc_time": "",
+  "calendar_difference_from_configured_plant_timezone_seconds": 25200,
+  "inverter_firmware": "DN1.0",
+  "logger_model": "ShineWiFi-X",
+  "logger_model_source": "user_report",
+  "logger_firmware_verified": false,
+  "logger_local_ip_verified": false,
+  "safe_to_promote_ha_last_updated_to_physical_time": false,
+  "safe_to_promote_calendar_utc_to_current_measurement": false,
+  "physical_pv_time_verified": false,
+  "required_followup": "Validate plant timestamp semantics and timezone, or obtain raw local logger records with firmware-specific decoder; no receipt/HA-time substitution."
+}

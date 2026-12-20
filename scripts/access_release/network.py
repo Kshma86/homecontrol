@@ -14,6 +14,13 @@ def rules(policy):
     esp=ipaddress.IPv4Address(policy['esp_ip']);broker=ipaddress.IPv4Address(policy['broker_ip'])
     if any(a.is_unspecified or a.is_loopback or a.is_multicast for a in (esp,broker)):raise ValueError('Invalid source/destination')
     sources=[str(esp)]
+    additional=policy.get('additional_device_ips',[])
+    if not isinstance(additional,list) or len(additional)>16:raise ValueError('Invalid additional device sources')
+    for item in additional:
+        if not isinstance(item,str):raise ValueError('Invalid device source')
+        address=ipaddress.IPv4Address(item)
+        if address.is_unspecified or address.is_loopback or address.is_multicast or int(address)==0xffffffff:raise ValueError('Invalid device source')
+        if str(address) not in sources:sources.append(str(address))
     if policy.get('mode')=='rollback':
         sources += [str(ipaddress.IPv4Network(policy['docker_subnet'])),str(ipaddress.IPv4Address(policy['dashboard_ip']))]
     elif policy.get('mode')!='authenticated':raise ValueError('Invalid mode')

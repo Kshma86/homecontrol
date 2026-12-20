@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "services": {
+    "backend": {
+      "previous_image_still_running": true,
+      "healthy": true
+    },
+    "frontend": {
+      "previous_image_still_running": true,
+      "healthy": true
+    }
+  },
+  "new_release_not_running": true,
+  "production_changed_by_check": false
+}

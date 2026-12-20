@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "evidence_kind": "synthetic_differential_only",
+  "upstream_commit": "fb52e2d4ff3065f60db45a7c2c82f2ad7e9f8463",
+  "profiles": [
+    {
+      "profile": "T06NNNNXMOD",
+      "three_metrics_match": true,
+      "original_wall_time_matches": true
+    },
+    {
+      "profile": "T06NNNNXTL3",
+      "three_metrics_match": true,
+      "original_wall_time_matches": true
+    }
+  ],
+  "real_mqtt_published": false,
+  "network_blocked_by_audit_hook": true,
+  "real_logger_compatibility_verified": false,
+  "cutover_allowed": false
+}

@@ -40,7 +40,9 @@ test("automatic panel keeps shadow decisions and delegates explicit manual contr
 });
 
 test("rendered panel separates shadow decision, received data and manual controls", async () => {
-  const data = { ok: true, registered: true, monitor_only: true, values: {
+  const data = { ok: true, registered: true, monitor_only: true,
+    thermostat: { name: "Második ház radiátora", ext_id: "0x1111111111111111", model: "TRV-ZBT" },
+    window: { name: "Második ház ablaka" }, values: {
     local_temperature: { value: 18.7 }, occupied_heating_setpoint: { value: 20 }, system_mode: { value: "auto" },
     running_state: { value: "heat" }, battery: { value: 100 } },
     decision: { state: "window_blocked", window_state: "open", reason: "Ablak nyitva",
@@ -56,6 +58,10 @@ test("rendered panel separates shadow decision, received data and manual control
   compiled._compile(bundled.outputFiles[0].text, filename);
   const html = renderToStaticMarkup(React.createElement(compiled.exports.default));
   assert.match(html, /Ablak miatt szüneteltetné/);
+  assert.match(html, /Második ház radiátora/);
+  assert.match(html, /Második ház ablaka/);
+  assert.match(html, /0x1111111111111111/);
+  assert.doesNotMatch(html, /Konyhai|0xa4c1385b77eef48c/);
   assert.match(html, /18,7/);
   assert.match(html, /A heti program aktív/);
   assert.match(html, /Kézi tesztvezérlés/);

@@ -275,6 +275,18 @@ class AccessReleaseTest(unittest.TestCase):
         run=lambda args,**kwargs:subprocess.CompletedProcess(args,0,'','')
         with self.assertRaises(RuntimeError):execute(dict(esp_ip='192.168.1.179',broker_ip='172.19.0.9',mode='authenticated',owned_chain=False),run)
 
+    def test_additional_authenticated_device_preserves_original_and_ipv6_boundary(self):
+        policy=dict(esp_ip='192.168.1.179',broker_ip='172.19.0.9',mode='authenticated',additional_device_ips=['192.168.1.90','192.168.1.90'])
+        batch=rules(policy)
+        self.assertEqual(batch.count('ip saddr != { 192.168.1.179, 192.168.1.90 }'),2)
+        self.assertIn('nfproto ipv6 tcp dport 1883 counter drop',batch)
+        for denied in ('flush ruleset','192.168.1.0/24','172.19.0.0/16'):self.assertNotIn(denied,batch)
+
+    def test_additional_device_requires_explicit_unicast_ipv4_addresses(self):
+        base=dict(esp_ip='192.168.1.179',broker_ip='172.19.0.9',mode='authenticated')
+        for value in ('192.168.1.90',[None],['192.168.1.0/24'],['::1'],['0.0.0.0'],['127.0.0.1'],['224.0.0.1'],['255.255.255.255'],['192.168.1.90']*17):
+            with self.subTest(value=value),self.assertRaises(ValueError):rules(dict(base,additional_device_ips=value))
+
     def test_rendered_units_preserve_f6_and_do_not_remove_firewall_on_stop(self):
         values=units(ROOT)
         self.assertEqual(len([n for n in values if n.endswith('/hc44.conf')]),5)

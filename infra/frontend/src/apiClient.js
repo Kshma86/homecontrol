@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createContextReadStore } from "./contextReads.mjs";
+import { markObservationReceived } from "./observationClock.mjs";
 
 export const DEFAULT_GET_TIMEOUT_MS = 15000;
 
@@ -37,6 +38,7 @@ export async function api(path, options = {}) {
       reject(Object.assign(new Error("API GET időkorlát túllépve"), { name: "TimeoutError" }));
     }, limit);
   });
+  const requestStarted = performance.now();
   let response, data;
   try {
     [response, data] = await Promise.race([
@@ -58,6 +60,7 @@ export async function api(path, options = {}) {
     error.payload = data;
     throw error;
   }
+  markObservationReceived(data, requestStarted, performance.now());
   if (!skipContextRefresh) refreshContextReadAfter(data);
   return data;
 }

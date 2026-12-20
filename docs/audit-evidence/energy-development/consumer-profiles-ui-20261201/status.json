@@ -1,0 +1,15 @@
+{
+  "status": "frontend_candidate_verified",
+  "production_changed": false,
+  "release_ready": false,
+  "tests": 602,
+  "new_tests": 15,
+  "previous_tests": 587,
+  "build": true,
+  "source_hashes": 228,
+  "payload_files": 7,
+  "browser_accepted": "browser-accepted/browser-result.json",
+  "profile_api_injection": true,
+  "backend_dependency": "../consumer-profiles-20261201",
+  "next": "Prepare combined backend/frontend release and runtime acceptance; then versioned constraints and simulation."
+}

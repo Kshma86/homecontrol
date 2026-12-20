@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "live_readonly": true,
+  "static_injection": false,
+  "api_injection": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "daily_summary": {
+        "ambiguous": 0,
+        "awaiting_collection": 0,
+        "complete": 0,
+        "empty": 0,
+        "invalid": 0,
+        "missing": 5,
+        "partial": 2
+      },
+      "consumer_readonly_loaded": true,
+      "pc_selected": true,
+      "planning_only": true,
+      "control_fields_absent": true,
+      "draft_present": false,
+      "comparison_live_not_exercised_without_user_draft": true,
+      "utc_days": 7,
+      "day_selection_31_and_7": true,
+      "no_collect_or_commands": true,
+      "pilot_state": "unknown",
+      "pilot_manual_off": true,
+      "no_overflow": true,
+      "javascript_errors": [],
+      "blocked_telemetry": [
+        "/api/page-usage/event"
+      ]
+    },
+    {
+      "width": 390,
+      "daily_summary": {
+        "ambiguous": 0,
+        "awaiting_collection": 0,
+        "complete": 0,
+        "empty": 0,
+        "invalid": 0,
+        "missing": 5,
+        "partial": 2
+      },
+      "consumer_readonly_loaded": true,
+      "pc_selected": true,
+      "planning_only": true,
+      "control_fields_absent": true,
+      "draft_present": false,
+      "comparison_live_not_exercised_without_user_draft": true,
+      "utc_days": 7,
+      "day_selection_31_and_7": true,
+      "no_collect_or_commands": true,
+      "pilot_state": "unknown",
+      "pilot_manual_off": true,
+      "no_overflow": true,
+      "javascript_errors": [],
+      "blocked_telemetry": [
+        "/api/page-usage/event"
+      ]
+    }
+  ]
+}

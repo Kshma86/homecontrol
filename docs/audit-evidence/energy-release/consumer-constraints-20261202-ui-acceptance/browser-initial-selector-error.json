@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "live": true,
+  "read_only": true,
+  "api_injection": false,
+  "static_injection": false,
+  "proxy": false,
+  "production_changed": false,
+  "viewports": [],
+  "page_errors": [],
+  "http_errors": [
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    }
+  ],
+  "blocked_writes": [
+    {
+      "path": "/api/page-usage/event",
+      "method": "POST"
+    }
+  ],
+  "error": "locator.click: Error: strict mode violation: locator('details.consumer-profiles').locator('article.consumer-profile').first().locator('summary') resolved to 2 elements:\n    1) <summary>Korláttervezet szerkesztése és szimuláció</summary> aka getByText('Korláttervezet szerkesztése é').first()\n    2) <summary>Legutóbbi tervezetverziók (0)</summary> aka getByText('Legutóbbi tervezetverziók (0)')\n\nCall log:\n  - waiting for locator('details.consumer-profiles').locator('article.consumer-profile').first().locator('summary')\n\n    at /lab/browser.cjs:57:34"
+}

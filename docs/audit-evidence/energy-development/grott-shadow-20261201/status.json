@@ -1,0 +1,21 @@
+{
+  "schema": "hc.grott.shadow.preparation.v1",
+  "stage": "offline_preparation_verified_real_observation_not_started",
+  "unit_tests": 31,
+  "synthetic_profiles_compared": 2,
+  "synthetic_cli_matched_pairs": 3,
+  "real_logger_records": 0,
+  "real_cloud_reference_records": 1,
+  "logger_identified": false,
+  "logger_network": "main_wifi_user_confirmed",
+  "passive_capture_point_verified": false,
+  "permanent_observer_started": false,
+  "lab_image": "sha256:48042137aa8fc16555be3422dfb27e87051e044769ff91fd841171b316c763e7",
+  "physical_balance_verified": false,
+  "cutover_allowed": false,
+  "production_changed": false,
+  "logger_configuration_changed": false,
+  "router_configuration_changed": false,
+  "current_cloud_path_retained": true,
+  "required_next_step": "Identify logger and an existing passive traffic-copy point; obtain first real recording without rerouting current path."
+}

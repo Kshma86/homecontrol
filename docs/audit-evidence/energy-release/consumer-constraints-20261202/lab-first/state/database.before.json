@@ -1,0 +1,18 @@
+{
+  "version": 16,
+  "table_present": false,
+  "function_present": false,
+  "columns": null,
+  "types": null,
+  "all_not_null": null,
+  "primary_key": false,
+  "request_unique": false,
+  "entity_fk": false,
+  "checks": 0,
+  "trigger_valid": false,
+  "function_not_definer": null,
+  "runtime_not_owner": null,
+  "runtime_append_only": null,
+  "public_revoked": true,
+  "function_sha256": null
+}

@@ -1,0 +1,164 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 265129.03,
+      "Total Cost": 265712.41,
+      "Plan Rows": 5000,
+      "Plan Width": 895,
+      "Actual Startup Time": 1225.56,
+      "Actual Total Time": 1246.622,
+      "Actual Rows": 5000,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 8723,
+      "Shared Read Blocks": 214160,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 4,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Gather Merge",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 265129.03,
+          "Total Cost": 324491.78,
+          "Plan Rows": 508788,
+          "Plan Width": 895,
+          "Actual Startup Time": 1220.884,
+          "Actual Total Time": 1241.633,
+          "Actual Rows": 5000,
+          "Actual Loops": 1,
+          "Workers Planned": 2,
+          "Workers Launched": 2,
+          "Shared Hit Blocks": 8723,
+          "Shared Read Blocks": 214160,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 4,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 264129.01,
+              "Total Cost": 264764.99,
+              "Plan Rows": 254394,
+              "Plan Width": 895,
+              "Actual Startup Time": 922.116,
+              "Actual Total Time": 922.279,
+              "Actual Rows": 1701,
+              "Actual Loops": 3,
+              "Sort Key": [
+                "received_at",
+                "sample_id"
+              ],
+              "Sort Method": "top-N heapsort",
+              "Sort Space Used": 9209,
+              "Sort Space Type": "Memory",
+              "Shared Hit Blocks": 8723,
+              "Shared Read Blocks": 214160,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 4,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Workers": [
+                {
+                  "Worker Number": 0,
+                  "Sort Method": "top-N heapsort",
+                  "Sort Space Used": 6011,
+                  "Sort Space Type": "Memory"
+                },
+                {
+                  "Worker Number": 1,
+                  "Sort Method": "top-N heapsort",
+                  "Sort Space Used": 5424,
+                  "Sort Space Type": "Memory"
+                }
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": true,
+                  "Async Capable": false,
+                  "Relation Name": "energy_site_sample",
+                  "Alias": "energy_site_sample",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 247227.44,
+                  "Plan Rows": 254394,
+                  "Plan Width": 895,
+                  "Actual Startup Time": 181.122,
+                  "Actual Total Time": 783.754,
+                  "Actual Rows": 186654,
+                  "Actual Loops": 3,
+                  "Filter": "((revision = 'lab-annual-actual-replay-r1'::text) AND (configuration_sha256 = '3defa118bb1723496778a6f6a034e1726adf41b8d6326a903451ba1248e3d054'::text) AND (boundary_id = 'lab-house-ac'::text) AND (ROW(received_at, sample_id) > ROW('2027-06-22 03:13:01+00'::timestamp with time zone, '5982a86c-f295-ff77-7204-b6d76a299ce3'::uuid)) AND (((source_id = 'esp-p1-1'::text) AND (metric = 'active_export_energy_total'::text)) OR ((source_id = 'esp-p1-1'::text) AND (metric = 'active_import_energy_total'::text)) OR ((source_id = 'lab-growatt'::text) AND (metric = 'pv_total'::text))))",
+                  "Rows Removed by Filter": 166667,
+                  "Shared Hit Blocks": 8693,
+                  "Shared Read Blocks": 214160,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 4,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Workers": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.111,
+    "Triggers": [],
+    "JIT": {
+      "Functions": 13,
+      "Options": {
+        "Inlining": false,
+        "Optimization": false,
+        "Expressions": true,
+        "Deforming": true
+      },
+      "Timing": {
+        "Generation": 11.971,
+        "Inlining": 0.0,
+        "Optimization": 0.98,
+        "Emission": 28.93,
+        "Total": 41.88
+      }
+    },
+    "Execution Time": 1247.296
+  }
+]

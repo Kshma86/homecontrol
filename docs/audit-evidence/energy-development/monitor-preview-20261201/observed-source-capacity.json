@@ -1,0 +1,28 @@
+{
+  "streams": [
+    {
+      "id": 220,
+      "key": "energy_today_kwh",
+      "last_at": "2026-12-01T11:03:28.609748+01:00",
+      "samples": 49,
+      "first_at": "2026-12-01T00:03:05.637925+01:00",
+      "max_gap_seconds": 960.004388
+    },
+    {
+      "id": 220,
+      "key": "lifetime_energy_kwh",
+      "last_at": "2026-12-01T10:54:28.606293+01:00",
+      "samples": 21,
+      "first_at": "2026-12-01T00:23:05.641807+01:00",
+      "max_gap_seconds": 3600.0154
+    },
+    {
+      "id": 220,
+      "key": "output_power_w",
+      "last_at": "2026-12-01T11:03:28.609748+01:00",
+      "samples": 126,
+      "first_at": "2026-12-01T00:01:05.63496+01:00",
+      "max_gap_seconds": 360.005588
+    }
+  ]
+}

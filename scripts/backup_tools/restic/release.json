@@ -1,0 +1,25 @@
+{
+  "version": "0.20.0",
+  "binary_path": "/srv/docker/homecontrol/scripts/backup_tools/restic/0.20.0/restic",
+  "binary_sha256": "c109579d3a1a4d26094bef5400ac5645fceb1043414c05f51b8fb48272001c72",
+  "source": "https://github.com/restic/restic/releases/tag/v0.20.0",
+  "repository_format": 1,
+  "repository_migration": false,
+  "full_checks_per_retention": 2,
+  "recovery_check": "python3 /srv/docker/homecontrol/scripts/backup_tools/restic/reapply.py check",
+  "recovery_apply": "sudo python3 /srv/docker/homecontrol/scripts/backup_tools/restic/reapply.py apply",
+  "rollback": "sudo python3 /srv/docker/homecontrol/scripts/backup_tools/restic/reapply.py rollback",
+  "recovery_note": "After the existing HC host recovery installs its systemd units, reapply these dedicated drop-ins to select the restored pinned executable. The scripts tree contains the executable and this helper.",
+  "manual_backup_note": "For a direct CLI backup, prepend the versioned tool directory to PATH before invoking the existing canonical backup_runner.py. The UI and all backup systemd services are already configured.",
+  "recovery_helper_sha256": "3bfce00a12f9e005766ba40ad595cb4a9e4fba8e0a4ade5a60d8a7cbdb86216e",
+  "production_validation": {
+    "ok": true,
+    "elapsed_seconds": 878.248,
+    "reported_write_bytes": 17813504,
+    "reported_write_mib": 16.988,
+    "disk_backed_temp_and_cache": true,
+    "all_repository_data_checked": true,
+    "repository_format": 1
+  },
+  "validated_at": "2026-11-24T20:51:57.419278+00:00"
+}

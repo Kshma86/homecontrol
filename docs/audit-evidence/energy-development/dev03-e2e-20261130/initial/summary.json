@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "production_changed": false,
+  "containers": {},
+  "database": {
+    "container_id": "041de116aaef4a332abffd90af328a7c277e4efd7f03662a04faa835d4e68519",
+    "network": "none",
+    "ports_published": false,
+    "host_mounts": false,
+    "tmpfs_only": true,
+    "image_id": "sha256:f992505e18f114c1e5102ac4dcf00f791b44462f6a423d899320f0bbf80e386f"
+  },
+  "error": "('setup_db.py', 'Traceback (most recent call last):\\n  File \"/lab/setup_db.py\", line 21, in <module>\\n    else:conn.execute(files[0].read_text(),prepare=False)\\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/usr/local/lib/python3.12/site-packages/psycopg/connection.py\", line 251, in execute\\n    raise ex.with_traceback(None)\\npsycopg.errors.RaiseException: Exactly one active kitchen window contact is required\\nCONTEXT:  PL/pgSQL function inline_code_block line 5 at RAISE\\n', '')",
+  "cleanup_verified": true
+}

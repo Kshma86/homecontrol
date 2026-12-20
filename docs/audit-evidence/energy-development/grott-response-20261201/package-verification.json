@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "checked_at": "2026-12-01T14:32:45.018021+00:00",
+  "prior_sealed_files_unchanged": 38,
+  "original_sources_unchanged": 785,
+  "probe_python_ast_valid": true,
+  "readme_local_links_valid": true,
+  "private_binding_not_exported": true,
+  "new_audit_anchor_unique": true
+}

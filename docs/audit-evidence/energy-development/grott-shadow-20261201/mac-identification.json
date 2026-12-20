@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-01T12:53:38.462848+00:00",
+  "tuya_configuration_matches": [
+    {
+      "ips": [
+        "192.168.1.111"
+      ],
+      "labels": {
+        "name": "Mos\u00f3g\u00e9p"
+      }
+    }
+  ],
+  "neighbours": [
+    {
+      "dst": "192.168.1.103",
+      "state": [
+        "STALE"
+      ],
+      "mac_prefix": "50:2c:c6"
+    },
+    {
+      "dst": "192.168.1.111",
+      "state": [
+        "REACHABLE"
+      ],
+      "mac_prefix": "38:1f:8d"
+    }
+  ],
+  "manufacturer_source": "https://www.wireshark.org/download/automated/data/manuf",
+  "manufacturer_entries": [
+    "38:1F:8D         \tTuyaSmart   \tTuya Smart Inc.",
+    "50:2C:C6         \tGreeElectric\tGree Electric Appliances, Inc. Of Zhuhai"
+  ],
+  "manufacturer_lookup_error": null,
+  "manufacturer_is_not_device_identity": true,
+  "logger_identity_verified": false,
+  "device_config_changed": false
+}

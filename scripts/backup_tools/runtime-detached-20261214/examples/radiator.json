@@ -1,0 +1,8 @@
+{
+  "schema": "hc.radiator.binding.v1",
+  "installation_id": "6e6c11f5-19b0-4ba1-bb3f-a642eef2a114",
+  "installation_profile_sha256": "b14e6b47e59b69990d444d611f68d61f8709c813f2b9924e59701b14c87ed240",
+  "thermostat": {"topic_base": "zigbee/0x1111111111111111"},
+  "window": {"topic_base": "zigbee/0x2222222222222222"},
+  "manual_control_enabled": false
+}

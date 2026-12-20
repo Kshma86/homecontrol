@@ -1,0 +1,18 @@
+{
+  "restored_matches_candidate": true,
+  "candidate_files": 829,
+  "changed_files": 71,
+  "standard_policy_only_changes": [
+    "infra/backend/deployment_policy.json",
+    "infra/backend/deployment_policy.py"
+  ],
+  "mirrored_modules": {
+    "energy_sample_contract.py": "a1a9f9b910d5866e3ff84154e5902611c2ef4534bbc1e6d4c1dd3174574003f8",
+    "energy_adapters.py": "c43f54d682ffae2f499fbe498bf06de18c7a365d1c390b4bfac6c8a5cfb1788b",
+    "energy_provenance_storage.py": "c8ef36e5720cb784e73b2ccd16a06d569c71e3d52368bc7114dd32997f0200f6",
+    "p1_provenance_contract.py": "5a9034dab0a84568c99cc38954cb10d4eb7be62108eef66b9abc81207e29b68c",
+    "energy_site_contract.py": "926283187e85697a2036cb5d488cea1066ce42154cad194172158c5e5222ee6a",
+    "energy_site_storage.py": "df027ba50686edfa322d6e06b4f45a8a80678cb4f17386020c1782b2922d7539"
+  },
+  "production_application_files_changed": false
+}

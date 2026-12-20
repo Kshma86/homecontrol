@@ -73,7 +73,7 @@ class PhaseStatisticsTest(unittest.TestCase):
         self.assertEqual(result['phases'][0]['average_current_a'],1)
 
     def test_continuity_identity_version_and_source_clock_break(self):
-        for extra in [dict(continuity_break=True),dict(meter_serial_number='two'),dict(contract_version=2),
+        for extra in [dict(continuity_break=True),dict(meter_serial_number='two'),dict(contract_version=99),
                       dict(source_time=BASE-timedelta(seconds=1))]:
             middle=row(10);middle.update(extra)
             self.assertEqual(analyze([row(0),middle])['covered_seconds'],0)
@@ -142,3 +142,9 @@ class PhaseRouteTest(unittest.TestCase):
         response=app.test_client().get('/api/utility/p1/phases')
         self.assertEqual(response.status_code,503)
         self.assertNotIn('private',response.get_data(as_text=True))
+
+class ReaderV2PhaseTest(unittest.TestCase):
+    def test_v2_current_fields_preserve_statistics_across_contract_upgrade(self):
+        result=analyze([row(0),row(10,contract_version=2),row(20,contract_version=2)],end=20)
+        self.assertEqual(result['covered_seconds'],20)
+        self.assertEqual(result['phases'][0]['average_current_a'],1)

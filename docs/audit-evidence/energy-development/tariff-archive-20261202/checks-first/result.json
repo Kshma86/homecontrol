@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "production_changed": false,
+  "database": "isolated PostgreSQL 16 tmpfs",
+  "fixture_sha256": {
+    "p1-fixture.sql": "accf6765942a70f25e3d8aa50115e4c07e7e04a45826c21b903a77345c4228bc"
+  },
+  "lab_removed": true
+}

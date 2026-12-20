@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, DecimalException, localcontext
 from zoneinfo import ZoneInfo
+from p1_contract import SUPPORTED_RECORDING_VERSIONS
 
 HOUR = 3600
 COUNTER_GAP = 2 * HOUR
@@ -27,7 +28,7 @@ def p1_hourly_energy(samples, start, end, *, bucket_count=None):
     for row in samples:
         try:
             stamp, receipt = epoch(row['source_time']), epoch(row['received_at'])
-            if not math.isfinite(stamp) or not math.isfinite(receipt) or row['contract_version'] != 1:
+            if not math.isfinite(stamp) or not math.isfinite(receipt) or row['contract_version'] not in SUPPORTED_RECORDING_VERSIONS:
                 previous, last_context = [None, None], None
                 continue
         except (TypeError, ValueError, OverflowError):

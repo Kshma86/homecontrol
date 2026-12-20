@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "postgres_version": "",
+  "dependencies": {
+    "Flask": "3.1.3",
+    "Werkzeug": "3.1.9",
+    "psycopg": "3.2.1"
+  },
+  "source_manifest_sha256": "938512b4c86c925f60ee5c0a8cc092aa7354bd94695b6bde24b9497d85048097",
+  "test_counts": {
+    "tests": 152,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "verified_source_count": 884,
+  "backend_image": "sha256:5ab83e44d943e8a55c86cb3a0623cc85b52c2bfbd18d0cf1ea4573c70efb73ca",
+  "postgres_image": "sha256:f992505e18f114c1e5102ac4dcf00f791b44462f6a423d899320f0bbf80e386f",
+  "source": "/tmp/hc-identity-lifecycle-restored-final-20261201",
+  "internal_network": true,
+  "published_ports": false,
+  "production_mounts": false,
+  "schema_applied_only_in_tmpfs_lab": true,
+  "test_exit_code": 0,
+  "seconds": 59.063
+}

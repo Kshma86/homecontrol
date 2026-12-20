@@ -1,0 +1,18 @@
+{
+  "release": "recommendation-observation-20261203",
+  "artifact_checks_passed": true,
+  "manifest_sha256": "2d3fb0226810cc3af836b6feebb00226002df527d866ed4c619370c311826785",
+  "checks": {
+    "core_image_tests": 137,
+    "critical_image_tests": 99,
+    "frontend_tests": 704,
+    "helper_tests": 38,
+    "real_http_sql_browser_viewports": [
+      1440,
+      390
+    ],
+    "real_pc_readonly_adapter_probe": true
+  },
+  "production_changed": false,
+  "root_full_preflight_pending": true
+}

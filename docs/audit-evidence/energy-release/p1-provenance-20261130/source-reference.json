@@ -1,0 +1,49 @@
+{
+  "candidate": "dev05-pipeline-20261129 subset; repaired PG callback and frontend test harness from later integration",
+  "manifest_sha256": "f5916dbf261cf45cd2c2d8b7e080a5e167d271a6f93b9c44ae6cf9cf0f4fb324",
+  "runtime_overlay_files": {
+    "backend": 9,
+    "ingest": 6
+  },
+  "frontend_application_files": 6,
+  "original_workspace_changed": false,
+  "source_files": {
+    "frontend/src/features/utility/p1LiveModel.mjs": "5e2cbcaf180e9b104380c0e76b53ab1daba99c881b04b2ebacbe1b76a819a24f",
+    "frontend/src/features/utility/ElectricitySaldo.jsx": "b48e2e24b3eadb5aee492cbbc0c3902d3068ed4352aa372f3145f80297af425c",
+    "frontend/src/features/utility/P1LiveChart.jsx": "746d3f606966dd59293810a336d15a9f93bd6ff87546fb56af060c7a4d1e3881",
+    "frontend/src/features/utility/P1PhaseStats.jsx": "91459a8c8336bfbb7fd4dd3b86cfa68ea0f0b79ad3555f3ea1dffe9aa6eae1a2",
+    "frontend/src/features/utility/UtilityP1.jsx": "a9c930f304a3a3f18a99a6ad9ab8f900a41c3fc40aabdebff5c496b5fc06470c",
+    "frontend/src/features/powerWall/EnergyHistory.jsx": "dccc4aa58aa84cbb2e35448825a332a5a5f7b2b02d0a8221662122d9b22e41c6",
+    "frontend/tests/utility-history-state.test.mjs": "7c1a878e4a6fcc1134125309ed82b468a79dc56940da51633063b5e5e4cff0b8",
+    "frontend/tests/p1-live.test.mjs": "e500425e944add7bd1696300be3da299108c622378bf93a88f61c218d0f36a96",
+    "backend/ada_p1_service.py": "284f59be8874afc20195f5d1bec73be25412a05eb1b9d36aca9f8b33c459973c",
+    "backend/energy_adapters.py": "c43f54d682ffae2f499fbe498bf06de18c7a365d1c390b4bfac6c8a5cfb1788b",
+    "backend/p1_provenance_contract.py": "5a9034dab0a84568c99cc38954cb10d4eb7be62108eef66b9abc81207e29b68c",
+    "backend/energy_history_service.py": "25266d0b00690352baefc64af2789b147f456cfcafd809f4edd9dfac90e0ba2f",
+    "backend/p1_source_service.py": "e13c99a44c07663cf2cc1cd1de4e923693bf69afee9871da3ae9495fdf6c709c",
+    "backend/p1_phase_service.py": "adcece2487f5c0ea1f325e67ff0145fdcb6820cbce752c0d773fe7c25d5eae60",
+    "backend/energy_sample_contract.py": "a1a9f9b910d5866e3ff84154e5902611c2ef4534bbc1e6d4c1dd3174574003f8",
+    "backend/energy_provenance_storage.py": "c8ef36e5720cb784e73b2ccd16a06d569c71e3d52368bc7114dd32997f0200f6",
+    "backend/electricity_saldo_service.py": "399eee3b6e33ae7239c0d1c76b669e3a1b35dd4f53bad6c2ff4a480f159cbdb7",
+    "ingest/energy_adapters.py": "c43f54d682ffae2f499fbe498bf06de18c7a365d1c390b4bfac6c8a5cfb1788b",
+    "ingest/p1_provenance_contract.py": "5a9034dab0a84568c99cc38954cb10d4eb7be62108eef66b9abc81207e29b68c",
+    "ingest/energy_sample_contract.py": "a1a9f9b910d5866e3ff84154e5902611c2ef4534bbc1e6d4c1dd3174574003f8",
+    "ingest/energy_provenance_storage.py": "c8ef36e5720cb784e73b2ccd16a06d569c71e3d52368bc7114dd32997f0200f6",
+    "ingest/p1_ingest.py": "1326cd1c0bda05e1d7d3e817613963b355f096817ea55d4ac63596018748904e",
+    "ingest/mqtt_ingest_multi.py": "4631b7600947e6fd93e9372f3b881d35b024f24d68c9f57b8573c316d2a0859f"
+  },
+  "frontend_changed_paths": [
+    "infra/frontend/src/features/powerWall/EnergyHistory.jsx",
+    "infra/frontend/src/features/utility/ElectricitySaldo.jsx",
+    "infra/frontend/src/features/utility/P1LiveChart.jsx",
+    "infra/frontend/src/features/utility/P1PhaseStats.jsx",
+    "infra/frontend/src/features/utility/UtilityP1.jsx",
+    "infra/frontend/src/features/utility/p1LiveModel.mjs",
+    "infra/frontend/tests/p1-live.test.mjs"
+  ],
+  "frontend_test_files": 2,
+  "test_fixture_corrections": [
+    "infra/backend/tests/test_energy_provenance_postgres.py",
+    "infra/frontend/tests/utility-history-state.test.mjs"
+  ]
+}

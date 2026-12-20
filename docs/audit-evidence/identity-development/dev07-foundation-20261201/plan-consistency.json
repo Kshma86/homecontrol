@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "checks": [
+    "all_196_declared_method_rules_have_proposed_requirement",
+    "all_actions_declared",
+    "guest_role_excludes_privileged_operations",
+    "ownership_transfer_excluded_from_admin",
+    "service_has_no_implicit_human_role",
+    "no_enforcement_claim",
+    "get_reconcile_not_read_only_permission",
+    "public_proposed_allowlist_is_explicit",
+    "34_unique_future_acceptance_cases"
+  ],
+  "checks_count": 9,
+  "future_auth_acceptance_executed": false,
+  "production_changed": false
+}

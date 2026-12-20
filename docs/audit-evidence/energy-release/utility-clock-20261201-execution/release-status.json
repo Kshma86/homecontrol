@@ -1,0 +1,22 @@
+{
+  "phase": "calculation_repair_deployed_independent_verification_passed",
+  "artifact_checks_passed": true,
+  "full_root_preflight_complete": true,
+  "release_ready": true,
+  "deployment_requested_by_user": true,
+  "helper_started": true,
+  "deployment_performed": true,
+  "production_changed": true,
+  "site_activation": false,
+  "clock_lead_utility_limit_seconds": 60,
+  "physical_time_guard_unchanged": true,
+  "blocker": null,
+  "current_utility_problem_still_live_until_deployment": false,
+  "database_changed": false,
+  "ingest_unchanged": true,
+  "longer_observation_complete": false,
+  "root_deploy_receipt_origin": "user_supplied_terminal",
+  "manifest_sha256": "15f00e9c6848dae2f0574ba7ea5390a9b927bec67787a05af090fc48cd8b6a1e",
+  "remaining_ui_warning_correction": "utility-clock-ui-20261201",
+  "host_ntp_synchronized": false
+}

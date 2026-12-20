@@ -54,3 +54,18 @@ Expected:
 - Missing entity returns a non-throwing `ok: false` payload.
 - Current priority list includes newly added metrics.
 - Empty measurement periods still emit fixed chart buckets.
+
+
+## Dashboard estimate with disabled physical site
+
+With a fresh, explicit no-storage observation configuration, a fresh disabled
+physical power response, PV 0 W, P1 import 1350 W and export 0 W, the dashboard
+shows approximately 1.35 kW house load. Days of historical data are unnecessary.
+A real zero remains zero; a negative result, stale/missing source, failed refresh,
+unknown/storage configuration or rejected active physical contract shows no
+approximate power. Battery display preferences do not change these rules.
+
+Daily house energy uses only the monitor's validated common partial interval,
+with an approximate label and its own time window. Missing historical coverage
+must not suppress an otherwise authorized instantaneous estimate. Cover these
+cases in `home-energy-flow.test.mjs` and the physical/observation render tests.

@@ -1,0 +1,137 @@
+{
+  "candidates": [
+    {
+      "entity_id": 3,
+      "current_power": [
+        {
+          "key": "power",
+          "watts": 0,
+          "observed_at": "2026-12-03T10:17:48.016335+01:00"
+        }
+      ],
+      "recent_positive_power": {
+        "max_positive_w": 16,
+        "min_positive_w": 10,
+        "mean_positive_w": 15.676258992805755,
+        "last_examined_at": "2026-12-03T10:17:48.016335+01:00",
+        "positive_samples": 139,
+        "samples_examined": 290,
+        "first_examined_at": "2026-12-02T10:23:34.040425+01:00"
+      }
+    },
+    {
+      "entity_id": 7,
+      "current_power": [
+        {
+          "key": "power",
+          "watts": 0,
+          "observed_at": "2026-12-03T10:17:38.855433+01:00"
+        }
+      ],
+      "recent_positive_power": {
+        "max_positive_w": null,
+        "min_positive_w": null,
+        "mean_positive_w": null,
+        "last_examined_at": "2026-12-03T10:17:38.855433+01:00",
+        "positive_samples": 0,
+        "samples_examined": 285,
+        "first_examined_at": "2026-12-02T10:23:58.846699+01:00"
+      }
+    },
+    {
+      "entity_id": 8,
+      "current_power": [
+        {
+          "key": "power",
+          "watts": 0,
+          "observed_at": "2026-12-03T10:16:04.87788+01:00"
+        }
+      ],
+      "recent_positive_power": {
+        "max_positive_w": null,
+        "min_positive_w": null,
+        "mean_positive_w": null,
+        "last_examined_at": "2026-12-03T10:16:04.87788+01:00",
+        "positive_samples": 0,
+        "samples_examined": 284,
+        "first_examined_at": "2026-12-02T10:24:04.994444+01:00"
+      }
+    },
+    {
+      "entity_id": 121,
+      "current_power": [
+        {
+          "key": "power_w",
+          "watts": 0,
+          "observed_at": "2026-12-03T10:19:23.45636+01:00"
+        }
+      ],
+      "recent_positive_power": {
+        "max_positive_w": null,
+        "min_positive_w": null,
+        "mean_positive_w": null,
+        "last_examined_at": "2026-12-03T10:19:23.45636+01:00",
+        "positive_samples": 0,
+        "samples_examined": 284,
+        "first_examined_at": "2026-12-02T10:20:54.623846+01:00"
+      }
+    },
+    {
+      "entity_id": 123,
+      "current_power": [
+        {
+          "key": "power_w",
+          "watts": 103,
+          "observed_at": "2026-12-03T10:19:33.600819+01:00"
+        }
+      ],
+      "recent_positive_power": {
+        "max_positive_w": 171.1,
+        "min_positive_w": 56.1,
+        "mean_positive_w": 128.41259259259255,
+        "last_examined_at": "2026-12-03T10:19:33.600819+01:00",
+        "positive_samples": 1890,
+        "samples_examined": 2001,
+        "first_examined_at": "2026-12-02T14:53:40.964156+01:00"
+      }
+    },
+    {
+      "entity_id": 140,
+      "current_power": [
+        {
+          "key": "power",
+          "watts": 0,
+          "observed_at": "2026-12-03T10:18:37.487361+01:00"
+        }
+      ],
+      "recent_positive_power": {
+        "max_positive_w": null,
+        "min_positive_w": null,
+        "mean_positive_w": null,
+        "last_examined_at": "2026-12-03T10:18:37.487361+01:00",
+        "positive_samples": 0,
+        "samples_examined": 285,
+        "first_examined_at": "2026-12-02T10:24:23.526273+01:00"
+      }
+    },
+    {
+      "entity_id": 867,
+      "current_power": [
+        {
+          "key": "power",
+          "watts": 0,
+          "observed_at": "2026-12-03T10:18:43.706074+01:00"
+        }
+      ],
+      "recent_positive_power": {
+        "max_positive_w": 19,
+        "min_positive_w": 1,
+        "mean_positive_w": 13,
+        "last_examined_at": "2026-12-03T10:18:43.706074+01:00",
+        "positive_samples": 14,
+        "samples_examined": 239,
+        "first_examined_at": "2026-12-02T14:54:30.181404+01:00"
+      }
+    }
+  ]
+}

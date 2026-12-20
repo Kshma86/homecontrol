@@ -1,0 +1,44 @@
+{
+  "entity_id": 123,
+  "latest": {
+    "actor": "hc:shared-operator",
+    "base_revision": 0,
+    "can_issue_energy_commands": false,
+    "created_at": "2026-12-03T10:53:15.405489+01:00",
+    "document": {
+      "comfort_note": "A fejlesztői PC jelenlegi munkamenete változatlan; csak virtuális energiaszámítás.",
+      "control": {
+        "ack_timeout_seconds": null,
+        "can_start": false,
+        "can_stop": false,
+        "interruptible": false
+      },
+      "power": {
+        "basis": "estimated",
+        "uncertainty_w": 72,
+        "watts": 128
+      },
+      "priority": null,
+      "safety_note": "A PC áramellátását nem kapcsoljuk. Nincs indítási, leállítási vagy megszakítási engedély.",
+      "schema": "hc.energy.consumer.constraints.draft.v1",
+      "timing": {
+        "deadline": "2026-12-04T09:00:00+00:00",
+        "earliest_start": "2026-12-03T10:15:00+00:00",
+        "max_off_seconds": null,
+        "max_on_seconds": null,
+        "min_off_seconds": null,
+        "min_on_seconds": null,
+        "required_run_seconds": 1800
+      }
+    },
+    "document_sha256": "7220a369770e52c9e4f07b6b21c18e66c64fea2b7916a8d3a458d0b35c0cc953",
+    "energy_control_approved": false,
+    "entity_id": 123,
+    "reason": "Első valós PC-s energiatervezési próba – kapcsolás nélkül.",
+    "request_id": "355ffe06-0349-4629-87d8-c2adb9aa1092",
+    "revision": 1,
+    "state": "draft"
+  },
+  "ok": true,
+  "schema": "hc.energy.consumer.editor.v1"
+}

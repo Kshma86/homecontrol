@@ -1,0 +1,34 @@
+{
+  "production_changed": false,
+  "included_backend_modules": [
+    "api_route_modules.py",
+    "energy_balance.py",
+    "energy_counter.py",
+    "energy_history_service.py",
+    "energy_power_balance.py",
+    "energy_power_service.py",
+    "energy_readiness_service.py",
+    "energy_site_aggregate_service.py",
+    "energy_site_aggregation.py",
+    "energy_site_contract.py",
+    "energy_site_service.py",
+    "energy_site_storage.py",
+    "power_wall_service.py"
+  ],
+  "included_ingest_modules": [
+    "energy_counter.py",
+    "energy_site_aggregation.py",
+    "energy_site_contract.py",
+    "energy_site_storage.py",
+    "mqtt_ingest_multi.py"
+  ],
+  "retained_unrelated_deployed_modules": [
+    "backup_restore.py",
+    "router_backup.py"
+  ],
+  "reviewed_energy_only_differences": [
+    "energy_history_service.py",
+    "mqtt_ingest_multi.py"
+  ],
+  "site_activation_included": false
+}

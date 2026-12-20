@@ -1,0 +1,7 @@
+{"event": "seed_channel", "revision": "lab-scale-annual-r1", "role": "production", "rows": 8760, "seconds": 0.316}
+{"event": "seed_channel", "revision": "lab-scale-annual-r1", "role": "grid_import", "rows": 525541, "seconds": 21.111}
+{"event": "seed_channel", "revision": "lab-scale-annual-r1", "role": "grid_export", "rows": 525541, "seconds": 43.33}
+{"event": "seed_channel", "revision": "lab-scale-replay-r2", "role": "production", "rows": 10081, "seconds": 0.392}
+{"event": "seed_channel", "revision": "lab-scale-replay-r2", "role": "grid_import", "rows": 10081, "seconds": 0.819}
+{"event": "seed_channel", "revision": "lab-scale-replay-r2", "role": "grid_export", "rows": 10081, "seconds": 1.274}
+{"event": "migration", "rows": 1090085, "blocked_seconds": 5.001, "unblocked_seconds": 5.187}

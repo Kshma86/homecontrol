@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "read_only": true,
+  "schema": "hc.energy.consumer.inventory.v1",
+  "summary": {
+    "total": 19,
+    "measurement_only": 2,
+    "switch_candidates": 17,
+    "energy_control_approved": 0
+  },
+  "boiler_profile": {
+    "entity_id": 866,
+    "device_id": 879,
+    "name": "Kaz\u00e1n fogyaszt\u00e1sm\u00e9r\u0151",
+    "location": "Kaz\u00e1n",
+    "platform": "wifi",
+    "kind": "measurement_only",
+    "capability_basis": "configured_metric_inventory",
+    "power_mapping": true,
+    "energy_mapping": true,
+    "electrical_measurement_mapping": true,
+    "switch_mapping": false,
+    "switch_command_supported": false,
+    "existing_automation": [],
+    "existing_policy": {
+      "scheduler_mode": null,
+      "window_start": null,
+      "window_end": null,
+      "min_on_minutes": null,
+      "max_on_minutes": null,
+      "min_off_minutes": null,
+      "max_off_minutes": null
+    },
+    "energy_control_approved": false,
+    "constraints_complete": false,
+    "can_issue_energy_commands": false,
+    "exclusion_reasons": [
+      "energy_profile_not_approved",
+      "safety_constraints_not_validated",
+      "no_switch_mapping"
+    ]
+  },
+  "policy_applied": true,
+  "runtime_parent_hashes_match": true,
+  "production_changed": false
+}

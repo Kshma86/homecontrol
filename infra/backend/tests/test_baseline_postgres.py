@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 from baseline_contract import catalog, differences
 from migrate_hc38 import BaselineError, install, load_files, SQL_FILE, CATALOG_FILE
 from migrate_hc07 import migrate
+from startup_schema_contract import StartupSchemaError
 from startup_schema_contract import check_domain
 from startup_schema_manifest import DOMAIN_TABLES
 
@@ -237,4 +238,19 @@ class BaselinePostgresTest(unittest.TestCase):
         self.assertEqual(migrate(self.conn, self.sql_dir, apply=True, seed_initial=True)['applied'], [])
         # The fresh baseline must never be reapplied to an upgraded database.
         with self.assertRaises(BaselineError): self.apply()
+
+    def test_blank_household_seed_keeps_inventory_empty_and_is_once_only(self):
+        self.apply()
+        result = migrate(self.conn, self.sql_dir, apply=True, seed_blank=True)
+        self.assertTrue(result['ready'], result)
+        self.assertEqual(result['applied'], ['059', '060', 'hc07-blank-v1'])
+        for table in ('device', 'entity', 'metric', 'entity_metric', 'scheduler_job',
+                      'climate_schedule_rule', 'irrigation_schedule', 'x10_schedule'):
+            self.assertEqual(self.scalar('select count(*) from hc.' + table), 0, table)
+        self.assertEqual(self.scalar('select soil_sensor_topic_base from hc.irrigation_pilot_config'), '')
+        self.assertEqual(self.scalar("select bool_and(profile='winter') from hc.domain_season_active"), True)
+        self.assertEqual(self.scalar("select bool_and(settings->>'control_enabled'='false') from hc.domain_season_profile"), True)
+        self.assertEqual(migrate(self.conn, self.sql_dir, apply=True, seed_blank=True)['applied'], [])
+        with self.assertRaises(StartupSchemaError):
+            migrate(self.conn, self.sql_dir, apply=True, seed_initial=True)
 

@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "live_readonly": true,
+  "static_injection": false,
+  "api_injection": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "coverage_text": "Termelés: 24/24 óra · minden órára van becslés\nVételezés: 24/24 óra · minden órára van becslés\nVisszatáplálás: 24/24 óra · minden órára van becslés\nHázfogyasztás ≈: 24/24 óra · minden órára van becslés",
+      "hour_rows": 24,
+      "manual_readonly_refresh": true,
+      "forecast_stale": false,
+      "history_hours": 72,
+      "pilot_state": "unknown",
+      "pilot_manual_off": true,
+      "no_overflow": true,
+      "javascript_errors": [],
+      "blocked_telemetry": [
+        "/api/page-usage/event"
+      ]
+    },
+    {
+      "width": 390,
+      "coverage_text": "Termelés: 24/24 óra · minden órára van becslés\nVételezés: 24/24 óra · minden órára van becslés\nVisszatáplálás: 24/24 óra · minden órára van becslés\nHázfogyasztás ≈: 24/24 óra · minden órára van becslés",
+      "hour_rows": 24,
+      "manual_readonly_refresh": true,
+      "forecast_stale": false,
+      "history_hours": 72,
+      "pilot_state": "unknown",
+      "pilot_manual_off": true,
+      "no_overflow": true,
+      "javascript_errors": [],
+      "blocked_telemetry": [
+        "/api/page-usage/event"
+      ]
+    }
+  ]
+}

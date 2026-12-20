@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "services": {
+    "backend": {
+      "image": "sha256:106dc37aaa665d125ba96c5c1b166bc0a7daae2fff7da843079119874d4845b1",
+      "health": "healthy",
+      "restart_count": 0
+    },
+    "frontend": {
+      "image": "sha256:be31af2c6966e7bc0d37a9b48d0f9a873cc496a503a520b6b2ae7bc6f465d288",
+      "health": "healthy",
+      "restart_count": 0
+    }
+  },
+  "backend_source_files": 174,
+  "frontend_files": 77,
+  "unrelated_containers_unchanged": 14,
+  "promoted_compose_verified": true,
+  "operator_reported_deploy_ran": true,
+  "operator_json_receipt_provided": false,
+  "checks_changed_production": false
+}

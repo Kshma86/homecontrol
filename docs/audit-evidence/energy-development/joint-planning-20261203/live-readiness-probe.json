@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "pc_draft_present": true,
+  "second_saved_draft_required": true,
+  "status": 409,
+  "error": "draft_revision_conflict",
+  "production_changed": false,
+  "no_draft_or_event_written": true,
+  "route_not_yet_deployed": true
+}

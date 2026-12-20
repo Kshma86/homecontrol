@@ -7194,6 +7194,16 @@ select {
 
 /* Sensor snapshots grow with every configured room instead of keeping the old
    fixed-height viewport used by general-purpose tables. */
+.sensor-temperature-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.sensor-temperature-pair > span {
+  white-space: nowrap;
+}
+
 .table-wrap.sensor-snapshot-table {
   max-height: none;
   overflow-y: visible;
@@ -10104,10 +10114,11 @@ tbody tr:hover td {
 .utility-reminder { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--tone-amber); border-radius: 12px; background: color-mix(in srgb, var(--tone-amber) 10%, var(--surface)); margin-bottom: 12px; }
 .utility-reminder > div { display: grid; gap: 5px; flex: 1; min-width: 170px; }
 .utility-reminder span { color: var(--muted); }
-.utility-meter-grid { grid-template-columns: minmax(280px, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 0; }
+.utility-meter-grid { grid-template-columns: minmax(220px, 1.4fr) repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 0; }
 .utility-phases { grid-column: auto; }
 .utility-phases:only-child { grid-column: 1 / -1; }
 .utility-meter-grid > .card { min-width: 0; }
+.utility-growatt > span > span { display: block; }
 .utility-phase-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; }
 .utility-phase-values dt { color: var(--muted); font-size: 12px; }
 .utility-phase-values dd { margin: 0; }
@@ -10138,8 +10149,7 @@ tbody tr:hover td {
 .utility-help, .utility-cell-note { color: var(--muted); font-size: .85rem; line-height: 1.6; }
 .utility-meter .utility-due { display: block; margin-top: 6px; color: var(--tone-amber); font-size: 12px; }
 @media (max-width: 1200px) {
-  .utility-meter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .utility-phases { grid-column: 1 / -1; }
+  .utility-meter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .utility-meter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -10197,6 +10207,10 @@ tbody tr:hover td {
 .energy-history-summary { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 12px 0 4px; }
 .energy-history-summary > span { display: grid; gap: 3px; color: var(--muted); font-size: 12px; }
 .energy-history-summary strong { color: var(--text); font-size: 21px; font-variant-numeric: tabular-nums; }
+.energy-history-summary > .energy-history-balance { border-inline-start: 1px solid var(--line); padding-inline-start: 24px; }
+.energy-history-balance small { font-size: 12px; }
+.energy-history-balance-positive strong, .energy-history-balance-positive small { color: #80c791; }
+.energy-history-balance-negative strong, .energy-history-balance-negative small { color: #f4c95d; }
 .energy-history-solar-label { color: #f4c95d; }
 .energy-history-scroll { overflow-x: auto; max-width: 100%; }
 .energy-history-svg { display: block; width: 100%; min-width: 760px; height: auto; color: var(--muted); touch-action: pan-x pan-y; }
@@ -10254,6 +10268,23 @@ tbody tr:hover td {
 .utility-saldo-card .utility-help { margin-bottom: 0; }
 .utility-saldo-registers { margin-top: 16px; font-size: 12px; color: var(--muted); }
 .utility-saldo-registers summary { cursor: pointer; }
+.utility-saldo-trend { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--border, #ffffff20); min-width: 0; }
+.utility-saldo-trend figcaption { font-size: 13px; font-weight: 600; }
+.utility-saldo-trend svg { display: block; width: 100%; height: auto; margin-top: 12px; overflow: visible; }
+.utility-saldo-trend svg text { fill: var(--muted); font-size: 15px; }
+.saldo-trend-grid { stroke: currentColor; opacity: .1; }
+.saldo-trend-zero { stroke: currentColor; opacity: .35; stroke-dasharray: 4 4; }
+.saldo-trend-line { stroke: var(--accent, #77baff); stroke-width: 2; }
+.saldo-trend-point { cursor: pointer; stroke: var(--surface, #17212c); stroke-width: 1; }
+.saldo-trend-point.positive { fill: var(--tone-green, #5cdb95); }
+.saldo-trend-point.negative { fill: var(--tone-amber, #ffc34d); }
+.saldo-trend-bar.positive { stroke: var(--tone-green, #5cdb95); }
+.saldo-trend-bar.negative { stroke: var(--tone-amber, #ffc34d); }
+.saldo-trend-point:focus { outline: none; stroke: currentColor; stroke-width: 3; }
+.saldo-trend-value { min-height: 1.5em; font-size: 12px; font-variant-numeric: tabular-nums; }
+.saldo-trend-table { max-height: 240px; overflow: auto; margin-top: 8px; }
+.saldo-trend-table table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.saldo-trend-table th, .saldo-trend-table td { padding: 6px 4px; text-align: left; border-bottom: 1px solid var(--border, #ffffff20); }
 @media (max-width: 700px) { .utility-saldo-grid { grid-template-columns: 1fr; } }
 
 .energy-history-summary > .energy-history-operator { align-self: end; display: block; color: var(--text); font-size: 24px; line-height: 1.2; padding-bottom: 1px; }

@@ -1,0 +1,142 @@
+{
+  "version": 16,
+  "tables": [
+    {
+      "name": "energy_workbench_event",
+      "present": true,
+      "owner_not_runtime": true,
+      "columns": [
+        [
+          "entity_id",
+          "bigint",
+          true,
+          null
+        ],
+        [
+          "revision",
+          "integer",
+          true,
+          null
+        ],
+        [
+          "base_revision",
+          "integer",
+          true,
+          null
+        ],
+        [
+          "kind",
+          "text",
+          true,
+          null
+        ],
+        [
+          "document",
+          "jsonb",
+          true,
+          null
+        ],
+        [
+          "document_sha256",
+          "text",
+          true,
+          null
+        ],
+        [
+          "actor",
+          "text",
+          true,
+          null
+        ],
+        [
+          "request_id",
+          "uuid",
+          true,
+          null
+        ],
+        [
+          "created_at",
+          "timestamp with time zone",
+          true,
+          "clock_timestamp()"
+        ]
+      ],
+      "constraints": [
+        "CHECK ((base_revision = (revision - 1)))",
+        "CHECK ((document_sha256 ~ '^[0-9a-f]{64}$'::text))",
+        "CHECK (((jsonb_typeof(document) = 'object'::text) AND (octet_length((document)::text) <= 250000)))",
+        "CHECK ((kind = ANY (ARRAY['recommendation'::text, 'session'::text, 'outcome'::text])))",
+        "CHECK (((length(actor) >= 1) AND (length(actor) <= 160)))",
+        "CHECK ((revision >= 1))",
+        "FOREIGN KEY (entity_id) REFERENCES hc.entity(id)",
+        "PRIMARY KEY (entity_id, revision)",
+        "UNIQUE (entity_id, request_id)"
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX energy_workbench_event_entity_id_request_id_key ON hc.energy_workbench_event USING btree (entity_id, request_id)",
+        "CREATE UNIQUE INDEX energy_workbench_event_pkey ON hc.energy_workbench_event USING btree (entity_id, revision)"
+      ],
+      "triggers": [
+        [
+          "O",
+          58,
+          "CREATE TRIGGER energy_workbench_event_immutable BEFORE DELETE OR UPDATE OR TRUNCATE ON hc.energy_workbench_event FOR EACH STATEMENT EXECUTE FUNCTION hc.energy_workbench_event_immutable()"
+        ]
+      ],
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": false,
+      "runtime_delete": false,
+      "runtime_truncate": false,
+      "runtime_references": false,
+      "runtime_trigger": false,
+      "public_revoked": true
+    },
+    {
+      "name": "energy_workbench_pilot",
+      "present": true,
+      "owner_not_runtime": true,
+      "columns": [
+        [
+          "entity_id",
+          "bigint",
+          true,
+          null
+        ],
+        [
+          "document",
+          "jsonb",
+          true,
+          null
+        ]
+      ],
+      "constraints": [
+        "CHECK ((((jsonb_typeof(document) = 'object'::text) AND ((document ->> 'schema'::text) = 'hc.energy.manager.session.v1'::text) AND ((document ->> 'mode'::text) = 'live'::text) AND (jsonb_typeof((document -> 'empty_socket_only'::text)) = 'boolean'::text) AND ((document ->> 'empty_socket_only'::text) = 'true'::text) AND (((document ->> 'entity_id'::text))::bigint = entity_id) AND ((document ->> 'state'::text) = ANY (ARRAY['planned'::text, 'start_intent'::text, 'running'::text, 'stop_intent'::text, 'completed'::text, 'blocked'::text, 'cancelled'::text, 'unknown'::text, 'manual_takeover'::text]))) IS TRUE))",
+        "FOREIGN KEY (entity_id) REFERENCES hc.entity(id)",
+        "PRIMARY KEY (entity_id)"
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX energy_workbench_pilot_pkey ON hc.energy_workbench_pilot USING btree (entity_id)"
+      ],
+      "triggers": null,
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": true,
+      "runtime_delete": false,
+      "runtime_truncate": false,
+      "runtime_references": false,
+      "runtime_trigger": false,
+      "public_revoked": true
+    }
+  ],
+  "functions": [
+    {
+      "name": "energy_workbench_event_immutable",
+      "present": true,
+      "not_definer": true,
+      "owner_not_runtime": true,
+      "public_revoked": true,
+      "body_sha256": "a85f2cc036f9d1c18d0bbf51246da2ef010e3943eba80d57b3d662c961ef026b"
+    }
+  ]
+}

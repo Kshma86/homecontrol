@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-01T12:50:18.585708+00:00",
+  "scope": "two_user_supplied_ips_only",
+  "router_snapshot_error": null,
+  "router_matches": [],
+  "http_probes": [
+    {
+      "ip": "192.168.1.111",
+      "http_probe": "GET / only",
+      "login_attempted": false,
+      "configuration_changed": false,
+      "http_response_received": false,
+      "error_type": "URLError"
+    },
+    {
+      "ip": "192.168.1.103",
+      "http_probe": "GET / only",
+      "login_attempted": false,
+      "configuration_changed": false,
+      "http_response_received": false,
+      "error_type": "URLError"
+    }
+  ],
+  "raw_responses_saved": false,
+  "configuration_changed": false
+}

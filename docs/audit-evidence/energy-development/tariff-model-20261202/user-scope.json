@@ -1,0 +1,9 @@
+{
+  "source": "user_chat",
+  "current_settlement": "saldo",
+  "future_settlement": "gross",
+  "both_modes_requested": true,
+  "change_date": null,
+  "actual_rates_configured": false,
+  "exact_contract_rules_confirmed": false
+}

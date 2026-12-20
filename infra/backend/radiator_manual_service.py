@@ -6,7 +6,8 @@ import threading
 import time
 from uuid import UUID
 
-from radiator_monitor_service import THERMOSTAT_ADDRESS, RadiatorMonitorService, epoch, trusted
+from radiator_monitor_service import RadiatorMonitorService, epoch, trusted
+from radiator_binding import load as load_binding, monitor_matches
 
 
 class ManualCommandError(Exception):
@@ -49,24 +50,30 @@ def readback_matches(command, values, now):
 
 
 class RadiatorManualService:
-    def __init__(self, fetch_all, fetch_one, execute_one, publish_mqtt):
+    def __init__(self, fetch_all, fetch_one, execute_one, publish_mqtt, *, binding_config=None):
         self.fetch_all, self.fetch_one, self.execute_one = fetch_all, fetch_one, execute_one
         self.publish_mqtt = publish_mqtt
+        self.binding_config = load_binding() if binding_config is None else deepcopy(binding_config)
         self._operation_lock = threading.Lock()
         self._snapshot_lock = threading.Lock()
         self._snapshot = {'available': False, 'commands': []}
         self._checked = None
 
     def binding(self):
+        if not self.binding_config or not self.binding_config['manual_control_enabled']:
+            raise ManualCommandError('A kézi radiátorvezérlés nincs engedélyezve ehhez a telepítéshez.', 503)
         relation = self.fetch_one("select to_regclass('hc.radiator_manual_command') as relation")
         if not relation or not relation.get('relation'):
             raise ManualCommandError('A kézi vezérlés adatbázis-frissítése még hiányzik.', 503)
-        row = self.fetch_one('''select e.id as entity_id,e.topic_base,d.ext_id,d.model
+        row = self.fetch_one('''select e.id as entity_id,r.thermostat_entity_id,r.window_entity_id,
+            r.monitor_only,r.target_temperature,e.topic_base,d.ext_id,d.model,d.platform,
+            w.topic_base as window_topic_base,wd.ext_id as window_ext_id,wd.platform as window_platform
             from hc.radiator_monitor r join hc.entity e on e.id=r.thermostat_entity_id
             join hc.device d on d.id=e.device_id
-            where r.id=1 and e.is_active and d.is_active and d.platform='zigbee' ''')
-        if (not row or row.get('ext_id') != THERMOSTAT_ADDRESS or row.get('model') != 'TRV-ZBT'
-                or row.get('topic_base') != 'zigbee/'+THERMOSTAT_ADDRESS):
+            join hc.entity w on w.id=r.window_entity_id join hc.device wd on wd.id=w.device_id
+            where r.id=1 and e.is_active and d.is_active and w.is_active and wd.is_active
+              and d.platform='zigbee' and wd.platform='zigbee' ''')
+        if not monitor_matches(row, self.binding_config):
             raise ManualCommandError('A regisztrált termosztát azonosítása sikertelen.', 503)
         return row
 
@@ -108,6 +115,11 @@ class RadiatorManualService:
         if not self._operation_lock.acquire(blocking=False):
             return
         try:
+            if not self.binding_config or not self.binding_config['manual_control_enabled']:
+                with self._snapshot_lock:
+                    self._snapshot = {'available': False, 'commands': []}
+                    self._checked = time.monotonic()
+                return
             binding = self.binding()
             command = self.fetch_one('select * from hc.radiator_manual_command order by created_at desc,id desc limit 1')
             if command and command['entity_id'] == binding['entity_id'] and command['status'] in {'pending', 'published', 'unconfirmed'}:

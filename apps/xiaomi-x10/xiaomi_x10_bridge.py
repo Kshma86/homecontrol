@@ -1929,6 +1929,7 @@ def main():
             force=True,
         )
         while True:
+            bridge_health.progress()
             publish("bridge/status", "config_missing", force=True)
             publish("bridge/last_seen", int(time.time()), force=True)
             time.sleep(60)

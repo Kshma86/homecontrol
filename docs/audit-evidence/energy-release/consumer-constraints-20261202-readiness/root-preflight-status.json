@@ -1,0 +1,9 @@
+{
+  "source": "agent_terminal",
+  "full_preflight_executed": false,
+  "sudo_noninteractive_exit_code": 1,
+  "reason": "sudo_password_required",
+  "unprivileged_full_preflight_rejected": true,
+  "user_server_terminal_required": true,
+  "production_changed": false
+}

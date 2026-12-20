@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-12-02T09:01:23.248810+00:00",
+  "deployment_complete": true,
+  "user_deploy_receipt_verified": true,
+  "independent_runtime_acceptance_passed": true,
+  "live_browser_acceptance_passed": true,
+  "browser_widths": [
+    1440,
+    390
+  ],
+  "backend_source_hashes_verified": 146,
+  "unrelated_containers_unchanged": 14,
+  "original_source_hashes_verified": 785,
+  "longer_observation_complete": false,
+  "full_EN04_complete": false,
+  "checks_changed_production": false
+}

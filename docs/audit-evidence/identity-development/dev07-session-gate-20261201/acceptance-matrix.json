@@ -1,0 +1,308 @@
+{
+  "schema": "hc.identity.slice_acceptance.v1",
+  "status": "bounded_isolated_implementation_not_product_acceptance",
+  "cases": [
+    {
+      "id": "anonymous_command",
+      "requirement": "Unauthenticated POST command: 401, no service call or MQTT.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_anonymous_all_explicit_methods_and_implicit_methods_have_no_effect"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "anonymous_admin_read",
+      "requirement": "Anonymous admin/config/SQL read: no private data.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_anonymous_all_explicit_methods_and_implicit_methods_have_no_effect"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "wrong_role",
+      "requirement": "Authenticated guest on restart: 403, hostops not called.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_guest_all_21_explicit_rules_have_no_effect"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "wrong_installation",
+      "requirement": "Valid user on another installation resource: deny.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_wrong_installation_denies"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "wrong_device",
+      "requirement": "Device A grant cannot control device B.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_exact_device_scope_and_server_registry"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "forged_actor",
+      "requirement": "Payload/header actor/role/principal ignored; server actor audited.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_family_cannot_admin_even_with_forged_headers_and_body"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "expired_support",
+      "requirement": "Expired support binding cannot read logs or credentials.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_expired_binding_is_checked_each_request"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "revoked_session",
+      "requirement": "Revoked session denied across two Gunicorn workers.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_independent_python_process_observes_session_then_revocation",
+        "test_revocation_seen_in_second_and_recreated_store"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "csrf",
+      "requirement": "Cookie-auth unsafe request without valid CSRF denied before service.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_all_unsafe_cookie_rules_require_csrf_before_handler"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "login_csrf",
+      "requirement": "Anonymous login challenge/origin validation blocks login-CSRF.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "forwarded_headers",
+      "requirement": "Forged X-Forwarded-* never grants TLS/internal identity.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_http_and_forwarded_headers_do_not_supply_tls"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "fresh_auth",
+      "requirement": "Old session cannot firmware/restart/shutdown/credential mutation.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_fresh_auth_required_for_sensitive_writes"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "websocket_handshake",
+      "requirement": "Wrong origin/subprotocol/no grant denies handshake.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "websocket_revocation",
+      "requirement": "Revocation/expiry terminates relay and control via existing watchdog contract.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "sse_scope",
+      "requirement": "Context events cannot leak other rooms/unauthorized fields.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "context_cache",
+      "requirement": "Admin cache response not delivered unfiltered to guest.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "unknown_route",
+      "requirement": "New route/method/permission without policy mapping denies.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_unknown_routes_and_options_deny_for_owner"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "implicit_methods",
+      "requirement": "HEAD and OPTIONS cannot bypass the GET/action classification.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_head_requires_get_permission",
+        "test_unknown_routes_and_options_deny_for_owner"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "static_overlap",
+      "requirement": "Both implicit/custom backend static routes covered/disabled; no legacy asset bypass.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "get_reconcile",
+      "requirement": "GET reconcile requires state-change permission; planned POST+CSRF transition.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "sql_data",
+      "requirement": "Read-only SQL connection never exposes identity credential/session/token tables.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_ingest_and_sql_roles_cannot_read_auth_tables",
+        "test_csrf_required_for_sql_post_even_read_only"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "job_idor",
+      "requirement": "Guessing another principal job/request/note ID does not disclose state.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_job_owner_is_not_first_requester"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "domain_safety",
+      "requirement": "Authorized owner still blocked by interlocks/restricted deployment/native firmware checks.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_domain_restart_allowlist_still_applies",
+        "test_sql_domain_failure_is_not_overridden"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "machine_tokens",
+      "requirement": "Machine bearer cannot become browser session/owner or accept client permission claims.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_machine_cannot_inherit_human_owner",
+        "test_service_explicit_grant_and_revocation",
+        "test_token_namespace_and_ambiguous_credentials"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "background_continuity",
+      "requirement": "User logout does not stop ingest/poller/safety watchdog.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "automation_revocation",
+      "requirement": "Author rights loss/revoked automation grant blocks new discretionary actuation; safety stop remains independent.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "recovery",
+      "requirement": "Atomic single-use local owner bootstrap; no default account or global remote superuser.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "restore",
+      "requirement": "Restore invalidates restored sessions/tokens before readiness and requires operator identity review.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_generation_rotation_invalidates_old_sessions"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "rollback",
+      "requirement": "Rollback retains external access restriction; does not silently reopen privileged endpoints.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "ui_and_health",
+      "requirement": "Login/expiry/recovery usable on mobile/desktop; private health details not public.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_raw_tokens_never_stored_and_cookie_flags"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "tls",
+      "requirement": "Secure cookie functions on actual HTTPS origin with tested direct-backend access boundary.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_http_and_forwarded_headers_do_not_supply_tls",
+        "test_cookie_helper_refuses_http"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "rate_limit",
+      "requirement": "Login and expensive KDF limits enforced across workers; load cannot starve controls/health.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [],
+      "status": "not_implemented_in_this_unit"
+    },
+    {
+      "id": "readiness",
+      "requirement": "Missing migration/auth store/key yields explicit failed readiness, no fallback owner.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_missing_schema_is_503",
+        "test_real_connection_failure_is_503",
+        "test_audit_failure_is_503_before_effect"
+      ],
+      "status": "partial_isolated_evidence_only"
+    },
+    {
+      "id": "admin_delegation_ceiling",
+      "requirement": "Admin cannot create an owner, change owner credentials/membership, or issue a grant/token exceeding its own delegated ceiling.",
+      "full_product_acceptance_passed": false,
+      "isolated_slice_tests": [
+        "test_binding_write_and_event_mutation_denied_to_runtime"
+      ],
+      "status": "partial_isolated_evidence_only"
+    }
+  ],
+  "production_changed": false,
+  "test_count": 50,
+  "first_slice_explicit_rules": 21,
+  "full_runtime_acceptance": false,
+  "notes": [
+    "Separate Python processes and store instances, not actual Gunicorn lifecycle or WS tests.",
+    "Expired generic binding tested; support lifecycle/UI remains open.",
+    "Generation mismatch denies tokens; external generation lifecycle/restore protocol is not implemented.",
+    "No identity-management HTTP endpoints exist; runtime role cannot edit principal/binding tables.",
+    "TLS tested in Flask lab only; production edge/direct-backend boundary remains open."
+  ]
+}

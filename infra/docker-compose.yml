@@ -68,7 +68,7 @@
         }
       },
       "entrypoint": null,
-      "image": "sha256:1c2c63128a8f3083b5abe1e7c7d067c9abd7213c33f3c523e1e1c27005a25e0b",
+      "image": "sha256:f1a0a9efa40b64f358e15a6eadb68756e51d3e548dcd0fd585994b7e0ce6fee4",
       "logging": {
         "driver": "json-file",
         "options": {
@@ -176,6 +176,18 @@
           "source": "/srv/docker/homecontrol/infra/ssh/hc-containers-20261103-r23/mqtt/credentials/backend.password",
           "target": "/run/secrets/hc-mqtt.password",
           "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "/srv/docker/homecontrol/maintenance/installation-channels-20261204/examples/current-house-v3.json",
+          "target": "/etc/homecontrol/installation.json",
+          "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "/srv/docker/homecontrol/infra/energy-state/results",
+          "target": "/var/lib/homecontrol/energy-results",
+          "read_only": false
         }
       ],
       "pull_policy": "never",
@@ -195,7 +207,17 @@
       ],
       "tmpfs": [
         "/tmp:rw,exec,nosuid,nodev,size=128m"
-      ]
+      ],
+      "environment": {
+        "ENERGY_CONSUMER_DRAFTS_ENABLED": "1",
+        "ENERGY_CONSUMER_OPERATOR_MODE": "legacy_shared",
+        "ENERGY_TARIFF_EDITOR_ENABLED": "1",
+        "ENERGY_TARIFF_OPERATOR_MODE": "legacy_shared",
+        "ENERGY_WORKBENCH_ENABLED": "1",
+        "ENERGY_MANAGER_PILOT_ENTITY_ID": "867",
+        "HC_INSTALLATION_PROFILE": "/etc/homecontrol/installation.json",
+        "ENERGY_RESULTS_DIRECTORY": "/var/lib/homecontrol/energy-results"
+      }
     },
     "frontend": {
       "command": null,
@@ -207,7 +229,7 @@
         }
       },
       "entrypoint": null,
-      "image": "sha256:17983acd0e863e11138504cad0c8e4ac4351c042044657d12f925cb1efe34836",
+      "image": "sha256:939a80a2ec543084cb83f1b68852eee49fe9598030ea88fa9b869c369698efc7",
       "logging": {
         "driver": "json-file",
         "options": {
@@ -245,7 +267,7 @@
         }
       },
       "entrypoint": null,
-      "image": "sha256:0029423a6407d1bfd139b0a98e48c6bf26416ed994c400310a1a0a4f3a9a5112",
+      "image": "sha256:a813c5479dd54c4cc8fa2933e0276c280364e330c074897d5604111a8f8dc42c",
       "logging": {
         "driver": "json-file",
         "options": {
@@ -272,10 +294,17 @@
           "source": "/srv/docker/homecontrol/infra/ssh/hc-f10-20261031-r12/mqtt/credentials/ingest.password",
           "target": "/run/secrets/hc-mqtt.password",
           "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "/srv/docker/homecontrol/maintenance/installation-channels-20261204/examples/current-house-v3.json",
+          "target": "/etc/homecontrol/installation.json",
+          "read_only": true
         }
       ],
       "environment": {
-        "P1_RECORDING_ENABLED": "1"
+        "P1_RECORDING_ENABLED": "1",
+        "HC_INSTALLATION_PROFILE": "/etc/homecontrol/installation.json"
       }
     },
     "homecontrol-gree-climate": {
@@ -343,7 +372,7 @@
       "network_mode": "host",
       "restart": "unless-stopped",
       "pull_policy": "never",
-      "image": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93",
+      "image": "sha256:7df13b0685fac86e51bd31d1d05080045d7ec256f43e091eece3527f2b963cd7",
       "env_file": [
         {
           "path": "/srv/docker/homecontrol/infra/ssh/hc-f10-20261031-r12/compose-env/homecontrol-ha-growatt-poller.env",
@@ -356,8 +385,17 @@
           "source": "/srv/docker/homecontrol/infra/ssh/hc-f10-20261031-r12/mqtt/credentials/growatt.password",
           "target": "/run/secrets/hc-mqtt.password",
           "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "/srv/docker/homecontrol/maintenance/installation-channels-20261204/examples/current-house-v3.json",
+          "target": "/etc/homecontrol/installation.json",
+          "read_only": true
         }
-      ]
+      ],
+      "environment": {
+        "HC_INSTALLATION_PROFILE": "/etc/homecontrol/installation.json"
+      }
     },
     "homecontrol-tuya-poller": {
       "command": null,
@@ -369,7 +407,7 @@
         }
       },
       "entrypoint": null,
-      "image": "sha256:b207f58fb332f648fdac4a36aee716eb30a805833d88c368ee3a3d77f51ce948",
+      "image": "sha256:e06def8ce38b0b9654e66503556cbc1d69e0ac529ff847af5367b508e54aa583",
       "networks": {
         "default": {
           "ipv4_address": "172.19.0.6"
@@ -736,6 +774,45 @@
           "format": "raw"
         }
       ]
+    },
+    "shelly-meter": {
+      "image": "sha256:1849d4165c47416fa7449705707adf101dbc7f52eef1447dcf6ae680d4e85879",
+      "container_name": "homecontrol-shelly-meter",
+      "restart": "unless-stopped",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,nodev,size=16m,uid=1000,gid=1000"
+      ],
+      "networks": {
+        "default": {
+          "ipv4_address": "172.19.0.13"
+        }
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/srv/docker/homecontrol/maintenance/shelly-boiler-meter-20261201/private/credential.json",
+          "target": "/run/secrets/shelly-mqtt.json",
+          "read_only": true
+        }
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "5m",
+          "max-file": "2"
+        }
+      },
+      "pull_policy": "never",
+      "mem_limit": "96m",
+      "cpus": 0.25,
+      "pids_limit": 32
     }
   },
   "volumes": {

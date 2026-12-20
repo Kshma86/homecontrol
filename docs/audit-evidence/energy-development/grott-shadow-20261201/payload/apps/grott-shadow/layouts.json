@@ -1,0 +1,92 @@
+{
+  "upstream_commit": "fb52e2d4ff3065f60db45a7c2c82f2ad7e9f8463",
+  "upstream": "https://github.com/johanmeijer/grott",
+  "physical_compatibility_verified": false,
+  "layouts": {
+    "T06NNNNXMOD": {
+      "datalogserial": {
+        "value": 16,
+        "length": 10,
+        "type": "text",
+        "incl": "yes"
+      },
+      "pvserial": {
+        "value": 76,
+        "length": 10,
+        "type": "text",
+        "divide": 10
+      },
+      "date": {
+        "value": 136,
+        "divide": 10
+      },
+      "pvstatus": {
+        "value": 158,
+        "length": 2,
+        "type": "num",
+        "divide": 1
+      },
+      "pvpowerout": {
+        "value": 234,
+        "length": 4,
+        "type": "numx",
+        "divide": 10,
+        "register": 3019
+      },
+      "pvenergytoday": {
+        "value": 354,
+        "length": 4,
+        "type": "numx",
+        "divide": 10,
+        "register": 3049
+      },
+      "pvenergytotal": {
+        "value": 362,
+        "length": 4,
+        "type": "numx",
+        "divide": 10,
+        "register": 3051
+      }
+    },
+    "T06NNNNXTL3": {
+      "datalogserial": {
+        "value": 16,
+        "length": 10,
+        "type": "text",
+        "incl": "yes"
+      },
+      "pvserial": {
+        "value": 76,
+        "length": 10,
+        "type": "text"
+      },
+      "date": {
+        "value": 136,
+        "divide": 10
+      },
+      "pvstatus": {
+        "value": 158,
+        "length": 2,
+        "type": "num"
+      },
+      "pvpowerout": {
+        "value": 298,
+        "length": 4,
+        "type": "numx",
+        "divide": 10
+      },
+      "pvenergytoday": {
+        "value": 370,
+        "length": 4,
+        "type": "num",
+        "divide": 10
+      },
+      "pvenergytotal": {
+        "value": 378,
+        "length": 4,
+        "type": "num",
+        "divide": 10
+      }
+    }
+  }
+}

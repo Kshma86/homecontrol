@@ -1,0 +1,20 @@
+{
+  "release": "forecast-coverage-20261202",
+  "artifact_checks_passed": true,
+  "manifest_sha256": "c7b788a159cbc8a8d93012327880b9de7e5e9cac9a87c75e38c0e450e53a4559",
+  "checks": {
+    "core_image_tests": 73,
+    "critical_image_tests": 99,
+    "frontend_tests": 678,
+    "helper_tests": 30,
+    "backend_hashes": 173,
+    "frontend_assets": 77,
+    "browser_widths": [
+      1440,
+      390
+    ]
+  },
+  "production_changed": false,
+  "root_full_preflight_pending": true,
+  "physical_pilot_test_pending": true
+}

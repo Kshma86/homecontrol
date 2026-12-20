@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "entity_id": 123,
+  "period": {
+    "start": "2026-12-03T10:15:00+00:00",
+    "end": "2026-12-03T10:45:00+00:00"
+  },
+  "source": "saved_power_w_points",
+  "method": "existing_hourly_energy_left_hold_between_observed_points",
+  "not_stored_energy_calc_kwh": true,
+  "estimated": true,
+  "read_only": true,
+  "rows": 116,
+  "first": "2026-12-03T11:15:01.110628+01:00",
+  "last": "2026-12-03T11:44:49.294430+01:00",
+  "minimum_w": 105.6,
+  "maximum_w": 157.4,
+  "maximum_gap_seconds": 25.610007,
+  "max_allowed_gap_seconds": 900,
+  "known_energy_kwh": 0.06516,
+  "covered_seconds": 1788.1838021278381,
+  "coverage_ratio": 0.9934354456265767,
+  "partial": true,
+  "average_power_w": 131.18114576413663,
+  "outside_period_anchors_used": false,
+  "missing_edges_filled": false,
+  "power_rows_sha256": "fd3053df9e3777938d2774fb1e4930726301cff7d79db3435e85b694ebd76159",
+  "preceding_native_counters": [
+    {
+      "ts": "2026-12-03T07:59:35.018647+01:00",
+      "kwh": 0.01
+    },
+    {
+      "ts": "2026-12-03T08:59:43.765016+01:00",
+      "kwh": 0.01
+    },
+    {
+      "ts": "2026-12-03T09:24:39.957750+01:00",
+      "kwh": 0.46
+    },
+    {
+      "ts": "2026-12-03T10:16:56.816174+01:00",
+      "kwh": 0.55
+    },
+    {
+      "ts": "2026-12-03T10:18:30.103899+01:00",
+      "kwh": 0.6
+    },
+    {
+      "ts": "2026-12-03T11:05:14.256260+01:00",
+      "kwh": 0.67
+    }
+  ],
+  "task_execution_verified": false,
+  "actual_savings_kwh": null,
+  "physical_time_verified": false,
+  "can_issue_energy_commands": false,
+  "production_changed": false
+}

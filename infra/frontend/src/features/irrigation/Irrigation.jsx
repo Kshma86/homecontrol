@@ -10,6 +10,7 @@ import { readNanoProtection, protectionValveLabels } from "./nanoProtection.mjs"
 import { readSolar, solarStateLabels } from "./irrigationSolar.mjs";
 import { readNanoValveGuard, valveCloseLabels } from "./nanoValve.mjs";
 import { readNanoObservations } from "./nanoObservation.mjs";
+import useObservationClock from "./useObservationClock";
 import { nanoWatchdogText } from "./nanoWatchdog.mjs";
 import { readNanoControl, controlLabels, blockLabels } from "./nanoControl.mjs";
 import { readNanoSeason } from "./nanoSeason.mjs";
@@ -341,9 +342,8 @@ export default function Irrigation({ snapshot, reload, setToast }) {
   const [configDraft, setConfigDraft] = useState({});
   const [configRequest, setConfigRequest] = useState(null);
   const acknowledgedConfigRequest = useRef(null);
-  const [observationNow, setObservationNow] = useState(Date.now);
-  useEffect(() => { const timer = setInterval(() => setObservationNow(Date.now()), 1000); return () => clearInterval(timer); }, []);
   const irrigation = snapshot.irrigation;
+  const observationNow = useObservationClock(irrigation);
   const live = irrigation.live || {};
   const liveTopic = (name) => live.topics?.[name] || null;
   const liveJson = (name) => {
@@ -499,7 +499,7 @@ export default function Irrigation({ snapshot, reload, setToast }) {
         if (name === 'mode_auto' || name === 'mode_manual') {
           setToast(`A Nano igazoltan elmentette: ${response.nano_control?.selected_mode === 'manual' ? 'Manual' : 'Auto'}.`);
         } else if (response.request_id) {
-          setConfigRequest({ id: response.request_id, name, startedMs: Date.now() });
+          setConfigRequest({ id: response.request_id, name, startedMs: observationNow });
           setToast("Elküldve; a Nano visszaigazolására vár.");
         } else setToast("Command sent");
       }
@@ -532,7 +532,7 @@ export default function Irrigation({ snapshot, reload, setToast }) {
         method: "POST",
         body: JSON.stringify({ key, value }),
       });
-      setConfigRequest({ id: response.request_id, name: "nano_set", key, value, startedMs: Date.now() });
+      setConfigRequest({ id: response.request_id, name: "nano_set", key, value, startedMs: observationNow });
       setToast("Elküldve; a teljes Nano-visszaolvasásra vár.");
       await reload();
     } catch (err) {

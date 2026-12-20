@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "scope": "one_hour_read_only_provider_probe",
+  "period": {
+    "start": "2026-12-02T13:05:10.364347+00:00",
+    "end": "2026-12-02T14:05:10.364347+00:00"
+  },
+  "source_id": "esp-p1-1",
+  "input_source_revision": "e3e89685663d7a64aa36e40e084575762d73c5b335d164e60b3309792db22e1d",
+  "diagnostics": {
+    "schema": "hc.energy.tariff.p1.evidence.v1",
+    "time_basis": "receipt_observation_intervals",
+    "rows_examined": 364,
+    "paired_observations": 23,
+    "known_intervals": 16,
+    "unknown_intervals": 7,
+    "covered_seconds": 2139.664208,
+    "full_receipt_coverage": false,
+    "issues": {
+      "counter_observation_gap": 1,
+      "duplicate_receipt_time": 4
+    },
+    "publisher_identity_verified": false,
+    "physical_time_verified": false,
+    "price_boundary_interpolation": false,
+    "held_counter_timestamp_refresh": false
+  },
+  "observed_import_kwh": "0.387",
+  "observed_export_kwh": "0.635",
+  "actual_tariff_configured": false,
+  "model_total": null,
+  "no_tariff_table_read_or_write": true,
+  "runtime_before": {
+    "Id": "e5d84bea3f1ee3c8820113ecbaedc66a183f4e2a32c5368b011a1975c1caef39",
+    "Image": "sha256:e9763cd3e4324603012045d8a03c4554c667d7c4dbef80ebfc9d78621ea6474a",
+    "RestartCount": 0,
+    "StartedAt": "2026-12-02T11:45:05.342305277Z"
+  },
+  "runtime_after": {
+    "Id": "e5d84bea3f1ee3c8820113ecbaedc66a183f4e2a32c5368b011a1975c1caef39",
+    "Image": "sha256:e9763cd3e4324603012045d8a03c4554c667d7c4dbef80ebfc9d78621ea6474a",
+    "RestartCount": 0,
+    "StartedAt": "2026-12-02T11:45:05.342305277Z"
+  },
+  "backend_container_unchanged": true,
+  "payload_sources_sha256": {
+    "energy_tariff_model": "23eca844e4d175848111302084a52374b2124a30325e1a5b80bf3e8f9b9fa2bf",
+    "energy_tariff_store": "31578ba16f4e719c0fd7d93ec91ab15da4fd758e314be6e8b20e693496f2151e",
+    "energy_tariff_p1": "632e5da08683d151ecc639ced2e9b859585628b8f26c05f5f22c0058917a1691",
+    "energy_tariff_p1_provider": "912cd2ec8e2b03ee0371293e9055f6acc74659f2418a7ef01cf0776446784dbf"
+  }
+}

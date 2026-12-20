@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "previous_evidence_verified": {
+    "tariff-model-20261202": 13,
+    "tariff-store-20261202": 14,
+    "tariff-p1-20261202": 24,
+    "tariff-annual-20261202": 26,
+    "consumer-constraints-20261202": 150,
+    "consumer-constraints-20261202-full-preflight": 3,
+    "consumer-constraints-20261202-execution": 4,
+    "consumer-constraints-20261202-ui-acceptance": 14
+  },
+  "previous_payload_files_unchanged": 14,
+  "production_changed": false
+}

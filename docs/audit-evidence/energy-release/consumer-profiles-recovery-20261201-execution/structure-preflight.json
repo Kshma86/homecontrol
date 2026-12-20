@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "scope": "structure_only",
+  "release": "consumer-profiles-recovery-20261201",
+  "release_ready": false,
+  "artifact_checks_passed": true,
+  "can_deploy_now": false,
+  "protected_env_resolved": false,
+  "previous_rollback_verified": false,
+  "quiet": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 0
+  },
+  "checked_at": 1796201604.2210453,
+  "manifest_sha256": "b352eb857f559586ff6e939b6efe40c4ce9d847e597adcd665860e7c3698da98",
+  "production_changed": false
+}

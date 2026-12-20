@@ -1,0 +1,18 @@
+{
+  "artifact_checks_passed": true,
+  "release_ready": false,
+  "protected_env_resolved": false,
+  "production_changed": false,
+  "backend_tests": 62,
+  "frontend_tests": 602,
+  "helper_tests": 17,
+  "actual_http_sql_lab": true,
+  "image_rollback_reapply": true,
+  "browser_widths": [
+    1440,
+    390
+  ],
+  "profile_api_injection": false,
+  "full_product_app_lab": false,
+  "pending": "full protected Compose-env preflight and separate deployment authorization"
+}

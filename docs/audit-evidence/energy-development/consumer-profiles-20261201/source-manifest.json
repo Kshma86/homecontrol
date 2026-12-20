@@ -1,0 +1,19 @@
+{
+  "baseline_backend_image": "sha256:65c4453a5703f4fd40b1c44d6c2f7d36df486e63c8f97f084c52535a7e329ea2",
+  "files": {
+    "payload/backend/power_wall_service.py": "e664739d1c350c276a51d80ae110d40e6a97eecd55aa744ac476cb188df96fe0",
+    "payload/backend/energy_consumer_profiles.py": "b0db791fee2e3c769e4cb1bd98ae180f0e646837f454f226d5f20e320e9d1fe5",
+    "payload/backend/api_route_modules.py": "294deb5a1806daf80bc7c0ac0dddb46b0b5d682265fbd00d67072bb2242951b1",
+    "payload/backend/tests/test_energy_consumer_profiles.py": "814a8b21f9907b60ec3216b2e637d4ef07b8cb7c5375e0059e2636977eec7ec4"
+  },
+  "parent_files": {
+    "maintenance/boiler-play-chart-20261201/payload/backend/power_wall_service.py": "4763f8f2ab732b4fd4c0a9b6805a987484eb56c16bc5630d70b42d9b2f46e7e6",
+    "maintenance/boiler-play-chart-20261201/payload/backend/api_route_modules.py": "71161638aa9ef265d703411c7f3d7379463893c5d970eb25950385d62356dee1"
+  },
+  "test_inputs": {
+    "infra/backend/tests/test_power_wall_service.py": "89d3f8800594967b641ec4853e77e1d5586b3675b95cf07accce5d7c6fb056ea",
+    "infra/backend/tests/test_energy_history_service.py": "f40c769b1e2e8d2336759e24b27dd81ae24978f12a502404541c9def2ac4160d",
+    "infra/backend/tests/test_api_route_modules.py": "5fa82b1e56efbfbdc17e0a2d99cf7c538fea6e5799c8d211d572e1153a32e3dd",
+    "maintenance/boiler-play-chart-20261201/tests/test_meter_history.py": "000cf24e76faf3add71300a73e472b250cc6fd08cd659078b19a4b4e85e0a504"
+  }
+}

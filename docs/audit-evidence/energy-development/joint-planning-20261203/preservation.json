@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "original_files": 785,
+  "unchanged": true,
+  "sealed_parents": {
+    "docs/audit-evidence/energy-development/power-observation-20261203": 115,
+    "docs/audit-evidence/energy-release/power-observation-20261203": 14,
+    "docs/audit-evidence/energy-release/power-observation-20261203-execution": 13,
+    "docs/audit-evidence/energy-development/forecast-comparison-20261203": 20
+  }
+}

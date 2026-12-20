@@ -151,3 +151,20 @@ hint.
 
 Scheduler-side X10 changes should invalidate `scheduler`, `scheduler_ai`, and
 `robot` only when the observable robot state or schedule cache changes.
+
+## Internet outages and stale map display (2026-12-04)
+
+MIIO robot status is local; saved-map downloads and some live-object downloads
+need Xiaomi Cloud. The bridge retries a failed changed-MD5 map without committing
+last_map_md5 until success; Dec3 logs show recovery at 17:49 CET. Live failures
+retain the previous complete canvas with stale=true and bounded retry backoff.
+The frontend now honours stale, active-tracking frame age over two minutes,
+missing/future active frame timestamps and context API errors, while preserving
+the canvas. Idle last-run images are not stale solely because of age. Successful
+new data removes the warning. No robot action is part of this verification.
+Auth expiry is separate: the existing bridge does not automatically renew Xiaomi
+login. The connector API POST lacks its own timeout; saved refresh has the 120s
+subprocess-group limit, active tracking has the progress watchdog. These bridge
+limitations were inspected, not changed in this frontend/backend release.
+See maintenance/growatt-reconnect-20261204/README.md for actual evidence,
+offline retry simulation and separate desktop/mobile fixture/live checks.

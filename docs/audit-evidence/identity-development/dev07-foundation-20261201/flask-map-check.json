@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "reconstructed_flask_rules": 193,
+  "head_rules": 105,
+  "options_rules": 193,
+  "websocket_rules": 3,
+  "static_overlap_matches_framework_handler_in_reconstruction": true,
+  "actual_hc_app_imported": false,
+  "actual_runtime_url_map_verified": false,
+  "production_changed": false
+}

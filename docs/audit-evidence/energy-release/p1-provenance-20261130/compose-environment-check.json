@@ -1,0 +1,32 @@
+{
+  "test": "actual_compose_config_vs_created_container",
+  "production_inputs_used": false,
+  "production_changed": false,
+  "containers_started": false,
+  "services": [
+    {
+      "name": "raw",
+      "original_false_positive_reproduced": true,
+      "fixed_matches_container_environment": true,
+      "real_value_drift_still_detected": true,
+      "variables_compared": 14
+    },
+    {
+      "name": "normal",
+      "original_false_positive_reproduced": true,
+      "fixed_matches_container_environment": true,
+      "real_value_drift_still_detected": true,
+      "variables_compared": 11
+    },
+    {
+      "name": "inline",
+      "original_false_positive_reproduced": true,
+      "fixed_matches_container_environment": true,
+      "real_value_drift_still_detected": true,
+      "variables_compared": 12
+    }
+  ],
+  "ok": true,
+  "cleanup_verified": true,
+  "compose_version": "5.7.0"
+}

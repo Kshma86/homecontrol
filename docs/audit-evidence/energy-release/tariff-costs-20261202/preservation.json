@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "original_sources_unchanged": 785,
+  "previous_evidence_verified": {
+    "tariff-model-20261202": 13,
+    "tariff-store-20261202": 14,
+    "tariff-p1-20261202": 24,
+    "tariff-annual-20261202": 26,
+    "tariff-api-20261202": 27,
+    "tariff-ui-20261202": 166,
+    "tariff-integration-20261202": 51,
+    "tariff-archive-20261202": 75,
+    "tariff-archive-ui-20261202": 224,
+    "consumer-constraints-20261202": 150,
+    "consumer-constraints-20261202-full-preflight": 3,
+    "consumer-constraints-20261202-execution": 4,
+    "consumer-constraints-20261202-ui-acceptance": 14
+  },
+  "payload_files_unchanged": 34,
+  "backend_sources": 164,
+  "frontend_files": 76,
+  "production_changed": false
+}

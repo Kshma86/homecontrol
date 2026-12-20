@@ -1,0 +1,10 @@
+{
+  "entity_id": 123,
+  "user_requested_no_switching": true,
+  "run_seconds": 1800,
+  "energy_only": true,
+  "full_workbench_live_acceptance_complete": false,
+  "execution_authority": false,
+  "production_changed": false,
+  "candidates": 93
+}

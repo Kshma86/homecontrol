@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "live": true,
+  "injection": false,
+  "blocked": [
+    {
+      "method": "POST",
+      "path": "/api/page-usage/event"
+    }
+  ],
+  "viewports": [],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- true\n    at /lab/browser.cjs:10:8"
+}

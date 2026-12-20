@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "database": "isolated PostgreSQL 16 tmpfs",
+  "tests": 60,
+  "skipped": 0,
+  "original_sources_verified": 785,
+  "application_containers_unchanged": true,
+  "before": {
+    "/homecontrol-frontend": {
+      "Id": "4898ed60b2120145159c9a00a8ac945f4f4886e3357a8285ddc0374f51e286fc",
+      "Image": "sha256:9c50d573981ab68daa4e23f6ccab027d3f768087e2426dd4597051dfa21a7c6f",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T08:58:02.423870815Z"
+    },
+    "/homecontrol-backend": {
+      "Id": "3b5e42e61c72f74983f7b1cda5865587bf788f4d90452fb05009393488b7224d",
+      "Image": "sha256:687df9775b69ae0233aa5fc68fc95f3400957acc7571fa29a5c89c49a163f1e4",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T08:58:02.247966903Z"
+    },
+    "/homecontrol-ingest": {
+      "Id": "862b4aa31cdbce00a9e255f24e2d0ed9984a2b2776a95ccd83ee7b1b7e8e04b4",
+      "Image": "sha256:57ee424891f864c29a32fab710c9796a054d083b0bd6fb031efa971007ee9621",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-01T20:01:31.494433572Z"
+    },
+    "/homecontrol-ha-growatt-poller": {
+      "Id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+      "Image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-30T13:36:05.271921283Z"
+    }
+  },
+  "after": {
+    "/homecontrol-frontend": {
+      "Id": "4898ed60b2120145159c9a00a8ac945f4f4886e3357a8285ddc0374f51e286fc",
+      "Image": "sha256:9c50d573981ab68daa4e23f6ccab027d3f768087e2426dd4597051dfa21a7c6f",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T08:58:02.423870815Z"
+    },
+    "/homecontrol-backend": {
+      "Id": "3b5e42e61c72f74983f7b1cda5865587bf788f4d90452fb05009393488b7224d",
+      "Image": "sha256:687df9775b69ae0233aa5fc68fc95f3400957acc7571fa29a5c89c49a163f1e4",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T08:58:02.247966903Z"
+    },
+    "/homecontrol-ingest": {
+      "Id": "862b4aa31cdbce00a9e255f24e2d0ed9984a2b2776a95ccd83ee7b1b7e8e04b4",
+      "Image": "sha256:57ee424891f864c29a32fab710c9796a054d083b0bd6fb031efa971007ee9621",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-01T20:01:31.494433572Z"
+    },
+    "/homecontrol-ha-growatt-poller": {
+      "Id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+      "Image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-30T13:36:05.271921283Z"
+    }
+  },
+  "payload_sha256": {
+    "backend/energy_consumer_constraints.py": "d5ca79e247f79c87421d9914d9cbbdbdebd5e9a43a24dc0ec5b5ec5ffe0540cb",
+    "backend/energy_consumer_profiles.py": "b0db791fee2e3c769e4cb1bd98ae180f0e646837f454f226d5f20e320e9d1fe5",
+    "backend/energy_consumer_simulation.py": "b6c67ae139eb3651b6cfc1e21ddd9f15408f41d1ba79ac5caf381c604dd8ea8e",
+    "backend/energy_consumer_workflow.py": "69e3e2f722a9139fc7943fb4c81c12be45249e37dcddd8700e940c6174ede31e",
+    "backend/tests/test_consumer_constraints.py": "d49120866fc7570d012aacafb9361fef1dd046a57dec2de06e554db3d1c06f64",
+    "backend/tests/test_consumer_workflow.py": "1faa08faf8a2d5d09fb662104d1f0eceb52584c7f53603dd5799a435101cc9c9",
+    "db/consumer_constraint_drafts.sql": "7e60d848bcb30443a9bd93f3e661cb19fb2206e67700d569ec39ab2ede9aa1bf",
+    "frontend/src/features/powerWall/ConsumerConstraintEditor.jsx": "d0d972832757f79b292ef617c331b717f36ae374493e8a587b5a8828d192ab7c",
+    "frontend/src/features/powerWall/ConsumerProfiles.jsx": "bebe82b784c4b400acf43d820abcb7893499b425299291c1e0d1ee63e5cb0b14",
+    "frontend/src/features/powerWall/consumerConstraintModel.mjs": "35f725fe1d9f0902fd90e70ca288460a15da5c68215b9d512271498d4be7bd17",
+    "frontend/src/styles.css": "32f5dc3a0b8952551df2edd9dbe7dfbceaeee017038a3821dcf937a547acc83b",
+    "frontend/tests/consumer-constraint-model.test.mjs": "441673ad980801ef3d35314dcb3db996dff0dc61440c3f88148e7fb3d90f340e"
+  },
+  "lab_removed": true
+}

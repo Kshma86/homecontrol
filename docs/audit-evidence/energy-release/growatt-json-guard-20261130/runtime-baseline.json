@@ -1,0 +1,113 @@
+{
+  "checked_at_utc": "2026-11-30T13:14:24.833160+00:00",
+  "container": "homecontrol-ha-growatt-poller",
+  "container_id": "76009905ada63978eb75adfa22f39add5402135e5da5575e88f53748408396c7",
+  "image_id": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93",
+  "configured_image": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93",
+  "state": {
+    "status": "running",
+    "started_at": "2026-11-13T12:01:34.014586996Z",
+    "restart_count": 0,
+    "health": "healthy"
+  },
+  "mounts": [
+    {
+      "type": "bind",
+      "source": "/srv/docker/homecontrol/infra/ssh/hc-f10-20261031-r12/mqtt/credentials/growatt.password",
+      "destination": "/run/secrets/hc-mqtt.password",
+      "rw": false
+    }
+  ],
+  "network_mode": "host",
+  "restart_policy": {
+    "Name": "unless-stopped",
+    "MaximumRetryCount": 0
+  },
+  "user": "root",
+  "working_dir": "/app",
+  "entrypoint": null,
+  "cmd": [
+    "python",
+    "ha_growatt_poller.py"
+  ],
+  "healthcheck": {
+    "Test": [
+      "CMD",
+      "python",
+      "worker_health.py",
+      "--mode",
+      "live"
+    ],
+    "Interval": 10000000000,
+    "Timeout": 3000000000,
+    "StartPeriod": 30000000000,
+    "Retries": 3
+  },
+  "environment_names": [
+    "GPG_KEY",
+    "HA_BASE_URL",
+    "HA_GROWATT_BASE_TOPIC",
+    "HA_GROWATT_POLL_SECONDS",
+    "HA_TOKEN",
+    "LANG",
+    "MQTT_AUTH_REQUIRED",
+    "MQTT_HOST",
+    "MQTT_PASSWORD_FILE",
+    "MQTT_PORT",
+    "MQTT_USERNAME",
+    "PATH",
+    "PYTHONUNBUFFERED",
+    "PYTHON_SHA256",
+    "PYTHON_VERSION",
+    "TZ"
+  ],
+  "nonsecret_environment": {
+    "HA_GROWATT_POLL_SECONDS": "60",
+    "MQTT_PORT": "1884"
+  },
+  "compose": {
+    "com.docker.compose.project": "homecontrol",
+    "com.docker.compose.service": "homecontrol-ha-growatt-poller",
+    "com.docker.compose.project.config_files": "/srv/docker/homecontrol/infra/docker-compose.yml",
+    "com.docker.compose.project.working_dir": "/srv/docker/homecontrol/infra"
+  },
+  "image": {
+    "id": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93",
+    "repo_tags": [
+      "hc-container-pip-homecontrol-ha-growatt-poller:20261103"
+    ],
+    "repo_digests": [
+      "hc-container-pip-homecontrol-ha-growatt-poller@sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93"
+    ],
+    "os": "linux",
+    "architecture": "amd64",
+    "size_bytes": 343253923
+  },
+  "docker_server_version": "29.9.2",
+  "stats": [
+    "homecontrol-backend\t29.43%\t157MiB / 31.12GiB",
+    "homecontrol-frontend\t0.00%\t8.664MiB / 31.12GiB",
+    "homecontrol-ingest\t0.15%\t26.47MiB / 31.12GiB",
+    "homecontrol-mqtt\t0.02%\t5.316MiB / 31.12GiB",
+    "homecontrol-xiaomi-x10\t77.25%\t90.35MiB / 31.12GiB",
+    "homecontrol-proxy\t0.00%\t7.145MiB / 31.12GiB",
+    "homecontrol-tuya-poller\t0.62%\t30.36MiB / 31.12GiB",
+    "homecontrol-gree-climate\t0.03%\t21.43MiB / 31.12GiB",
+    "homecontrol-ha-growatt-poller\t0.01%\t36.04MiB / 31.12GiB",
+    "homecontrol-ai-server\t0.01%\t19.1MiB / 31.12GiB",
+    "homecontrol-mdns\t0.00%\t4.164MiB / 31.12GiB",
+    "zigbee2mqtt\t0.00%\t143.1MiB / 31.12GiB",
+    "homeassistant\t0.14%\t306.5MiB / 31.12GiB",
+    "homecontrol-pgbouncer\t1.04%\t8.188MiB / 31.12GiB",
+    "homecontrol-postgres\t4.99%\t3.115GiB / 31.12GiB"
+  ],
+  "host": {
+    "cpus": 4,
+    "mem_available_kb": "26783780",
+    "disk_free_bytes": {
+      "/srv/docker/homecontrol": 12188778496,
+      "/tmp": 74922217472,
+      "/var/lib/docker": 170392096768
+    }
+  }
+}

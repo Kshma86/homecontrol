@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "backend_sources": 173,
+  "frontend_assets": 77,
+  "image_configs_unchanged": true,
+  "base_layers_preserved": true,
+  "database_changed": false,
+  "production_changed": false
+}

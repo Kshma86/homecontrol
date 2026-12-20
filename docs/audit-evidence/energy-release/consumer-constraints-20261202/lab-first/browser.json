@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "lab_only": true,
+  "synthetic_devices": true,
+  "fixed_clock": true,
+  "api_injection": false,
+  "static_injection": false,
+  "non_editor_gets_proxied_to_live": true,
+  "full_candidate_frontend": true,
+  "network_failure_injected": true,
+  "production_changed": false,
+  "viewports": [
+    {
+      "width": 1440,
+      "save": true,
+      "simulation": true,
+      "stale_result_cleared": true,
+      "conflict_preserved_local_values": true,
+      "lost_reply_idempotent": true,
+      "meter_blocked": true,
+      "expired_result_cleared": true,
+      "no_overflow": true,
+      "theme_screenshots": [
+        "dark",
+        "light"
+      ],
+      "javascript_errors": [],
+      "lab_writes": 8
+    },
+    {
+      "width": 390,
+      "save": true,
+      "simulation": true,
+      "stale_result_cleared": true,
+      "conflict_preserved_local_values": true,
+      "lost_reply_idempotent": true,
+      "meter_blocked": true,
+      "expired_result_cleared": true,
+      "no_overflow": true,
+      "theme_screenshots": [
+        "dark",
+        "light"
+      ],
+      "javascript_errors": [],
+      "lab_writes": 8
+    }
+  ]
+}

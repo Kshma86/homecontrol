@@ -1,0 +1,17 @@
+{
+  "release": "site-foundation-20261130",
+  "phase": "full_preflight_passed_awaiting_deployment_authorization",
+  "artifact_checks_passed": true,
+  "full_preflight_complete": true,
+  "release_ready": true,
+  "protected_env_resolved": true,
+  "can_deploy_at_checked_at": true,
+  "checked_at": 1796111130.6042962,
+  "checked_at_europe_budapest": "2026-12-01T08:45:30.604296+01:00",
+  "evidence_origin": "user_supplied_server_terminal_root_preflight",
+  "deployment_authorized": false,
+  "deployment_performed": false,
+  "production_changed": false,
+  "site_activation_included": false,
+  "live_state_must_be_rechecked_before_deploy": true
+}

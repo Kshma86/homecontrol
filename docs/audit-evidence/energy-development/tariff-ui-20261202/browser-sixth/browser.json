@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "lab_only": true,
+  "synthetic_prices_and_p1": true,
+  "production_changed": false,
+  "full_built_frontend": true,
+  "static_injection": false,
+  "cost_api_injection": false,
+  "non_cost_gets_proxied_to_live": true,
+  "transport_failure_injected": true,
+  "viewports": [
+    {
+      "width": 1440,
+      "lazy_capability": true,
+      "no_price_defaults": true,
+      "save": true,
+      "gross_75": true,
+      "net_70": true,
+      "conflict_preserves_local": true,
+      "reload_cancel_and_accept": true,
+      "lost_reply_idempotent": true,
+      "history_versions": 3,
+      "explicit_day_selection": true,
+      "missing_total_not_zero": true,
+      "old_version_gross_reproducible": true,
+      "raw_expiry_clears": true,
+      "pinned_daily_not_time_expired": true,
+      "no_overflow": true,
+      "javascript_errors": [],
+      "http_errors": [
+        {
+          "path": "/api/ai/status",
+          "status": 503
+        },
+        {
+          "path": "/api/utility/energy-cost/contracts/synthetic-ui-1440",
+          "status": 409
+        },
+        {
+          "path": "/api/ai/status",
+          "status": 503
+        },
+        {
+          "path": "/api/ai/status",
+          "status": 503
+        },
+        {
+          "path": "/api/utility/saldo",
+          "status": 404
+        },
+        {
+          "path": "/api/utility/p1/phases",
+          "status": 404
+        },
+        {
+          "path": "/api/power-wall/energy-history",
+          "status": 404
+        },
+        {
+          "path": "/api/utility/p1",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "lazy_capability": true,
+      "no_price_defaults": true,
+      "save": true,
+      "gross_75": true,
+      "net_70": true,
+      "conflict_preserves_local": true,
+      "reload_cancel_and_accept": true,
+      "lost_reply_idempotent": true,
+      "history_versions": 3,
+      "explicit_day_selection": true,
+      "missing_total_not_zero": true,
+      "old_version_gross_reproducible": true,
+      "raw_expiry_clears": true,
+      "pinned_daily_not_time_expired": true,
+      "no_overflow": true,
+      "javascript_errors": [],
+      "http_errors": [
+        {
+          "path": "/api/ai/status",
+          "status": 503
+        },
+        {
+          "path": "/api/utility/energy-cost/contracts/synthetic-ui-390",
+          "status": 409
+        },
+        {
+          "path": "/api/ai/status",
+          "status": 503
+        },
+        {
+          "path": "/api/ai/status",
+          "status": 503
+        },
+        {
+          "path": "/api/utility/p1/phases",
+          "status": 404
+        }
+      ]
+    }
+  ]
+}

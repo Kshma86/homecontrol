@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "checked_at": "2026-12-01T13:11:46.466431+00:00",
+  "prior_seals_verified": {
+    "energy-release/estimated-balance-20261201": 36,
+    "energy-release/estimated-balance-20261201-execution": 5,
+    "energy-release/estimated-balance-20261201-acceptance": 14,
+    "energy-development/estimated-balance-20261201": 6,
+    "energy-release/utility-clock-20261201": 21,
+    "energy-release/utility-clock-ui-20261201": 19,
+    "energy-release/clock-sync-20261201": 6,
+    "energy-release/site-foundation-20261130": 79
+  },
+  "restored_source_hashes": 876,
+  "new_python_ast_valid": true,
+  "private_binding_not_exported": true,
+  "full_user_mac_not_exported": true,
+  "readme_local_links_valid": true,
+  "audit_new_anchor_unique": true
+}

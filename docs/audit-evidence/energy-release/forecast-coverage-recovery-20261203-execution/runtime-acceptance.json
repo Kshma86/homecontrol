@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-03T08:13:17.673618+00:00",
+  "production_changed_by_check": false,
+  "services": {
+    "backend": {
+      "image": "sha256:5545f47fb07884e9e2a0429ea1a4536189e4660d6049cea7fe0529e2b1260090",
+      "health": "healthy"
+    },
+    "frontend": {
+      "image": "sha256:49fba98ee1c0ecf720a43b94340f19cebf7131cf32bb6aa1c1f7dca1b18a5625",
+      "health": "healthy"
+    }
+  },
+  "promoted_compose_matches": true,
+  "unrelated_containers_unchanged": 14
+}

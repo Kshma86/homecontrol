@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "backend_sources": 164,
+  "frontend_files": 76,
+  "unrelated_containers": 14,
+  "images": {
+    "backend": "sha256:45b265689ceddf0bc94bc8d46d17a7ff4a34984a28e77763241e8d96c219ace8",
+    "frontend": "sha256:e844b125c8bebd85a7c3a4669cc5bd22c10dd24911d957ac40827d856d78d2f4"
+  }
+}

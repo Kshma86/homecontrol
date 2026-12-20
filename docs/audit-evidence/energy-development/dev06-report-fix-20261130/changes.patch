@@ -1,0 +1,110 @@
+--- a/scripts/inspect_energy_readiness.py
++++ b/scripts/inspect_energy_readiness.py
+@@ -3,6 +3,7 @@
+ import json
+ import os
+ import stat
++import tempfile
+ from pathlib import Path
+ import sys
+ 
+@@ -52,6 +53,23 @@
+ 
+ 
+ 
++def write_report(output, encoded):
++    # Same-filesystem private staging, then an atomic, no-replace hard link.
++    # A reader cannot observe the final name while JSON is still being written.
++    fd,temporary=tempfile.mkstemp(prefix='.hc-energy-report-',suffix='.tmp',dir=output.parent)
++    try:
++        with os.fdopen(fd,'w',encoding='utf-8',closefd=False) as stream:
++            stream.write(encoded)
++            stream.flush()
++            os.fsync(fd)
++        os.link(temporary,output,follow_symlinks=False)
++    finally:
++        try:
++            os.close(fd)
++        finally:
++            os.unlink(temporary)
++
++
+ def main():
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--config',type=Path,required=True)
+@@ -73,8 +91,10 @@
+     result['features']=None
+     result['summary']['power_api_enabled']=None
+     encoded=json.dumps(result,indent=2,allow_nan=False)+'\n'
+-    fd=os.open(args.output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+-    with os.fdopen(fd,'w') as stream:stream.write(encoded)
++    try:
++        write_report(args.output,encoded)
++    except OSError:
++        parser.error('Could not save diagnostic report; existing output files are never replaced')
+     print('Prepared offline diagnostic report: '+str(args.output))
+ 
+ 
+--- a/infra/backend/tests/test_energy_readiness.py
++++ b/infra/backend/tests/test_energy_readiness.py
+@@ -239,3 +239,50 @@
+         cli=self.load_cli();rows=diagnostic_rows();rows[0]['sample']={'value':'bad'};cli.validate_rows(rows)
+         result=inspect_readiness(power_configuration(),rows,BASE+timedelta(seconds=2))
+         self.assertEqual(result['streams'][0]['blockers'],['invalid_sample'])
++
++    def test_atomic_report_final_name_appears_only_after_complete_private_json_is_ready(self):
++        cli=self.load_cli();encoded=json.dumps({'schema':'reference','complete':True})+'\n'
++        with tempfile.TemporaryDirectory(prefix='hc-report-atomic-',dir='/tmp') as tmp:
++            output=Path(tmp)/'report.json';real_link=cli.os.link;observed=[]
++            def inspect_commit(staged,final,**kwargs):
++                self.assertFalse(output.exists());self.assertEqual(Path(staged).read_text(),encoded)
++                self.assertEqual(Path(staged).stat().st_mode&0o777,0o600)
++                observed.append(True);return real_link(staged,final,**kwargs)
++            with patch.object(cli.os,'link',side_effect=inspect_commit):cli.write_report(output,encoded)
++            self.assertEqual(observed,[True]);self.assertEqual(json.loads(output.read_text()),{'schema':'reference','complete':True})
++            self.assertEqual(output.stat().st_mode&0o777,0o600);self.assertEqual(list(Path(tmp).iterdir()),[output])
++
++    def test_report_fsync_or_partial_write_failure_leaves_no_final_file_or_staging(self):
++        cli=self.load_cli()
++        with tempfile.TemporaryDirectory(prefix='hc-report-fail-',dir='/tmp') as tmp:
++            output=Path(tmp)/'report.json'
++            with patch.object(cli.os,'fsync',side_effect=OSError('disk failure')),self.assertRaises(OSError):cli.write_report(output,'{"complete":true}')
++            self.assertFalse(output.exists());self.assertEqual(list(Path(tmp).iterdir()),[])
++            real_fdopen=cli.os.fdopen
++            def broken_stream(fd,*args,**kwargs):
++                handle=real_fdopen(fd,*args,**kwargs)
++                class PartialWrite:
++                    def __enter__(self):handle.__enter__();return self
++                    def write(self,encoded):
++                        handle.write(encoded[:5]);handle.flush();raise OSError('partial write')
++                    def __exit__(self,*args):return handle.__exit__(*args)
++                return PartialWrite()
++            with patch.object(cli.os,'fdopen',side_effect=broken_stream),self.assertRaises(OSError):cli.write_report(output,'{"complete":true}')
++            self.assertFalse(output.exists());self.assertEqual(list(Path(tmp).iterdir()),[])
++
++    def test_report_commit_refuses_output_created_after_initial_cli_precheck(self):
++        cli=self.load_cli()
++        with tempfile.TemporaryDirectory(prefix='hc-report-race-',dir='/tmp') as tmp:
++            output=Path(tmp)/'report.json';output.write_text('original report');inode=output.stat().st_ino
++            with self.assertRaises(FileExistsError):cli.write_report(output,'{"new":true}')
++            self.assertEqual(output.read_text(),'original report');self.assertEqual(output.stat().st_ino,inode)
++            self.assertEqual(list(Path(tmp).iterdir()),[output])
++
++    def test_cli_report_io_failure_has_controlled_exit_without_leaking_exception_detail(self):
++        cli=self.load_cli()
++        with tempfile.TemporaryDirectory(prefix='hc-report-cli-',dir='/tmp') as tmp:
++            folder=Path(tmp);config=folder/'config.json';samples=folder/'samples.json';config.write_text(power_configuration().canonical);samples.write_text(json.dumps(diagnostic_rows()))
++            output=Path('/tmp')/(folder.name+'-result.json');self.addCleanup(lambda:output.unlink(missing_ok=True));stderr=io.StringIO()
++            with patch.object(__import__('sys'),'argv',['inspect_energy_readiness','--config',str(config),'--samples',str(samples),'--now',(BASE+timedelta(seconds=2)).isoformat(),'--output',str(output)]),patch.object(cli,'write_report',side_effect=OSError('private error detail')),__import__('contextlib').redirect_stderr(stderr),self.assertRaises(SystemExit) as error:
++                cli.main()
++            self.assertEqual(error.exception.code,2);self.assertFalse(output.exists());self.assertIn('Could not save diagnostic report',stderr.getvalue());self.assertNotIn('private error detail',stderr.getvalue())
+--- a/docs/energy-readiness-v1.md
++++ b/docs/energy-readiness-v1.md
+@@ -12,6 +12,6 @@
+ 
+ A Közös energiamérleg kártyán a diagnosztika csak a részletek megnyitásakor indul, 20 s lekérdezéssel. A frontend 30 s után elévíti a teljes jelentést; a power/counter egyedi fizikai életkora ennél korábban is lejárhat. WeakMap-receipt és a teljes HTTP-kérés kezdete óta eltelt monoton idő számít, nem a böngésző fali órája. Klónozott/megjelöletlen/hibás payload nem ad használhatósági jelzést. Az eredeti receipt újrafelhasználása nem frissíti a jelentést. A hat sor és összegzés konzisztenciája ellenőrzött; tiltott release-/fizikai/történeti átvételi állítás nem jelenhet meg. A mikroszekundumos fizikai időket nem olvasztja össze a JS Date.parse milliszekundumos csonkolása.
+ 
+-Offline operátori előkészítés: `scripts/inspect_energy_readiness.py --config reviewed.json --samples normalized-latest-rows.json --now 2026-11-30T12:00:00Z --output /tmp/new-diagnostic.json`. A config legfeljebb 64 KiB, a legfeljebb hat role/kind/sample sor 256 KiB, JSON-duplikáció/nem véges szám és végső symlink tiltott. Az input ugyanazon megnyitott, nem symlink, reguláris fájlleírón ellenőrzött és limit+1 bájtig olvasott, így közben növő fájl sem kerülhet korlátlanul memóriába; FIFO nem blokkol. A probe-sor pontos role/kind/sample mezőket, szöveges szerepet/típust és null vagy objektum mintát igényel. Hibás JSON/konfiguráció/idő/probe kontrollált CLI-hibát és 2-es kilépési kódot ad, jelentés és bemeneti tartalom visszaírása nélkül. A szabályos borítékban lévő hibás mintát továbbra is invalid_sample diagnózisként kezeli. Új, közvetlen /tmp fájl, mode600, nincs DB/MQTT/backend-app import vagy SQL. Kizárólag szintetikus vagy felülvizsgált normalizált másolat használható. Az offline jelentés inspection_source jelölést és runtime_features_checked=false mezőt kap; valós featureállapotot nem állít (`features` és `power_api_enabled` null). CLI-másolatból nem lesz éles mérés vagy forrásbizonyíték.
++Offline operátori előkészítés: `scripts/inspect_energy_readiness.py --config reviewed.json --samples normalized-latest-rows.json --now 2026-11-30T12:00:00Z --output /tmp/new-diagnostic.json`. A config legfeljebb 64 KiB, a legfeljebb hat role/kind/sample sor 256 KiB, JSON-duplikáció/nem véges szám és végső symlink tiltott. Az input ugyanazon megnyitott, nem symlink, reguláris fájlleírón ellenőrzött és limit+1 bájtig olvasott, így közben növő fájl sem kerülhet korlátlanul memóriába; FIFO nem blokkol. A probe-sor pontos role/kind/sample mezőket, szöveges szerepet/típust és null vagy objektum mintát igényel. Hibás JSON/konfiguráció/idő/probe kontrollált CLI-hibát és 2-es kilépési kódot ad, jelentés és bemeneti tartalom visszaírása nélkül. A szabályos borítékban lévő hibás mintát továbbra is invalid_sample diagnózisként kezeli. Új, közvetlen /tmp fájl, mode600, nincs DB/MQTT/backend-app import vagy SQL. A JSON először ugyanazon fájlrendszeren privát ideiglenes fájlba íródik és fsync-et kap; a végleges név csak a teljes írás után, atomi, felülírást nem engedő hard linkkel jelenik meg. Írási/flush/sync hiba előtt nincs végleges fájl, kezelt hibánál a staging törlődik. A közben létrehozott célfájl sem cserélődik le. Ez nem teljes gépleállási/power-loss vagy könyvtár-fsync tartóssági garancia; process kill után ideiglenes staging maradhat. IO-hiba kontrollált CLI kilépést ad, belső hibarészlet kiírása nélkül. Kizárólag szintetikus vagy felülvizsgált normalizált másolat használható. Az offline jelentés inspection_source jelölést és runtime_features_checked=false mezőt kap; valós featureállapotot nem állít (`features` és `power_api_enabled` null). CLI-másolatból nem lesz éles mérés vagy forrásbizonyíték.
+ 
+ A meglévő HA-adatút továbbra sem szolgáltat igazolt PV-eredetet/fizikai időt. A diagnosztika ezt láthatóvá teszi, nem minősíti át. Valódi provider/szinkron és DEV-03 integrációs környezet szükséges a teljes mérlegátvételhez. Akkumulátoros konfiguráció unsupported_profile, mintalekérdezés nélkül. Új HTTP/render/PG-esetek előkészítve, a helyi környezetben nem futnak; offline Python/V8 és SQL-határfake nem helyettesíti őket.

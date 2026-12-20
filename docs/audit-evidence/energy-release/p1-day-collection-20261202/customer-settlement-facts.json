@@ -1,0 +1,15 @@
+{
+  "recorded_on": "2026-12-02",
+  "source": "user_reply",
+  "current_settlement": "annual_net",
+  "annual_boundary_month": 8,
+  "annual_boundary_day": 28,
+  "user_wording": "08.28 a szaldó kezdet és vége, ennyi legyen , a többit később beállítjuk",
+  "contract_year": null,
+  "import_price_huf_per_kwh": null,
+  "export_price_huf_per_kwh": null,
+  "fixed_fees": null,
+  "future_settlement": "gross",
+  "future_settlement_effective_date": null,
+  "production_tariff_written": false
+}

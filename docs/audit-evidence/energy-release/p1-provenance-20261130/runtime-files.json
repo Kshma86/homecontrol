@@ -1,0 +1,27 @@
+{
+  "backend": {
+    "base": "sha256:10d45f0a284971b1cfbee15b91750e3383847c63f99a419eedc51f13d9d6fa05",
+    "source": {
+      "ada_p1_service.py": "284f59be8874afc20195f5d1bec73be25412a05eb1b9d36aca9f8b33c459973c",
+      "electricity_saldo_service.py": "399eee3b6e33ae7239c0d1c76b669e3a1b35dd4f53bad6c2ff4a480f159cbdb7",
+      "energy_adapters.py": "c43f54d682ffae2f499fbe498bf06de18c7a365d1c390b4bfac6c8a5cfb1788b",
+      "energy_history_service.py": "25266d0b00690352baefc64af2789b147f456cfcafd809f4edd9dfac90e0ba2f",
+      "energy_provenance_storage.py": "c8ef36e5720cb784e73b2ccd16a06d569c71e3d52368bc7114dd32997f0200f6",
+      "energy_sample_contract.py": "a1a9f9b910d5866e3ff84154e5902611c2ef4534bbc1e6d4c1dd3174574003f8",
+      "p1_phase_service.py": "adcece2487f5c0ea1f325e67ff0145fdcb6820cbce752c0d773fe7c25d5eae60",
+      "p1_provenance_contract.py": "5a9034dab0a84568c99cc38954cb10d4eb7be62108eef66b9abc81207e29b68c",
+      "p1_source_service.py": "e13c99a44c07663cf2cc1cd1de4e923693bf69afee9871da3ae9495fdf6c709c"
+    }
+  },
+  "ingest": {
+    "base": "sha256:34c772f3c5446401b699170dc69d20f3daa94e60113591a7159bc85f558807c6",
+    "source": {
+      "energy_adapters.py": "c43f54d682ffae2f499fbe498bf06de18c7a365d1c390b4bfac6c8a5cfb1788b",
+      "energy_provenance_storage.py": "c8ef36e5720cb784e73b2ccd16a06d569c71e3d52368bc7114dd32997f0200f6",
+      "energy_sample_contract.py": "a1a9f9b910d5866e3ff84154e5902611c2ef4534bbc1e6d4c1dd3174574003f8",
+      "mqtt_ingest_multi.py": "4631b7600947e6fd93e9372f3b881d35b024f24d68c9f57b8573c316d2a0859f",
+      "p1_ingest.py": "1326cd1c0bda05e1d7d3e817613963b355f096817ea55d4ac63596018748904e",
+      "p1_provenance_contract.py": "5a9034dab0a84568c99cc38954cb10d4eb7be62108eef66b9abc81207e29b68c"
+    }
+  }
+}

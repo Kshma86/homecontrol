@@ -1,0 +1,39 @@
+{
+  "Path": "gunicorn",
+  "Args": [
+    "--chdir",
+    "/lab",
+    "--config",
+    "/dev/null",
+    "--error-logfile",
+    "-",
+    "--capture-output",
+    "--bind",
+    "0.0.0.0:5000",
+    "--workers",
+    "1",
+    "--threads",
+    "2",
+    "--access-logfile",
+    "/dev/null",
+    "lab_server:app"
+  ],
+  "State": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 3,
+    "Error": "",
+    "StartedAt": "2026-12-02T14:55:58.565521455Z",
+    "FinishedAt": "2026-12-02T14:55:59.278139528Z",
+    "Health": {
+      "Status": "unhealthy",
+      "FailingStreak": 0,
+      "Log": []
+    }
+  }
+}

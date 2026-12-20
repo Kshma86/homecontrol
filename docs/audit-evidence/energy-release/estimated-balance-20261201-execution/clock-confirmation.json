@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "ntp_synchronized": true,
+  "ntp_sources": [
+    {
+      "server": "ntp.ubuntu.com",
+      "ok": true,
+      "offset_seconds": 0.0009791851043701172,
+      "roundtrip_seconds": 0.12703990936279297,
+      "stratum": 2
+    },
+    {
+      "server": "time.cloudflare.com",
+      "ok": true,
+      "offset_seconds": 0.0052225589752197266,
+      "roundtrip_seconds": 0.0218963623046875,
+      "stratum": 3
+    }
+  ],
+  "containers_unchanged": true,
+  "compose_unchanged": true,
+  "checks_changed_production": false
+}

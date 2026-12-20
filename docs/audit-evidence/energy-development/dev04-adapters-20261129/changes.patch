@@ -1,0 +1,2019 @@
+--- /dev/null
++++ b/docs/energy-sample-contract-v1.md
+@@ -0,0 +1,63 @@
++# Energy sample contract v1 – DEV-04 candidate
++
++Status: isolated candidate; no production caller, migration, adapter replacement or automatic command authorization. EN-01/G20 remain open until DEV-05 verifies persistence and all readers. Version: `hc.energy.sample.v1`.
++
++The reference implementation is `infra/backend/energy_sample_contract.py`. It imports only the Python standard library and never reads the environment, opens connections, starts workers or takes the current time implicitly.
++
++| Field | Meaning and ownership |
++|---|---|
++| `source_id`, `device_id`, `adapter_id`, `meter_id` | Configured source, reader, adapter and physical meter identity; unknown physical meter is null. Transport source is not the physical meter. |
++| `measurement_point`, `topology`, `configuration_version` | Installation binding and AC/DC boundary, declared topology, binding revision. `unknown` topology is explicit. No complete house balance follows from an unknown/storage topology. |
++| `metric`, `kind`, `direction`, `method` | Stable metric, power/counter/interval energy, physical direction, derivation method. These are configured by a reviewed adapter. |
++| `value`, `unit` | Nonnegative decimal string, null for absent numeric measurement. Power W/kW and energy kWh are different dimensions. No implicit scaling or conversion; decimals preserve input precision. Malformed/nonfinite values are rejected. An adapter can retain a diagnostic sample with null value and `invalid=true`. |
++| `measured_at` | Physical measurement instant with explicit timezone, normalized to UTC, or null. Never filled from observation/receipt. |
++| `observed_at` | Adapter/HA observation time, nullable, independent of physical time. Its age cannot prove physical measurement freshness. |
++| `received_at` | HC reception time supplied by the receiver. Must have explicit timezone. |
++| `interval_start`, `interval_end` | Required, increasing UTC bounds only for interval energy; partial coverage still requires the later calculation's coverage contract. |
++| `origin` | `measured`, `estimated`, `simulated`, `unknown`; defaults to unknown. Historical missing provenance is never upgraded. The existing `SIMULATED-METER` marker always excludes the sample from measured inputs. |
++| `authentication` | `authenticated`, `unauthenticated`, `unknown`; set by the receiving transport from verified channel evidence, never from a client's JSON claim. Defaults to unknown. |
++| `data_path` | `local`, `cloud`, `unknown`; independent of authentication and freshness. |
++| `crc_validated` | True/false/null meter-frame integrity evidence. True is not machine identity and cannot turn unknown origin into measured origin. |
++| `retained`, `replayed`, `invalid` | Independent strict booleans; retained/replayed samples can be diagnostic/history data but cannot pass the measured-input gate. |
++
++`quality(now=..., max_age_seconds=...)` returns fresh/stale/missing/invalid/unknown_time. Measured zero is a value; missing is null. Future receipt or measurement after receipt is invalid. The initial candidate uses strict timestamps, without an invented clock-tolerance allowance. Observation age remains a separate function. Freshness thresholds are explicit parameters, not new production defaults.
++
++`eligible_measured_input` is an analytics input gate: measured origin, known fresh measurement, no retained/replay, no failed CRC. It neither proves authenticated identity nor authorizes automatic physical execution. A caller requiring authenticated identity must separately enforce the transport evidence and authorization policy. The receiving adapter and persistence mapping are DEV-05 work; the model must not be constructed by blindly trusting a client body.
++
++`continuity_issues` blocks edges across source/meter/configuration/unit/method/provenance/evidence changes, missing/invalid/unmeasured values, replay, duplicate/reversed measurement time, reversed reception time and counter reset. UTC ordering preserves midnight and DST transitions. An empty issue list proves none of these breaks; cadence, common coverage, topology completeness and interval aggregation remain separate checks.
++
++`as_dict` / constructor JSON round trips preserve every evidence field and decimal precision. This is a serialization check, not a database round-trip claim. Existing P1 MQTT schema `hc.p1.v1`, recording versions 1/2, API payloads and existing calculations remain unchanged.
++
++References: `tests/fixtures/energy_samples_v1.json` has 14 runnable sample cases. Its `deferred_balance_cases` are explicit DEV-06 acceptance inputs, not passing tests: PV/grid coverage mismatch, consumer visibility, storage and unknown topology. No total or ratio calculator was added in DEV-04.
++
++Next: specify raw P1/ADA/Growatt metadata mappings and the additive storage contract in DEV-05; prove provenance survives insert/read, legacy rows remain unknown, and all history/saldo readers filter consistently. DEV-06 must use real coverage intervals and verify physical balance independently of curve visibility.
++
++## DEV-04 adapter mappings – unpublished candidate revision 2
++
++`energy_adapters.py` provides pure `adapt_esp`, `adapt_ada` and `adapt_growatt` functions. A `SourceBinding` supplies installation identities, topic, configuration revision, measurement boundary, topology and known upstream data path. `Reception` supplies the receiver timestamp, delivery flags and verified channel/publisher evidence. JSON authentication, principal, topology, path, receipt-time and delivery claims cannot override either object.
++
++MQTT subscriber authentication does not establish the publisher's device identity. A normal subscriber cannot infer an authenticated publisher solely from its own broker username or an MQTT topic. Absent independently verified publisher evidence, `Reception.authentication` remains unknown, including for the existing authenticated broker listener. Authenticated context requires both channel and publisher-principal references. The candidate sample now preserves `channel_id` and `principal_id`; these are references, never credentials.
++
++| Adapter | Value/unit | Origin and CRC | Time |
++|---|---|---|---|
++| ESP P1 | Four existing import/export cumulative-energy and instantaneous-power fields. Existing OBIS-first normalization; malformed OBIS never falls back to a plausible metric. | Measured only for the complete current `source=esp32_p1`, `simulated=false`, `data_origin=meter`, boolean `crc_validated=true` tuple. Simulation stays separate, incomplete simulation markers are rejected. Other/missing provenance stays unknown. CRC is reader-reported, not receiver-recomputed. | DSMR timestamp W/S parsed to UTC, raw text preserved as `source_timestamp`. Missing time stays null; uptime and reception cannot fill it. |
++| ADA | Same four numeric fields with the existing fixed contract units. | Legacy origin/CRC remain unknown. Simulation identity/markers can only exclude measurements, never establish measured origin. Client auth/CRC claims are ignored. | Meter `timestamp` parsed as above; missing/invalid distinguished. |
++| HA Growatt | Explicit `GrowattMetric` bindings only: configured entity, metric, method, dimension, direction, unit and measurement boundary. Raw metadata unit must agree; no implicit scaling. | Current snapshot has no physical meter-origin contract; origin stays unknown. CRC stays unknown. Data path comes from installation configuration. | `sample_time`/`meta.observed_at` are observations. `meta.last_updated` is preserved as `upstream_updated_at`. Neither becomes physical measurement time; `measured_at` stays null even if a payload supplies a claim. |
++
++`origin_evidence` and `crc_evidence` preserve why an origin/CRC label exists. The sample's new optional fields are backward-readable by this candidate constructor; explicit authenticated labels now require principal/channel references. The schema is still an unpublished v1 candidate and no production consumer has adopted it.
++
++Growatt mapping never sums plant and inverter values, never infers PV from inverter output on an unknown/storage topology, never converts SOC to energy, and rejects duplicate entity bindings. Daily reset counters are counters, not intervals with invented start/end times. Missing metrics are diagnostic nulls; malformed values/units/timestamps remain invalid. Configured method names must preserve the distinction between inverter AC output, PV generation and other physical boundaries. A future direct physical-measurement contract requires a separate reviewed adapter version.
++
++All output serializes through `EnergySample.as_dict` without losing publisher/channel references, provenance evidence, physical/observation/upstream/receipt time or decimal precision. DEV-05 must preserve these distinctions in storage before any production reader changes. DEV-06 coverage/topology/balance scenarios remain separate acceptance work.
++
++## DEV-05 storage preparation – not connected to ingest/readers
++
++`079_energy_p1_provenance.sql` creates an append-only `hc.utility_p1_provenance` sidecar keyed by the existing sample UUID, with a foreign key and cascading retention deletion. It never changes existing sample columns or labels historical values. Existing old-version inserts remain valid; a LEFT JOIN without a sidecar means unknown provenance.
++
++`energy_provenance_storage.P1Provenance` admits the four supported P1 metrics only, with matching packet identity/time/provenance and dimensions. `store` requires libpq INTRANS state and never starts or commits a transaction. The integration owner must insert the original measurement and sidecar within that same transaction and roll both back on any failure. An active-transaction check alone does not prove that the parent was inserted in this transaction; that remains a mandatory ingest-integration contract. Exact retries are idempotent; an existing sample UUID with different evidence raises `ProvenanceConflict`, without overwriting history. The writer contains no raw payload/credential storage.
++
++`read_origin` specifies missing-sidecar/unknown-version handling and keeps the known `SIMULATED-METER` exclusion. This helper is not yet used by production history or saldo calculations. Old readers ignore the new table, so mixed-version rollout is structurally possible but not semantically accepted until all new filtering/quality behavior is verified.
++
++The six opt-in `test_energy_provenance_postgres` tests target only the dedicated runner DB: real/simulated round-trip, parent/sidecar rollback, old inserts + migration replay, exact/conflicting retry, orphan rejection, and application/lab role privileges. They are registered in the strict PG runner. They were not executed in this environment and are not counted as PASS or as offline skips.
++
++DEV-05 remains in progress. Before a release: wire provenance extraction into the selected P1 recorder without changing thinning/checkpoint identity or losing original metadata; carry the correct prior packet's provenance with pre-transition checkpoints; update every history/saldo reader; verify additive migration, old/new ingest/readers, reset/source-switch/thinning and measured/simulated filtering in a disposable DB. Image manifests must package the shared pure modules for both consumers without importing the backend application. No migration or deployment is authorized merely by the existence of this candidate.
+--- /dev/null
++++ b/infra/backend/energy_adapters.py
+@@ -0,0 +1,231 @@
++"""Pure mappings from current HC transport payloads to Energy samples.
++
++No environment, clocks, network or service imports. Bindings and Reception are
++receiver-owned inputs; no payload field may establish authenticated identity.
++"""
++from dataclasses import dataclass
++from datetime import datetime, timedelta, timezone
++import re
++from typing import Optional
++
++from energy_sample_contract import (Authentication, DataPath, EnergySample, Origin,
++                                    number, utc, TOPOLOGIES, UNITS, DIRECTIONS)
++from p1_contract import decode, normalize_esp
++
++
++P1_METRICS = (
++    ('active_import_energy_total', '1.8.0', 'energy_counter', 'import', 'kWh'),
++    ('active_export_energy_total', '2.8.0', 'energy_counter', 'export', 'kWh'),
++    ('instantaneous_power_import', '1.7.0', 'power', 'import', 'kW'),
++    ('instantaneous_power_export', '2.7.0', 'power', 'export', 'kW'),
++)
++P1_SPECS = tuple(dict(key=key, obis=obis, unit=unit, numeric=True)
++                 for key, obis, kind, direction, unit in P1_METRICS)
++
++
++def label(value, name):
++    if not isinstance(value, str) or not value.strip() or len(value) > 160:
++        raise ValueError('Invalid configured ' + name)
++    return value
++
++
++@dataclass(frozen=True)
++class SourceBinding:
++    source_id: str
++    device_id: str
++    adapter_id: str
++    expected_topic: str
++    measurement_point: str
++    configuration_version: str
++    topology: str = 'unknown'
++    data_path: DataPath = DataPath.UNKNOWN
++
++    def __post_init__(self):
++        for name in ('source_id', 'device_id', 'adapter_id', 'expected_topic',
++                     'measurement_point', 'configuration_version'):
++            label(getattr(self, name), name)
++        if self.topology not in TOPOLOGIES:
++            raise ValueError('Invalid configured topology')
++        object.__setattr__(self, 'data_path', DataPath(self.data_path))
++
++
++@dataclass(frozen=True)
++class Reception:
++    """Supplied only by the receiving service after channel verification.
++
++    MQTT username on the subscriber connection proves the subscriber identity,
++    not the publisher identity. It must not be promoted to an authenticated
++    device principal. That requires independently verified publisher evidence.
++    """
++    topic: str
++    received_at: datetime
++    channel_id: str
++    authentication: Authentication = Authentication.UNKNOWN
++    principal_id: Optional[str] = None
++    retained: bool = False
++    replayed: bool = False
++
++    def __post_init__(self):
++        label(self.topic, 'received topic')
++        label(self.channel_id, 'receiver channel')
++        object.__setattr__(self, 'received_at', utc(self.received_at))
++        object.__setattr__(self, 'authentication', Authentication(self.authentication))
++        if self.authentication == Authentication.AUTHENTICATED:
++            label(self.principal_id, 'verified publisher principal')
++        elif self.principal_id is not None:
++            raise ValueError('Unverified reception cannot identify an authenticated publisher')
++        if type(self.retained) is not bool or type(self.replayed) is not bool:
++            raise ValueError('Invalid receiver delivery flags')
++
++
++def envelope(binding, reception):
++    if not isinstance(binding, SourceBinding) or not isinstance(reception, Reception):
++        raise ValueError('Explicit receiver binding and reception required')
++    if binding.expected_topic != reception.topic:
++        raise ValueError('Topic does not match the configured source')
++    return dict(source_id=binding.source_id, device_id=binding.device_id,
++                adapter_id=binding.adapter_id, measurement_point=binding.measurement_point,
++                configuration_version=binding.configuration_version, topology=binding.topology,
++                data_path=binding.data_path, received_at=reception.received_at,
++                channel_id=reception.channel_id, authentication=reception.authentication,
++                principal_id=reception.principal_id, retained=reception.retained, replayed=reception.replayed)
++
++
++def timestamp(value):
++    """Absent stays unknown; malformed/non-timezone-bearing supplied time is invalid."""
++    if value is None:
++        return None, False
++    try:
++        return utc(value), False
++    except (ValueError, TypeError, OverflowError):
++        return None, True
++
++
++def meter_timestamp(value):
++    """DSMR W/S flags carry the actual UTC offset, including repeated DST hours."""
++    if value is None:
++        return None, False
++    if not isinstance(value, str) or not re.fullmatch(r'\d{12}[WS]', value):
++        return None, True
++    try:
++        # Avoid strptime's implicit 1969/2068 cutoff for a 2000s meter clock.
++        year, month, day, hour, minute, second = [int(value[i:i+2]) for i in range(0, 12, 2)]
++        offset = timezone(timedelta(hours=1 if value[-1] == 'W' else 2))
++        return datetime(2000+year, month, day, hour, minute, second, tzinfo=offset).astimezone(timezone.utc), False
++    except ValueError:
++        return None, True
++
++
++def reading(value):
++    if value is None or value == '':
++        return None, False
++    try:
++        return number(value), False
++    except (ValueError, TypeError, ArithmeticError):
++        return None, True
++
++
++def identity(value):
++    return value if isinstance(value, str) and value.strip() and len(value) <= 160 else None
++
++
++def p1_samples(normalized, common, *, origin, origin_evidence, crc=None,
++               crc_evidence='unknown', invalid_envelope=False):
++    raw_time = normalized.get('timestamp')
++    measured, invalid_time = meter_timestamp(raw_time)
++    meter = identity(normalized.get('meter_serial_number'))
++    result = []
++    for key, obis, kind, direction, unit in P1_METRICS:
++        value, invalid_value = reading(normalized.get(key))
++        result.append(EnergySample(**common, metric=key, kind=kind, direction=direction,
++            unit=unit, value=value, measured_at=measured, observed_at=None,
++            source_timestamp=identity(raw_time), meter_id=meter, origin=origin,
++            origin_evidence=origin_evidence, crc_validated=crc, crc_evidence=crc_evidence,
++            method='meter_register' if kind == 'energy_counter' else 'meter_power',
++            invalid=invalid_envelope or invalid_time or invalid_value))
++    return tuple(result)
++
++
++def adapt_esp(raw, *, binding, reception):
++    common = envelope(binding, reception)
++    payload = decode(raw)
++    if payload.get('device_id') != binding.device_id:
++        raise ValueError('Reader identity does not match the configured device')
++    for name in ('simulated', 'crc_validated'):
++        if name in payload and type(payload[name]) is not bool:
++            raise ValueError('Invalid reader evidence: ' + name)
++    normalized = normalize_esp(payload, P1_SPECS)
++    simulated = (payload.get('simulated') is True or payload.get('data_origin') == 'simulation'
++                 or payload.get('source') == 'simulator' or normalized.get('meter_serial_number') == 'SIMULATED-METER')
++    measured = (payload.get('simulated') is False and payload.get('data_origin') == 'meter'
++                and payload.get('crc_validated') is True and payload.get('source') == 'esp32_p1')
++    origin = Origin.SIMULATED if simulated else Origin.MEASURED if measured else Origin.UNKNOWN
++    # CRC is reader-reported; the receiver has not rechecked the original frame.
++    return p1_samples(normalized, common, origin=origin,
++        origin_evidence='reader_metadata' if simulated or measured else 'unknown',
++        crc=payload.get('crc_validated'),
++        crc_evidence='reader_reported' if 'crc_validated' in payload else 'unknown')
++
++
++def adapt_ada(raw, *, binding, reception):
++    common = envelope(binding, reception)
++    payload = decode(raw)
++    # Current ADA JSON does not carry a receiver-verifiable meter-origin/CRC
++    # contract. Ignore claims of authentication, physical origin and CRC.
++    simulated = (payload.get('simulated') is True or payload.get('data_origin') == 'simulation'
++                 or payload.get('source') == 'simulator' or payload.get('meter_serial_number') == 'SIMULATED-METER')
++    return p1_samples(payload, common, origin=Origin.SIMULATED if simulated else Origin.UNKNOWN,
++                      origin_evidence='simulation_marker' if simulated else 'legacy_unknown')
++
++
++@dataclass(frozen=True)
++class GrowattMetric:
++    key: str
++    entity_id: str
++    metric: str
++    kind: str
++    direction: str
++    unit: str
++    measurement_point: str
++    method: str
++
++    def __post_init__(self):
++        for name in ('key', 'entity_id', 'metric', 'measurement_point', 'method'):
++            label(getattr(self, name), name)
++        if self.kind not in ('power', 'energy_counter') or self.unit not in UNITS[self.kind] or self.direction not in DIRECTIONS:
++            raise ValueError('Unsupported HA metric contract; no implicit interval or SOC energy')
++
++
++def adapt_growatt(raw, *, binding, reception, metrics):
++    common = envelope(binding, reception)
++    payload = decode(raw)
++    if payload.get('source') != 'home_assistant' or not isinstance(payload.get('meta'), dict):
++        raise ValueError('Expected current HA Growatt snapshot contract')
++    metrics = tuple(metrics)
++    if not metrics or any(not isinstance(m, GrowattMetric) for m in metrics):
++        raise ValueError('Explicit Growatt metric bindings required')
++    if len({m.key for m in metrics}) != len(metrics) or len({m.entity_id for m in metrics}) != len(metrics):
++        raise ValueError('Duplicate Growatt metric bindings')
++    result = []
++    snapshot_time, invalid_snapshot_time = timestamp(payload.get('sample_time'))
++    for metric in metrics:
++        meta = payload['meta'].get(metric.key, {})
++        if not isinstance(meta, dict):
++            raise ValueError('Invalid HA metric metadata')
++        if 'entity_id' in meta and meta['entity_id'] != metric.entity_id:
++            raise ValueError('HA entity does not match the configured binding')
++        observed, invalid_observation = timestamp(meta.get('observed_at', payload.get('sample_time')))
++        updated, invalid_update = timestamp(meta.get('last_updated'))
++        value, invalid_value = reading(payload.get(metric.key))
++        # A numeric value without corresponding metadata/unit is invalid.
++        invalid_unit = value is not None and meta.get('unit') != metric.unit
++        conflicting_observation = observed is not None and snapshot_time is not None and observed != snapshot_time
++        invalid = (invalid_snapshot_time or invalid_observation or invalid_update or invalid_value
++                   or invalid_unit or conflicting_observation or (value is not None and 'entity_id' not in meta))
++        sample_common = dict(common, measurement_point=metric.measurement_point)
++        result.append(EnergySample(**sample_common, metric=metric.metric, kind=metric.kind,
++            direction=metric.direction, unit=metric.unit, value=None if invalid_unit else value, measured_at=None,
++            observed_at=observed, upstream_updated_at=updated,
++            origin=Origin.UNKNOWN, origin_evidence='ha_state_without_meter_provenance',
++            method=metric.method, invalid=bool(invalid)))
++    return tuple(result)
+--- /dev/null
++++ b/infra/backend/energy_provenance_storage.py
+@@ -0,0 +1,100 @@
++"""DEV-05 sidecar writer candidate; no production call sites or service imports.
++
++Caller owns the transaction that inserts the P1 sample AND its provenance. This
++module never commits, changes stored evidence or upgrades legacy rows.
++"""
++from collections.abc import Mapping
++from dataclasses import dataclass
++from uuid import UUID
++
++from energy_sample_contract import EnergySample
++
++COLUMNS = ('provenance_version', 'source_id', 'device_id', 'adapter_id',
++           'measurement_point', 'configuration_version', 'topology', 'origin',
++           'origin_evidence', 'crc_validated', 'crc_evidence', 'authentication',
++           'principal_id', 'channel_id', 'data_path', 'retained', 'replayed')
++FIELDS = COLUMNS[1:]
++
++
++class ProvenanceConflict(ValueError):
++    pass
++
++
++@dataclass(frozen=True)
++class P1Provenance:
++    """Evidence shared by one current P1 packet's four energy measurements."""
++    samples: tuple
++
++    def __post_init__(self):
++        from energy_adapters import P1_METRICS
++        samples = tuple(self.samples)
++        if len(samples) != len(P1_METRICS) or not all(isinstance(s, EnergySample) for s in samples):
++            raise ValueError('Exactly four validated P1 energy samples are required')
++        if {s.metric for s in samples} != {item[0] for item in P1_METRICS}:
++            raise ValueError('Unexpected P1 metric set')
++        expected = {key: (kind, direction, unit) for key, obis, kind, direction, unit in P1_METRICS}
++        if any((s.kind, s.direction, s.unit) != expected[s.metric] for s in samples):
++            raise ValueError('P1 metric dimension/direction mismatch')
++        context = (*FIELDS, 'received_at', 'measured_at', 'source_timestamp', 'meter_id')
++        if any(any(getattr(s, k) != getattr(samples[0], k) for k in context) for s in samples[1:]):
++            raise ValueError('Mixed packet provenance/identity/time')
++        if samples[0].channel_id is None:
++            raise ValueError('Receiver channel reference required')
++        object.__setattr__(self, 'samples', samples)
++
++    def record(self):
++        values = self.samples[0].as_dict()
++        return {'provenance_version': 1, **{key: values[key] for key in FIELDS}}
++
++
++def require_transaction(cur):
++    connection = cur.connection
++    if hasattr(connection, 'get_transaction_status'):  # psycopg2
++        status = connection.get_transaction_status()
++    else:  # psycopg3, libpq TransactionStatus.INTRANS == 2
++        status = connection.info.transaction_status
++    if status != 2:
++        raise RuntimeError('Parent P1 insert and provenance require one active transaction')
++
++
++def store(cur, sample_id, provenance):
++    """Insert only, exact retries are idempotent; conflicting evidence is an error.
++
++    A foreign key prevents orphan evidence. The transaction guard prevents an
++    autocommit sidecar write being mistaken for an atomic parent+sidecar insert.
++    Caller must roll back the whole transaction on any exception.
++    """
++    require_transaction(cur)
++    if not isinstance(provenance, P1Provenance):
++        raise ValueError('Validated P1Provenance required')
++    sample_id = str(UUID(str(sample_id)))
++    record = provenance.record()
++    params = dict(sample_id=sample_id, **record)
++    columns = ('sample_id', *COLUMNS)
++    placeholders = ','.join('%('+key+')s' + ('::uuid' if key == 'sample_id' else '') for key in columns)
++    cur.execute('insert into hc.utility_p1_provenance ('+','.join(columns)+') values ('+
++                placeholders+') on conflict (sample_id) do nothing returning sample_id', params)
++    if cur.fetchone() is not None:
++        return 'stored'
++    cur.execute('select '+','.join(COLUMNS)+' from hc.utility_p1_provenance where sample_id=%s::uuid', (sample_id,))
++    row = cur.fetchone()
++    if row is None:
++        raise ProvenanceConflict('Existing provenance is unavailable')
++    existing = {key: row[key] for key in COLUMNS} if isinstance(row, Mapping) else dict(zip(COLUMNS, row))
++    if existing != record:
++        raise ProvenanceConflict('Sample ID already has different provenance')
++    return 'duplicate'
++
++
++def read_origin(row, *, meter_serial=None):
++    """Reader contract for a LEFT JOIN, independent of storage driver.
++
++    Production history/saldo consumers do not call this candidate yet. A missing
++    sidecar (old ingest/legacy history) cannot establish measured origin or auth.
++    """
++    if meter_serial == 'SIMULATED-METER':
++        return 'simulated'
++    if not isinstance(row, Mapping) or type(row.get('provenance_version')) is not int or row.get('provenance_version') != 1:
++        return 'unknown'
++    origin = row.get('origin')
++    return origin if origin in ('measured', 'estimated', 'simulated', 'unknown') else 'unknown'
+--- /dev/null
++++ b/infra/backend/energy_sample_contract.py
+@@ -0,0 +1,214 @@
++"""Energy sample contract v1, independent of Flask, DB, MQTT and live clocks.
++
++This is a candidate model, not wired into production ingest or calculations.
++Origin, transport identity and CRC evidence are independent axes.
++"""
++from dataclasses import dataclass
++from datetime import datetime, timezone
++from decimal import Decimal, InvalidOperation
++from enum import Enum
++from typing import Optional
++
++
++class Origin(str, Enum):
++    MEASURED = 'measured'
++    ESTIMATED = 'estimated'
++    SIMULATED = 'simulated'
++    UNKNOWN = 'unknown'
++
++
++class Authentication(str, Enum):
++    AUTHENTICATED = 'authenticated'
++    UNAUTHENTICATED = 'unauthenticated'
++    UNKNOWN = 'unknown'
++
++
++class DataPath(str, Enum):
++    LOCAL = 'local'
++    CLOUD = 'cloud'
++    UNKNOWN = 'unknown'
++
++
++class Quality(str, Enum):
++    FRESH = 'fresh'
++    STALE = 'stale'
++    MISSING = 'missing'
++    INVALID = 'invalid'
++    UNKNOWN_TIME = 'unknown_time'
++
++
++UNITS = {'power': ('W', 'kW'), 'energy_counter': ('kWh',), 'interval_energy': ('kWh',)}
++DIRECTIONS = {'import', 'export', 'generation', 'consumption', 'charge', 'discharge'}
++TOPOLOGIES = {'grid_pv_no_storage', 'storage', 'unknown'}
++
++
++def utc(value, *, optional=False):
++    if value is None and optional:
++        return None
++    if isinstance(value, str):
++        value = datetime.fromisoformat(value.replace('Z', '+00:00'))
++    if not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None:
++        raise ValueError('An explicit timestamp with timezone is required')
++    return value.astimezone(timezone.utc)
++
++
++def number(value):
++    if type(value) not in (int, float, str, Decimal):
++        raise ValueError('Expected a finite decimal, not a boolean')
++    text = str(value)
++    if len(text) > 48:
++        raise ValueError('Numeric value too long')
++    try:
++        result = Decimal(text)
++    except InvalidOperation:
++        raise ValueError('Invalid numeric value') from None
++    if not result.is_finite() or result < 0 or abs(result.adjusted()) > 30:
++        raise ValueError('Expected a finite nonnegative measurement')
++    return result
++
++
++@dataclass(frozen=True)
++class EnergySample:
++    source_id: str
++    device_id: str
++    adapter_id: str
++    measurement_point: str
++    topology: str
++    configuration_version: str
++    metric: str
++    kind: str
++    direction: str
++    unit: str
++    value: Optional[Decimal]
++    measured_at: Optional[datetime]
++    observed_at: Optional[datetime]
++    received_at: datetime
++    origin: Origin = Origin.UNKNOWN
++    authentication: Authentication = Authentication.UNKNOWN
++    data_path: DataPath = DataPath.UNKNOWN
++    method: str = 'unknown'
++    crc_validated: Optional[bool] = None
++    retained: bool = False
++    replayed: bool = False
++    invalid: bool = False
++    meter_id: Optional[str] = None
++    interval_start: Optional[datetime] = None
++    interval_end: Optional[datetime] = None
++    principal_id: Optional[str] = None
++    channel_id: Optional[str] = None
++    origin_evidence: str = 'unknown'
++    crc_evidence: str = 'unknown'
++    upstream_updated_at: Optional[datetime] = None
++    source_timestamp: Optional[str] = None
++    schema: str = 'hc.energy.sample.v1'
++
++    def __post_init__(self):
++        if self.schema != 'hc.energy.sample.v1':
++            raise ValueError('Unsupported energy sample schema')
++        for name in ('source_id', 'device_id', 'adapter_id', 'measurement_point',
++                     'configuration_version', 'metric', 'method', 'origin_evidence', 'crc_evidence'):
++            value = getattr(self, name)
++            if not isinstance(value, str) or not value.strip() or len(value) > 160:
++                raise ValueError('Missing or invalid ' + name)
++        if not isinstance(self.kind, str) or self.kind not in UNITS or self.unit not in UNITS[self.kind]:
++            raise ValueError('Invalid measurement unit/kind')
++        if self.direction not in DIRECTIONS or self.topology not in TOPOLOGIES:
++            raise ValueError('Invalid measurement direction/topology')
++        if self.meter_id is not None and (not isinstance(self.meter_id, str) or not self.meter_id.strip() or len(self.meter_id) > 160):
++            raise ValueError('Invalid meter identity')
++        for name in ('principal_id', 'channel_id', 'source_timestamp'):
++            value = getattr(self, name)
++            if value is not None and (not isinstance(value, str) or not value.strip() or len(value) > 160):
++                raise ValueError('Invalid evidence reference: ' + name)
++        for flag in ('retained', 'replayed', 'invalid'):
++            if type(getattr(self, flag)) is not bool:
++                raise ValueError('Invalid boolean: ' + flag)
++        if self.crc_validated is not None and type(self.crc_validated) is not bool:
++            raise ValueError('Invalid CRC evidence')
++        for name, enum in (('origin', Origin), ('authentication', Authentication), ('data_path', DataPath)):
++            object.__setattr__(self, name, enum(getattr(self, name)))
++        if self.authentication == Authentication.AUTHENTICATED and (self.principal_id is None or self.channel_id is None):
++            raise ValueError('Authenticated reception requires principal and channel references')
++        if self.authentication != Authentication.AUTHENTICATED and self.principal_id is not None:
++            raise ValueError('Unverified reception cannot assert an authenticated principal')
++        for name in ('measured_at', 'observed_at', 'received_at', 'interval_start', 'interval_end', 'upstream_updated_at'):
++            object.__setattr__(self, name, utc(getattr(self, name), optional=name != 'received_at'))
++        if self.kind == 'interval_energy':
++            if self.interval_start is None or self.interval_end is None or self.interval_start >= self.interval_end:
++                raise ValueError('Interval energy requires a positive explicit UTC period')
++        elif self.interval_start is not None or self.interval_end is not None:
++            raise ValueError('Interval bounds apply only to interval energy')
++        if self.value is not None:
++            object.__setattr__(self, 'value', number(self.value))
++        # Preserve the existing legacy simulation exclusion. Conflicting claims
++        # must never promote this known simulator meter into measured evidence.
++        if self.meter_id == 'SIMULATED-METER':
++            object.__setattr__(self, 'origin', Origin.SIMULATED)
++
++    def quality(self, *, now, max_age_seconds):
++        now = utc(now)
++        if type(max_age_seconds) not in (int, float) or not 0 < max_age_seconds < float('inf'):
++            raise ValueError('A finite positive freshness limit is required')
++        if self.invalid:
++            return Quality.INVALID
++        if self.value is None:
++            return Quality.MISSING
++        if self.received_at > now or (self.measured_at and self.measured_at > self.received_at) or (self.interval_end and self.interval_end > self.received_at) or (self.observed_at and self.observed_at > self.received_at) or (self.upstream_updated_at and self.observed_at and self.upstream_updated_at > self.observed_at):
++            return Quality.INVALID
++        if self.measured_at is None:
++            return Quality.UNKNOWN_TIME
++        if (now - self.measured_at).total_seconds() > max_age_seconds:
++            return Quality.STALE
++        return Quality.FRESH
++
++    def observed_age_seconds(self, *, now):
++        """HA/adapter observation age is not physical measurement age."""
++        return None if self.observed_at is None else (utc(now) - self.observed_at).total_seconds()
++
++    def eligible_measured_input(self, *, now, max_age_seconds):
++        """Analytics input gate only; never authorizes any device command."""
++        return (self.origin == Origin.MEASURED
++                and self.quality(now=now, max_age_seconds=max_age_seconds) == Quality.FRESH
++                and not self.retained and not self.replayed and self.crc_validated is not False)
++
++    def as_dict(self):
++        result = dict(self.__dict__)
++        for name in ('origin', 'authentication', 'data_path'):
++            result[name] = result[name].value
++        for name in ('measured_at', 'observed_at', 'received_at', 'interval_start', 'interval_end', 'upstream_updated_at'):
++            value = result[name]
++            result[name] = value.isoformat() if value is not None else None
++        result['value'] = str(self.value) if self.value is not None else None
++        return result
++
++
++def continuity_issues(previous, current):
++    """Counter edges cannot cross changed identity, provenance, clocks or resets.
++
++    Cadence/coverage limits belong to the consuming calculation; an empty result
++    alone never asserts full coverage or a valid physical balance.
++    """
++    issues = []
++    identity = ('source_id', 'device_id', 'adapter_id', 'measurement_point', 'meter_id',
++                'configuration_version', 'topology', 'kind', 'metric', 'direction',
++                'unit', 'method', 'origin', 'authentication', 'data_path', 'crc_validated',
++                'principal_id', 'channel_id', 'origin_evidence', 'crc_evidence')
++    if any(getattr(previous, k) != getattr(current, k) for k in identity):
++        issues.append('context_changed')
++    for sample in (previous, current):
++        if sample.origin != Origin.MEASURED or sample.invalid or sample.crc_validated is False or sample.value is None:
++            issues.append('unusable_sample')
++            break
++    if any(s.retained or s.replayed for s in (previous, current)):
++        issues.append('retained_or_replayed')
++    if previous.measured_at is None or current.measured_at is None:
++        issues.append('unknown_measurement_time')
++    elif current.measured_at <= previous.measured_at:
++        issues.append('duplicate_or_reversed_measurement_time')
++    if current.received_at < previous.received_at:
++        issues.append('reversed_receipt_time')
++    if any(s.measured_at is not None and s.measured_at > s.received_at for s in (previous, current)):
++        issues.append('measurement_after_receipt')
++    if previous.kind == current.kind == 'energy_counter' and previous.value is not None and current.value is not None and current.value < previous.value:
++        issues.append('counter_reset')
++    return tuple(issues)
+--- /dev/null
++++ b/infra/backend/tests/fixtures/energy_adapters_v1.json
+@@ -0,0 +1,27 @@
++{
++  "schema": "hc.energy.adapter.reference.v1",
++  "received_at": "2026-11-29T12:00:02Z",
++  "esp": {
++    "schema": "hc.p1.v1", "device_id": "esp-p1-1", "source": "esp32_p1",
++    "simulated": false, "data_origin": "meter", "crc_validated": true,
++    "meter_time": "261129130000W",
++    "metrics": {"energy_import_kwh": 100.001, "power_import_kw": 1.2},
++    "obis": {"1.8.0": "100.001000*kWh", "2.8.0": "200.000000*kWh",
++             "1.7.0": "1.200*kW", "2.7.0": "0.000*kW", "96.1.0": "LAB-METER-A"}
++  },
++  "ada": {
++    "timestamp": "261129130000W", "meter_serial_number": "LAB-METER-A",
++    "active_import_energy_total": "100.001000", "active_export_energy_total": "200.000000",
++    "instantaneous_power_import": "1.200", "instantaneous_power_export": "0.000"
++  },
++  "growatt": {
++    "source": "home_assistant", "sample_time": "2026-11-29T12:00:01Z", "entity_count": 2,
++    "output_power_w": 1200, "lifetime_energy_kwh": 1234.567,
++    "meta": {
++      "output_power_w": {"entity_id": "sensor.lab_output", "unit": "W", "observed_at": "2026-11-29T12:00:01Z",
++                         "last_updated": "2026-11-29T11:59:00Z", "ha_state_age_seconds": 61},
++      "lifetime_energy_kwh": {"entity_id": "sensor.lab_total", "unit": "kWh", "observed_at": "2026-11-29T12:00:01Z",
++                              "last_updated": "2026-11-29T11:59:00Z", "ha_state_age_seconds": 61}
++    }
++  }
++}
+--- /dev/null
++++ b/infra/backend/tests/fixtures/energy_samples_v1.json
+@@ -0,0 +1,214 @@
++{
++  "schema": "hc.energy.reference.v1",
++  "now": "2026-11-29T12:00:30Z",
++  "max_age_seconds": 60,
++  "base": {
++    "source_id": "lab-p1",
++    "device_id": "lab-reader",
++    "adapter_id": "lab-adapter",
++    "measurement_point": "grid-ac",
++    "topology": "grid_pv_no_storage",
++    "configuration_version": "lab-1",
++    "metric": "energy_import_total",
++    "kind": "energy_counter",
++    "direction": "import",
++    "unit": "kWh",
++    "value": "100.0010",
++    "measured_at": "2026-11-29T12:00:00Z",
++    "observed_at": "2026-11-29T12:00:01Z",
++    "received_at": "2026-11-29T12:00:02Z",
++    "meter_id": "LAB-METER-A",
++    "method": "meter_register"
++  },
++  "samples": [
++    {
++      "id": "measured",
++      "changes": {
++        "origin": "measured",
++        "crc_validated": true
++      },
++      "quality": "fresh",
++      "eligible": true
++    },
++    {
++      "id": "simulated_same_value",
++      "changes": {
++        "origin": "simulated",
++        "crc_validated": false
++      },
++      "quality": "fresh",
++      "eligible": false
++    },
++    {
++      "id": "estimated",
++      "changes": {
++        "origin": "estimated",
++        "method": "power_integration"
++      },
++      "quality": "fresh",
++      "eligible": false
++    },
++    {
++      "id": "legacy_unknown",
++      "changes": {},
++      "quality": "fresh",
++      "eligible": false
++    },
++    {
++      "id": "legacy_simulated_meter",
++      "changes": {
++        "meter_id": "SIMULATED-METER",
++        "origin": "measured"
++      },
++      "quality": "fresh",
++      "eligible": false
++    },
++    {
++      "id": "measured_zero",
++      "changes": {
++        "origin": "measured",
++        "value": "0"
++      },
++      "quality": "fresh",
++      "eligible": true
++    },
++    {
++      "id": "missing_value",
++      "changes": {
++        "origin": "measured",
++        "value": null
++      },
++      "quality": "missing",
++      "eligible": false
++    },
++    {
++      "id": "stale",
++      "changes": {
++        "origin": "measured",
++        "measured_at": "2026-11-29T11:00:00Z"
++      },
++      "quality": "stale",
++      "eligible": false
++    },
++    {
++      "id": "ha_observation_only",
++      "changes": {
++        "origin": "measured",
++        "measured_at": null
++      },
++      "quality": "unknown_time",
++      "eligible": false
++    },
++    {
++      "id": "retained",
++      "changes": {
++        "origin": "measured",
++        "retained": true
++      },
++      "quality": "fresh",
++      "eligible": false
++    },
++    {
++      "id": "replayed",
++      "changes": {
++        "origin": "measured",
++        "replayed": true
++      },
++      "quality": "fresh",
++      "eligible": false
++    },
++    {
++      "id": "invalid_numeric_field",
++      "changes": {
++        "origin": "measured",
++        "invalid": true,
++        "value": null
++      },
++      "quality": "invalid",
++      "eligible": false
++    },
++    {
++      "id": "clock_ahead_of_receipt",
++      "changes": {
++        "origin": "measured",
++        "measured_at": "2026-11-29T12:00:10Z"
++      },
++      "quality": "invalid",
++      "eligible": false
++    },
++    {
++      "id": "crc_failure",
++      "changes": {
++        "origin": "measured",
++        "crc_validated": false
++      },
++      "quality": "fresh",
++      "eligible": false
++    }
++  ],
++  "deferred_balance_cases": [
++    {
++      "id": "different_pv_grid_coverage",
++      "expected": "no_full_period_house_total_or_ratio",
++      "owner": "DEV-06",
++      "input": {
++        "period_utc": [
++          "2026-11-29T11:00:00Z",
++          "2026-11-29T12:00:00Z"
++        ],
++        "pv": {
++          "value_kwh": "2",
++          "coverage_seconds": 1800
++        },
++        "import": {
++          "value_kwh": "1",
++          "coverage_seconds": 3600
++        },
++        "export": {
++          "value_kwh": "0.5",
++          "coverage_seconds": 3600
++        }
++      }
++    },
++    {
++      "id": "hidden_consumer_curve",
++      "expected": "physical_balance_unchanged",
++      "owner": "DEV-06",
++      "input": {
++        "pv_kwh": "2",
++        "import_kwh": "1",
++        "export_kwh": "0.5",
++        "consumer_kwh": "0.4",
++        "consumer_visible_before": true,
++        "consumer_visible_after": false,
++        "expected_house_kwh": "2.5"
++      }
++    },
++    {
++      "id": "storage_topology",
++      "expected": "simple_pv_plus_import_minus_export_is_not_full_house_total",
++      "owner": "DEV-06",
++      "input": {
++        "topology": "storage",
++        "pv_kwh": "2",
++        "import_kwh": "1",
++        "export_kwh": "0.5",
++        "battery_charge_kwh": null,
++        "battery_discharge_kwh": null
++      }
++    },
++    {
++      "id": "unknown_topology",
++      "expected": "no_proven_full_house_total",
++      "owner": "DEV-06",
++      "input": {
++        "topology": "unknown",
++        "pv_kwh": "2",
++        "import_kwh": "1",
++        "export_kwh": "0.5",
++        "battery_charge_kwh": null,
++        "battery_discharge_kwh": null
++      }
++    }
++  ]
++}
+--- /dev/null
++++ b/infra/backend/tests/test_energy_adapters.py
+@@ -0,0 +1,264 @@
++"""Wire-format to common-contract checks using only synthetic receiver context."""
++import copy
++from dataclasses import replace
++from datetime import datetime, timezone
++from decimal import Decimal
++import json
++from pathlib import Path
++import unittest
++
++from energy_adapters import (SourceBinding, Reception, GrowattMetric, adapt_ada,
++                             adapt_esp, adapt_growatt, meter_timestamp)
++from energy_sample_contract import (Authentication, DataPath, EnergySample, Origin,
++                                    Quality, continuity_issues)
++from p1_contract import normalize_esp
++
++FIXTURE = json.loads(Path(__file__).with_name('fixtures').joinpath('energy_adapters_v1.json').read_text())
++
++
++class AdapterTests(unittest.TestCase):
++    def binding(self, kind='esp', **changes):
++        return SourceBinding(**dict(source_id='lab-'+kind,
++            device_id='esp-p1-1' if kind=='esp' else 'lab-'+kind,
++            adapter_id='lab-adapter-'+kind, expected_topic='lab/tele/'+kind,
++            measurement_point='grid-ac' if kind!='growatt' else 'inverter-ac',
++            configuration_version='lab-1', topology='unknown', **changes))
++
++    def reception(self, kind='esp', **changes):
++        values = dict(topic='lab/tele/'+kind, received_at=FIXTURE['received_at'], channel_id='lab-subscription')
++        values.update(changes)
++        return Reception(**values)
++
++    def adapt(self, kind='esp', payload=None, **kwargs):
++        binding = kwargs.pop('binding', self.binding(kind))
++        reception = kwargs.pop('reception', self.reception(kind))
++        raw = json.dumps(FIXTURE[kind] if payload is None else payload)
++        function = {'esp': adapt_esp, 'ada': adapt_ada, 'growatt': adapt_growatt}[kind]
++        return function(raw, binding=binding, reception=reception, **kwargs)
++
++    def metrics(self):
++        return (GrowattMetric('output_power_w', 'sensor.lab_output', 'inverter_output',
++                             'power', 'generation', 'W', 'inverter-ac', 'ha_state'),
++                GrowattMetric('lifetime_energy_kwh', 'sensor.lab_total', 'inverter_energy_total',
++                             'energy_counter', 'generation', 'kWh', 'inverter-ac', 'ha_state'))
++
++    def test_reader_origin_decimal_units_and_time_survive_serialization(self):
++        samples = self.adapt()
++        self.assertEqual(len(samples), 4)
++        self.assertEqual(samples[0].value, Decimal('100.001000'))
++        self.assertEqual(str(samples[0].value), '100.001000')
++        self.assertEqual([s.unit for s in samples], ['kWh', 'kWh', 'kW', 'kW'])
++        self.assertTrue(all(s.measured_at.isoformat()=='2026-11-29T12:00:00+00:00' for s in samples))
++        for sample in samples:
++            self.assertEqual(sample.origin, Origin.MEASURED)
++            self.assertEqual(sample.origin_evidence, 'reader_metadata')
++            self.assertEqual(sample.crc_evidence, 'reader_reported')
++            self.assertEqual(sample.source_timestamp, '261129130000W')
++            self.assertEqual(EnergySample(**json.loads(json.dumps(sample.as_dict()))), sample)
++
++    def test_equal_real_and_simulated_values_have_distinct_provenance(self):
++        payload = copy.deepcopy(FIXTURE['esp'])
++        payload.update(source='simulator', simulated=True, data_origin='simulation', crc_validated=False)
++        real, simulated = self.adapt()[0], self.adapt(payload=payload)[0]
++        self.assertEqual(real.value, simulated.value)
++        self.assertEqual(real.measured_at, simulated.measured_at)
++        self.assertEqual(simulated.origin, Origin.SIMULATED)
++        self.assertFalse(simulated.eligible_measured_input(now=FIXTURE['received_at'], max_age_seconds=60))
++        self.assertIn('context_changed', continuity_issues(real, simulated))
++
++    def test_legacy_reader_missing_origin_or_crc_never_becomes_measured(self):
++        for removed in ('simulated', 'data_origin', 'crc_validated', 'source'):
++            payload = copy.deepcopy(FIXTURE['esp']); payload.pop(removed)
++            with self.subTest(removed=removed):
++                sample = self.adapt(payload=payload)[0]
++                self.assertEqual(sample.origin, Origin.UNKNOWN)
++                self.assertFalse(sample.eligible_measured_input(now=FIXTURE['received_at'], max_age_seconds=60))
++
++    def test_partial_or_wrong_type_reader_simulation_evidence_is_rejected(self):
++        for changes in ({'simulated': True}, {'data_origin': 'simulation'}, {'source': 'simulator'},
++                        {'simulated': 'false'}, {'crc_validated': 1}, {'crc_validated': 'true'},
++                        {'crc_validated': False}):
++            payload = {**FIXTURE['esp'], **changes}
++            with self.subTest(changes=changes), self.assertRaises(ValueError):
++                self.adapt(payload=payload)
++
++    def test_known_simulated_meter_remains_excluded_even_with_measured_claim(self):
++        payload = copy.deepcopy(FIXTURE['esp']); payload['obis']['96.1.0'] = 'SIMULATED-METER'
++        self.assertEqual(self.adapt(payload=payload)[0].origin, Origin.SIMULATED)
++
++    def test_payload_cannot_self_authenticate_or_override_receiver_envelope(self):
++        for kind in ('esp', 'ada', 'growatt'):
++            payload = copy.deepcopy(FIXTURE[kind])
++            payload.update(authentication='authenticated', principal_id='admin', channel_id='forged',
++                           received_at='2099-01-01T00:00:00Z', data_path='local', topology='grid_pv_no_storage',
++                           configuration_version='forged', retained=False, replayed=False)
++            reception = self.reception(kind, retained=True, replayed=True)
++            samples = self.adapt(kind, payload, reception=reception,
++                                 **({'metrics': self.metrics()} if kind=='growatt' else {}))
++            for sample in samples:
++                self.assertEqual(sample.authentication, Authentication.UNKNOWN)
++                self.assertIsNone(sample.principal_id)
++                self.assertEqual(sample.channel_id, 'lab-subscription')
++                self.assertEqual(sample.data_path, DataPath.UNKNOWN)
++                self.assertEqual(sample.topology, 'unknown')
++                self.assertEqual(sample.configuration_version, 'lab-1')
++                self.assertEqual(sample.received_at, reception.received_at)
++                self.assertTrue(sample.retained and sample.replayed)
++
++    def test_verified_publisher_context_survives_without_trusting_payload(self):
++        reception = self.reception(authentication='authenticated', principal_id='lab-publisher')
++        sample = self.adapt(reception=reception)[0]
++        self.assertEqual(sample.authentication, Authentication.AUTHENTICATED)
++        self.assertEqual(sample.principal_id, 'lab-publisher')
++        self.assertEqual(EnergySample(**sample.as_dict()).principal_id, 'lab-publisher')
++
++    def test_authentication_requires_a_principal_and_unverified_context_cannot_claim_one(self):
++        for changes in ({'authentication': 'authenticated'}, {'principal_id': 'forged'},
++                        {'authentication': 'unauthenticated', 'principal_id': 'forged'}):
++            with self.subTest(changes=changes), self.assertRaises(ValueError):
++                self.reception(**changes)
++
++    def test_wrong_topic_schema_or_reader_identity_is_rejected(self):
++        with self.assertRaises(ValueError):
++            self.adapt(reception=self.reception(topic='lab/other'))
++        for changes in ({'schema': 'hc.p1.v2'}, {'device_id': 'different-reader'}):
++            with self.subTest(changes=changes), self.assertRaises(ValueError):
++                self.adapt(payload={**FIXTURE['esp'], **changes})
++
++    def test_p1_missing_time_does_not_use_reception_or_uptime(self):
++        for kind in ('esp', 'ada'):
++            payload = copy.deepcopy(FIXTURE[kind]); payload.pop('meter_time' if kind=='esp' else 'timestamp')
++            payload.update(received_uptime_ms=1234000, measured_at=FIXTURE['received_at'])
++            sample = self.adapt(kind, payload)[0]
++            self.assertIsNone(sample.measured_at)
++            self.assertEqual(sample.quality(now=FIXTURE['received_at'], max_age_seconds=60), Quality.UNKNOWN_TIME)
++
++    def test_p1_bad_time_or_bad_obis_unit_is_diagnostic_invalid(self):
++        payload = copy.deepcopy(FIXTURE['esp']); payload['meter_time'] = '261132130000W'
++        self.assertEqual(self.adapt(payload=payload)[0].quality(now=FIXTURE['received_at'], max_age_seconds=60), Quality.INVALID)
++        payload = copy.deepcopy(FIXTURE['esp']); payload['obis']['1.8.0'] = '100*W'
++        sample = self.adapt(payload=payload)[0]
++        self.assertIsNone(sample.value)
++        self.assertTrue(sample.invalid)
++
++    def test_obis_error_never_falls_back_to_a_plausible_metric_value(self):
++        payload = copy.deepcopy(FIXTURE['esp']); payload['obis']['1.8.0'] = 'bad*kWh'
++        sample = self.adapt(payload=payload)[0]
++        self.assertIsNone(sample.value)
++        self.assertTrue(sample.invalid)
++
++    def test_ada_has_no_inferred_crc_origin_or_channel_identity(self):
++        payload = {**FIXTURE['ada'], 'crc_validated': True, 'simulated': False,
++                   'data_origin': 'meter', 'source': 'esp32_p1', 'authentication': 'authenticated'}
++        sample = self.adapt('ada', payload)[0]
++        self.assertEqual(sample.origin, Origin.UNKNOWN)
++        self.assertIsNone(sample.crc_validated)
++        self.assertEqual(sample.crc_evidence, 'unknown')
++        self.assertEqual(sample.authentication, Authentication.UNKNOWN)
++
++    def test_ada_simulation_markers_always_exclude_measurement_use(self):
++        for changes in ({'meter_serial_number': 'SIMULATED-METER'}, {'simulated': True},
++                        {'source': 'simulator'}, {'data_origin': 'simulation'}):
++            with self.subTest(changes=changes):
++                sample = self.adapt('ada', {**FIXTURE['ada'], **changes})[0]
++                self.assertEqual(sample.origin, Origin.SIMULATED)
++
++    def test_missing_zero_and_invalid_ada_values_stay_distinct(self):
++        for raw, expected, invalid in [(None,None,False), ('0',Decimal(0),False), ('NaN',None,True),
++                                       (True,None,True), ('-1',None,True)]:
++            with self.subTest(raw=raw):
++                sample = self.adapt('ada', {**FIXTURE['ada'], 'active_import_energy_total': raw})[0]
++                self.assertEqual(sample.value, expected)
++                self.assertEqual(sample.invalid, invalid)
++
++    def test_dsmr_w_s_disambiguates_repeated_dst_hour_and_century(self):
++        summer, invalid = meter_timestamp('261025023000S')
++        winter, invalid_winter = meter_timestamp('261025023000W')
++        self.assertFalse(invalid or invalid_winter)
++        self.assertEqual((winter-summer).total_seconds(), 3600)
++        future, invalid = meter_timestamp('690101120000W')
++        self.assertFalse(invalid)
++        self.assertEqual(future.year, 2069)
++
++    def test_reader_values_match_existing_transport_normalization(self):
++        # Reuse the current 72-field source contract as the independent consumer.
++        from ada_p1_service import FIELDS
++        normalized = normalize_esp(FIXTURE['esp'], FIELDS)
++        for sample in self.adapt():
++            self.assertEqual(sample.value, Decimal(normalized[sample.metric]))
++
++    def test_growatt_keeps_observation_and_state_update_separate_from_measurement(self):
++        samples = self.adapt('growatt', metrics=self.metrics())
++        for sample in samples:
++            self.assertIsNone(sample.measured_at)
++            self.assertEqual(sample.observed_at.isoformat(), '2026-11-29T12:00:01+00:00')
++            self.assertEqual(sample.upstream_updated_at.isoformat(), '2026-11-29T11:59:00+00:00')
++            self.assertEqual(sample.origin, Origin.UNKNOWN)
++            self.assertEqual(sample.quality(now=FIXTURE['received_at'], max_age_seconds=60), Quality.UNKNOWN_TIME)
++            self.assertEqual(EnergySample(**sample.as_dict()), sample)
++
++    def test_ha_forged_measurement_time_origin_and_age_are_ignored(self):
++        payload = copy.deepcopy(FIXTURE['growatt'])
++        payload.update(measured_at=FIXTURE['received_at'], origin='measured', crc_validated=True)
++        payload['meta']['output_power_w'].update(measured_at=FIXTURE['received_at'], ha_state_age_seconds=0)
++        sample = self.adapt('growatt', payload, metrics=self.metrics())[0]
++        self.assertIsNone(sample.measured_at)
++        self.assertEqual(sample.origin, Origin.UNKNOWN)
++        self.assertIsNone(sample.crc_validated)
++        self.assertEqual((sample.observed_at-sample.upstream_updated_at).total_seconds(), 61)
++
++    def test_growatt_missing_snapshot_fields_never_become_zero(self):
++        payload = dict(source='home_assistant', sample_time=FIXTURE['received_at'], entity_count=0, meta={})
++        for sample in self.adapt('growatt', payload, metrics=self.metrics()):
++            self.assertIsNone(sample.value)
++            self.assertEqual(sample.quality(now=FIXTURE['received_at'], max_age_seconds=60), Quality.MISSING)
++
++    def test_growatt_zero_is_preserved(self):
++        payload = copy.deepcopy(FIXTURE['growatt']); payload['output_power_w']=0
++        sample = self.adapt('growatt', payload, metrics=self.metrics())[0]
++        self.assertEqual(sample.value, Decimal(0))
++        self.assertFalse(sample.invalid)
++
++    def test_growatt_wrong_unit_is_invalid_without_implicit_scale_conversion(self):
++        payload = copy.deepcopy(FIXTURE['growatt']); payload['meta']['output_power_w']['unit']='kW'
++        sample = self.adapt('growatt', payload, metrics=self.metrics())[0]
++        self.assertTrue(sample.invalid)
++        self.assertIsNone(sample.value)
++
++    def test_growatt_entity_mismatch_and_duplicate_physical_bindings_are_rejected(self):
++        payload = copy.deepcopy(FIXTURE['growatt']); payload['meta']['output_power_w']['entity_id']='sensor.foreign'
++        with self.assertRaises(ValueError):
++            self.adapt('growatt', payload, metrics=self.metrics())
++        metrics = self.metrics()
++        with self.assertRaises(ValueError):
++            self.adapt('growatt', metrics=(metrics[0], replace(metrics[1], entity_id=metrics[0].entity_id)))
++        with self.assertRaises(ValueError):
++            self.adapt('growatt', metrics=())
++
++    def test_growatt_clock_conflicts_and_naive_timestamps_are_invalid(self):
++        for changes in ({'observed_at': '2026-11-29T12:00:00Z'},
++                        {'observed_at': '2026-11-29T12:00:01'},
++                        {'last_updated': '2026-11-29T12:01:00Z'}):
++            payload = copy.deepcopy(FIXTURE['growatt']); payload['meta']['output_power_w'].update(changes)
++            with self.subTest(changes=changes):
++                sample = self.adapt('growatt', payload, metrics=self.metrics())[0]
++                self.assertEqual(sample.quality(now=FIXTURE['received_at'], max_age_seconds=60), Quality.INVALID)
++
++    def test_storage_and_plant_metrics_are_not_implicitly_summed_or_rebound_to_pv(self):
++        payload = copy.deepcopy(FIXTURE['growatt']); payload.update(plant_output_power_w=9999, battery_soc_percent=80)
++        samples = self.adapt('growatt', payload, metrics=self.metrics())
++        self.assertEqual(len(samples), 2)
++        self.assertEqual(samples[0].value, Decimal(1200))
++        self.assertEqual(samples[0].metric, 'inverter_output')
++        self.assertEqual(samples[0].topology, 'unknown')
++        with self.assertRaises(ValueError):
++            GrowattMetric('battery_soc_percent', 'sensor.soc', 'battery_energy', 'interval_energy', 'charge', 'kWh', 'battery', 'ha_state')
++
++    def test_duplicate_json_keys_and_nonfinite_json_are_rejected(self):
++        for raw in ('{"source":"home_assistant","source":"forged"}', '{"value":NaN}', '[]'):
++            with self.subTest(raw=raw), self.assertRaises(ValueError):
++                adapt_growatt(raw, binding=self.binding('growatt'), reception=self.reception('growatt'), metrics=self.metrics())
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)
+--- /dev/null
++++ b/infra/backend/tests/test_energy_provenance_postgres.py
+@@ -0,0 +1,105 @@
++"""Opt-in DEV-05 contract, ONLY on a disposable ENERGY_PROVENANCE test DB."""
++from pathlib import Path
++import os
++import unittest
++from uuid import uuid4
++
++from energy_provenance_storage import P1Provenance, ProvenanceConflict, store, read_origin
++from tests.test_energy_provenance_storage import provenance
++
++
++@unittest.skipUnless(os.getenv('ENERGY_PROVENANCE_TEST_POSTGRES') == '1' and
++                     os.getenv('ENERGY_PROVENANCE_TEST_DATABASE_URL'), 'Disposable PostgreSQL required')
++class EnergyProvenancePostgresTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        import psycopg
++        from psycopg.rows import dict_row
++        from urllib.parse import urlparse
++        cls.psycopg, cls.dict_row = psycopg, dict_row
++        cls.dsn = os.environ['ENERGY_PROVENANCE_TEST_DATABASE_URL']
++        parsed = urlparse(cls.dsn)
++        if parsed.hostname != '127.0.0.1' or parsed.path != '/hc_energy_provenance_test':
++            raise ValueError('Use the explicit runner disposable namespace and database')
++        cls.sql_dir = Path(__file__).resolve().parents[2] / 'db'
++        with psycopg.connect(cls.dsn, autocommit=True) as conn:
++            conn.execute('create schema hc; create role hc_app login noinherit; create role hc_lab; grant usage on schema hc to hc_app,hc_lab')
++            for name in ('068_utility_p1_recording.sql', '069_utility_p1_thinning.sql',
++                         '070_utility_p1_source.sql', '071_utility_p1_reader_units.sql',
++                         '079_energy_p1_provenance.sql'):
++                conn.execute((cls.sql_dir/name).read_text())
++
++    def setUp(self):
++        self.conn = self.psycopg.connect(self.dsn, autocommit=True)
++        self.addCleanup(self.conn.close)
++        self.conn.execute('truncate hc.utility_p1_sample cascade')
++
++    def parent(self, cur, sample_id):
++        sample = provenance().samples[0]
++        cur.execute('''insert into hc.utility_p1_sample
++          (sample_id,adapter_key,received_at,source_time,source_timestamp,topic,
++           contract_version,field_values,invalid_fields,payload_hash)
++          values(%s,'ada-1',%s,%s,%s,'lab/topic',2,'{"active_import_energy_total":"100.001000"}', '{}',%s)''',
++          (sample_id,sample.received_at,sample.measured_at,sample.source_timestamp,'0'*64))
++
++    def test_real_and_simulated_origin_survive_db_roundtrip_without_changed_value(self):
++        ids = [uuid4(),uuid4()]
++        with self.conn.transaction(), self.conn.cursor() as cur:
++            for sample_id, simulated in zip(ids,(False,True)):
++                self.parent(cur,sample_id)
++                self.assertEqual(store(cur,sample_id,provenance(simulated)),'stored')
++        with self.conn.cursor(row_factory=self.dict_row) as cur:
++            cur.execute('select p.*,s.field_values from hc.utility_p1_provenance p join hc.utility_p1_sample s using(sample_id)')
++            rows = {str(row['sample_id']):row for row in cur.fetchall()}
++        self.assertEqual(read_origin(rows[str(ids[0])]),'measured')
++        self.assertEqual(read_origin(rows[str(ids[1])]),'simulated')
++        self.assertEqual(rows[str(ids[0])]['field_values'],rows[str(ids[1])]['field_values'])
++        self.assertTrue(all(r['authentication']=='unknown' and r['principal_id'] is None for r in rows.values()))
++
++    def test_rollback_keeps_neither_parent_nor_sidecar(self):
++        sample_id=uuid4()
++        with self.assertRaisesRegex(RuntimeError,'abort'), self.conn.transaction(), self.conn.cursor() as cur:
++            self.parent(cur,sample_id);store(cur,sample_id,provenance())
++            raise RuntimeError('abort')
++        self.assertEqual(self.conn.execute('select count(*) from hc.utility_p1_sample').fetchone()[0],0)
++        self.assertEqual(self.conn.execute('select count(*) from hc.utility_p1_provenance').fetchone()[0],0)
++
++    def test_old_ingest_parent_without_sidecar_reads_unknown_and_is_not_backfilled(self):
++        sample_id=uuid4()
++        with self.conn.transaction(),self.conn.cursor() as cur:self.parent(cur,sample_id)
++        self.conn.execute((self.sql_dir/'079_energy_p1_provenance.sql').read_text())
++        with self.conn.cursor(row_factory=self.dict_row) as cur:
++            cur.execute('select p.provenance_version,p.origin from hc.utility_p1_sample s left join hc.utility_p1_provenance p using(sample_id)')
++            self.assertEqual(read_origin(cur.fetchone()),'unknown')
++        self.assertEqual(self.conn.execute('select count(*) from hc.utility_p1_provenance').fetchone()[0],0)
++
++    def test_retry_is_idempotent_and_conflicting_origin_cannot_overwrite(self):
++        sample_id=uuid4()
++        with self.conn.transaction(),self.conn.cursor() as cur:
++            self.parent(cur,sample_id)
++            self.assertEqual(store(cur,sample_id,provenance()),'stored')
++            self.assertEqual(store(cur,sample_id,provenance()),'duplicate')
++        with self.assertRaises(ProvenanceConflict),self.conn.transaction(),self.conn.cursor() as cur:
++            store(cur,sample_id,provenance(True))
++        self.assertEqual(self.conn.execute('select origin from hc.utility_p1_provenance').fetchone()[0],'measured')
++
++    def test_orphan_sidecar_is_rejected(self):
++        with self.assertRaises(self.psycopg.errors.ForeignKeyViolation),self.conn.transaction(),self.conn.cursor() as cur:
++            store(cur,uuid4(),provenance())
++
++    def test_app_role_can_append_but_cannot_update_or_delete_evidence(self):
++        sample_id=uuid4()
++        self.conn.execute('set role hc_app')
++        with self.conn.transaction(),self.conn.cursor() as cur:
++            self.parent(cur,sample_id);self.assertEqual(store(cur,sample_id,provenance()),'stored')
++        for sql in ('update hc.utility_p1_provenance set origin=\'measured\'',
++                    'delete from hc.utility_p1_provenance'):
++            with self.subTest(sql=sql),self.assertRaises(self.psycopg.errors.InsufficientPrivilege),self.conn.transaction():
++                self.conn.execute(sql)
++        self.conn.execute('reset role;set role hc_lab')
++        self.assertEqual(self.conn.execute('select count(*) from hc.utility_p1_provenance').fetchone()[0],1)
++        with self.assertRaises(self.psycopg.errors.InsufficientPrivilege),self.conn.transaction():
++            self.conn.execute('insert into hc.utility_p1_provenance select * from hc.utility_p1_provenance')
++
++
++if __name__ == '__main__':unittest.main()
+--- /dev/null
++++ b/infra/backend/tests/test_energy_provenance_storage.py
+@@ -0,0 +1,97 @@
++"""Sidecar transaction/compatibility boundary checks, without a database."""
++from dataclasses import replace
++import json
++from pathlib import Path
++from types import SimpleNamespace
++import unittest
++from unittest.mock import Mock
++
++from energy_adapters import SourceBinding, Reception, adapt_esp
++from energy_provenance_storage import (P1Provenance, ProvenanceConflict, COLUMNS,
++                                       store, read_origin)
++
++FIXTURE = json.loads(Path(__file__).with_name('fixtures').joinpath('energy_adapters_v1.json').read_text())
++SAMPLE_ID = '7c9b5a11-f6ab-4203-9497-a37a2b6880b1'
++
++
++def provenance(simulated=False):
++    payload = dict(FIXTURE['esp'])
++    if simulated:
++        payload.update(simulated=True, source='simulator', data_origin='simulation', crc_validated=False)
++    binding = SourceBinding('lab-esp', 'esp-p1-1', 'lab-adapter', 'lab/topic', 'grid-ac', 'lab-1')
++    reception = Reception('lab/topic', FIXTURE['received_at'], 'lab-channel')
++    return P1Provenance(adapt_esp(json.dumps(payload), binding=binding, reception=reception))
++
++
++class ProvenanceStorageTests(unittest.TestCase):
++    def cursor(self, status=2):
++        return Mock(connection=SimpleNamespace(info=SimpleNamespace(transaction_status=status)))
++
++    def test_only_a_complete_same_packet_metric_set_can_be_persisted(self):
++        samples = provenance().samples
++        for values in (samples[:3], (*samples[:3], samples[0]),
++                       (*samples[:3], replace(samples[3], source_id='other')),
++                       (replace(samples[0], kind='power', unit='W'), *samples[1:]),
++                       (*samples[:3], replace(samples[3], received_at='2026-11-29T12:00:03Z'))):
++            with self.subTest(values=len(values)), self.assertRaises(ValueError):
++                P1Provenance(values)
++
++    def test_real_and_simulated_packets_generate_different_sidecar_records(self):
++        real, sim = provenance().record(), provenance(True).record()
++        self.assertEqual(real['origin'], 'measured')
++        self.assertEqual(sim['origin'], 'simulated')
++        self.assertNotEqual(real, sim)
++        self.assertEqual(real['authentication'], 'unknown')
++        self.assertIsNone(real['principal_id'])
++
++    def test_writer_refuses_idle_active_failed_unknown_or_autocommit_transaction_state(self):
++        for status in (0, 1, 3, 4):
++            cur = self.cursor(status)
++            with self.subTest(status=status), self.assertRaises(RuntimeError):
++                store(cur, SAMPLE_ID, provenance())
++            cur.execute.assert_not_called()
++
++    def test_psycopg2_and_psycopg3_transaction_checks_are_supported(self):
++        for connection in (SimpleNamespace(info=SimpleNamespace(transaction_status=2)),
++                           SimpleNamespace(get_transaction_status=lambda: 2)):
++            cur = Mock(connection=connection); cur.fetchone.return_value=(SAMPLE_ID,)
++            self.assertEqual(store(cur, SAMPLE_ID, provenance()), 'stored')
++
++    def test_writer_uses_parameters_and_never_commits_or_updates_evidence(self):
++        cur = self.cursor(); cur.fetchone.return_value=(SAMPLE_ID,)
++        self.assertEqual(store(cur, SAMPLE_ID, provenance()), 'stored')
++        sql, params = cur.execute.call_args.args
++        self.assertIn('on conflict (sample_id) do nothing', sql)
++        self.assertNotIn(SAMPLE_ID, sql)
++        self.assertEqual(params['sample_id'], SAMPLE_ID)
++        self.assertEqual(params['origin_evidence'], 'reader_metadata')
++        self.assertNotIn('payload', params)
++        self.assertFalse(hasattr(cur.connection, 'commit'))
++
++    def test_exact_retry_is_idempotent_for_tuple_and_dict_rows(self):
++        record = provenance().record()
++        for row in (tuple(record[k] for k in COLUMNS), record):
++            cur = self.cursor(); cur.fetchone.side_effect=[None,row]
++            self.assertEqual(store(cur, SAMPLE_ID, provenance()), 'duplicate')
++
++    def test_reusing_sample_id_with_other_origin_fails_instead_of_overwriting(self):
++        cur = self.cursor(); cur.fetchone.side_effect=[None,provenance(True).record()]
++        with self.assertRaises(ProvenanceConflict):
++            store(cur, SAMPLE_ID, provenance())
++        self.assertEqual(cur.execute.call_count, 2)
++        self.assertTrue(cur.execute.call_args.args[0].startswith('select'))
++
++    def test_legacy_absent_bad_version_or_unrecognized_origin_is_unknown(self):
++        for row in (None, {}, {'provenance_version':None,'origin':'measured'}, {'provenance_version':True,'origin':'measured'},
++                    {'provenance_version':2,'origin':'measured'}, {'provenance_version':1,'origin':'trusted'}):
++            with self.subTest(row=row):
++                self.assertEqual(read_origin(row), 'unknown')
++        self.assertEqual(read_origin(provenance().record()), 'measured')
++
++    def test_simulated_meter_guard_overrides_missing_or_measured_sidecar(self):
++        for row in (None,provenance().record()):
++            self.assertEqual(read_origin(row,meter_serial='SIMULATED-METER'), 'simulated')
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)
+--- /dev/null
++++ b/infra/backend/tests/test_energy_sample_contract.py
+@@ -0,0 +1,152 @@
++"""Synthetic contract checks; no application/service imports or live I/O."""
++from dataclasses import replace
++from datetime import datetime, timedelta, timezone
++from decimal import Decimal
++import json
++from pathlib import Path
++import unittest
++from zoneinfo import ZoneInfo
++
++from energy_sample_contract import (EnergySample, Origin, Authentication, Quality,
++                                    continuity_issues)
++
++FIXTURES = json.loads(Path(__file__).with_name('fixtures').joinpath('energy_samples_v1.json').read_text())
++
++
++class EnergySampleContractTests(unittest.TestCase):
++    def sample(self, **changes):
++        return EnergySample(**{**FIXTURES['base'], 'origin': 'measured', **changes})
++
++    def test_reference_samples_keep_missing_origin_distinct_and_quality_explicit(self):
++        for case in FIXTURES['samples']:
++            with self.subTest(case=case['id']):
++                sample = EnergySample(**{**FIXTURES['base'], **case['changes']})
++                parameters = dict(now=FIXTURES['now'], max_age_seconds=FIXTURES['max_age_seconds'])
++                self.assertEqual(sample.quality(**parameters).value, case['quality'])
++                self.assertEqual(sample.eligible_measured_input(**parameters), case['eligible'])
++
++    def test_provenance_survives_json_round_trip_for_equal_time_and_value(self):
++        real = self.sample(origin='measured', authentication='authenticated', principal_id='lab-reader', channel_id='lab-channel', crc_validated=True)
++        simulated = replace(real, origin=Origin.SIMULATED, crc_validated=False)
++        for sample in (real, simulated):
++            restored = EnergySample(**json.loads(json.dumps(sample.as_dict())))
++            self.assertEqual(restored, sample)
++            self.assertEqual(str(restored.value), '100.0010')
++        self.assertEqual(real.value, simulated.value)
++        self.assertEqual(real.measured_at, simulated.measured_at)
++        self.assertNotEqual(real.as_dict(), simulated.as_dict())
++
++    def test_local_path_and_crc_do_not_infer_identity_or_origin(self):
++        sample = EnergySample(**{**FIXTURES['base'], 'crc_validated': True, 'data_path': 'local'})
++        self.assertEqual(sample.authentication, Authentication.UNKNOWN)
++        self.assertEqual(sample.origin, Origin.UNKNOWN)
++        self.assertFalse(sample.eligible_measured_input(now=FIXTURES['now'], max_age_seconds=60))
++
++    def test_ha_observation_and_receipt_never_fill_physical_measurement_time(self):
++        sample = self.sample(measured_at=None, data_path='cloud')
++        self.assertEqual(sample.observed_age_seconds(now=FIXTURES['now']), 29)
++        self.assertIsNone(sample.measured_at)
++        self.assertIsNone(EnergySample(**sample.as_dict()).measured_at)
++        self.assertEqual(sample.quality(now=FIXTURES['now'], max_age_seconds=60), Quality.UNKNOWN_TIME)
++
++    def test_wrong_units_cannot_mix_w_kw_and_kwh(self):
++        for kind, unit in [('power', 'kWh'), ('energy_counter', 'W'), ('power', 'MW'), ('interval_energy', 'kW')]:
++            with self.subTest(kind=kind, unit=unit), self.assertRaises(ValueError):
++                self.sample(kind=kind, unit=unit)
++        self.assertEqual(self.sample(kind='power', unit='kW').unit, 'kW')
++        self.assertEqual(self.sample(kind='power', unit='W').unit, 'W')
++
++    def test_nonfinite_boolean_negative_and_hostile_precision_are_rejected(self):
++        for value in (True, False, 'NaN', 'Infinity', float('nan'), -1, '1e999999999', '1'*49, {}, []):
++            with self.subTest(value=value), self.assertRaises(ValueError):
++                self.sample(value=value)
++
++    def test_measured_zero_is_not_missing(self):
++        zero, missing = self.sample(value='0'), self.sample(value=None)
++        self.assertEqual(zero.value, Decimal(0))
++        self.assertIsNone(missing.value)
++        self.assertNotEqual(zero.as_dict(), missing.as_dict())
++
++    def test_timestamps_and_boolean_evidence_cannot_be_ambiguous(self):
++        for changes in ({'measured_at': '2026-11-29T12:00:00'}, {'received_at': None},
++                        {'received_at': 1795953600}, {'retained': 'false'},
++                        {'crc_validated': 'true'}, {'origin': 'trusted'}):
++            with self.subTest(changes=changes), self.assertRaises(ValueError):
++                self.sample(**changes)
++
++    def test_freshness_uses_physical_time_with_an_explicit_limit(self):
++        sample = self.sample()
++        for limit in (0, -1, True, float('nan'), float('inf')):
++            with self.subTest(limit=limit), self.assertRaises(ValueError):
++                sample.quality(now=FIXTURES['now'], max_age_seconds=limit)
++        self.assertEqual(sample.quality(now=FIXTURES['now'], max_age_seconds=30), Quality.FRESH)
++        self.assertEqual(sample.quality(now=FIXTURES['now'], max_age_seconds=29), Quality.STALE)
++
++    def test_future_receipt_is_invalid(self):
++        sample = self.sample(received_at='2026-11-29T12:01:00Z')
++        self.assertEqual(sample.quality(now=FIXTURES['now'], max_age_seconds=60), Quality.INVALID)
++
++    def test_interval_energy_requires_an_explicit_nonempty_period(self):
++        for changes in ({}, {'interval_start': '2026-11-29T12:00:00Z'},
++                        {'interval_start': '2026-11-29T12:00:00Z', 'interval_end': '2026-11-29T12:00:00Z'}):
++            with self.subTest(changes=changes), self.assertRaises(ValueError):
++                self.sample(kind='interval_energy', **changes)
++        sample = self.sample(kind='interval_energy', interval_start='2026-11-29T11:00:00Z',
++                             interval_end='2026-11-29T12:00:00Z')
++        self.assertEqual(EnergySample(**sample.as_dict()), sample)
++        with self.assertRaises(ValueError):
++            self.sample(interval_end='2026-11-29T12:00:00Z')
++
++    def edge(self, **changes):
++        before = self.sample()
++        after = replace(before, value=Decimal('100.002'),
++                        measured_at=before.measured_at+timedelta(seconds=10),
++                        received_at=before.received_at+timedelta(seconds=10))
++        return before, replace(after, **changes)
++
++    def test_counter_reset_is_not_negative_consumption(self):
++        self.assertIn('counter_reset', continuity_issues(*self.edge(value='0')))
++        self.assertEqual(continuity_issues(*self.edge()), ())
++
++    def test_source_meter_and_configuration_changes_break_counter_edges(self):
++        for changes in ({'source_id': 'other-reader'}, {'meter_id': 'LAB-METER-B'},
++                        {'configuration_version': 'lab-2'}, {'origin': 'simulated'},
++                        {'authentication': 'authenticated', 'principal_id': 'lab-reader', 'channel_id': 'lab-channel'}, {'unit': 'kWh', 'method': 'estimate'}):
++            with self.subTest(changes=changes):
++                self.assertIn('context_changed', continuity_issues(*self.edge(**changes)))
++
++    def test_invalid_missing_unknown_and_replayed_edges_cannot_be_used(self):
++        for changes, issue in [({'invalid': True}, 'unusable_sample'), ({'value': None}, 'unusable_sample'),
++                               ({'origin': 'unknown'}, 'unusable_sample'), ({'retained': True}, 'retained_or_replayed'),
++                               ({'replayed': True}, 'retained_or_replayed'),
++                               ({'measured_at': None}, 'unknown_measurement_time')]:
++            with self.subTest(changes=changes):
++                self.assertIn(issue, continuity_issues(*self.edge(**changes)))
++
++    def test_duplicate_and_reversed_clocks_break_edges(self):
++        before, after = self.edge()
++        self.assertIn('duplicate_or_reversed_measurement_time', continuity_issues(before, replace(after, measured_at=before.measured_at)))
++        self.assertIn('duplicate_or_reversed_measurement_time', continuity_issues(before, replace(after, measured_at=before.measured_at-timedelta(seconds=1))))
++        self.assertIn('reversed_receipt_time', continuity_issues(before, replace(after, received_at=before.received_at-timedelta(seconds=1))))
++
++    def test_repeated_dst_hour_orders_by_utc_instead_of_wall_clock(self):
++        zone = ZoneInfo('Europe/Budapest')
++        # 02:30 occurs twice; the physical counter edge spans one actual hour.
++        a = datetime(2026, 10, 25, 2, 30, tzinfo=zone, fold=0)
++        b = datetime(2026, 10, 25, 2, 30, tzinfo=zone, fold=1)
++        before = self.sample(measured_at=a, received_at=a+timedelta(seconds=1))
++        after = self.sample(measured_at=b, received_at=b.astimezone(timezone.utc)+timedelta(seconds=1), value='101')
++        self.assertEqual((after.measured_at-before.measured_at).total_seconds(), 3600)
++        self.assertEqual(continuity_issues(before, after), ())
++
++    def test_midnight_and_spring_dst_keep_real_elapsed_time(self):
++        for left, right, seconds in [('2026-11-29T23:59:59+01:00', '2026-11-30T00:00:01+01:00', 2),
++                                     ('2026-03-29T01:59:59+01:00', '2026-03-29T03:00:01+02:00', 2)]:
++            before = self.sample(measured_at=left, received_at=left)
++            after = self.sample(measured_at=right, received_at=right, value='101')
++            self.assertEqual((after.measured_at-before.measured_at).total_seconds(), seconds)
++            self.assertEqual(continuity_issues(before, after), ())
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)
+--- /dev/null
++++ b/infra/db/079_energy_p1_provenance.sql
+@@ -0,0 +1,34 @@
++-- DEV-05 candidate. Apply only after disposable DB compatibility verification.
++-- Sidecar preserves old inserts/readers; no historical origin is backfilled.
++BEGIN;
++SET LOCAL lock_timeout = '5s';
++SET LOCAL statement_timeout = '30s';
++SELECT pg_advisory_xact_lock(721950079);
++CREATE TABLE IF NOT EXISTS hc.utility_p1_provenance (
++ sample_id uuid PRIMARY KEY REFERENCES hc.utility_p1_sample(sample_id) ON DELETE CASCADE,
++ provenance_version smallint NOT NULL CHECK(provenance_version=1),
++ source_id text NOT NULL CHECK(length(source_id) BETWEEN 1 AND 160),
++ device_id text NOT NULL CHECK(length(device_id) BETWEEN 1 AND 160),
++ adapter_id text NOT NULL CHECK(length(adapter_id) BETWEEN 1 AND 160),
++ measurement_point text NOT NULL CHECK(length(measurement_point) BETWEEN 1 AND 160),
++ configuration_version text NOT NULL CHECK(length(configuration_version) BETWEEN 1 AND 160),
++ topology text NOT NULL CHECK(topology IN ('grid_pv_no_storage','storage','unknown')),
++ origin text NOT NULL CHECK(origin IN ('measured','estimated','simulated','unknown')),
++ origin_evidence text NOT NULL CHECK(length(origin_evidence) BETWEEN 1 AND 160),
++ crc_validated boolean,
++ crc_evidence text NOT NULL CHECK(length(crc_evidence) BETWEEN 1 AND 160),
++ authentication text NOT NULL CHECK(authentication IN ('authenticated','unauthenticated','unknown')),
++ principal_id text CHECK(length(principal_id) BETWEEN 1 AND 160),
++ channel_id text NOT NULL CHECK(length(channel_id) BETWEEN 1 AND 160),
++ data_path text NOT NULL CHECK(data_path IN ('local','cloud','unknown')),
++ retained boolean NOT NULL,
++ replayed boolean NOT NULL,
++ CHECK((authentication='authenticated' AND principal_id IS NOT NULL)
++    OR (authentication<>'authenticated' AND principal_id IS NULL))
++);
++REVOKE ALL ON hc.utility_p1_provenance FROM PUBLIC,hc_app,hc_lab;
++GRANT SELECT,INSERT ON hc.utility_p1_provenance TO hc_app;
++GRANT SELECT ON hc.utility_p1_provenance TO hc_lab;
++COMMENT ON TABLE hc.utility_p1_provenance IS
++ 'Append-only v1 receiver/reader evidence. Missing sidecar means unknown origin, never inferred measured. Insert atomically with parent sample. No credentials or raw payload.';
++COMMIT;
+--- /dev/null
++++ b/scripts/Dockerfile.energy-tests
+@@ -0,0 +1,7 @@
++# Build only on the integration-lab host, from a checked immutable backend ID.
++ARG HC_BACKEND_IMAGE
++FROM ${HC_BACKEND_IMAGE}
++USER root
++COPY scripts/energy-test-requirements.lock /tmp/energy-test-requirements.lock
++RUN pip install --no-cache-dir -r /tmp/energy-test-requirements.lock && python -c "import flask, psycopg, psycopg2"
++USER 10001:10001
+--- a/scripts/check_hc_tests.py
++++ b/scripts/check_hc_tests.py
+@@ -27,6 +27,9 @@
+  'test_scheduler_audit_postgres':('HC08','hc08_audit_test'),
+  'test_scheduler_feedback_postgres':('HC08','hc08_audit_test'),
+  'test_startup_schema_postgres':('HC07','hc07_schema_test'),
++ 'test_p1_source_postgres':('P1_SOURCE','hc_p1_source_test'),
++ 'test_utility_postgres':('UTILITY','hc_utility_test'),
++ 'test_energy_provenance_postgres':('ENERGY_PROVENANCE','hc_energy_provenance_test'),
+ }
+ PROFILES=('unit','ownership','deployed','postgres','frontend','bridges','ingest','x10','mdns','growatt')
+ 
+@@ -37,7 +40,7 @@
+ 
+ def image(container):
+  if container in IMAGE_OVERRIDES:return IMAGE_OVERRIDES[container]
+- return json.loads(subprocess.check_output(['docker','inspect',container],text=True))[0]['Image']
++ raise ValueError('Missing immutable candidate image lock: '+container)
+ 
+ 
+ def base_run(source, *, root=False, network='none'):
+@@ -75,10 +78,44 @@
+  return {'ok':ok,'returncode':p.returncode,'log':log.name,'result':result}
+ 
+ 
+-def postgres(source,backend,pgimage,out,runid):
++def postgres_mapping(source):
+  expected={p.stem for p in (source/'infra/backend/tests').glob('test_*_postgres.py')}
+  mapping={**PG_MODULES,**{n:('MOWER','hc_mower_test') for n in expected if n.startswith('test_mower_')}}
+  if expected!=set(mapping):raise ValueError('PostgreSQL profile map needs explicit update')
++ if not mapping:raise ValueError('Empty PostgreSQL profile')
++ return mapping
++
++
++def postgres_environment(prefix,database):
++ host='hc3536-postgres' if prefix=='HC3536' else '127.0.0.1'
++ user='hc_app' if prefix=='UTILITY' else 'postgres'
++ dsn='postgresql://'+user+'@'+host+':5432/'+database
++ if prefix=='P1_SOURCE':return {'P1_SOURCE_TEST_DSN':dsn}
++ if prefix=='MOWER':return {'MOWER_TEST_POSTGRES':'1','DATABASE_URL':dsn}
++ return {prefix+'_TEST_POSTGRES':'1',prefix+'_TEST_DATABASE_URL':dsn}
++
++
++def prepare_postgres(source,name,module,database):
++ if module!='test_utility_postgres':return
++ # Utility tests assert privileges as well as API behavior. Running as the
++ # admin role would make their denial tests meaningless.
++ bootstrap='create schema hc; create role hc_app login noinherit; create role hc_lab; grant usage on schema hc to hc_app,hc_lab;'
++ def sql(text):
++  command(['docker','exec','-i',name,'psql','-X','-v','ON_ERROR_STOP=1',
++           '-h','127.0.0.1','-U','postgres','-d',database],input=text,text=True,
++          stdout=subprocess.DEVNULL)
++ sql(bootstrap)
++ for filename in ('065_utility_meters.sql','066_utility_electricity_dual.sql'):
++  sql((source/'infra/db'/filename).read_text())
++
++
++def postgres(source,backend,pgimage,out,runid):
++ mapping=postgres_mapping(source)
++ # Backend uses psycopg 3; the shared P1-ingest test also needs psycopg2.
++ # Fail on a missing/wrong driver before starting disposable databases.
++ command(base_run(source)+[backend,'python','-B','-c',
++  "import flask, psycopg, psycopg2; from importlib.metadata import version; "
++  "assert version('psycopg') == '3.2.1'; assert version('psycopg2-binary') == '2.9.13'"])
+  results={}
+  for number,(module,(prefix,database)) in enumerate(sorted(mapping.items())):
+   name='hc-test-pg-'+runid+'-'+str(number)
+@@ -98,9 +135,8 @@
+     time.sleep(.5)
+    else:raise RuntimeError('Disposable PostgreSQL did not start')
+    command(['docker','exec',name,'createdb','-h','127.0.0.1','-U','postgres',database])
+-   host='hc3536-postgres' if prefix=='HC3536' else '127.0.0.1'
+-   dsn='postgresql://postgres@'+host+':5432/'+database
+-   env={'MOWER_TEST_POSTGRES':'1','DATABASE_URL':dsn} if prefix=='MOWER' else {prefix+'_TEST_POSTGRES':'1',prefix+'_TEST_DATABASE_URL':dsn}
++   prepare_postgres(source,name,module,database)
++   env=postgres_environment(prefix,database)
+    args=base_run(source,network='container:'+name)
+    if prefix=='HC3536':
+     # Docker forbids --add-host with container network sharing. This test's
+@@ -115,7 +151,7 @@
+    details=json.loads(subprocess.check_output(['docker','inspect',name],text=True))[0]
+    assert details['Config']['Labels'].get('hc.audit')==LABEL
+    command(['docker','rm','-f',name],stdout=subprocess.DEVNULL)
+- return {'ok':all(x['ok'] for x in results.values()),'modules':results}
++ return {'ok':bool(results) and all(x['ok'] for x in results.values()),'modules':results}
+ 
+ 
+ def main():
+@@ -123,13 +159,19 @@
+  parser.add_argument('--profile',choices=('all',*PROFILES),default='all')
+  parser.add_argument('--output',type=Path,required=True)
+  parser.add_argument('--npm-cache',type=Path,help='Previously downloaded public npm cache; tests remain offline')
+- parser.add_argument('--image-lock',type=Path,help='Explicit candidate container-name to image-ID map')
++ parser.add_argument('--image-lock',type=Path,required=True,help='Required immutable candidate container-name to image-ID map')
+  args=parser.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
+  if args.image_lock:
+   values=json.loads(args.image_lock.read_text())
+-  if not isinstance(values,dict) or not all(isinstance(k,str) and re.fullmatch(r'sha256:[0-9a-f]{64}',v) for k,v in values.items()):
++  if not isinstance(values,dict) or not all(isinstance(k,str) and isinstance(v,str) and re.fullmatch(r'sha256:[0-9a-f]{64}',v) for k,v in values.items()):
+    raise ValueError('Invalid candidate image lock')
+-  IMAGE_OVERRIDES.update(values)
++  IMAGE_OVERRIDES.clear();IMAGE_OVERRIDES.update(values)
++ selected_profiles=PROFILES if args.profile=='all' else (args.profile,)
++ required={'homecontrol-backend','homecontrol-postgres'}
++ for profile,key in {'mdns':'homecontrol-mdns','growatt':'homecontrol-ha-growatt-poller',
++                     'ingest':'homecontrol-ingest','x10':'homecontrol-xiaomi-x10'}.items():
++  if profile in selected_profiles:required.add(key)
++ for key in sorted(required):image(key)
+  if (out/'test-summary.json').exists():raise ValueError('Use a new evidence directory')
+  runid=uuid.uuid4().hex[:12]
+  sources={}
+@@ -138,7 +180,7 @@
+  backend=image('homecontrol-backend');pgimage=image('homecontrol-postgres')
+  report={'ok':False,'started_at':datetime.now(timezone.utc).isoformat(),'production_changed':False,
+          'network':'none; PostgreSQL clients share only their disposable DB namespace',
+-         'backend_image':backend,'postgres_image':pgimage,'profiles':{},
++         'backend_image':backend,'postgres_image':pgimage,'candidate_image_lock':dict(IMAGE_OVERRIDES),'profiles':{},
+          'source_policies':{v:json.loads((s/'.hc-test-source.json').read_text()) for v,s in sources.items()}}
+  try:
+   for profile in PROFILES if args.profile=='all' else (args.profile,):
+@@ -150,7 +192,7 @@
+     result=execute(base_run(source,root=profile=='ownership')+[selected,'python','-B','/src/scripts/hc_test_suite.py',profile],out/(profile+'.log'))
+     result['image']=selected
+    elif profile=='frontend':
+-    node=re.search(r'^FROM (node@sha256:[0-9a-f]+)',(ROOT/'infra/frontend/Dockerfile').read_text(),re.M)[1]
++    node=re.search(r'^FROM (node@sha256:[0-9a-f]+)',(source/'infra/frontend/Dockerfile').read_text(),re.M)[1]
+     # node_modules and build output exist only in the disposable tmpfs.
+     if not args.npm_cache or not args.npm_cache.resolve().is_dir():
+      raise ValueError('frontend requires --npm-cache; no networked fallback')
+--- /dev/null
++++ b/scripts/energy-test-requirements.lock
+@@ -0,0 +1,3 @@
++# Test-only addition to infra/backend/requirements.lock; mirrors the ingest lock.
++# psycopg 3 + Flask come from the immutable backend base image.
++psycopg2-binary==2.9.13
+--- a/scripts/stage_hc_test_source.py
++++ b/scripts/stage_hc_test_source.py
+@@ -1,71 +1,92 @@
+-"""Stage explicit public inputs and test-only policy variants under /tmp."""
++"""Stage reviewed current public source only; never overlay a historical release."""
+ import argparse
+ import hashlib
+ import json
+ from pathlib import Path
+ import shutil
++import stat
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ FOLDERS = ('infra/backend', 'infra/mdns', 'apps/bridge_runtime', 'apps/tuya-poller',
+            'apps/gree-climate', 'apps/xiaomi-x10', 'apps/hc_ingest',
+            'apps/ha-growatt-poller', 'apps/ai-server')
++EXTRA_INPUTS = (
++    'infra/backend/energy_sample_contract.py',
++    'infra/backend/energy_adapters.py',
++    'infra/backend/energy_provenance_storage.py',
++    'infra/backend/tests/test_energy_provenance_storage.py',
++    'infra/backend/tests/test_energy_provenance_postgres.py',
++    'infra/db/079_energy_p1_provenance.sql',
++    'infra/backend/tests/test_energy_adapters.py',
++    'infra/backend/tests/fixtures/energy_adapters_v1.json',
++    'infra/backend/tests/test_energy_sample_contract.py',
++    'infra/backend/tests/fixtures/energy_samples_v1.json',
++    'scripts/tests/test_energy_dev_tools.py',
++    'scripts/energy-test-requirements.lock',
++    'scripts/Dockerfile.energy-tests',
++    'docs/energy-sample-contract-v1.md',
++)
+ 
+ 
+-def stage(output, profile='deployed'):
+-    output = Path(output)
+-    if output.parent.resolve() != Path('/tmp') or output.exists() or output.is_symlink():
++def safe_file(root, name):
++    relative = Path(name)
++    if relative.is_absolute() or '..' in relative.parts or '\\' in name:
++        raise ValueError('Unsafe public input path')
++    path = root
++    for part in relative.parts:
++        path = path / part
++        if path.is_symlink():
++            raise ValueError('Symlink public input: ' + name)
++    if not stat.S_ISREG(path.stat().st_mode):
++        raise ValueError('Nonregular public input: ' + name)
++    return path
++
++
++def stage(output, profile='deployed', source_root=None):
++    root = Path(source_root or ROOT).absolute()
++    output = Path(output).absolute()
++    if root.resolve() != root or root.is_symlink():
++        raise ValueError('Symlink source root')
++    if output.parent != Path('/tmp') or output.exists() or output.is_symlink():
+         raise ValueError('Use a new directory directly under /tmp')
+     if profile not in ('deployed', 'standard'):
+         raise ValueError('Unknown test policy')
+-    marker = json.loads((ROOT/'infra/access-release.json').read_text())
+-    source = ROOT/'scripts/access_runtime'/marker['release']
+-    shutil.copytree(source, output, ignore=shutil.ignore_patterns('__pycache__'))
+-    for folder in FOLDERS:
+-        target = output/folder
+-        target.mkdir(parents=True, exist_ok=True)
+-        # A source overlay must also honor deletions. Otherwise a removed
+-        # repository module/test silently survives from the deployed baseline.
+-        for path in target.glob('*.py'):
+-            if not (ROOT/folder/path.name).is_file():
+-                path.unlink()
+-        for path in (ROOT/folder).glob('*.py'):
+-            shutil.copyfile(path, target/path.name)
+-        tests = ROOT/folder/'tests'
+-        if tests.exists():
+-            for path in (target/'tests').glob('*.py'):
+-                if not (tests/path.name).is_file():
+-                    path.unlink()
+-            shutil.copytree(tests, target/'tests', dirs_exist_ok=True,
+-                            ignore=shutil.ignore_patterns('__pycache__'))
+-    for path in (ROOT/'scripts').glob('*.py'):
+-        shutil.copyfile(path, output/'scripts'/path.name)
+-    shutil.copyfile(ROOT/'scripts/access_release/restore_assets.py',
+-                    output/'scripts/access_release/restore_assets.py')
+-    if (ROOT/'scripts/security_release').exists():
+-        shutil.copytree(ROOT/'scripts/security_release', output/'scripts/security_release',
+-                        dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))
+-    # Tests validate the vendored reference against this reviewed public handoff.
+-    handoff = ROOT/'hc-v31-qspi-handoff-20261009-rcp1-foundation.zip'
+-    shutil.copyfile(handoff, output/handoff.name)
+-    shutil.copytree(ROOT/'infra/frontend', output/'infra/frontend', dirs_exist_ok=True,
+-                    ignore=shutil.ignore_patterns('node_modules', 'dist', '__pycache__'))
+-    changes = []
+-    if profile == 'standard':
+-        # Generic legacy contracts use fake external commands and synthetic data.
+-        # Only this disposable source copy gets the optional development policy;
+-        # the deployed profile separately checks the exact mandatory policy.
+-        policy = output/'infra/backend/deployment_policy.py'
+-        text = policy.read_text()
+-        if 'POLICY_REQUIRED = True' not in text:
+-            raise ValueError('Expected mandatory deployment policy')
+-        policy.write_text(text.replace('POLICY_REQUIRED = True', 'POLICY_REQUIRED = False', 1))
+-        (output/'infra/backend/deployment_policy.json').unlink(missing_ok=True)
+-        changes = ['optional policy in disposable standard-profile source only']
+-    report = {'release': marker['release'], 'policy_profile': profile,
+-              'test_only_changes': changes, 'production_changed': False,
+-              'source_sha256': {str(p.relative_to(output)): hashlib.sha256(p.read_bytes()).hexdigest()
+-                                for p in output.rglob('*') if p.is_file()}}
+-    (output/'.hc-test-source.json').write_text(json.dumps(report, indent=2)+'\n')
++    # The reviewed selection is preserved by DEV-02. Missing inputs fail closed;
++    # additions are individually named here, rather than copying apps wholesale.
++    selection = json.loads((root / '.hc-energy-input.json').read_text())
++    names = set(selection['files'])
++    names.update(EXTRA_INPUTS)
++    contents = {name: safe_file(root, name).read_bytes() for name in sorted(names)}
++    policy_name = 'infra/backend/deployment_policy.py'
++    if profile == 'standard' and b'POLICY_REQUIRED = True' not in contents[policy_name]:
++        raise ValueError('Expected mandatory deployment policy')
++    output.mkdir(mode=0o755)
++    try:
++        for name, data in contents.items():
++            target = output / name
++            target.parent.mkdir(parents=True, exist_ok=True)
++            target.write_bytes(data)
++        changes = []
++        if profile == 'standard':
++            policy = output / policy_name
++            policy.write_bytes(contents[policy_name].replace(
++                b'POLICY_REQUIRED = True', b'POLICY_REQUIRED = False', 1))
++            (output / 'infra/backend/deployment_policy.json').unlink(missing_ok=True)
++            changes = ['optional policy in disposable standard-profile source only']
++        report = {
++            'release': 'energy-development-candidate', 'baseline_overlay': False,
++            'input_selection_sha256': hashlib.sha256(
++                (root / '.hc-energy-input.json').read_bytes()).hexdigest(),
++            'policy_profile': profile, 'test_only_changes': changes,
++            'production_changed': False,
++            'input_sha256': {n: hashlib.sha256(d).hexdigest() for n, d in contents.items()},
++            'source_sha256': {str(p.relative_to(output)): hashlib.sha256(p.read_bytes()).hexdigest()
++                              for p in sorted(output.rglob('*')) if p.is_file()},
++        }
++        (output / '.hc-test-source.json').write_text(json.dumps(report, indent=2) + '\n')
++    except BaseException:
++        shutil.rmtree(output)
++        raise
+     return output
+ 
+ 
+--- /dev/null
++++ b/scripts/tests/test_energy_dev_tools.py
+@@ -0,0 +1,189 @@
++"""Test staging boundaries and generated DB commands without a Docker daemon."""
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++from urllib.parse import urlparse
++import uuid
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / 'scripts'))
++import check_hc_tests as runner
++import stage_hc_test_source as staging
++
++
++class StagingTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory(prefix='hc-energy-stage-fixture-')
++        self.addCleanup(self.temp.cleanup)
++        self.root = Path(self.temp.name)
++        extra_inputs = patch.object(staging, 'EXTRA_INPUTS', ())
++        extra_inputs.start()
++        self.addCleanup(extra_inputs.stop)
++        self.files = {
++            'infra/backend/deployment_policy.py': b'POLICY_REQUIRED = True\n',
++            'infra/backend/deployment_policy.json': b'{"profile":"synthetic"}\n',
++            'infra/db/071_utility_p1_reader_units.sql': b'-- current SQL\n',
++            'infra/frontend/package-lock.json': b'{"lockfileVersion":3}\n',
++        }
++        for name, value in self.files.items():
++            target = self.root / name
++            target.parent.mkdir(parents=True, exist_ok=True)
++            target.write_bytes(value)
++        selection = {'files': {name: {'sha256': hashlib.sha256(value).hexdigest(), 'bytes': len(value)}
++                               for name, value in self.files.items()}}
++        (self.root / '.hc-energy-input.json').write_text(json.dumps(selection))
++        self.output = Path('/tmp/hc-energy-stage-test-' + uuid.uuid4().hex)
++        self.addCleanup(lambda: staging.shutil.rmtree(self.output, ignore_errors=True))
++
++    def test_current_inputs_and_locks_are_copied_without_legacy_or_private_data(self):
++        (self.root / '.env').write_text('SECRET=synthetic')
++        private = self.root / 'apps/private/password.txt'
++        private.parent.mkdir(parents=True); private.write_text('synthetic')
++        old = self.root / 'scripts/access_runtime/old/infra/db'
++        old.mkdir(parents=True); (old / 'old.sql').write_text('-- stale')
++        staging.stage(self.output, source_root=self.root)
++        for name, value in self.files.items():
++            self.assertEqual((self.output / name).read_bytes(), value)
++        self.assertFalse((self.output / '.env').exists())
++        self.assertFalse((self.output / 'apps').exists())
++        self.assertFalse((self.output / 'scripts/access_runtime').exists())
++        manifest = json.loads((self.output / '.hc-test-source.json').read_text())
++        self.assertFalse(manifest['baseline_overlay'])
++        self.assertEqual(manifest['input_sha256'], manifest['source_sha256'])
++        self.assertEqual(set(manifest['input_sha256']), set(self.files))
++
++    def test_candidate_edits_are_hashed_instead_of_silently_replaced_by_baseline(self):
++        name = 'infra/db/071_utility_p1_reader_units.sql'
++        (self.root / name).write_text('-- candidate SQL')
++        staging.stage(self.output, source_root=self.root)
++        manifest = json.loads((self.output / '.hc-test-source.json').read_text())
++        self.assertEqual(manifest['source_sha256'][name], hashlib.sha256(b'-- candidate SQL').hexdigest())
++
++    def test_standard_and_deployed_policy_are_independent_and_production_input_is_unchanged(self):
++        staging.stage(self.output, 'standard', source_root=self.root)
++        self.assertIn('POLICY_REQUIRED = False', (self.output / 'infra/backend/deployment_policy.py').read_text())
++        self.assertFalse((self.output / 'infra/backend/deployment_policy.json').exists())
++        self.assertEqual((self.root / 'infra/backend/deployment_policy.py').read_bytes(), self.files['infra/backend/deployment_policy.py'])
++        manifest = json.loads((self.output / '.hc-test-source.json').read_text())
++        self.assertNotEqual(manifest['input_sha256'], manifest['source_sha256'])
++        staging.shutil.rmtree(self.output)
++        staging.stage(self.output, 'deployed', source_root=self.root)
++        self.assertIn('POLICY_REQUIRED = True', (self.output / 'infra/backend/deployment_policy.py').read_text())
++        self.assertTrue((self.output / 'infra/backend/deployment_policy.json').exists())
++
++    def test_symlink_file_or_parent_is_rejected_before_copy(self):
++        path = self.root / 'infra/db/071_utility_p1_reader_units.sql'
++        path.unlink(); path.symlink_to(self.root / 'infra/frontend/package-lock.json')
++        with self.assertRaisesRegex(ValueError, 'Symlink'):
++            staging.stage(self.output, source_root=self.root)
++        self.assertFalse(self.output.exists())
++        path.unlink(); path.parent.rmdir()
++        path.parent.symlink_to(self.root / 'infra/frontend', target_is_directory=True)
++        with self.assertRaisesRegex(ValueError, 'Symlink'):
++            staging.stage(self.output, source_root=self.root)
++
++    def test_path_traversal_input_is_rejected(self):
++        for name in ('../escape', '/etc/passwd', 'infra/../../escape', 'infra\\escape'):
++            with self.subTest(name=name), self.assertRaises(ValueError):
++                staging.safe_file(self.root, name)
++
++    def test_missing_new_candidate_input_is_not_silently_omitted(self):
++        with patch.object(staging, 'EXTRA_INPUTS', ('expected_new_contract.py',)):
++            with self.assertRaises(FileNotFoundError):
++                staging.stage(self.output, source_root=self.root)
++        self.assertFalse(self.output.exists())
++
++    def test_existing_output_and_missing_required_input_fail_closed(self):
++        self.output.mkdir()
++        with self.assertRaises(ValueError):
++            staging.stage(self.output, source_root=self.root)
++        self.output.rmdir()
++        (self.root / 'infra/frontend/package-lock.json').unlink()
++        with self.assertRaises(FileNotFoundError):
++            staging.stage(self.output, source_root=self.root)
++        self.assertFalse(self.output.exists())
++
++
++class RunnerTests(unittest.TestCase):
++    def test_every_current_postgres_module_is_mapped_and_unknown_modules_fail_closed(self):
++        modules = {p.stem for p in (ROOT / 'infra/backend/tests').glob('test_*_postgres.py')}
++        self.assertEqual(set(runner.postgres_mapping(ROOT)), modules)
++        self.assertIn('test_p1_source_postgres', modules)
++        self.assertIn('test_utility_postgres', modules)
++        with tempfile.TemporaryDirectory(prefix='hc-energy-map-test-') as temp:
++            tests = Path(temp) / 'infra/backend/tests'; tests.mkdir(parents=True)
++            for module in modules | {'test_unreviewed_postgres'}:
++                (tests / (module + '.py')).touch()
++            with self.assertRaisesRegex(ValueError, 'explicit update'):
++                runner.postgres_mapping(Path(temp))
++
++    def test_p1_and_utility_get_their_exact_dsn_names_and_only_loopback(self):
++        p1 = runner.postgres_environment('P1_SOURCE', 'hc_p1_source_test')
++        self.assertEqual(set(p1), {'P1_SOURCE_TEST_DSN'})
++        utility = runner.postgres_environment('UTILITY', 'hc_utility_test')
++        self.assertEqual(urlparse(utility['UTILITY_TEST_DATABASE_URL']).username, 'hc_app')
++        for mapping in (p1, utility):
++            for key, value in mapping.items():
++                if value != '1':
++                    self.assertEqual(urlparse(value).hostname, '127.0.0.1')
++                    self.assertTrue(urlparse(value).path.startswith('/hc_'))
++
++    def test_utility_setup_uses_current_migrations_and_a_noninheriting_app_login(self):
++        with patch.object(runner, 'command') as command:
++            runner.prepare_postgres(ROOT, 'hc-disposable', 'test_utility_postgres', 'hc_utility_test')
++        calls = command.call_args_list
++        self.assertEqual(len(calls), 3)
++        self.assertIn('create role hc_app login noinherit;', calls[0].kwargs['input'])
++        self.assertIn('grant usage on schema hc', calls[0].kwargs['input'])
++        for call, name in zip(calls[1:], ('065_utility_meters.sql', '066_utility_electricity_dual.sql')):
++            self.assertEqual(call.kwargs['input'], (ROOT / 'infra/db' / name).read_text())
++            self.assertIn('ON_ERROR_STOP=1', call.args[0])
++            self.assertEqual(call.args[0][-1], 'hc_utility_test')
++        with patch.object(runner, 'command') as command:
++            runner.prepare_postgres(ROOT, 'hc-disposable', 'test_p1_source_postgres', 'hc_p1_source_test')
++            command.assert_not_called()  # P1 test creates its own schema/roles.
++
++    def test_no_image_lock_never_inspects_production_containers(self):
++        with patch.dict(runner.IMAGE_OVERRIDES, {}, clear=True), patch.object(runner.subprocess, 'check_output') as inspect:
++            with self.assertRaisesRegex(ValueError, 'image lock'):
++                runner.image('homecontrol-backend')
++            inspect.assert_not_called()
++
++    def test_missing_driver_fails_before_starting_any_database(self):
++        with patch.object(runner, 'command', side_effect=RuntimeError('missing psycopg2')) as command:
++            with self.assertRaisesRegex(RuntimeError, 'missing psycopg2'):
++                runner.postgres(ROOT, 'sha256:backend', 'sha256:pg', Path('/tmp'), 'synthetic')
++        self.assertEqual(command.call_count, 1)
++        args = command.call_args.args[0]
++        self.assertIn('none', args)
++        self.assertIn('psycopg2', args[-1])
++        self.assertNotIn('-d', args)
++
++    def test_container_commands_preserve_read_only_mount_no_network_and_resource_limits(self):
++        args = runner.base_run(ROOT)
++        self.assertEqual(args[args.index('--network')+1], 'none')
++        self.assertIn('--read-only', args)
++        self.assertIn('type=bind,src='+str(ROOT)+',dst=/src,readonly', args)
++        self.assertIn('--memory', args)
++        self.assertIn('--cpus', args)
++        self.assertIn('--pids-limit', args)
++        self.assertNotIn('/var/run/docker.sock', ' '.join(args))
++        self.assertNotIn('--privileged', args)
++
++    def test_empty_skipped_or_missing_results_are_never_green(self):
++        for result in (None, {'tests': 0, 'failures': 0, 'errors': 0, 'skipped': 0},
++                       {'tests': 1, 'failures': 0, 'errors': 0, 'skipped': 1},
++                       {'tests': 1, 'failures': 1, 'errors': 0, 'skipped': 0}):
++            with tempfile.TemporaryDirectory(prefix='hc-energy-result-test-') as temp:
++                with patch.object(runner, 'read_result', return_value=result), patch.object(
++                        runner.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0)):
++                    self.assertFalse(runner.execute(['synthetic'], Path(temp)/'result.log')['ok'])
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)

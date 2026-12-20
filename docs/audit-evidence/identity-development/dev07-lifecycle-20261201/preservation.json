@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "scope": "current_read_only_snapshot_not_old_baseline_preservation",
+  "checked_at": "2026-12-01T20:49:50.876718+00:00",
+  "runtime": {
+    "homecontrol-backend": {
+      "id": "0e299451c418e57c22857eaeb64f0eaebb20c6231e5f693c5af15fd559a3136f",
+      "image": "sha256:65c4453a5703f4fd40b1c44d6c2f7d36df486e63c8f97f084c52535a7e329ea2",
+      "started_at": "2026-12-01T20:22:54.760374017Z",
+      "healthy": true,
+      "restart_count": 0,
+      "matches_previous_auth_baseline": false
+    },
+    "homecontrol-frontend": {
+      "id": "4878033ba6f0f5209a04e2bc15d997dc434a414e8fe70cde792aa6884f4f3f30",
+      "image": "sha256:e17e7bafc567921bc13f1f2557cf81f54e92829d9e7d0b9744c75d8e29f9a1b4",
+      "started_at": "2026-12-01T20:28:52.009573085Z",
+      "healthy": true,
+      "restart_count": 0,
+      "matches_previous_auth_baseline": false
+    },
+    "homecontrol-ingest": {
+      "id": "862b4aa31cdbce00a9e255f24e2d0ed9984a2b2776a95ccd83ee7b1b7e8e04b4",
+      "image": "sha256:57ee424891f864c29a32fab710c9796a054d083b0bd6fb031efa971007ee9621",
+      "started_at": "2026-12-01T20:01:31.494433572Z",
+      "healthy": true,
+      "restart_count": 0,
+      "matches_previous_auth_baseline": false
+    },
+    "homecontrol-ha-growatt-poller": {
+      "id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+      "image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+      "started_at": "2026-11-30T13:36:05.271921283Z",
+      "healthy": true,
+      "restart_count": 0,
+      "matches_previous_auth_baseline": true
+    }
+  },
+  "runtime_matches_previous_auth_baseline": false,
+  "compose_sha256": "09e41cf3836d3e28b8592143dc8e6cb68a476b507d8cd77824f9a48e4cdbce33",
+  "compose_matches_previous_auth_baseline": false,
+  "original_sources_unchanged": 785,
+  "original_source_drift": [],
+  "estimated_monitor_state": "available",
+  "estimated_monitor_available": true,
+  "physical_balance_verified": false,
+  "strict_balance_states": {
+    "day": "disabled",
+    "month": "disabled",
+    "year": "disabled"
+  },
+  "production_changed_by_this_unit": false,
+  "current_production_compatibility_verified": false,
+  "source_rebase_required_before_ui_or_release": true,
+  "documented_intervening_maintenance": [
+    "PROD-LOG-052",
+    "PROD-LOG-053",
+    "PROD-LOG-054",
+    "PROD-LOG-055"
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "containers": {
+    "mqtt": {
+      "id": "d5ab32530b4715828649514d747ff0a53c48c8b78e0356d7664f5e7aa0ac8903",
+      "image": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "backend": {
+      "id": "b0ce0e372cd7fad6f90c9f637080d9d4e0095205b03bd94439408f7f59a0bd4d",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "ingest": {
+      "id": "53df2d0f1a3ef83b8d1ba693c4670e9d2f6befbb8e32d8bcdb96dfb7881b7759",
+      "image": "sha256:3c88a2928060bcd8e3e2412c7f368019b255769ddec347256d53c5fcbecf50d4",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    }
+  },
+  "profile": "history",
+  "baked_sources": {
+    "backend": {
+      "source_files_verified": 860,
+      "python": "3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]",
+      "driver_version": "3.2.1",
+      "flask_version": "3.1.3",
+      "legacy_app_absent": true
+    },
+    "ingest": {
+      "source_files_verified": 860,
+      "python": "3.11.16 (main, Sep 19 2026, 01:04:43) [GCC 14.2.0]",
+      "driver_version": "2.9.13",
+      "flask_version": null,
+      "legacy_app_absent": true
+    }
+  },
+  "database": {
+    "container_id": "d9314311c963915dc611ebf585f05a63683a1582f31d545284ffbbeb7b8866a6",
+    "network": "none",
+    "ports_published": false,
+    "host_mounts": false,
+    "tmpfs_only": true,
+    "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+  },
+  "schema": {
+    "ok": true,
+    "synthetic_historical_restore_fixture": true,
+    "rows": 363,
+    "normal_configuration_backdating_still_rejected": true,
+    "production_changed": false
+  },
+  "acceptance": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "bootstrap_and_workers",
+        "ok": true,
+        "http_requests": 6,
+        "seconds": 1.252
+      },
+      {
+        "name": "pending_http_hides_missing_rollups",
+        "ok": true,
+        "http_requests": 2,
+        "seconds": 0.122
+      },
+      {
+        "name": "mqtt_during_operator_lock",
+        "ok": true,
+        "http_requests": 1,
+        "seconds": 0.074
+      },
+      {
+        "name": "replay_atomic_http_visibility",
+        "ok": true,
+        "http_requests": 1,
+        "seconds": 0.325
+      },
+      {
+        "name": "closed_hours_positive_http",
+        "ok": true,
+        "http_requests": 123,
+        "seconds": 30.005
+      },
+      {
+        "name": "row_budget_rollback",
+        "ok": true,
+        "http_requests": 0,
+        "seconds": 0.045
+      },
+      {
+        "name": "late_pending_http",
+        "ok": true,
+        "http_requests": 119,
+        "seconds": 29.969
+      },
+      {
+        "name": "replay_recovery_http",
+        "ok": true,
+        "http_requests": 123,
+        "seconds": 30.376
+      },
+      {
+        "name": "concurrent_positive_http",
+        "ok": true,
+        "http_requests": 24,
+        "seconds": 0.043
+      }
+    ],
+    "check_count": 9,
+    "http_requests": 399,
+    "evidence": {
+      "bootstrap_and_workers": {
+        "bootstrap_ready": true,
+        "missing_workers": [],
+        "ok": true,
+        "stalled_or_dead_workers": []
+      },
+      "mqtt_during_operator_lock": {
+        "raw_append_seconds": 0.061,
+        "mqtt_while_operator_lock": true,
+        "parent_and_sidecar_committed": true
+      },
+      "replay_atomic_http_visibility": {
+        "processed_samples": 365,
+        "algorithm_version": 1,
+        "revision": "e2e-history-r1"
+      },
+      "closed_hours_positive_http": {
+        "day": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        },
+        "month": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        },
+        "year": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        }
+      },
+      "row_budget_rollback": {
+        "all_raw_marker_counter_hour_rows_preserved": true
+      },
+      "late_pending_http": {
+        "late_raw_is_not_hidden_by_old_rollups": true
+      },
+      "replay_recovery_http": {
+        "day": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        },
+        "month": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        },
+        "year": {
+          "state": "available",
+          "house_kwh": 5,
+          "coverage_seconds": 7200
+        }
+      },
+      "concurrent_positive_http": {
+        "requests": 24,
+        "concurrency": 8,
+        "scope": "bounded smoke"
+      }
+    },
+    "synthetic_historical_restore_fixture": true,
+    "production_changed": false
+  },
+  "shutdown": {
+    "backend": {
+      "ExitCode": 0,
+      "OOMKilled": false,
+      "Running": false
+    },
+    "ingest": {
+      "ExitCode": 0,
+      "OOMKilled": false,
+      "Running": false
+    }
+  },
+  "restart": {
+    "ok": true,
+    "closed_hours_retained_after_restart": {
+      "month": {
+        "house_kwh": 5,
+        "coverage_seconds": 7200
+      },
+      "year": {
+        "house_kwh": 5,
+        "coverage_seconds": 7200
+      }
+    },
+    "workers": {
+      "bootstrap_ready": true,
+      "missing_workers": [],
+      "ok": true,
+      "stalled_or_dead_workers": []
+    },
+    "six_energy_tables_unchanged": true,
+    "table_hashes": {
+      "energy_site_revision": {
+        "rows": 1,
+        "sha256": "b9a5928cf9c8c6e343684dfa444aede8724cf2fd56da69d66ea1719495e1f63c"
+      },
+      "energy_site_sample": {
+        "rows": 368,
+        "sha256": "ad8a54f2488d22a9439cd45e69ce5d2095d57b08ebd82f34c127f9a754c067d0"
+      },
+      "energy_site_counter_rollup": {
+        "rows": 3,
+        "sha256": "28e3343c34d23a8b65ab3ed4a688743b7024eed16a5308b15aaea38898a72705"
+      },
+      "energy_site_hour_rollup": {
+        "rows": 6,
+        "sha256": "6913c7ba62964e7daf945807088846adb78005903fd9d3881bf3d831d76caf16"
+      },
+      "utility_p1_sample": {
+        "rows": 1,
+        "sha256": "8e20585757929bfe1b9d63ef900cc91db87b821e2c8bcd4dd0a64227b429d6d5"
+      },
+      "utility_p1_provenance": {
+        "rows": 1,
+        "sha256": "788b02969eaa638a8608b297ef408593cd1c3564e25dac216aa04e71344c06f9"
+      }
+    }
+  },
+  "cleanup_verified": true
+}

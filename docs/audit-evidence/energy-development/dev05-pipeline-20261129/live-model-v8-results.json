@@ -1,0 +1,91 @@
+{
+  "engine": "functions.exec V8 evaluator; synchronous assert/test compatibility harness; not Node or build",
+  "tests": 20,
+  "failures": 0,
+  "cases": [
+    {
+      "name": "live power uses the instantaneous kW fields, with zero distinct from missing",
+      "ok": true
+    },
+    {
+      "name": "repeat HTTP snapshots do not fabricate samples; equal values in a new MQTT message do",
+      "ok": true
+    },
+    {
+      "name": "retained, disconnected, malformed and old receipts cannot enter the live curve",
+      "ok": true
+    },
+    {
+      "name": "rolling memory expires samples after fifteen minutes and has a hard bound",
+      "ok": true
+    },
+    {
+      "name": "missing values and forty-second gaps break each direction independently",
+      "ok": true
+    },
+    {
+      "name": "phase estimates use their own U, meter I and absolute phase factor in kW",
+      "ok": true
+    },
+    {
+      "name": "a phase needs all three valid measurements and never borrows total or ADA calculated data",
+      "ok": true
+    },
+    {
+      "name": "a missing phase breaks only its curve without altering the measured grid directions",
+      "ok": true
+    },
+    {
+      "name": "phase current uses the meter's A fields directly and works without voltage or power factor",
+      "ok": true
+    },
+    {
+      "name": "missing or malformed currents stay missing and each current curve breaks independently",
+      "ok": true
+    },
+    {
+      "name": "cold history restores older MQTT points, including more than the old 300-point browser cap",
+      "ok": true
+    },
+    {
+      "name": "delta history fills missed polls without duplicates or conflating equal receipt timestamps",
+      "ok": true
+    },
+    {
+      "name": "a restarted server replaces the old buffer and empty deltas expire old points",
+      "ok": true
+    },
+    {
+      "name": "malformed history is rejected before it can change cursor or displayed samples",
+      "ok": true
+    },
+    {
+      "name": "phase current curves are excluded from the default visible live series",
+      "ok": true
+    },
+    {
+      "name": "receiver provenance survives cold history and delta merge without copying credentials",
+      "ok": true
+    },
+    {
+      "name": "legacy live history remains explicitly unknown",
+      "ok": true
+    },
+    {
+      "name": "identical values with different origins never join one live line segment",
+      "ok": true
+    },
+    {
+      "name": "source and configuration changes also break live line continuity",
+      "ok": true
+    },
+    {
+      "name": "snapshot fallback also keeps provenance independently of its displayed values",
+      "ok": true
+    }
+  ],
+  "source_sha256": {
+    "infra/frontend/src/features/utility/p1LiveModel.mjs": "5e2cbcaf180e9b104380c0e76b53ab1daba99c881b04b2ebacbe1b76a819a24f",
+    "infra/frontend/tests/p1-live.test.mjs": "e500425e944add7bd1696300be3da299108c622378bf93a88f61c218d0f36a96"
+  }
+}

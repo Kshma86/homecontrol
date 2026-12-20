@@ -1,0 +1,44 @@
+{
+  "release": "estimated-balance-20261201",
+  "root_receipt_source": "user_server_terminal",
+  "full_preflight_passed": true,
+  "protected_environment_resolved": true,
+  "independent_initial_acceptance_passed": true,
+  "production_changed_by_release": true,
+  "database_migration": false,
+  "physical_site_activation": false,
+  "verification_changed_production": false,
+  "points": {
+    "1_utility": {
+      "targeted_acceptance_complete": true,
+      "desktop_and_mobile": true,
+      "p1_data_advanced_after_deployment": true,
+      "full_day_and_billing_boundary_observation_complete": false
+    },
+    "2_host_clock": {
+      "complete": true,
+      "ntp_synchronized": true,
+      "max_abs_offset_seconds": 0.0031582117080688477
+    },
+    "3_growatt": {
+      "next_day_operating_observation_complete": true,
+      "publish_cycles": 1373,
+      "observed_span_seconds": 82343.11659,
+      "fetch_errors": 0,
+      "zero_cycles": 0,
+      "restarts": 0,
+      "physical_pv_time_verified": false
+    },
+    "4_common_balance": {
+      "selected_scope": "explicitly_estimated_partial_observation_balance",
+      "complete_in_selected_scope": true,
+      "deployed": true,
+      "live_desktop_and_mobile_passed": true,
+      "physical_balance_verified": false,
+      "strict_gate_preserved": true
+    }
+  },
+  "grott_started": false,
+  "full_energy_product_acceptance_complete": false,
+  "original_source_files_preserved": 785
+}

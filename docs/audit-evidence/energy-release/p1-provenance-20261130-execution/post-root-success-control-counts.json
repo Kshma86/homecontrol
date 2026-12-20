@@ -1,0 +1,10 @@
+{
+  "scope": "read_only_control_cycle_counts",
+  "counts": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 1
+  },
+  "production_changed": false
+}

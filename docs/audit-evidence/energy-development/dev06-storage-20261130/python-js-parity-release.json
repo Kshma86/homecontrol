@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "energy_references": 38,
+  "energy_fields_per_case": 10,
+  "power_references": 79,
+  "power_fields_per_case": 12,
+  "site_pipeline_cases": 13,
+  "power_pipeline_cases": 14,
+  "storage_references": 72,
+  "storage_fields_per_case": 19,
+  "storage_pipeline_cases": 16,
+  "differences": [],
+  "synthetic_physical_pv_reference": true,
+  "models_sha256": {
+    "infra/backend/energy_balance.py": "8a2902b8e4d1d85cc1890ef00a0e36117e1ad2d6bb07bd0c4977854f4f7ba504",
+    "infra/backend/energy_power_balance.py": "06852aadf04495dc4fc5abf16996294d540bf314f80b0e1f78ab4682c4bb29c5",
+    "infra/frontend/src/features/energy/energyBalance.mjs": "95c85142fa4418b7d3a7f289050f32e187d03aba3463b87ca107dec2b2ca65aa",
+    "infra/frontend/src/features/energy/energyPowerModel.mjs": "fb7c2be02f3953c373a4d0f65e40d5386083f5dcffe6cee0e0ee91ea36fbf4dc"
+  },
+  "fixtures_sha256": {
+    "infra/frontend/tests/fixtures/energy_balance_v1.json": "1352ea30074fe4a22311345510f620cfdd0e6fc99efc70c440932a25e03e3bd2",
+    "infra/frontend/tests/fixtures/energy_power_v1.json": "6af6ca77806b3056f87f42dcda10607ccac719b666df0ca41f129ae25dd79aa1",
+    "infra/frontend/tests/fixtures/energy_storage_v1.json": "39538cc8cbeb6cdcd5880ad8e1512d9b35975a63a2a71d5abe644ed7335a56f6"
+  }
+}

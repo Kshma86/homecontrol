@@ -1,0 +1,138 @@
+{
+  "schema": "hc.energy.daily.coverage.v1",
+  "source_id": "esp-p1-1",
+  "source_options": [
+    "esp-p1-1",
+    "ada-1"
+  ],
+  "generated_at": "2026-12-03T08:46:20.654708Z",
+  "period": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-12-03T00:00:00Z",
+    "days": 7,
+    "timezone": "UTC"
+  },
+  "days": [
+    {
+      "day": "2026-11-26",
+      "start": "2026-11-26T00:00:00Z",
+      "end": "2026-11-27T00:00:00Z",
+      "variants": 0,
+      "artifact_sha256": null,
+      "saved_at": null,
+      "covered_seconds": null,
+      "coverage_ratio": null,
+      "known_import_kwh": null,
+      "known_export_kwh": null,
+      "state": "missing"
+    },
+    {
+      "day": "2026-11-27",
+      "start": "2026-11-27T00:00:00Z",
+      "end": "2026-11-28T00:00:00Z",
+      "variants": 0,
+      "artifact_sha256": null,
+      "saved_at": null,
+      "covered_seconds": null,
+      "coverage_ratio": null,
+      "known_import_kwh": null,
+      "known_export_kwh": null,
+      "state": "missing"
+    },
+    {
+      "day": "2026-11-28",
+      "start": "2026-11-28T00:00:00Z",
+      "end": "2026-11-29T00:00:00Z",
+      "variants": 0,
+      "artifact_sha256": null,
+      "saved_at": null,
+      "covered_seconds": null,
+      "coverage_ratio": null,
+      "known_import_kwh": null,
+      "known_export_kwh": null,
+      "state": "missing"
+    },
+    {
+      "day": "2026-11-29",
+      "start": "2026-11-29T00:00:00Z",
+      "end": "2026-11-30T00:00:00Z",
+      "variants": 0,
+      "artifact_sha256": null,
+      "saved_at": null,
+      "covered_seconds": null,
+      "coverage_ratio": null,
+      "known_import_kwh": null,
+      "known_export_kwh": null,
+      "state": "missing"
+    },
+    {
+      "day": "2026-11-30",
+      "start": "2026-11-30T00:00:00Z",
+      "end": "2026-12-01T00:00:00Z",
+      "variants": 0,
+      "artifact_sha256": null,
+      "saved_at": null,
+      "covered_seconds": null,
+      "coverage_ratio": null,
+      "known_import_kwh": null,
+      "known_export_kwh": null,
+      "state": "missing"
+    },
+    {
+      "day": "2026-12-01",
+      "start": "2026-12-01T00:00:00Z",
+      "end": "2026-12-02T00:00:00Z",
+      "variants": 1,
+      "artifact_sha256": "fb9b0304df026356040e049e770da336f6499c7d5b20f7fe8073c5b9d9c4ba23",
+      "saved_at": "2026-12-02T20:38:43.426956+01:00",
+      "covered_seconds": "11191.742344",
+      "coverage_ratio": 0.1295340549074074,
+      "known_import_kwh": "2.21",
+      "known_export_kwh": "1.636",
+      "state": "partial",
+      "rows_examined": 8587,
+      "segments": 25,
+      "issues": {
+        "duplicate_receipt_time": 99,
+        "counter_observation_gap": 46,
+        "context_or_continuity_boundary": 5
+      },
+      "boundary_edges_excluded": 0
+    },
+    {
+      "day": "2026-12-02",
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-03T00:00:00Z",
+      "variants": 1,
+      "artifact_sha256": "dd56cb62c26b42c309218537556723ab36a55ab4e3a1b94690645f5dc14ac7c0",
+      "saved_at": "2026-12-03T02:21:45.033347+01:00",
+      "covered_seconds": "12527.57856",
+      "coverage_ratio": 0.14499512222222222,
+      "known_import_kwh": "3.689",
+      "known_export_kwh": "3.544",
+      "state": "partial",
+      "rows_examined": 8603,
+      "segments": 31,
+      "issues": {
+        "duplicate_receipt_time": 97,
+        "counter_observation_gap": 55
+      },
+      "boundary_edges_excluded": 0
+    }
+  ],
+  "summary": {
+    "complete": 0,
+    "partial": 2,
+    "empty": 0,
+    "missing": 5,
+    "awaiting_collection": 0,
+    "ambiguous": 0,
+    "invalid": 0
+  },
+  "time_basis": "receipt_observation_intervals",
+  "physical_time_verified": false,
+  "publisher_identity_verified": false,
+  "monetary_estimate": false,
+  "can_collect": false,
+  "can_issue_energy_commands": false
+}

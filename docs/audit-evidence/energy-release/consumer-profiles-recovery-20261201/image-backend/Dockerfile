@@ -1,0 +1,2 @@
+FROM sha256:4abf555114a93bf7e1480d1841c664220071ffc60032dc682df84144f550f7ab
+COPY electricity_saldo_service.py /app/

@@ -1,0 +1,1576 @@
+{
+  "schema": "hc.energy.storage.references.v1",
+  "synthetic": true,
+  "base_input": {
+    "schema": "hc.energy.power.input.v2",
+    "unit": "W",
+    "generated_at": 1795953602.0,
+    "effective_from": 1795910400.0,
+    "boundary_id": "lab-house-ac",
+    "configuration_version": "lab-site-r1",
+    "topology": "storage",
+    "bindings": {
+      "grid_export": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "site-esp",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_export",
+        "direction": "export"
+      },
+      "grid_import": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "site-esp",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_import",
+        "direction": "import"
+      },
+      "production": {
+        "source_id": "lab-growatt",
+        "device_id": "lab-inverter",
+        "adapter_id": "site-growatt",
+        "measurement_point": "pv-ac",
+        "metric": "pv_power",
+        "direction": "generation"
+      },
+      "battery_charge": {
+        "source_id": "lab-storage",
+        "device_id": "lab-battery-converter",
+        "adapter_id": "site-growatt",
+        "measurement_point": "battery-ac",
+        "metric": "battery_charge",
+        "direction": "charge"
+      },
+      "battery_discharge": {
+        "source_id": "lab-storage",
+        "device_id": "lab-battery-converter",
+        "adapter_id": "site-growatt",
+        "measurement_point": "battery-ac",
+        "metric": "battery_discharge",
+        "direction": "discharge"
+      }
+    },
+    "channels": {
+      "grid_export": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "site-esp",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_export",
+        "direction": "export",
+        "boundary_id": "lab-house-ac",
+        "configuration_version": "lab-site-r1",
+        "topology": "storage",
+        "unit": "W",
+        "value": 0.0,
+        "origin": "measured",
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "crc_validated": true,
+        "meter_id": "lab-grid",
+        "measured_at": 1795953600.0,
+        "received_at": 1795953601.0,
+        "observed_at": 1795953600.0,
+        "upstream_updated_at": null
+      },
+      "grid_import": {
+        "source_id": "esp-p1-1",
+        "device_id": "esp-p1-1",
+        "adapter_id": "site-esp",
+        "measurement_point": "grid-ac",
+        "metric": "instantaneous_power_import",
+        "direction": "import",
+        "boundary_id": "lab-house-ac",
+        "configuration_version": "lab-site-r1",
+        "topology": "storage",
+        "unit": "W",
+        "value": 400.0,
+        "origin": "measured",
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "crc_validated": true,
+        "meter_id": "lab-grid",
+        "measured_at": 1795953600.0,
+        "received_at": 1795953601.0,
+        "observed_at": 1795953600.0,
+        "upstream_updated_at": null
+      },
+      "production": {
+        "source_id": "lab-growatt",
+        "device_id": "lab-inverter",
+        "adapter_id": "site-growatt",
+        "measurement_point": "pv-ac",
+        "metric": "pv_power",
+        "direction": "generation",
+        "boundary_id": "lab-house-ac",
+        "configuration_version": "lab-site-r1",
+        "topology": "storage",
+        "unit": "W",
+        "value": 2400.0,
+        "origin": "measured",
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "crc_validated": true,
+        "meter_id": "lab-pv",
+        "measured_at": 1795953600.0,
+        "received_at": 1795953601.0,
+        "observed_at": 1795953600.0,
+        "upstream_updated_at": null
+      },
+      "battery_charge": {
+        "source_id": "lab-storage",
+        "device_id": "lab-battery-converter",
+        "adapter_id": "site-growatt",
+        "measurement_point": "battery-ac",
+        "metric": "battery_charge",
+        "direction": "charge",
+        "boundary_id": "lab-house-ac",
+        "configuration_version": "lab-site-r1",
+        "topology": "storage",
+        "unit": "W",
+        "value": 600.0,
+        "origin": "measured",
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "crc_validated": true,
+        "meter_id": "lab-storage-meter",
+        "measured_at": 1795953600.0,
+        "received_at": 1795953601.0,
+        "observed_at": 1795953600.0,
+        "upstream_updated_at": null
+      },
+      "battery_discharge": {
+        "source_id": "lab-storage",
+        "device_id": "lab-battery-converter",
+        "adapter_id": "site-growatt",
+        "measurement_point": "battery-ac",
+        "metric": "battery_discharge",
+        "direction": "discharge",
+        "boundary_id": "lab-house-ac",
+        "configuration_version": "lab-site-r1",
+        "topology": "storage",
+        "unit": "W",
+        "value": 0.0,
+        "origin": "measured",
+        "retained": false,
+        "replayed": false,
+        "invalid": false,
+        "crc_validated": true,
+        "meter_id": "lab-storage-meter",
+        "measured_at": 1795953600.0,
+        "received_at": 1795953601.0,
+        "observed_at": 1795953600.0,
+        "upstream_updated_at": null
+      }
+    },
+    "storage_model": "ac_separate_converter"
+  },
+  "cases": [
+    {
+      "id": "ac_charging",
+      "changes": [],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": 2200,
+        "storage_net_w": -600,
+        "storage_state": "charging",
+        "complete": true,
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "ac_discharging",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "value"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "value"
+          ],
+          "value": 900
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": 3700,
+        "storage_state": "discharging",
+        "storage_net_w": 900
+      }
+    },
+    {
+      "id": "idle",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "value"
+          ],
+          "value": 0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": 2800,
+        "storage_net_w": 0,
+        "storage_state": "idle"
+      }
+    },
+    {
+      "id": "night_supply",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "value"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "value"
+          ],
+          "value": 500
+        },
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "value"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "channels",
+            "production",
+            "value"
+          ],
+          "value": 0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": 500,
+        "grid_balance_w": 0
+      }
+    },
+    {
+      "id": "grid_charging",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "value"
+          ],
+          "value": 1000
+        },
+        {
+          "path": [
+            "channels",
+            "production",
+            "value"
+          ],
+          "value": 0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": 400
+      }
+    },
+    {
+      "id": "pv_charge_and_export",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_export",
+            "value"
+          ],
+          "value": 1000
+        },
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "value"
+          ],
+          "value": 0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": 800,
+        "grid_balance_w": 1000
+      }
+    },
+    {
+      "id": "direction_conflict",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "value"
+          ],
+          "value": 1
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "storage_direction_conflict",
+        "storage_net_w": null,
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "contradictory_house",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "value"
+          ],
+          "value": 4000
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "contradictory_balance",
+        "storage_net_w": -4000
+      }
+    },
+    {
+      "id": "battery_charge_origin_unknown",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "origin"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "unverified_origin",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_origin_estimated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "origin"
+          ],
+          "value": "estimated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "unverified_origin",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_origin_simulated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "origin"
+          ],
+          "value": "simulated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "unverified_origin",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_measured_at_None",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "measured_at"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "physical_time_unverified",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_measured_at_1795953552.0",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "measured_at"
+          ],
+          "value": 1795953552.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "stale_input",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_received_at_1795953603.0",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "received_at"
+          ],
+          "value": 1795953603.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_time",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_measured_at_1795953602.0",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "measured_at"
+          ],
+          "value": 1795953602.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_time",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_unit_kWh",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "unit"
+          ],
+          "value": "kWh"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_value_None",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "value"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_value_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "value"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_value_-1",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "value"
+          ],
+          "value": -1
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_retained_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "retained"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_replayed_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "replayed"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_invalid_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "invalid"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_crc_validated_False",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "crc_validated"
+          ],
+          "value": false
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_configuration_version_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "configuration_version"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_device_id_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "device_id"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_source_id_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "source_id"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_adapter_id_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "adapter_id"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_measurement_point_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "measurement_point"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_direction_import",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "direction"
+          ],
+          "value": "import"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_charge_missing",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "missing_input",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_origin_unknown",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "origin"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "unverified_origin",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_origin_estimated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "origin"
+          ],
+          "value": "estimated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "unverified_origin",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_origin_simulated",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "origin"
+          ],
+          "value": "simulated"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "unverified_origin",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_measured_at_None",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "measured_at"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "physical_time_unverified",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_measured_at_1795953552.0",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "measured_at"
+          ],
+          "value": 1795953552.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "stale_input",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_received_at_1795953603.0",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "received_at"
+          ],
+          "value": 1795953603.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_time",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_measured_at_1795953602.0",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "measured_at"
+          ],
+          "value": 1795953602.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_time",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_unit_kWh",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "unit"
+          ],
+          "value": "kWh"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_value_None",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "value"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_value_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "value"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_value_-1",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "value"
+          ],
+          "value": -1
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_retained_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "retained"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_replayed_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "replayed"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_invalid_True",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "invalid"
+          ],
+          "value": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_crc_validated_False",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "crc_validated"
+          ],
+          "value": false
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "invalid_measurement",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_configuration_version_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "configuration_version"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_device_id_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "device_id"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_source_id_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "source_id"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_adapter_id_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "adapter_id"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_measurement_point_other",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "measurement_point"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_direction_import",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "direction"
+          ],
+          "value": "import"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "context_mismatch",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "battery_discharge_missing",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge"
+          ],
+          "value": null
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_reason": "missing_input",
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "storage_port_time_mismatch",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "measured_at"
+          ],
+          "value": 1795953599.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "physical_time_mismatch",
+        "storage_reason": "physical_time_mismatch"
+      }
+    },
+    {
+      "id": "storage_pair_different_time_than_grid",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "measured_at"
+          ],
+          "value": 1795953599.0
+        },
+        {
+          "path": [
+            "channels",
+            "battery_discharge",
+            "measured_at"
+          ],
+          "value": 1795953599.0
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "house_reason": "physical_time_mismatch",
+        "storage_net_w": -600
+      }
+    },
+    {
+      "id": "storage_meter_mismatch",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_charge",
+            "meter_id"
+          ],
+          "value": "other"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "context_mismatch",
+        "storage_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "unknown_pv_independent_storage_grid",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "production",
+            "origin"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_net_w": -600,
+        "grid_balance_w": -400
+      }
+    },
+    {
+      "id": "unknown_grid_independent_storage",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "grid_import",
+            "origin"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_w": null,
+        "storage_net_w": -600,
+        "grid_balance_w": null
+      }
+    },
+    {
+      "id": "expired",
+      "changes": [],
+      "elapsed_seconds": 38.001,
+      "expected": {
+        "house_reason": "stale_input",
+        "storage_reason": "stale_input"
+      }
+    },
+    {
+      "id": "boundary_age",
+      "changes": [],
+      "elapsed_seconds": 38,
+      "expected": {
+        "house_w": 2200
+      }
+    },
+    {
+      "id": "storage_alias_production_source_id",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "battery_charge",
+            "source_id"
+          ],
+          "value": "lab-growatt"
+        },
+        {
+          "path": [
+            "bindings",
+            "battery_discharge",
+            "source_id"
+          ],
+          "value": "lab-growatt"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "storage_alias_production_device_id",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "battery_charge",
+            "device_id"
+          ],
+          "value": "lab-inverter"
+        },
+        {
+          "path": [
+            "bindings",
+            "battery_discharge",
+            "device_id"
+          ],
+          "value": "lab-inverter"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "storage_alias_production_measurement_point",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "battery_charge",
+            "measurement_point"
+          ],
+          "value": "pv-ac"
+        },
+        {
+          "path": [
+            "bindings",
+            "battery_discharge",
+            "measurement_point"
+          ],
+          "value": "pv-ac"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "storage_alias_grid_import_source_id",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "battery_charge",
+            "source_id"
+          ],
+          "value": "esp-p1-1"
+        },
+        {
+          "path": [
+            "bindings",
+            "battery_discharge",
+            "source_id"
+          ],
+          "value": "esp-p1-1"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "storage_alias_grid_import_device_id",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "battery_charge",
+            "device_id"
+          ],
+          "value": "esp-p1-1"
+        },
+        {
+          "path": [
+            "bindings",
+            "battery_discharge",
+            "device_id"
+          ],
+          "value": "esp-p1-1"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "storage_alias_grid_import_measurement_point",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "battery_charge",
+            "measurement_point"
+          ],
+          "value": "grid-ac"
+        },
+        {
+          "path": [
+            "bindings",
+            "battery_discharge",
+            "measurement_point"
+          ],
+          "value": "grid-ac"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "binding_storage_direction",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "battery_charge",
+            "direction"
+          ],
+          "value": "generation"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "hybrid_dc_rejected",
+      "changes": [
+        {
+          "path": [
+            "storage_model"
+          ],
+          "value": "hybrid_dc"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "missing_storage_model",
+      "changes": [
+        {
+          "path": [
+            "storage_model"
+          ],
+          "delete": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "storage_topology_not_display_pref",
+      "changes": [
+        {
+          "path": [
+            "topology"
+          ],
+          "value": "grid_pv_no_storage"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "missing_binding",
+      "changes": [
+        {
+          "path": [
+            "bindings",
+            "battery_discharge"
+          ],
+          "delete": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "missing_channel",
+      "changes": [
+        {
+          "path": [
+            "channels",
+            "battery_discharge"
+          ],
+          "delete": true
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "no_implicit_v1_upgrade",
+      "changes": [
+        {
+          "path": [
+            "schema"
+          ],
+          "value": "hc.energy.power.input.v1"
+        }
+      ],
+      "elapsed_seconds": 0,
+      "expected": {
+        "house_reason": "invalid_contract"
+      }
+    }
+  ]
+}

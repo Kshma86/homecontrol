@@ -1,0 +1,54 @@
+{
+  "static_injection": false,
+  "profile_api_injection": false,
+  "non_profile_gets_proxied_to_live": false,
+  "live": true,
+  "read_only": true,
+  "production_changed": false,
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "real_http_profile_count": 19,
+      "measurement_only": 2,
+      "switch_candidates": 17,
+      "lazy_load": true,
+      "filters": true,
+      "search": true,
+      "refresh": true,
+      "overflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "real_http_profile_count": 19,
+      "measurement_only": 2,
+      "switch_candidates": 17,
+      "lazy_load": true,
+      "filters": true,
+      "search": true,
+      "refresh": true,
+      "overflow": false
+    }
+  ],
+  "page_errors": [],
+  "http_errors": [
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    },
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    }
+  ],
+  "blocked_writes": [
+    "/api/page-usage/event",
+    "/api/page-usage/event"
+  ],
+  "ok": true
+}

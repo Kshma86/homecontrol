@@ -33,3 +33,20 @@ test('loading, unavailable configuration and refresh failure preserve useful sta
  assert.match(render({data:{available:false,reason:'Kétértelmű mérő'}}),/Kétértelmű mérő/);
  const html=render({data,error:'outage'});assert.match(html,/legutóbb betöltött adatok/);assert.match(html,/\+20 kWh/);
 });
+
+test('two trends appear below register details with signed daily data and explicit gaps',()=>{
+ const points=[{date:'2026-11-13',balance_kwh:2},{date:'2026-11-14',balance_kwh:null},{date:'2026-11-15',balance_kwh:0},{date:'2026-11-16',balance_kwh:-2,estimated:true,partial:true}];
+ const html=render({data:{...data,trends:{annual:points,daily:points}}});
+ assert.equal((html.match(/<figure/g)||[]).length,2);
+ assert.match(html,/Éves szaldó alakulása/);assert.match(html,/Napok szaldója/);
+ assert.ok(html.indexOf('</details>')<html.indexOf('<figure'));
+ assert.match(html,/2026-11-15: \+0 kWh/);assert.match(html,/2026-11-16: ≈ -2 kWh · mért rész/);
+ assert.match(html,/2026-11-14<\/th><td>Nincs adat/);
+ assert.equal((html.match(/class="saldo-trend-line"/g)||[]).length,1);
+ assert.equal((html.match(/class="saldo-trend-bar /g)||[]).length,3);
+ assert.doesNotMatch(html,/NaN|Infinity/);
+});
+test('empty trend stays unknown without plotting fabricated zero',()=>{
+ const html=render({data});assert.equal((html.match(/még nincs elegendő mentett óraállás/g)||[]).length,2);
+ assert.doesNotMatch(html,/saldo-trend-point/);
+});

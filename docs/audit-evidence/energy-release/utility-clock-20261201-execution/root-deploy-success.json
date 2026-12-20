@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "production_changed": true,
+  "database_changed": false,
+  "site_activation": false,
+  "preflight": {
+    "ok": true,
+    "scope": "full_preflight",
+    "release": "utility-clock-20261201",
+    "release_ready": true,
+    "protected_env_resolved": true,
+    "quiet": {
+      "irrigation": 0,
+      "solar_pump": 0,
+      "scheduler": 0,
+      "power_sessions": 0
+    },
+    "checked_at": 1796115851.149703,
+    "manifest_sha256": "15f00e9c6848dae2f0574ba7ea5390a9b927bec67787a05af090fc48cd8b6a1e",
+    "production_changed": false
+  },
+  "backup": {
+    "scope": "compose_only_no_database_migration",
+    "sha256": "a317be1874911caf007c1c602f4b269f025de56e3c4403a7498a79b4bdd87da3",
+    "bytes": 20001
+  },
+  "phase": "semantic_acceptance_passed",
+  "utility": {
+    "daily_balance_kwh": -1.567,
+    "annual_balance_available": true,
+    "annual_reason": "A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.",
+    "phase_covered_seconds": 36232.163,
+    "phase_valid_samples": 3546,
+    "grid_known_buckets": [
+      10,
+      11
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "clock_estimated_samples": 0
+  },
+  "longer_observation_complete": false
+}

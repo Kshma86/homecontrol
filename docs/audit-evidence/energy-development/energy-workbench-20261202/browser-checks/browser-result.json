@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "viewports": [
+    {
+      "width": 1440,
+      "profile_saved": true,
+      "forecast": true,
+      "simulation": true,
+      "recommendation_saved": true,
+      "outcome_saved": true,
+      "pilot_on_off_and_manual_restore": true,
+      "overflow": false,
+      "js_errors": [],
+      "writes": [
+        "/api/power-wall/consumer-profiles/7/constraints",
+        "/api/energy-workbench/consumers/7/simulate",
+        "/api/energy-workbench/consumers/7/recommendations",
+        "/api/energy-workbench/consumers/7/sessions",
+        "/api/energy-workbench/consumers/7/outcomes",
+        "/api/energy-workbench/pilot/arm"
+      ]
+    },
+    {
+      "width": 390,
+      "profile_saved": true,
+      "forecast": true,
+      "simulation": true,
+      "recommendation_saved": true,
+      "outcome_saved": true,
+      "pilot_on_off_and_manual_restore": true,
+      "overflow": false,
+      "js_errors": [],
+      "writes": [
+        "/api/power-wall/consumer-profiles/7/constraints",
+        "/api/energy-workbench/consumers/7/simulate",
+        "/api/energy-workbench/consumers/7/recommendations",
+        "/api/energy-workbench/consumers/7/outcomes",
+        "/api/energy-workbench/pilot/arm"
+      ]
+    }
+  ],
+  "real_sql": true,
+  "static_injection": false,
+  "api_injection": false,
+  "publisher": "synthetic_SQL_driver",
+  "production_changed": false
+}

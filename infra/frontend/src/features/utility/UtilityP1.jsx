@@ -3,6 +3,7 @@ import { ChevronDown, RefreshCw, Zap } from "lucide-react";
 import { api } from "../../apiClient";
 import { Card, IconButton, Table } from "../../uiPrimitives";
 import P1Recording from "./P1Recording";
+import P1Source from "./P1Source";
 import P1LiveChart from "./P1LiveChart";
 import P1PhaseStats from "./P1PhaseStats";
 import ElectricitySaldo from "./ElectricitySaldo";
@@ -13,8 +14,17 @@ export function p1Value(row) {
   if (row.status !== "received") return "Hibás érték";
   if (row.value == null) return "Nincs adat";
   if (row.value_type === "boolean") return row.value === "true" ? "Igen" : row.value === "false" ? "Nem" : "Hibás érték";
-  // Keep the gateway's precision and units, including a received zero.
-  const text = /^[+-]?\d+(?:\.\d+)?$/.test(String(row.value)) ? String(row.value).replace(".", ",") : String(row.value);
+  // Phase current has the same display for Reader and ADA, without rounding
+  // genuine fractions. Other fields retain their original reported precision.
+  let text = String(row.value);
+  if (/^[+-]?\d+(?:\.\d+)?$/.test(text)) {
+    if (/^current_phase_l[123]$/.test(row.key || "")) {
+      text = text.replace(/^([+-]?)0+(?=\d)/, "$1")
+        .replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "").replace(/^\+/, "");
+      if (text === "-0") text = "0";
+    }
+    text = text.replace(".", ",");
+  }
   return `${text}${row.unit ? ` ${row.unit}` : ""}`;
 }
 
@@ -24,7 +34,7 @@ function localTime(value) {
     ? date.toLocaleString("hu-HU", { timeZone: "Europe/Budapest" }) : "Még nem érkezett adat";
 }
 
-export function UtilityP1Content({ data, error = "", loading = false, onRefresh, now = Date.now(), children, meterTiles, liveChart, saldoPanel }) {
+export function UtilityP1Content({ data, error = "", loading = false, onRefresh, now = Date.now(), children, meterTiles, liveChart, saldoPanel, sourceControl }) {
   const rows = data?.rows || [];
   const received = rows.filter((row) => row.status !== "missing");
   const stamp = Date.parse(data?.received_at || "");
@@ -39,6 +49,7 @@ export function UtilityP1Content({ data, error = "", loading = false, onRefresh,
     : rows.length ? "Kapott mérési értékek" : loading ? "P1-adatok betöltése…" : "Még nem érkezett P1-mérés.");
   const groups = [...new Set(received.map((row) => row.group))];
   return <>
+    {sourceControl}
     <section className="tile-grid stats-tiles utility-meter-grid" aria-label="Óraállások és fázisadatok">
       <Card title="Fázisok" icon={Zap} className={`utility-phases ${old ? "utility-p1-old" : ""}`}
         tone={old ? "warn" : ""} aria-label="Fázisok"
@@ -59,7 +70,7 @@ export function UtilityP1Content({ data, error = "", loading = false, onRefresh,
     {liveChart}
     {children}
     <details className={`panel utility-p1 ${old ? "utility-p1-old" : ""}`} aria-labelledby="utility-p1-title">
-    <summary className="panel-head utility-p1-summary"><div><h2 id="utility-p1-title">Villanyóra · P1-adatok</h2><p className="utility-help">Sanxing SX631/S34U18 · ADA P1 Meter</p></div>
+    <summary className="panel-head utility-p1-summary"><div><h2 id="utility-p1-title">Villanyóra · P1-adatok</h2><p className="utility-help">Sanxing SX631/S34U18 · {data?.source_label || "P1 olvasó"}</p></div>
       <ChevronDown className="utility-p1-chevron" size={20} aria-hidden="true" /></summary>
     <div className="utility-p1-details">
     <div className="utility-actions utility-p1-actions"><IconButton type="button" icon={RefreshCw} disabled={loading} onClick={onRefresh}>P1 frissítése</IconButton></div>
@@ -150,6 +161,12 @@ export default function UtilityP1({ children, meterTiles }) {
     };
   }, [revision]);
   const refresh = () => setRevision(value => value + 1);
+  const sourceChanged = () => {
+    cursor.current = null;
+    setSamples([]); setData(null); setError("");
+    refresh();
+  };
   return <UtilityP1Content data={data} error={error} loading={loading} now={now} meterTiles={meterTiles} onRefresh={refresh} saldoPanel={<ElectricitySaldo />}
+    sourceControl={<P1Source onChanged={sourceChanged} />}
     liveChart={<><P1LiveChart samples={samples} data={data} error={error} loading={loading} now={now} onRefresh={refresh} /><P1PhaseStats /></>}>{children}</UtilityP1Content>;
 }

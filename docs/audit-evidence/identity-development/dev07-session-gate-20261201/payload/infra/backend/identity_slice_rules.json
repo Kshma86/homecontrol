@@ -1,0 +1,143 @@
+{
+  "/api/admin/bootstrap": {
+    "GET": {
+      "action": "system.read",
+      "fresh_auth": false,
+      "resource": "installation"
+    }
+  },
+  "/api/admin/containers": {
+    "GET": {
+      "action": "system.read",
+      "fresh_auth": false,
+      "resource": "installation"
+    }
+  },
+  "/api/admin/containers/<container_key>/restart": {
+    "POST": {
+      "action": "host.restart",
+      "fresh_auth": true,
+      "resource": "installation"
+    }
+  },
+  "/api/admin/devices": {
+    "POST": {
+      "action": "system.configure",
+      "fresh_auth": true,
+      "resource": "installation"
+    }
+  },
+  "/api/admin/devices/<int:device_id>": {
+    "PUT": {
+      "action": "system.configure",
+      "fresh_auth": true,
+      "resource": "installation"
+    }
+  },
+  "/api/admin/host-jobs/<job_id>": {
+    "GET": {
+      "action": "host.read",
+      "fresh_auth": false,
+      "resource": "job_owner_and_installation"
+    }
+  },
+  "/api/admin/metrics": {
+    "POST": {
+      "action": "system.configure",
+      "fresh_auth": true,
+      "resource": "installation"
+    }
+  },
+  "/api/admin/parameters": {
+    "GET": {
+      "action": "system.read",
+      "fresh_auth": false,
+      "resource": "installation"
+    }
+  },
+  "/api/admin/radiator-monitor": {
+    "GET": {
+      "action": "system.read",
+      "fresh_auth": false,
+      "resource": "installation"
+    }
+  },
+  "/api/admin/radiator-monitor/command": {
+    "POST": {
+      "action": "device.control",
+      "fresh_auth": false,
+      "resource": "device_from_binding"
+    }
+  },
+  "/api/admin/season-profiles": {
+    "GET": {
+      "action": "system.read",
+      "fresh_auth": false,
+      "resource": "installation"
+    }
+  },
+  "/api/admin/season-profiles/<domain>/<profile>": {
+    "PUT": {
+      "action": "automation.configure",
+      "fresh_auth": false,
+      "resource": "domain_from_server_validation"
+    }
+  },
+  "/api/admin/season-profiles/<domain>/activate": {
+    "POST": {
+      "action": "automation.configure",
+      "fresh_auth": false,
+      "resource": "domain_from_server_validation"
+    }
+  },
+  "/api/admin/shutdown": {
+    "DELETE": {
+      "action": "host.shutdown",
+      "fresh_auth": true,
+      "resource": "installation"
+    },
+    "GET": {
+      "action": "host.read",
+      "fresh_auth": false,
+      "resource": "installation"
+    },
+    "POST": {
+      "action": "host.shutdown",
+      "fresh_auth": true,
+      "resource": "installation"
+    }
+  },
+  "/api/debug/network/credentials/<target_id>": {
+    "DELETE": {
+      "action": "network.credentials.write",
+      "fresh_auth": true,
+      "resource": "installation"
+    },
+    "POST": {
+      "action": "network.credentials.write",
+      "fresh_auth": true,
+      "resource": "installation"
+    }
+  },
+  "/api/sql-lab/preview": {
+    "GET": {
+      "action": "sql.inspect",
+      "fresh_auth": false,
+      "resource": "installation"
+    }
+  },
+  "/api/sql-lab/query": {
+    "POST": {
+      "action": "sql.query",
+      "fresh_auth": false,
+      "resource": "installation"
+    }
+  },
+  "/api/sql-lab/schema": {
+    "GET": {
+      "action": "sql.inspect",
+      "fresh_auth": false,
+      "resource": "installation"
+    }
+  }
+}

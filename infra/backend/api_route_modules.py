@@ -652,6 +652,7 @@ def register_energy_routes(
     *,
     get_context_service: Callable[[], Any],
     get_power_wall_service: Callable[[], Any],
+    get_play_service: Callable[[], Any] = None,
     invalidate_context_sections: Callable[..., Any],
     context_command_meta: Callable[..., Any],
     normalize_text: Callable[..., str],
@@ -680,6 +681,32 @@ def register_energy_routes(
 
         invalidate_context_sections("tuya", "power_wall")
         return jsonify({**result, "context": context_command_meta("tuya", "power_wall")}), 200 if result["ok"] else 502
+
+    @app.get("/api/play")
+    def play_state():
+        return jsonify(json_ready(get_play_service().payload()))
+
+    @app.put("/api/play/<slot>")
+    def play_save(slot):
+        data = request.get_json(force=True, silent=True) or {}
+        try:
+            result = get_play_service().save(slot, data)
+        except ValueError as exc:
+            return jsonify(ok=False, error=str(exc)), 400
+        invalidate_context_sections("power_wall")
+        return jsonify(json_ready(result))
+
+    @app.post("/api/play/<slot>/command")
+    def play_command(slot):
+        data = request.get_json(force=True, silent=True) or {}
+        try:
+            result = get_play_service().manual(slot, data)
+        except ValueError as exc:
+            return jsonify(ok=False, error=str(exc)), 400
+        except RuntimeError as exc:
+            return jsonify(ok=False, error=str(exc)), 502
+        invalidate_context_sections("power_wall")
+        return jsonify(json_ready(result))
 
     @app.get("/api/power-wall/state")
     def power_wall_state():

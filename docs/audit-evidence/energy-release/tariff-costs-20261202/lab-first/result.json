@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "lab_only": true,
+  "production_changed": false,
+  "full_product_workers": false,
+  "utility_gate": "fixture plus separate 99 immutable-image regressions",
+  "device_command_callbacks": "forbidden",
+  "uses_actual_release_state_machine": true,
+  "lab_removed": true
+}

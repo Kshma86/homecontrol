@@ -1,0 +1,14 @@
+import json,subprocess,sys
+from pathlib import Path
+lab=Path('/tmp/hc-energy-monitor-work-20261201')
+base=['docker','run','--rm','--pull','never','--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--cpus','1','--pids-limit','128']
+if sys.argv[1].startswith('backend'):
+ code='import sys,unittest;sys.path[:0]=["/src/infra/backend","/src/infra/backend/tests","/src/apps/hc_ingest"];names='+repr(['test_energy_monitor','test_energy_site_api','test_energy_site','test_energy_readiness','test_utility_clock_skew','test_p1_provenance_pipeline','test_p1_phase_service','test_energy_history_service','test_electricity_saldo','test_energy_balance','test_energy_power','test_energy_sample_contract','test_energy_adapters'])+';r=unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.loadTestsFromNames(names));raise SystemExit(not r.wasSuccessful())'
+ if sys.argv[1]=='backend-image':
+  code='import energy_monitor_service,power_wall_service,api_route_modules;import p1_provenance_contract,energy_history_service,p1_phase_service,electricity_saldo_service;'+code.replace('["/src/infra/backend","/src/infra/backend/tests","/src/apps/hc_ingest"]','["/src/infra/backend/tests","/src/apps/hc_ingest","/src/infra/backend"]')
+ args=base+['--memory','512m','--tmpfs','/tmp:rw,nosuid,nodev,size=64m','--mount','type=bind,src=/tmp/hc-energy-monitor-candidate-20261201,dst=/src,readonly','--entrypoint','python','sha256:bf64dfc029e29555b6e0ee6e5cff9be91683ffbd3a67c38745d0fcba5cfe7e3f','-B','-c',code]
+else:
+ args=base+['--memory','1536m','--user','1000:1000','--tmpfs','/tmp:rw,exec,nosuid,nodev,size=768m','--mount','type=bind,src=/tmp/hc-energy-monitor-candidate-20261201/infra/frontend,dst=/source,readonly','--mount','type=bind,src=/srv/docker/homecontrol/maintenance/utility-p1-fields-20261116/frontend/source/.npm-cache,dst=/cache,readonly','--mount','type=bind,src=/tmp/hc-energy-monitor-work-20261201/frontend-output,dst=/output','--env','NO_COLOR=1','sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85','sh','-c','cp -R /source /tmp/frontend && cp -R /cache /tmp/npm-cache && cd /tmp/frontend && npm ci --offline --ignore-scripts --no-audit --no-fund --cache /tmp/npm-cache && node --test --test-concurrency=1 --test-reporter=tap tests/*.test.mjs && npm run build && cp -R dist /output/dist']
+if sys.argv[1]=='backend-image':args[args.index('sha256:bf64dfc029e29555b6e0ee6e5cff9be91683ffbd3a67c38745d0fcba5cfe7e3f')]=(lab/'backend-image.id').read_text().strip()
+if sys.argv[1]=='frontend-build':args[-1]=args[-1].replace('node --test --test-concurrency=1 --test-reporter=tap tests/*.test.mjs && ','')
+p=subprocess.run(args,capture_output=True,timeout=240);log=p.stdout+p.stderr;(lab/(sys.argv[1]+'-tests.log')).write_bytes(log);print(log.decode()[-2200:]);print(json.dumps({'profile':sys.argv[1],'exit_code':p.returncode}));sys.exit(p.returncode)

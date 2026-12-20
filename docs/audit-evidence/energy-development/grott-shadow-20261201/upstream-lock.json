@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/johanmeijer/grott",
+  "commit": "fb52e2d4ff3065f60db45a7c2c82f2ad7e9f8463",
+  "files": {
+    "grottdata.py": "e76a2fd0d24e676f676562a7d681624a2a1e4c56219154f5b4247c1e4e264ac1",
+    "grottconf.py": "5ad886bb3745ec635b787c3e1c5fd61f42b412389d3fa3d8058b46015a0c8fcf",
+    "grottproxy.py": "c683ddeef1cb103e583771b9df6648b8734365f6c33239ba78bf0e3bfe7bc2d5",
+    "grottsniffer.py": "c91ef7d97b0680f050b86a2b3989a7e669bbd06f7bbc5345c1e985ae4881f44d",
+    "T06NNNNXMOD.json": "156a5764369bda3460877ec2083af9e98e681e009d5d26e306366ad56e135b45",
+    "README.md": "5226f7cda2da9fe0e75b846de53a0dc1dfa7b4009226efc09ff6d2e0dde557de"
+  },
+  "normalization": "UTF-8 LF, trailing newline; plugin text representation",
+  "derived_layouts_sha256": "9481ec995837b81e3d33a5de37c264139aeff314deadf0fd5e1aa2cd04656f02",
+  "vendored_runtime_executed": false,
+  "scope": "No third-party runtime shipped; extraction via AST only. A separate pinned upstream decoder was executed in network-isolated synthetic differential checks."
+}

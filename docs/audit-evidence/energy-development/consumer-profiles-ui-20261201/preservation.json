@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-12-01T21:19:38.561452+00:00",
+  "original_source_hashes_verified": 785,
+  "changed_original_sources": [],
+  "compose_sha256": "09e41cf3836d3e28b8592143dc8e6cb68a476b507d8cd77824f9a48e4cdbce33",
+  "production_changed": false,
+  "runtime": {
+    "backend": {
+      "id": "0e299451c418e57c22857eaeb64f0eaebb20c6231e5f693c5af15fd559a3136f",
+      "healthy": true,
+      "restart_count": 0
+    },
+    "frontend": {
+      "id": "4878033ba6f0f5209a04e2bc15d997dc434a414e8fe70cde792aa6884f4f3f30",
+      "healthy": true,
+      "restart_count": 0
+    },
+    "ingest": {
+      "id": "862b4aa31cdbce00a9e255f24e2d0ed9984a2b2776a95ccd83ee7b1b7e8e04b4",
+      "healthy": true,
+      "restart_count": 0
+    },
+    "growatt": {
+      "id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+      "healthy": true,
+      "restart_count": 0
+    }
+  },
+  "previous_api_sealed_files_verified": 14
+}

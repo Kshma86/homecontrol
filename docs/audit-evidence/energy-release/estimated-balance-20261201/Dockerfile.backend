@@ -1,0 +1,2 @@
+FROM sha256:bf64dfc029e29555b6e0ee6e5cff9be91683ffbd3a67c38745d0fcba5cfe7e3f
+COPY api_route_modules.py power_wall_service.py energy_monitor_service.py energy_monitor_config.json /app/

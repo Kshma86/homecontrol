@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "candidate_services_healthy": true,
+  "unrelated_unchanged": 14,
+  "compose_unchanged": true,
+  "production_changed": false
+}

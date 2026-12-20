@@ -1,0 +1,13 @@
+{
+  "production_changed": false,
+  "checked_at": "2026-12-02T21:22:25.935005+00:00",
+  "hc-p1-daily.timer": {
+    "LastTriggerUSec": "Wed 2026-12-02 22:21:28 CET",
+    "ActiveState": "active"
+  },
+  "hc-p1-daily.service": {
+    "Result": "success",
+    "ExecMainStartTimestamp": "Wed 2026-12-02 22:21:28 CET",
+    "ExecMainStatus": "0"
+  }
+}

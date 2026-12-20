@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "failed_transaction_all_objects_rolled_back": true,
+  "successful_schema_matches_expected": true,
+  "repeat_migration_rejected": true,
+  "existing_data_unchanged": true,
+  "lab_removed": true
+}

@@ -1,0 +1,34 @@
+# Négy üzemeltetési pont – végrehajtási állapot, 2026-12-01
+
+A felhasználó mind a négy pont elvégzését kérte. A böngészős Utility-átvétel, a host óraszinkronjának javítása és a Growatt másnapi üzemi ellenőrzése sikeres. A teljes fizikai mérleg konfigurációtervezete és élő diagnosztikája kész; **aktiválása még nem teljesíthető a jelenlegi mérési bizonyítékkal**. Aktuális gépi állapot: [operations-status.json](operations-status.json), audit: [PROD-LOG-040](../../../../HC_PRODUCT_READINESS_AUDIT.md#prod-log-040).
+
+| Pont | Eredmény | Bizonyíték és fennmaradó határ |
+|---|---|---|
+| Utility átvétel | Asztali 1440×1100 és mobil 390×844 Chromium-átvétel sikeres, az óraszinkron után is. | [Böngészős eredmény](utility-browser-after-clock.json), [asztali kép](utility-after-clock-1440.png), [mobil kép](utility-after-clock-390.png), [API-utóellenőrzés](utility-after-clock.json). Szaldó/fázis/P1-görbe frissül; nincs JS-hiba vagy célzott HTTP-hiba, nincs vízszintes kilógás. Teljes napváltási/elszámolási megfigyelés még nincs. |
+| Host óraszinkron | **Javítva, független ellenőrzéssel igazolt.** | [Operátori root nyugta](clock-root-receipt.json), [független ellenőrzés](clock-verification.json), [lezárt javítócsomag és 14 teszt](../clock-sync-20261201/README.md). NTP igen, eltérés −1,35/+0,62 ms a külön mérésben; négy alkalmazáskonténer és Compose változatlan. |
+| Growatt következő napi ellenőrzés | **Sikeres a ténylegesen rendelkezésre álló, kb. 20 óra 14 perces ablakban.** | [Teljes elérhető ciklusnapló szűrt eredménye](growatt-runtime.json): 1215 ciklus, nincs fetch-hiba, nulla publikálás, traceback vagy restart. [HA-értékek előrelépése](growatt-ha-comparison.json): AC teljesítmény és mindkét energiaszámláló változott. Nem 24 órás vagy helyi/offline átvétel. |
+| Közös energiamérleg | Konfigurációtervezet validált, két valódi MQTT-forrás diagnosztikája kész; **nincs aktiválva**. | [Tervezet](site-configuration-draft.json), [élő readiness](site-live-readiness.json), [PV-idővizsgálat](pv-time-investigation.json), [konkrét megoldási utak](shinewifi-x-options.md). PV-idő/eredet nem igazolt, P1 még kb. +5 s, mérési határ/közös lefedettség átvétel nyitott. |
+
+## Utility ellenőrzési hatókör
+
+Az izolált helyi Chromium a már kiszolgált éles oldalt olvasta. Külső HTTP-kérések és minden nem GET/HEAD művelet tiltott; a page-usage POST-ot a harness megállította. Nincs eszközvezérlő kattintás vagy alkalmazásadat-mentés. A napi „Mai P1-szaldó · mért rész” numerikus értékkel, saját időszakkal és becsült jelöléssel látszik; éves szaldó és fázislefedettség megjelenik, a görbe rajzolódik. A fizikai házfogyasztás „Nincs adat” marad, ez a hiányzó fizikai bemenet helyes megjelenítése.
+
+A háttérben az `/api/ai/status` 503 választ ad; ezt külön rögzítettük, nem soroltuk Utility-hibának. Nem állítunk minden HTTP-kérésre hibamentességet vagy teljes HC-átvételt. Az első böngészőindítás külön writable XDG-konfigurációt igényelt; a köztes [szelektorpróba](utility-browser-selector-initial.json) a részleges feliratot tévesen pontos szövegként kereste. A végleges szelektor a tényleges kártyát ellenőrzi, mindkét nézetben sikeres.
+
+A hostóra javítása után külön API-ellenőrzésben napi −0,992 → −0,981 kWh, 3811 → 3813 érvényes fázisminta és előrelépő élő P1 fogadási idő látszott; 76 kiszolgált frontendfájl hash-e továbbra is egyezik. [Rövid üzemmegfigyelés](utility-runtime-observation.json): backend kb. 46 perc, frontend kb. 29 perc, ingest kb. 82 perc healthy/restart0; csak az utolsó legfeljebb 5000 stdout sor traceback-markereit vizsgáltuk. Ez nem teljes napi stabilitási próba.
+
+Az API-utóellenőrzést egy korábbi helper indította, amely a saját korábbi JSON-nevére írt. Az új eredményt külön [utility-after-clock.json](utility-after-clock.json) néven mentettük, a korábbi fájlt az eredeti `6ad9db1b3f3ca828b26e29a3e8319afd54a961078c00b23144d85b98efecf91e` SHA-256-tal byte-pontosan helyreállítottuk a már meglevő kimenetből. Az [ellenőrzött helyreállító művelet](preserve-verification.py) sikere az eredeti seal egyezését követelte. Történeti mérési értéket nem cseréltünk újra; az aktuális és korábbi időablak külön megmaradt.
+
+## Óraszinkron: tényleges változás
+
+A DHCP-től érkező `139.78.100.163` timeoutolt, két másik NTP-szolgáltató +22,82 s eltérést jelzett. A rendszer a per-link NTP miatt az addigi fallbacket nem használta. Az agent sudo-kísérlete jelszót igényelt; a felhasználó a saját termináljában futtatta a már engedélyezett, lezárt helpert. Ez sudo-hitelesítési határ volt, nem automatikus engedélyezési felülvizsgálati elutasítás.
+
+A root helper az előre rögzített konfiguráció hiányát mentette, egyetlen timesyncd drop-in fájlt hozott létre és csak az időszolgáltatást indította újra. Az óra kb. 22,827 s-ot előreléphetett; az NTP-szinkron sikeres és a két külső offset ms nagyságrendű. A külön ellenőrzés szerint az alkalmazáskonténerek és a Compose változatlanok. Nem történt DB-migráció, hosthálózat-újraindítás vagy firmware-módosítás. Az `apply` parancsot nem kell ismételni. A régi, becsült P1-történet nyers időbélyege változatlan.
+
+## Growatt és közös mérleg
+
+A [Growatt observer](growatt-observe.py) az indulás óta elérhető stdout és stderr ciklusokat együtt vizsgálta. Az újabb, felhasználó által engedélyezett HC-kiadások miatt nem követeli a november 30-i teljes Compose/egyébkonténer-baseline változatlanságát; a cél Growatt image és forráshash továbbra is pontosan egyezik. Az időszinkron lépése miatt a legnagyobb falióra szerinti ciklusköz 82,825 s; ezt nem állítjuk valós, monotón órán mért adatszünetnek. A többi ciklus jellemzően 60 s. A 27 konfigurált metrikából 23–26 volt kiadható; nem állítjuk, hogy mind a 27 mindig rendelkezésre állt. Az API követi a legutóbbi publikálást, a HA AC-energia- és teljesítményértékei is változnak.
+
+A [site-próba](site-live-probe.py) két élő MQTT-csomagot normalizált memóriában a tényleges metrikakötésekkel. Nem írt adatbázist, nem publikált, nyers csomagot nem mentett, az alkalmazást nem importálta és nem indított második workert. A riport `features` mezője az offline konfigurációs diagnosztika nézete, nem éles aktiválás; az éles runtime-flagek külön szerepelnek és off állapotúak. A három site-tábla továbbra is üres volt az ellenőrzéskor.
+
+PV-mérési idő és eredet nélkül, valamint a P1 mérőóra maradó +5,005308 s eltérése mellett a szigorú fizikai kapu nem teljesül. A HA-diagnosztika eredeti időjelöltje érdekes új lehetőség, de eltérő zónájú időmezői még nem bizonyítanak egyértelmű mérési időt. A [kutatási feljegyzés](shinewifi-x-options.md) rögzíti a meglévő cloud-adatút továbbfejlesztésének és a ShineWiFi-X helyi olvasásának útját. A logger firmware-je és helyi IP-je a meglévő HA- és DHCP-leltárból nem igazolt; a felhasználó a verzió helyett frissítési időt talált. Új loggerkonfiguráció, proxy, broker ACL vagy firmware nem került élesbe.

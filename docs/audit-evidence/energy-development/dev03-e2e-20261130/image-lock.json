@@ -1,0 +1,10 @@
+{
+  "backend_dependency_image": "sha256:10d45f0a284971b1cfbee15b91750e3383847c63f99a419eedc51f13d9d6fa05",
+  "backend_test_image": "sha256:bf83b1198f9781a3266266af1cc36625224f3e29671f936a114b9010cea35525",
+  "ingest_test_image": "sha256:737bf23df31fd1b3c29fe30a578e399e8a45ecf2f786eaf0bf8eb4313df33268",
+  "postgres": "sha256:f992505e18f114c1e5102ac4dcf00f791b44462f6a423d899320f0bbf80e386f",
+  "mosquitto": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+  "python_backend": "3.12.13",
+  "python_ingest": "3.11.16",
+  "test_images_only": true
+}

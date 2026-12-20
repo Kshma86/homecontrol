@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "read_only_http_checks": [
+    {
+      "path": "/api/power-wall/energy-history",
+      "status": 200,
+      "seconds": 0.574,
+      "json_object": true,
+      "explicit_failure": false
+    },
+    {
+      "path": "/api/utility/p1/phases?period=24h",
+      "status": 200,
+      "seconds": 0.438,
+      "json_object": true,
+      "explicit_failure": false
+    },
+    {
+      "path": "/api/utility/saldo",
+      "status": 200,
+      "seconds": 0.005,
+      "json_object": true,
+      "explicit_failure": false
+    }
+  ]
+}

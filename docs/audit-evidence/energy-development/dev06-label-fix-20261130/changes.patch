@@ -1,0 +1,34 @@
+--- a/infra/frontend/src/features/energy/energyReadinessModel.mjs
++++ b/infra/frontend/src/features/energy/energyReadinessModel.mjs
+@@ -1,12 +1,14 @@
+ import { responseElapsedMs } from "../../observationClock.mjs";
+ 
+-export const readinessRoleText = role => ({production:"PV-termelés",grid_import:"Hálózati vételezés",grid_export:"Hálózati visszatáplálás"})[role] || "Ismeretlen csatorna";
+-export const readinessReasonText = reason => ({unconfigured_binding:"Nincs beállított mérési csatorna",missing_sample:"Még nincs minta",invalid_sample:"Érvénytelen mintaszerződés",
++const ownLabel = (labels, code, fallback) => typeof code === "string" && Object.hasOwn(labels,code) ? labels[code] : fallback;
++
++export const readinessRoleText = role => ownLabel({production:"PV-termelés",grid_import:"Hálózati vételezés",grid_export:"Hálózati visszatáplálás"},role,"Ismeretlen csatorna");
++export const readinessReasonText = reason => ownLabel({unconfigured_binding:"Nincs beállított mérési csatorna",missing_sample:"Még nincs minta",invalid_sample:"Érvénytelen mintaszerződés",
+   context_mismatch:"Eltérő forrás vagy konfiguráció",unverified_origin:"A mérési eredet nincs igazolva",physical_time_unverified:"Nincs fizikai mérésidő",
+   before_revision:"A mérés a beállítás hatálya előtti",stale_input:"Elavult fizikai mérés",invalid_time:"Hibás időrendi sorrend",missing_value:"Hiányzó mérési érték",
+   invalid_measurement:"Érvénytelen mérés",retained_input:"Megőrzött MQTT-üzenet",replayed_input:"Újrajátszott minta",crc_failed:"Hibás CRC",
+   contradictory_balance:"Az adatok ellentmondó házfogyasztást adnának",
+-  physical_time_mismatch:"Eltérő fizikai mérési időpontok"})[reason] || "Ismeretlen ellenőrzési eredmény";
++  physical_time_mismatch:"Eltérő fizikai mérési időpontok"},reason,"Ismeretlen ellenőrzési eredmény");
+ 
+ export function energyReadinessModel(data,monotonicNow,error="") {
+   const empty={state:"unavailable",streams:[],current:false,counterInputs:false,powerInputs:false,commonTime:false,powerBalance:false,powerApiEnabled:false,powerReason:null};
+--- a/infra/frontend/tests/energy-readiness.test.mjs
++++ b/infra/frontend/tests/energy-readiness.test.mjs
+@@ -68,3 +68,11 @@
+   assert.equal(readinessRoleText("production"),"PV-termelés");assert.equal(readinessRoleText("other"),"Ismeretlen csatorna");
+   assert.equal(readinessReasonText("unverified_origin"),"A mérési eredet nincs igazolva");assert.equal(readinessReasonText("other"),"Ismeretlen ellenőrzési eredmény");
+ });
++
++test("unknown prototype names and non-string label codes always return plain fallback text",()=>{
++  for (const code of ["constructor","toString","__proto__","hasOwnProperty","valueOf",null,undefined,{},42]) {
++    assert.equal(readinessRoleText(code),"Ismeretlen csatorna");
++    assert.equal(readinessReasonText(code),"Ismeretlen ellenőrzési eredmény");
++  }
++  assert.equal(readinessReasonText("contradictory_balance"),"Az adatok ellentmondó házfogyasztást adnának");
++});

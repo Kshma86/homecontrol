@@ -1,0 +1,639 @@
+{
+  "ok": true,
+  "schema": "hc.energy.consumer.inventory.v1",
+  "read_only": true,
+  "complete": true,
+  "profiles": [
+    {
+      "entity_id": 2,
+      "device_id": 2,
+      "name": "Konnektor",
+      "location": "Felső előszoba",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "auto_climate"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 3,
+      "device_id": 3,
+      "name": "Konnektor",
+      "location": "Zöld szoba",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ]
+    },
+    {
+      "entity_id": 4,
+      "device_id": 4,
+      "name": "Konnektor",
+      "location": "Nappali",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "scheduler_enabled"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "window",
+        "window_start": "16:00",
+        "window_end": "18:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 5,
+      "device_id": 5,
+      "name": "Mosógép",
+      "location": "Nyári konyha",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "always_on"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 6,
+      "device_id": 6,
+      "name": "Fali konn",
+      "location": "Garázs",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "always_on"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 7,
+      "device_id": 7,
+      "name": "Konnektor",
+      "location": "Fehér szoba",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [],
+      "existing_policy": {
+        "scheduler_mode": null,
+        "window_start": null,
+        "window_end": null,
+        "min_on_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "max_off_minutes": null
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ]
+    },
+    {
+      "entity_id": 8,
+      "device_id": 8,
+      "name": "Konnektor",
+      "location": "Lila szoba",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [],
+      "existing_policy": {
+        "scheduler_mode": null,
+        "window_start": null,
+        "window_end": null,
+        "min_on_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "max_off_minutes": null
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ]
+    },
+    {
+      "entity_id": 22,
+      "device_id": 22,
+      "name": "Konnektor",
+      "location": "Konyha",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "always_on"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 118,
+      "device_id": 118,
+      "name": "Szárítógép",
+      "location": null,
+      "platform": "tuya",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "always_on"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 119,
+      "device_id": 119,
+      "name": "Fagyasztó",
+      "location": null,
+      "platform": "tuya",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "always_on"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 120,
+      "device_id": 120,
+      "name": "Nyestriasztó",
+      "location": null,
+      "platform": "tuya",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "scheduler_enabled"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "19:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 45
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 121,
+      "device_id": 1,
+      "name": "Mosógép",
+      "location": "Fürdő",
+      "platform": "tuya",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": false,
+      "existing_automation": [],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "deployment_restricted"
+      ]
+    },
+    {
+      "entity_id": 122,
+      "device_id": 122,
+      "name": "Mosogatógép",
+      "location": null,
+      "platform": "tuya",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "always_on"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 123,
+      "device_id": 123,
+      "name": "PC",
+      "location": null,
+      "platform": "tuya",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [],
+      "existing_policy": {
+        "scheduler_mode": null,
+        "window_start": null,
+        "window_end": null,
+        "min_on_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "max_off_minutes": null
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ]
+    },
+    {
+      "entity_id": 138,
+      "device_id": 143,
+      "name": "Konnektor",
+      "location": "Kisház",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "always_on"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 139,
+      "device_id": 140,
+      "name": "Konnektor",
+      "location": "Konyha",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [
+        "always_on"
+      ],
+      "existing_policy": {
+        "scheduler_mode": "random",
+        "window_start": "20:00",
+        "window_end": "06:00",
+        "min_on_minutes": 12,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "max_off_minutes": 90
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ]
+    },
+    {
+      "entity_id": 140,
+      "device_id": 144,
+      "name": "Konnektor",
+      "location": "Pince",
+      "platform": "zigbee",
+      "kind": "switch_candidate",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": true,
+      "switch_command_supported": true,
+      "existing_automation": [],
+      "existing_policy": {
+        "scheduler_mode": null,
+        "window_start": null,
+        "window_end": null,
+        "min_on_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "max_off_minutes": null
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated"
+      ]
+    },
+    {
+      "entity_id": 143,
+      "device_id": 152,
+      "name": "Klíma fogyasztásmérő",
+      "location": "Klíma",
+      "platform": "tuya",
+      "kind": "measurement_only",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": false,
+      "switch_command_supported": false,
+      "existing_automation": [],
+      "existing_policy": {
+        "scheduler_mode": null,
+        "window_start": null,
+        "window_end": null,
+        "min_on_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "max_off_minutes": null
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "no_switch_mapping"
+      ]
+    },
+    {
+      "entity_id": 866,
+      "device_id": 879,
+      "name": "Kazán fogyasztásmérő",
+      "location": "Kazán",
+      "platform": "wifi",
+      "kind": "measurement_only",
+      "capability_basis": "configured_metric_inventory",
+      "power_mapping": true,
+      "energy_mapping": true,
+      "electrical_measurement_mapping": true,
+      "switch_mapping": false,
+      "switch_command_supported": false,
+      "existing_automation": [],
+      "existing_policy": {
+        "scheduler_mode": null,
+        "window_start": null,
+        "window_end": null,
+        "min_on_minutes": null,
+        "max_on_minutes": null,
+        "min_off_minutes": null,
+        "max_off_minutes": null
+      },
+      "energy_control_approved": false,
+      "constraints_complete": false,
+      "can_issue_energy_commands": false,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "no_switch_mapping"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 19,
+    "measurement_only": 2,
+    "switch_candidates": 17,
+    "energy_control_approved": 0
+  }
+}

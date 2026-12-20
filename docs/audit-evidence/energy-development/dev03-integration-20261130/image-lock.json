@@ -1,0 +1,6 @@
+{
+  "backend_selected_tests": "sha256:29977c94e248f5ffcf75e68a17c5d64197a4e30ab224b6cd31956fc83573add2",
+  "ingest_selected_tests": "sha256:737bf23df31fd1b3c29fe30a578e399e8a45ecf2f786eaf0bf8eb4313df33268",
+  "postgres": "sha256:f992505e18f114c1e5102ac4dcf00f791b44462f6a423d899320f0bbf80e386f",
+  "node": "sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85"
+}

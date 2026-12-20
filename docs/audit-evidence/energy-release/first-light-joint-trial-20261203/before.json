@@ -1,0 +1,3785 @@
+{
+  "checked_at": "2026-12-03T19:35:47.992745+00:00",
+  "channel": {
+    "slot": "outdoor",
+    "entity_id": 4,
+    "enabled": true,
+    "window_start": "16:00:00",
+    "window_end": "18:00:00",
+    "updated_at": "2026-12-01 18:21:06.592020+01:00",
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "weekly_schedule": [
+      {
+        "day": 0,
+        "end": "18:00",
+        "start": "16:00",
+        "enabled": true
+      },
+      {
+        "day": 1,
+        "end": "18:00",
+        "start": "16:00",
+        "enabled": true
+      },
+      {
+        "day": 2,
+        "end": "18:00",
+        "start": "16:00",
+        "enabled": true
+      },
+      {
+        "day": 3,
+        "end": "18:00",
+        "start": "16:00",
+        "enabled": true
+      },
+      {
+        "day": 4,
+        "end": "18:00",
+        "start": "16:00",
+        "enabled": true
+      },
+      {
+        "day": 5,
+        "end": "18:00",
+        "start": "16:00",
+        "enabled": true
+      },
+      {
+        "day": 6,
+        "end": "18:00",
+        "start": "16:00",
+        "enabled": true
+      }
+    ],
+    "manual_value": false,
+    "manual_until": "2026-12-04 16:00:00+01:00"
+  },
+  "policy": {
+    "entity_id": 4,
+    "always_on": false,
+    "last_action_at": "2026-12-03 18:38:51.036264+01:00",
+    "last_action": "manual_off",
+    "last_error": null,
+    "updated_at": "2026-12-03 16:00:04.367659+01:00",
+    "auto_climate": false,
+    "scheduler_enabled": true,
+    "scheduler_window_start": "16:00:00",
+    "scheduler_window_end": "18:00:00",
+    "scheduler_min_on_minutes": 12,
+    "scheduler_max_on_minutes": 35,
+    "scheduler_min_off_minutes": 20,
+    "scheduler_max_off_minutes": 90,
+    "scheduler_jitter_minutes": 5,
+    "display_name": "Kinti fény",
+    "auto_climate_delay_minutes": 0,
+    "auto_climate_on_at": null,
+    "scheduler_mode": "window"
+  },
+  "role": {
+    "current_user": "hc_app"
+  },
+  "samples": [
+    {
+      "ts": "2026-12-02 20:37:55.288513+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796240275,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 20:42:56.955496+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796240576,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 20:48:01.332318+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796240881,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 20:53:04.623358+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796241184,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 20:58:07.687504+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796241487,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:03:10.406455+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796241790,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:08:10.791952+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796242090,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:13:15.887396+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796242395,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:18:15.978680+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796242695,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:23:18.407276+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796242998,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:28:18.482973+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796243298,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:33:18.510098+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796243598,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:38:21.626213+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796243901,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:43:24.641577+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796244204,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:48:28.289466+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796244508,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:53:33.348321+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796244813,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 21:58:36.466859+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796245116,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:03:41.826398+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796245421,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:08:42.002081+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796245722,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:13:48.194650+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796246028,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:18:49.400503+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796246329,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:23:53.692394+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796246633,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:28:54.268893+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796246934,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:35:32.554061+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796247332,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:40:37.608221+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796247637,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:45:37.803109+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796247937,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:50:37.996780+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796248237,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 22:55:38.173005+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796248538,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:00:38.351289+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796248838,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:05:38.550764+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796249138,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:10:38.728465+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796249438,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:15:38.869328+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796249738,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:20:38.965796+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796250038,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:26:25.069160+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796250385,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:31:34.420474+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796250694,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:37:51.403005+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796251071,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:42:51.529045+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796251371,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:47:51.662419+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796251671,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:52:51.805973+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796251971,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-02 23:57:51.926538+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796252271,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:02:52.133452+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796252572,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:07:52.281802+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796252872,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:12:52.458552+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796253172,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:17:52.637414+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796253472,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:23:32.589100+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796253812,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:28:32.788508+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796254112,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:33:32.959098+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796254412,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:38:33.075009+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796254713,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:43:33.292382+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796255013,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:48:33.484722+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796255313,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:53:33.614313+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796255613,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 00:58:33.779519+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796255913,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:03:33.919188+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796256213,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:08:34.133632+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796256514,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:13:34.240058+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796256814,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:18:34.347681+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796257114,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:23:34.484183+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796257414,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:28:34.671946+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796257714,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:33:34.844344+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796258014,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:38:35.037921+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796258315,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:43:35.187457+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796258615,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:48:35.331477+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796258915,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:53:35.439273+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796259215,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 01:58:35.636089+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796259515,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:03:35.749911+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796259815,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:08:35.911786+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796260115,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:13:36.043423+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796260416,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:18:36.188666+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796260716,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:23:36.333055+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796261016,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:28:36.473737+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796261316,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:33:36.620711+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796261616,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:38:36.808020+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796261916,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:43:36.953298+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796262216,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:48:37.048101+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796262517,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:53:37.173324+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796262817,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 02:58:37.331079+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796263117,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:03:37.457994+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796263417,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:08:37.627951+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796263717,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:13:37.792227+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796264017,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:18:37.841316+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796264317,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:23:38.107686+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796264618,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:28:38.280936+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796264918,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:33:38.391132+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796265218,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:38:38.598984+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796265518,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:43:38.716996+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796265818,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:48:38.867947+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796266118,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:53:39.013624+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796266419,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 03:58:39.113016+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796266719,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:03:39.240406+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796267019,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:08:39.388917+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796267319,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:13:39.582385+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796267619,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:18:39.686268+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796267919,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:23:39.871047+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796268219,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:28:40.030858+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796268520,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:33:40.191474+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796268820,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:38:40.358277+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796269120,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:43:40.460863+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796269420,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:48:40.557530+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796269720,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:53:40.685343+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796270020,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 04:58:40.888863+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796270320,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:03:41.069318+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796270621,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:08:41.235054+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796270921,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:13:41.447132+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796271221,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:18:41.629997+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796271521,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:23:41.857604+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796271821,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:28:42.025270+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796272122,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:33:42.193281+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796272422,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:38:42.314523+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796272722,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:45:40.687821+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796273140,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:50:41.506279+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796273441,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 05:55:41.620865+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796273741,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:00:41.920279+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796274041,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:05:42.642797+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796274342,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:10:42.972919+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796274642,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:15:43.099957+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796274943,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:20:43.350924+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796275243,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:25:43.781125+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796275543,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:30:44.058283+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796275844,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:35:44.128529+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796276144,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:40:44.580001+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796276444,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:45:45.161715+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796276745,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:50:45.173116+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796277045,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 06:55:45.354704+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796277345,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:00:45.587050+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796277645,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:05:45.714636+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796277945,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:10:45.956565+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796278245,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:15:46.392759+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796278546,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:20:51.528491+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796278851,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:25:55.822880+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796279155,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:31:00.990058+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796279460,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:36:01.317467+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796279761,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:41:01.594276+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796280061,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:46:01.826733+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796280361,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:51:02.107970+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796280662,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 07:56:02.242971+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796280962,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:01:02.515787+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796281262,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:06:03.084868+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796281563,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:11:03.342534+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796281863,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:16:03.683383+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796282163,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:21:04.089055+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796282464,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:26:04.326839+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796282764,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:31:04.593846+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796283064,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:36:05.600485+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796283365,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:41:06.505190+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796283666,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:46:06.959591+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796283966,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:51:07.328271+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796284267,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 08:56:07.654281+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796284567,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:01:08.062237+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796284868,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:06:08.332927+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796285168,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:11:08.505667+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796285468,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:17:30.964194+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796285850,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:22:31.174417+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796286151,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:27:32.380570+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796286452,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:32:33.545845+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796286753,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:37:35.312786+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796287055,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:42:36.601995+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796287356,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:47:37.694950+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796287657,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:52:38.592566+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796287958,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 09:57:41.214907+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796288261,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:02:48.807537+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796288568,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:07:51.537812+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796288871,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:12:53.513767+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796289173,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:17:54.183706+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796289474,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:22:55.381743+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796289775,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:27:56.476626+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796290076,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:32:57.421866+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796290377,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:37:58.457542+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796290678,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:43:02.374134+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796290982,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:52:11.921322+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796291531,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 10:57:13.775530+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796291833,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:02:15.629808+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796292135,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:07:18.386739+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796292438,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:12:19.024491+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796292739,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:17:40.577695+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796293060,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:22:43.342034+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796293363,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:27:44.700828+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796293664,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:32:47.384073+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796293967,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:37:48.419549+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796294268,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:42:49.264343+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796294569,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:47:50.335511+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796294870,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:52:51.185628+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796295171,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 11:57:53.430980+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796295473,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:02:56.289711+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796295776,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:08:01.440581+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796296081,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:13:05.101808+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796296385,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:18:07.908021+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796296687,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:23:10.113608+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796296990,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:28:13.331713+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796297293,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:33:15.540830+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796297595,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:38:17.790071+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796297897,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:43:20.557377+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796298200,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:48:21.026447+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796298501,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:53:23.802763+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796298803,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 12:58:24.897977+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796299104,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:03:27.149270+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796299407,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:08:30.041556+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796299710,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:13:32.445183+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796300012,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:18:34.652284+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796300314,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:23:37.163421+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796300617,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:28:39.473265+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796300919,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:33:39.829042+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796301219,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:38:42.717638+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796301522,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:43:44.930194+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796301824,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:48:48.592322+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796302128,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:53:50.381254+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796302430,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 13:58:53.702113+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796302733,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:03:55.231319+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796303035,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:08:55.463613+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796303335,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:14:00.576627+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796303640,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:19:00.673487+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796303940,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:24:00.838277+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796304240,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:29:01.309906+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796304541,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:34:01.514581+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796304841,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:39:04.275403+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796305144,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:44:06.250303+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796305446,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:49:09.728401+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796305749,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:54:11.488070+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796306051,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 14:59:12.202864+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796306352,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:04:14.371774+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796306654,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:09:16.296274+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796306956,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:14:18.674091+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796307258,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:19:21.836813+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796307561,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:24:24.591817+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796307864,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:29:28.205697+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796308168,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:34:31.162896+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796308471,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:39:34.072022+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796308774,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:44:35.689275+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796309075,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:49:39.144219+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796309379,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:54:40.531452+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796309680,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 15:59:44.234442+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796309984,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:02:20.717158+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796310140,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:09:47.692634+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796310587,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:14:51.168946+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796310891,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:19:54.101308+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796311194,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:22:57.006511+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796311377,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:30:01.501856+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796311801,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:35:04.426997+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796312104,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:40:05.301277+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796312405,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:45:09.648827+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796312709,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:50:10.359565+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796313010,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 16:55:12.908179+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796313312,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:00:15.507956+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796313615,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:05:18.122828+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796313918,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:10:20.633260+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796314220,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:15:23.267751+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796314523,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:20:26.185765+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796314826,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:25:29.194719+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796315129,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:30:33.623567+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796315433,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:35:35.663270+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796315735,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:40:39.432871+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796316039,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:45:40.830792+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796316340,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:50:44.324896+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796316644,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 17:55:46.059989+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796316946,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:00:50.381068+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796317250,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:05:53.009223+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796317553,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:10:56.537392+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796317856,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:14:36.581291+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796318076,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:21:03.433051+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796318463,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:26:05.278970+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796318765,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:31:09.798687+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796319069,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:36:13.150111+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796319373,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:41:19.316653+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796319679,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:46:20.105184+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796319980,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:51:23.465601+01:00",
+      "key": "power",
+      "v_num": 1.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796320283,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 18:55:24.555693+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796320524,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:01:29.365297+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796320889,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:06:33.805993+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796321193,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:11:35.576776+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796321495,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:16:39.531669+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796321799,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:21:42.911026+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796322102,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:26:46.107605+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796322406,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:31:50.550846+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796322710,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:36:53.553179+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796323013,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:41:54.350910+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796323314,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:46:54.513388+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796323614,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:51:54.709802+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796323914,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 19:56:55.665713+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796324215,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 20:01:59.776170+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796324519,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 20:07:00.248909+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796324820,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 20:12:01.836901+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796325121,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 20:18:25.870953+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796325505,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 20:23:30.109914+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796325810,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 20:28:30.224126+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796326110,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    },
+    {
+      "ts": "2026-12-03 20:33:30.286648+01:00",
+      "key": "power",
+      "v_num": 0.0,
+      "meta": {
+        "src": "mqtt",
+        "topic": "zigbee/0xa4c1383c15ca3e28",
+        "raw_key": "power",
+        "recv_ts": 1796326410,
+        "retained": false,
+        "topic_base": "zigbee/0xa4c1383c15ca3e28"
+      }
+    }
+  ],
+  "production_changed": false
+}

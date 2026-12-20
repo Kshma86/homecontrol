@@ -13,6 +13,8 @@ from radiator_manual_service import (ManualCommandError, RadiatorManualService,
 ID = '4d5d6edb-65bb-4447-81c7-7fce750ebae4'
 ID2 = '4d5d6edb-65bb-4447-81c7-7fce750ebae5'
 BODY = dict(request_id=ID, system_mode='heat', occupied_heating_setpoint=20)
+BINDING = dict(thermostat={'topic_base': 'zigbee/0xa4c1385b77eef48c'},
+               window={'topic_base': 'zigbee/0x2222222222222222'}, manual_control_enabled=True)
 
 
 class ValidationTest(unittest.TestCase):
@@ -48,9 +50,13 @@ class ManualServiceTest(unittest.TestCase):
     def setUp(self):
         self.rows = {}
         self.states = []
-        self.binding = dict(entity_id=2, ext_id='0xa4c1385b77eef48c', model='TRV-ZBT', topic_base='zigbee/0xa4c1385b77eef48c')
+        self.binding = dict(entity_id=2, thermostat_entity_id=2, window_entity_id=3,
+                            monitor_only=True, target_temperature=20, platform='zigbee',
+                            ext_id='0xa4c1385b77eef48c', model='TRV-ZBT', topic_base='zigbee/0xa4c1385b77eef48c',
+                            window_ext_id='0x2222222222222222', window_platform='zigbee',
+                            window_topic_base=BINDING['window']['topic_base'])
         self.publisher = Mock(return_value=(True, 'published'))
-        self.service = RadiatorManualService(self.all, self.one, self.execute, self.publisher)
+        self.service = RadiatorManualService(self.all, self.one, self.execute, self.publisher, binding_config=BINDING)
         clock = patch('radiator_manual_service.time.time', return_value=1001); clock.start(); self.addCleanup(clock.stop)
 
     def one(self, sql, params=()):
@@ -94,7 +100,7 @@ class ManualServiceTest(unittest.TestCase):
         self.service.submit(BODY)
         for status in ('pending', 'published', 'unconfirmed', 'observed'):
             self.rows[ID]['status'] = status
-            restarted = RadiatorManualService(self.all, self.one, self.execute, self.publisher)
+            restarted = RadiatorManualService(self.all, self.one, self.execute, self.publisher, binding_config=BINDING)
             self.assertEqual(restarted.submit(BODY)['status'], status)
         self.publisher.assert_called_once()
 
@@ -116,6 +122,25 @@ class ManualServiceTest(unittest.TestCase):
         self.service.execute_one = Mock(side_effect=TimeoutError('database unavailable'))
         with self.assertRaises(TimeoutError): self.service.submit(BODY)
         self.publisher.assert_not_called()
+
+    def test_manual_opt_in_required_and_unconfigured_tick_does_no_io(self):
+        for binding in (None, {**BINDING, 'manual_control_enabled': False}):
+            forbidden = Mock(side_effect=AssertionError('Disabled I/O'))
+            with patch('radiator_manual_service.load_binding', return_value=binding):
+                service = RadiatorManualService(forbidden, forbidden, forbidden, forbidden)
+            service.tick()
+            self.assertFalse(service.state_payload()['available'])
+            with self.assertRaises(ManualCommandError):
+                service.submit(BODY)
+            forbidden.assert_not_called()
+
+    def test_another_explicit_installation_uses_its_own_exact_topic(self):
+        other = deepcopy(BINDING)
+        other['thermostat']['topic_base'] = 'zigbee/0x1111111111111111'
+        self.binding.update(ext_id='0x1111111111111111', topic_base=other['thermostat']['topic_base'])
+        service = RadiatorManualService(self.all, self.one, self.execute, self.publisher, binding_config=other)
+        service.submit(BODY)
+        self.assertEqual(self.publisher.call_args.args[0], 'zigbee/0x1111111111111111/set')
 
     def test_transport_failure_is_uncertain_and_never_retried(self):
         for result in (False, RuntimeError('socket timeout')):

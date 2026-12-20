@@ -1,0 +1,25 @@
+{
+  "production_changed": false,
+  "selected_runtime": {
+    "backend": {
+      "same_container_id": true,
+      "same_image": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "hc_ingest": {
+      "same_container_id": true,
+      "same_image": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "frontend": {
+      "same_container_id": true,
+      "same_image": true,
+      "healthy": true,
+      "restart_count": 0
+    }
+  },
+  "lab_cleanup_verified": true,
+  "growatt_runtime_recheck_performed": false
+}

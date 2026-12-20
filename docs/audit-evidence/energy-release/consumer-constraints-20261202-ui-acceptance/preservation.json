@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "original_sources_verified": 785,
+  "mismatches": [],
+  "previous_evidence_verified": {
+    "consumer-constraints-20261202": 150,
+    "consumer-constraints-20261202-full-preflight": 3,
+    "consumer-constraints-20261202-execution": 4
+  }
+}

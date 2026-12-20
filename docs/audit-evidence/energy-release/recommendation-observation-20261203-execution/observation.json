@@ -1,0 +1,50 @@
+{
+  "available": true,
+  "ok": true,
+  "report": {
+    "actual_savings_huf": null,
+    "actual_savings_kwh": null,
+    "can_issue_energy_commands": false,
+    "channels": [
+      {
+        "basis": "device_counter",
+        "causal_savings_verified": false,
+        "coverage_ratio": 0,
+        "covered_seconds": 0,
+        "estimated": false,
+        "issues": [],
+        "known_energy_kwh": null,
+        "metric_key": "energy_kwh",
+        "physical_time_verified": false,
+        "rows": 0,
+        "state": "pending"
+      },
+      {
+        "basis": "hc_power_integration",
+        "causal_savings_verified": false,
+        "coverage_ratio": 0,
+        "covered_seconds": 0,
+        "estimated": true,
+        "issues": [],
+        "known_energy_kwh": null,
+        "metric_key": "energy_calc_kwh",
+        "physical_time_verified": false,
+        "rows": 0,
+        "state": "pending"
+      }
+    ],
+    "entity_id": 123,
+    "expected_task_energy_kwh": 0.064,
+    "generated_at": "2026-12-03T10:19:56.706936+00:00",
+    "period": {
+      "end": "2026-12-03T10:45:00+00:00",
+      "start": "2026-12-03T10:15:00+00:00"
+    },
+    "period_complete": false,
+    "read_only": true,
+    "recommendation_revision": 1,
+    "recommendation_sha256": "60ffb90d9b36ade431bce9809023669579138485208b1d1d08a1c29c62da3030",
+    "schema": "hc.energy.recommendation.observation.v1",
+    "task_execution_verified": false
+  }
+}

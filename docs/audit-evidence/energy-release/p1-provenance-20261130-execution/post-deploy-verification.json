@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "scope": "post_deploy_read_only_verification",
+  "checks_changed_production": false,
+  "growatt_runtime_recheck_performed": false,
+  "runtime": {
+    "backend": {
+      "container_id": "610457061dcc7a3d1746f6741e147d681fa8000678b249265b85ba4402adbd30",
+      "image": "sha256:0aa2819277b5ddffd98144c8ace4d66194aec9ea3df49b246bf4f92045db8c86",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-11-30T18:52:54.480386496Z",
+      "oom_killed": false
+    },
+    "hc_ingest": {
+      "container_id": "2aaddb250fcd55295da50764811255e89880ca0fdcd44c1fd5a3769fbe65316e",
+      "image": "sha256:017310dbdf5792f1c14df26ef078605e6104510418fdae810ebd4001700c3d89",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-11-30T18:52:54.331313922Z",
+      "oom_killed": false
+    },
+    "frontend": {
+      "container_id": "a8af9a4df210a26167fb2078251826ac25ee6bf0c25cfa181ee475019677e431",
+      "image": "sha256:c110b2b1ff6d45c82feb01695ebe33fec47ee273bafce5d9eef824df2b3ef5ea",
+      "healthy": true,
+      "restart_count": 0,
+      "started_at": "2026-11-30T18:52:54.66807991Z",
+      "oom_killed": false
+    }
+  },
+  "promoted_compose_matches": true,
+  "backend_ready_and_workers_200": true,
+  "served_frontend_index_matches": true,
+  "database": {
+    "checked_at": "2026-11-30T19:54:08.792161+01:00",
+    "sidecar_present": true,
+    "view_present": true,
+    "parent_append_only": true,
+    "sidecar_append_only": true,
+    "sidecar_rows": 7,
+    "newest_sidecar_received_at": "2026-11-30T19:54:03.329573+01:00",
+    "newest_sidecar_age_seconds": 5.462588,
+    "sidecar_origins": {
+      "measured": 7
+    }
+  }
+}

@@ -3,17 +3,30 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from zoneinfo import ZoneInfo
 from utility_service import period_bounds
+from p1_contract import SUPPORTED_RECORDING_VERSIONS
 
 ZONE = ZoneInfo('Europe/Budapest')
 KEYS = ('active_import_energy_total', 'active_export_energy_total')
 MAX_DAILY_ROWS = 100000
+MAX_TREND_TAIL_ROWS = 2000
 BOUNDARY_SECONDS = 60
-COLUMNS = '''received_at,contract_version,invalid_fields,
+# The recorder refreshes each energy register at least every 300 seconds.
+# Allow one delivery interval; never give a held value a new measurement time.
+ENERGY_HOLD_SECONDS = 360
+# This identity survives the ingest's sanitized field_values contract, including
+# samples already stored by firmware 0.9.2 on the ordinary telemetry topic.
+SIMULATED_METER_SERIAL = 'SIMULATED-METER'
+COLUMNS = '''received_at,contract_version,invalid_fields,recording_mode,continuity_break,topic,
+    field_values ? 'active_import_energy_total' imported_stored,
+    field_values ? 'active_export_energy_total' exported_stored,
     field_values->>'active_import_energy_total' imported,
     field_values->>'active_export_energy_total' exported,
     field_values->>'meter_serial_number' meter_serial,
     field_values->>'cosem_logical_device_name' logical_device'''
-PAIRED = "adapter_key='ada-1' and field_values ?& array['active_import_energy_total','active_export_energy_total']"
+PAIRED = ("adapter_key='ada-1' and field_values ?& array['active_import_energy_total','active_export_energy_total']"
+          f" and coalesce(field_values->>'meter_serial_number','') <> '{SIMULATED_METER_SERIAL}'")
+REAL = ("adapter_key='ada-1'"
+        f" and coalesce(field_values->>'meter_serial_number','') <> '{SIMULATED_METER_SERIAL}'")
 
 
 def counter(value):
@@ -27,13 +40,61 @@ def counter(value):
 
 
 def point(row):
-    if not row or row['contract_version'] != 1 or any(k in (row.get('invalid_fields') or ()) for k in KEYS):
+    if row and row.get('meter_serial') == SIMULATED_METER_SERIAL:
+        return None
+    if not row or row['contract_version'] not in SUPPORTED_RECORDING_VERSIONS or any(k in (row.get('invalid_fields') or ()) for k in KEYS):
         return None
     imported, exported = counter(row.get('imported')), counter(row.get('exported'))
     if imported is None or exported is None or not (row.get('meter_serial') or row.get('logical_device')):
         return None
-    return dict(at=row['received_at'], imported=imported, exported=exported,
+    times = row.get('_counter_times', dict(imported=row['received_at'], exported=row['received_at']))
+    return dict(at=max(times.values()), imported=imported, exported=exported,
+                counter_times=times, estimated=len(set(times.values())) > 1,
                 identity=(row.get('meter_serial'), row.get('logical_device')), origin='p1')
+
+
+def counter_rows(rows):
+    """Reconstruct sparse registers, keeping explicit missing/invalid barriers.
+
+    Only an omitted key in a thinned row may retain its previous value. A new
+    source, identity, unknown contract or recorder discontinuity clears both.
+    Full/checkpoint rows replace both, including explicit nulls. Reset evidence
+    is kept even when the other register is missing at the time of the drop.
+    """
+    values, times, last_values = {}, {}, {}
+    context = None
+    result = []
+    for row in rows:
+        identity = (row.get('meter_serial'), row.get('logical_device'))
+        if identity[0] == SIMULATED_METER_SERIAL or not any(identity):
+            values, times, last_values, context = {}, {}, {}, None
+            if identity[0] != SIMULATED_METER_SERIAL:
+                result.append(dict(row, imported=None, exported=None, _integrity_error=False))
+            continue
+        current = (identity, row.get('topic'), row['contract_version'])
+        if current != context or row.get('continuity_break'):
+            values, times = {}, {}
+        # Comparing real cumulative counters across reconnects is still valid;
+        # comparing different meter identities is not.
+        identity_changed = bool(context and identity != context[0])
+        if identity_changed:
+            last_values = {}
+        context = current
+        bad_version = row['contract_version'] not in SUPPORTED_RECORDING_VERSIONS
+        reset = identity_changed
+        for name, key in zip(('imported', 'exported'), KEYS):
+            stored = row.get(name+'_stored', True) or row.get('recording_mode') != 'thinned'
+            if stored:
+                value = None if bad_version or key in (row.get('invalid_fields') or ()) else counter(row.get(name))
+                if value is not None:
+                    reset |= name in last_values and value < last_values[name]
+                    last_values[name] = value
+                values[name], times[name] = value, row['received_at']
+            if name in times and (row['received_at']-times[name]).total_seconds() > ENERGY_HOLD_SECONDS:
+                values[name] = None
+        result.append(dict(row, **{name:values.get(name) for name in ('imported','exported')},
+                           _counter_times=dict(times), _integrity_error=reset))
+    return result
 
 
 def same_meter(a, b):
@@ -50,7 +111,9 @@ def midnight(day):
 
 def at_boundary(rows, target):
     """Only interpolate a short, observed interval around a clock boundary."""
-    valid = [p for row in rows if (p := point(row)) is not None]
+    # Held registers are not simultaneous boundary observations. Interpolating
+    # them would invent a midnight reading from different measurement times.
+    valid = [p for row in rows if (p := point(row)) is not None and not p['estimated']]
     exact = next((p for p in valid if p['at'] == target), None)
     if exact:
         return dict(exact, estimated=False)
@@ -61,6 +124,11 @@ def at_boundary(rows, target):
     a, b = before[-1], after[0]
     seconds = (b['at'] - a['at']).total_seconds()
     if not 0 < seconds <= BOUNDARY_SECONDS or not same_meter(a,b) or not increasing(a,b):
+        return None
+    if any(row.get('continuity_break') or point(row) is None
+           or any(k in (row.get('invalid_fields') or ()) for k in KEYS)
+           or (row.get('meter_serial'),row.get('logical_device')) != a['identity']
+           for row in rows if a['at'] < row['received_at'] <= b['at']):
         return None
     fraction = Decimal(str((target-a['at']).total_seconds())) / Decimal(str(seconds))
     return dict(at=target,identity=a['identity'],origin='p1_boundary',estimated=True,
@@ -98,20 +166,25 @@ def difference(opening, closing, *, partial=False):
         return unknown('A számláló csökkent; a mérőazonosságot vagy az óracserét ellenőrizni kell.')
     imported,exported=closing['imported']-opening['imported'],closing['exported']-opening['exported']
     value=lambda number:float(round(number,3))
+    asynchronous = (opening.get('estimated',False) and opening['origin']=='p1') or closing.get('estimated',False)
     return dict(import_kwh=value(imported),export_kwh=value(exported),balance_kwh=value(exported-imported),
-                estimated=opening.get('estimated',False),partial=partial,reason=None,
+                estimated=opening.get('estimated',False) or closing.get('estimated',False),partial=partial,
+                reason='A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.' if asynchronous else None,
                 observed_start=opening['at'].isoformat(),observed_end=closing['at'].isoformat(),
                 opening_source=opening['origin'],opening_bracket=opening.get('bracket'),
                 opening_import_kwh=value(opening['imported']),opening_export_kwh=value(opening['exported']),
-                current_import_kwh=value(closing['imported']),current_export_kwh=value(closing['exported']))
+                current_import_kwh=value(closing['imported']),current_export_kwh=value(closing['exported']),
+                registers_asynchronous=asynchronous,
+                current_import_at=closing.get('counter_times',{}).get('imported',closing['at']).isoformat(),
+                current_export_at=closing.get('counter_times',{}).get('exported',closing['at']).isoformat())
 
 
 def daily_balance(rows, start, closing):
     if not closing or closing['at'] < start:
         return unknown('A mai napra még nincs érvényes P1-számlálópár.')
-    relevant=[r for r in rows if r['received_at']<=closing['at']]
+    relevant=[r for r in counter_rows(rows) if r['received_at']<=closing['at']]
     valid=[p for row in relevant if (p:=point(row)) is not None]
-    today=[p for p in valid if p['at']>=start]
+    today=[p for p in valid if min(p['counter_times'].values())>=start]
     if not today:
         return unknown('A mai napra még nincs érvényes P1-számlálópár.')
     opening=at_boundary(relevant,start)
@@ -121,9 +194,47 @@ def daily_balance(rows, start, closing):
     if opening['at'] == closing['at']:
         return unknown('A napi egyenleghez még legalább két külön időpontú számlálópár szükséges.')
     span=[p for p in valid if opening['at']<=p['at']<=closing['at']]
-    if any(not same_meter(p,closing) for p in span) or any(not increasing(a,b) for a,b in zip(span,span[1:])):
+    if (any(not same_meter(p,closing) for p in span) or any(not increasing(a,b) for a,b in zip(span,span[1:]))
+            or any(r.get('_integrity_error') for r in relevant if opening['at']<r['received_at']<=closing['at'])):
         return unknown('A mai adatokban mérőváltás vagy számláló-visszaesés látszik; nem számolható össze biztonságosan.',integrity_error=True)
     return difference(opening,closing,partial=partial)
+
+
+def saldo_trends(rows, start, today, opening, closing, annual, daily):
+    """Bounded day-end observations; never interpolate across missing days."""
+    groups = {}
+    for row in rows:
+        groups.setdefault(row['day'], []).append(row)
+    annual_points, daily_points = [], []
+    previous = None
+    for offset in range((today-start).days+1):
+        day = start+timedelta(days=offset)
+        samples = groups.get(day, [])
+        reconstructed = counter_rows(samples) if len(samples) <= MAX_TREND_TAIL_ROWS else []
+        end = closing if day == today else point(reconstructed[-1]) if reconstructed else None
+        if end and end['at'].astimezone(ZONE).date() != day:
+            end = None
+        safe = bool(end and closing and same_meter(end, closing)
+                    and not any(r.get('_integrity_error') for r in reconstructed))
+        yearly = difference(opening, end) if safe and opening and annual['balance_kwh'] is not None else unknown('Nincs adat.')
+        if day == today and end:
+            yearly, change = annual, daily
+        elif (safe and previous and same_meter(previous, end)
+              and previous['at'] >= midnight(day)-timedelta(seconds=ENERGY_HOLD_SECONDS)
+              and end['at'] >= midnight(day+timedelta(days=1))-timedelta(seconds=ENERGY_HOLD_SECONDS)):
+            change = difference(previous, end)
+            # Day-end samples need not coincide with midnight. Keep their actual
+            # interval and label this as an approximate daily change.
+            change['estimated'] = True
+        else:
+            change = unknown('Nincs két egymást követő napi záróállás.')
+        def entry(value):
+            return dict(date=day.isoformat(), at=end['at'].isoformat() if end else None,
+                        **{key:value.get(key) for key in ('balance_kwh','estimated','partial','observed_start','observed_end')})
+        annual_points.append(entry(yearly))
+        daily_points.append(entry(change))
+        previous = end if safe else None
+    return dict(annual=annual_points, daily=daily_points)
 
 
 class ElectricitySaldoService:
@@ -147,11 +258,18 @@ class ElectricitySaldoService:
             billing_start=midnight(start)
             cur.execute('select * from hc.utility_reading where meter_id=%s and read_on<=%s order by read_on',(meter['id'],today))
             readings=cur.fetchall()
-            cur.execute(f'select {COLUMNS} from hc.utility_p1_sample where {PAIRED} and received_at<=%s order by received_at desc,sample_id desc limit 1',(now,))
+            cur.execute(f'select {COLUMNS} from hc.utility_p1_sample where {REAL} and received_at<=%s order by received_at desc,sample_id desc limit 1',(now,))
             latest=cur.fetchone()
-            closing=point(latest)
-            cur.execute(f'select {COLUMNS} from hc.utility_p1_sample where {PAIRED} and received_at>=%s and received_at<=%s order by received_at,sample_id limit %s',
-                        (day_start-timedelta(seconds=BOUNDARY_SECONDS),now,MAX_DAILY_ROWS+1))
+            if latest:
+                cur.execute(f'select {COLUMNS} from hc.utility_p1_sample where {REAL} and received_at>=%s and received_at<=%s order by received_at,sample_id limit %s',
+                            (latest['received_at']-timedelta(seconds=ENERGY_HOLD_SECONDS),now,MAX_DAILY_ROWS+1))
+                tail=cur.fetchall()
+                reconstructed=counter_rows(tail) if len(tail)<=MAX_DAILY_ROWS else []
+                closing=point(reconstructed[-1]) if reconstructed else None
+            else:
+                closing=None
+            cur.execute(f'select {COLUMNS} from hc.utility_p1_sample where {REAL} and received_at>=%s and received_at<=%s order by received_at,sample_id limit %s',
+                        (day_start-timedelta(seconds=ENERGY_HOLD_SECONDS),now,MAX_DAILY_ROWS+1))
             daily_rows=cur.fetchall()
             cur.execute(f'select {COLUMNS} from hc.utility_p1_sample where {PAIRED} and received_at>=%s and received_at<=%s order by received_at,sample_id limit 1',
                         (billing_start,now))
@@ -159,6 +277,27 @@ class ElectricitySaldoService:
             cur.execute(f'select {COLUMNS} from hc.utility_p1_sample where {PAIRED} and received_at>=%s and received_at<=%s order by received_at,sample_id limit 200',
                         (billing_start-timedelta(seconds=BOUNDARY_SECONDS),min(now,billing_start+timedelta(seconds=BOUNDARY_SECONDS))))
             boundary_rows=cur.fetchall()
+            # Two index seeks per day, followed by at most 360 seconds of rows.
+            # Do not scan or transfer a year's full telemetry history.
+            days = [start+timedelta(days=i) for i in range((today-start).days)]
+            history_rows = []
+            if days:
+                cur.execute(f'''select bucket.day, tail.*
+                    from unnest(%s::date[], %s::timestamptz[], %s::timestamptz[])
+                        as bucket(day, start_at, end_at)
+                    cross join lateral (
+                        select received_at from hc.utility_p1_sample
+                        where {REAL} and received_at>=bucket.start_at and received_at<bucket.end_at
+                        order by received_at desc,sample_id desc limit 1
+                    ) latest
+                    cross join lateral (
+                        select {COLUMNS} from hc.utility_p1_sample
+                        where {REAL} and received_at>=greatest(bucket.start_at,latest.received_at-interval '360 seconds')
+                            and received_at<=latest.received_at
+                        order by received_at,sample_id limit %s
+                    ) tail order by bucket.day, tail.received_at''',
+                    (days, [midnight(d) for d in days], [midnight(d+timedelta(days=1)) for d in days], MAX_TREND_TAIL_ROWS+1))
+                history_rows=cur.fetchall()
         annual=unknown('Az elszámolási fordulóhoz még nincs nyitó óraállás.')
         daily=daily_balance(daily_rows,day_start,closing) if len(daily_rows)<=MAX_DAILY_ROWS else unknown('A napi adatmennyiség meghaladja a feldolgozási korlátot.')
         opening=manual_opening(readings,start)
@@ -185,11 +324,12 @@ class ElectricitySaldoService:
                 annual=unknown('A P1-állás kisebb a rögzített óraállásnál; ellenőrizni kell a mérőazonosságot.')
             else:
                 annual=difference(opening,closing)
+        trends=saldo_trends(history_rows,start,today,opening,None if mismatch else closing,annual,daily)
         return dict(ok=True,available=True,timezone='Europe/Budapest',generated_at=now.isoformat(),
                     meter_id=meter['id'],meter_name=meter['name'],billing_month=meter['billing_month'],billing_day=meter['billing_day'],
                     billing_start=start.isoformat(),billing_end=end.isoformat(),days_to_turnover=(end-today).days,
                     last_sample_at=closing['at'].isoformat() if closing else None,
-                    daily=dict(start=day_start.isoformat(),**daily),annual=annual,
+                    daily=dict(start=day_start.isoformat(),**daily),annual=annual,trends=trends,
                     formula='export_minus_import')
 
 

@@ -1,0 +1,190 @@
+{
+  "ok": true,
+  "result": {
+    "processed_samples": 30244,
+    "algorithm_version": 1,
+    "revision": "lab-scale-replay-r2"
+  },
+  "seconds": 16.53083697310649,
+  "sql": {
+    "other": {
+      "calls": 3,
+      "seconds": 0.0010135169140994549
+    },
+    "raw_page": {
+      "calls": 32,
+      "seconds": 0.6327879722230136
+    },
+    "hour_write": {
+      "calls": 30241,
+      "seconds": 7.950452123768628
+    },
+    "marker": {
+      "calls": 31,
+      "seconds": 0.7788613745942712
+    },
+    "counter_write": {
+      "calls": 3,
+      "seconds": 0.0012699782382696867
+    }
+  },
+  "progress": [
+    {
+      "page": 1,
+      "seconds": 0.001,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.0010135169140994549
+        }
+      }
+    },
+    {
+      "page": 6,
+      "seconds": 2.734,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.0010135169140994549
+        },
+        "raw_page": {
+          "calls": 5,
+          "seconds": 0.11093999375589192
+        },
+        "hour_write": {
+          "calls": 4997,
+          "seconds": 1.3157636728137732
+        },
+        "marker": {
+          "calls": 5,
+          "seconds": 0.12162047764286399
+        }
+      }
+    },
+    {
+      "page": 11,
+      "seconds": 5.468,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.0010135169140994549
+        },
+        "raw_page": {
+          "calls": 10,
+          "seconds": 0.21177277085371315
+        },
+        "hour_write": {
+          "calls": 9997,
+          "seconds": 2.639939592219889
+        },
+        "marker": {
+          "calls": 10,
+          "seconds": 0.24815082782879472
+        }
+      }
+    },
+    {
+      "page": 16,
+      "seconds": 8.197,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.0010135169140994549
+        },
+        "raw_page": {
+          "calls": 15,
+          "seconds": 0.3234541844576597
+        },
+        "hour_write": {
+          "calls": 14997,
+          "seconds": 3.941613681614399
+        },
+        "marker": {
+          "calls": 15,
+          "seconds": 0.3801921356935054
+        }
+      }
+    },
+    {
+      "page": 21,
+      "seconds": 10.939,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.0010135169140994549
+        },
+        "raw_page": {
+          "calls": 20,
+          "seconds": 0.42048724740743637
+        },
+        "hour_write": {
+          "calls": 19997,
+          "seconds": 5.266441666521132
+        },
+        "marker": {
+          "calls": 20,
+          "seconds": 0.5122851678170264
+        }
+      }
+    },
+    {
+      "page": 26,
+      "seconds": 13.651,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.0010135169140994549
+        },
+        "raw_page": {
+          "calls": 25,
+          "seconds": 0.5262669019866735
+        },
+        "hour_write": {
+          "calls": 24997,
+          "seconds": 6.564158311113715
+        },
+        "marker": {
+          "calls": 25,
+          "seconds": 0.6435804832726717
+        }
+      }
+    },
+    {
+      "page": 31,
+      "seconds": 16.375,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.0010135169140994549
+        },
+        "raw_page": {
+          "calls": 30,
+          "seconds": 0.6087179412133992
+        },
+        "hour_write": {
+          "calls": 29997,
+          "seconds": 7.885980436811224
+        },
+        "marker": {
+          "calls": 30,
+          "seconds": 0.7723296266049147
+        }
+      }
+    }
+  ],
+  "raw_unchanged": true,
+  "raw": {
+    "rows": 30244,
+    "sha256": "f2fdb07ef4f65a77ce1906861bfccd094e6492dd16b767a0180c202c702a10e0"
+  },
+  "counters": {
+    "rows": 3,
+    "sha256": "581efd9f3b63a41dbf06428f997ae0cf521e54ad2f8998b3b1749d01023b9ef9"
+  },
+  "hours": {
+    "rows": 504,
+    "sha256": "aa163955c8349bf582375667afc590cfe105147683ebb3fa7145aab6bc688d36"
+  },
+  "production_changed": false,
+  "weekly_fixture_only": true
+}

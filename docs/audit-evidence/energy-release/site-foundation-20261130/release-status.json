@@ -1,0 +1,20 @@
+{
+  "artifact_checks_passed": true,
+  "release_ready": false,
+  "full_preflight_complete": false,
+  "protected_env_resolved": false,
+  "can_deploy_now": false,
+  "phase": "awaiting_root_read_only_preflight",
+  "site_activation_included": false,
+  "production_changed": false,
+  "annual_replay_rows": 1059963,
+  "annual_replay_seconds": 957.9961395710707,
+  "annual_restore_seconds": 28.055,
+  "full_new_cluster_hash_grant_index_match": true,
+  "runtime_scenarios": 24,
+  "frontend_tests": 561,
+  "helper_tests": 23,
+  "all_locked_runtime_versions_match": true,
+  "old_image_rollback_lab_passed": true,
+  "sudo_noninteractive_available": false
+}

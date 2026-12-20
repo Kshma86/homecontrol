@@ -1,0 +1,37 @@
+{
+  "schema": "hc.clock-repair.v1",
+  "compose_file": "/srv/docker/homecontrol/infra/docker-compose.yml",
+  "compose_sha256": "f3e6d94b5b5da48ef1866a50f603c7405cf30e4d000ae3abe98475a53367c996",
+  "containers": {
+    "homecontrol-backend": {
+      "id": "87b22b0bbfa62deffa1236bdd4e2cac5a538189b8425324d9058c630ae6cee92",
+      "image": "sha256:bf64dfc029e29555b6e0ee6e5cff9be91683ffbd3a67c38745d0fcba5cfe7e3f",
+      "restart_count": 0
+    },
+    "homecontrol-frontend": {
+      "id": "c5ba71bd6c6b48b913b4eac1df7dbd55cfd4cfeb0c24efab7bd9b952c6821b3c",
+      "image": "sha256:d23e29c09397b4d57733ec233220f2f847cf3880c9b65627e63d39a82523eab3",
+      "restart_count": 0
+    },
+    "homecontrol-ingest": {
+      "id": "00baa96b7589cb9bf14073ad91290eee2dc48e6fc6ac1bafc746eabba820b261",
+      "image": "sha256:11489bfcfd9edacc557104393ed3670b0b159d64f60792e3665121953e93974b",
+      "restart_count": 0
+    },
+    "homecontrol-ha-growatt-poller": {
+      "id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+      "image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+      "restart_count": 0
+    }
+  },
+  "timesync_config_sha256": "f674fba81b81f3c3f19a0a169505e8b68a6b446565ea05ced278902ac9bab4df",
+  "target": "/etc/systemd/timesyncd.conf.d/60-homecontrol-ntp.conf",
+  "servers": [
+    "ntp.ubuntu.com",
+    "time.cloudflare.com"
+  ],
+  "maximum_offset_seconds": 60,
+  "agreement_tolerance_seconds": 0.25,
+  "post_sync_tolerance_seconds": 0.5,
+  "wait_seconds": 90
+}

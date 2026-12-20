@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "live_readonly": true,
+  "static_injection": false,
+  "api_injection": false,
+  "viewports": [],
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('section.energy-workbench').getByText('24 órás becslés · előző napok megfigyelései alapján', { exact: true })\n\n    at /lab/browser.cjs:16:92"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "hc.grott.topology.v1",
+  "recorded_at": "2026-12-01T15:29:01.146195+00:00",
+  "source": "user_confirmation",
+  "ont_to_be550": "direct_cable",
+  "intermediate_switch_or_firewall_present": false,
+  "existing_passive_capture_point_verified": false,
+  "spare_managed_switch_model": null,
+  "switch_availability_question_sent": true,
+  "logger_identity_verified": false,
+  "logger_destination_change_proposed": false,
+  "network_rewiring_performed": false,
+  "capture_started": false,
+  "production_changed": false,
+  "cutover_allowed": false,
+  "pending": "Identify any existing spare managed switch and verify its mirroring, link-speed and capture compatibility before a concrete network-change plan."
+}

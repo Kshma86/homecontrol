@@ -1,0 +1,65 @@
+{
+  "context": {
+    "issues": [],
+    "observation": {
+      "domain_reservations": [
+        "play:outdoor"
+      ],
+      "entity_id": 4,
+      "history_limit": 1001,
+      "history_rows_examined": 55,
+      "is_on": false,
+      "issues": [],
+      "last_changed_at": "2026-12-03T18:38:51.167942+01:00",
+      "last_changed_earliest_at": "2026-12-03T18:09:02.771502+01:00",
+      "manual_override_active": true,
+      "observed_at": "2026-12-03T20:33:54.701463+01:00",
+      "override_basis": "current_hc_play_light_channel",
+      "time_basis": "bracketed_received_switch_observations"
+    },
+    "profile": {
+      "can_issue_energy_commands": false,
+      "capability_basis": "configured_metric_inventory",
+      "constraints_complete": false,
+      "device_id": 4,
+      "electrical_measurement_mapping": true,
+      "energy_control_approved": false,
+      "energy_mapping": true,
+      "entity_id": 4,
+      "exclusion_reasons": [
+        "energy_profile_not_approved",
+        "safety_constraints_not_validated",
+        "existing_domain_automation"
+      ],
+      "existing_automation": [
+        "play:outdoor",
+        "scheduler_enabled"
+      ],
+      "existing_policy": {
+        "max_off_minutes": 90,
+        "max_on_minutes": 35,
+        "min_off_minutes": 20,
+        "min_on_minutes": 12,
+        "scheduler_mode": "window",
+        "window_end": "18:00",
+        "window_start": "16:00"
+      },
+      "kind": "switch_candidate",
+      "location": "Nappali",
+      "name": "Konnektor",
+      "platform": "zigbee",
+      "power_mapping": true,
+      "switch_command_supported": true,
+      "switch_mapping": true
+    }
+  },
+  "draft": null,
+  "history": [],
+  "ok": true,
+  "readiness": {
+    "missing": [
+      "draft_required"
+    ],
+    "ready": false
+  }
+}

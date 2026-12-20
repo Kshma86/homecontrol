@@ -1,0 +1,95 @@
+[
+  {
+    "file": "lab-scale-annual-r1-day-plans.json",
+    "statements": [
+      {
+        "execution_ms": 0.023,
+        "pending_probe_loops": [],
+        "indexes": [
+          "energy_site_revision_effective_from_key"
+        ]
+      },
+      {
+        "execution_ms": 4.154,
+        "pending_probe_loops": [],
+        "indexes": [
+          "ix_energy_site_counter_period"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lab-scale-annual-r1-month-plans.json",
+    "statements": [
+      {
+        "execution_ms": 0.033,
+        "pending_probe_loops": [],
+        "indexes": [
+          "energy_site_revision_effective_from_key"
+        ]
+      },
+      {
+        "execution_ms": 64.374,
+        "pending_probe_loops": [
+          {
+            "name": "SubPlan 1",
+            "loops": 3
+          }
+        ],
+        "indexes": [
+          "ix_energy_site_unprocessed_rollup"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lab-scale-annual-r1-year-plans.json",
+    "statements": [
+      {
+        "execution_ms": 0.023,
+        "pending_probe_loops": [],
+        "indexes": [
+          "energy_site_revision_effective_from_key"
+        ]
+      },
+      {
+        "execution_ms": 62.593,
+        "pending_probe_loops": [
+          {
+            "name": "SubPlan 1",
+            "loops": 3
+          }
+        ],
+        "indexes": [
+          "ix_energy_site_unprocessed_rollup"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lab-scale-replay-r2-year-plans.json",
+    "statements": [
+      {
+        "execution_ms": 0.029,
+        "pending_probe_loops": [],
+        "indexes": [
+          "energy_site_revision_effective_from_key"
+        ]
+      },
+      {
+        "execution_ms": 2.605,
+        "pending_probe_loops": [
+          {
+            "name": "SubPlan 1",
+            "loops": 3
+          }
+        ],
+        "indexes": [
+          "energy_site_counter_rollup_pkey",
+          "energy_site_hour_rollup_pkey",
+          "ix_energy_site_unprocessed_rollup"
+        ]
+      }
+    ]
+  }
+]

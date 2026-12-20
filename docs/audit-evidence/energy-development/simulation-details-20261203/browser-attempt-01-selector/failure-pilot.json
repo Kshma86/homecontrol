@@ -1,0 +1,21 @@
+{
+  "available": true,
+  "ok": true,
+  "pilot": {
+    "channel": {
+      "enabled": false,
+      "entity_id": 867,
+      "manual_until": null,
+      "manual_value": false,
+      "slot": "second",
+      "window_end": "23:00:00",
+      "window_start": "17:00:00"
+    },
+    "channel_sha256": "e159c86ad39bc4bf3109a7ebaa548530074be366d48e383fcbaf6dd3cda97415",
+    "confirmation_basis": "post_command_state_observation_not_device_correlated_ack",
+    "empty_socket_only": true,
+    "entity_id": 867,
+    "run_seconds": 900,
+    "session": null
+  }
+}

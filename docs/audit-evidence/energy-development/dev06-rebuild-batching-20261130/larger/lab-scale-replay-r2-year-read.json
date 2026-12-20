@@ -1,0 +1,22 @@
+{
+  "window": "year",
+  "read_seconds": 0.111,
+  "state": "available",
+  "coverage_seconds": 1209600.0,
+  "partial": true,
+  "house_kwh": 840.0,
+  "grid_balance_kwh": -168.0,
+  "queries": [
+    {
+      "returned_rows": 1,
+      "seconds": 0.0,
+      "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+    },
+    {
+      "returned_rows": 1008,
+      "seconds": 0.094,
+      "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+    }
+  ],
+  "physical_fixture_only": true
+}

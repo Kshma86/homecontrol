@@ -1,0 +1,1975 @@
+{
+  "schema": "hc.energy.balance.references.v1",
+  "cases": [
+    {
+      "id": "complete",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": 2.5,
+        "self_consumption_kwh": 1.5,
+        "self_consumption_ratio": 0.75,
+        "self_sufficiency_ratio": 0.6,
+        "grid_balance_kwh": -0.5,
+        "complete": true,
+        "house_reason": null,
+        "ratio_reason": null,
+        "grid_reason": null
+      }
+    },
+    {
+      "id": "production_missing",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": null,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "production_bool",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": true,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "production_string",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": "1",
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "production_negative",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": -1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_import_missing",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": null,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_import_bool",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": true,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_import_string",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": "1",
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_import_negative",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": -1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_export_missing",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": null,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_export_bool",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": true,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_export_string",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": "1",
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "grid_export_negative",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": -1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "complete": false
+      }
+    },
+    {
+      "id": "coverage",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 1800,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "incomplete_coverage"
+      }
+    },
+    {
+      "id": "rounded_coverage",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3599.9,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "incomplete_coverage"
+      }
+    },
+    {
+      "id": "shifted",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950001,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "unaligned_period"
+      }
+    },
+    {
+      "id": "wrong_unit",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "W",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "incompatible_unit"
+      }
+    },
+    {
+      "id": "unknown",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "unknown",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "simulation",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "simulated",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "estimated",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "estimated",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "unverified_origin"
+      }
+    },
+    {
+      "id": "context_change",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c2",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "other_boundary",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "garage-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "context_mismatch"
+      }
+    },
+    {
+      "id": "storage",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "storage_unsupported",
+        "grid_balance_kwh": -0.5
+      }
+    },
+    {
+      "id": "unknown_topology",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "unknown",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "unknown_topology",
+        "grid_balance_kwh": -0.5
+      }
+    },
+    {
+      "id": "no_boundary",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": null,
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "unconfigured_boundary"
+      }
+    },
+    {
+      "id": "power_not_energy",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "W",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "incompatible_unit"
+      }
+    },
+    {
+      "id": "empty_period",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795950000,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "invalid_period"
+      }
+    },
+    {
+      "id": "unknown_schema",
+      "input": {
+        "schema": "future",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "invalid_contract"
+      }
+    },
+    {
+      "id": "negative_house",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 4,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "contradictory_balance",
+        "self_consumption_ratio": null
+      }
+    },
+    {
+      "id": "export_exceeds_pv",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 2.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": 0.5,
+        "self_consumption_kwh": null,
+        "ratio_reason": "contradictory_self_consumption",
+        "self_sufficiency_ratio": null
+      }
+    },
+    {
+      "id": "measured_zero",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 0,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 0,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": 0,
+        "self_consumption_kwh": 0,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null,
+        "ratio_reason": "zero_denominator",
+        "complete": true
+      }
+    },
+    {
+      "id": "night",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 0,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": 1,
+        "self_consumption_kwh": 0,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": 0
+      }
+    },
+    {
+      "id": "zero_house",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 0,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": 0,
+        "self_consumption_kwh": 0,
+        "self_consumption_ratio": 0,
+        "self_sufficiency_ratio": null
+      }
+    },
+    {
+      "id": "dst_spring_23_hours",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1774738800.0,
+        "end": 1774821600.0,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1774738800.0,
+            "end": 1774821600.0,
+            "covered_seconds": 82800,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1774738800.0,
+            "end": 1774821600.0,
+            "covered_seconds": 82800,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1774738800.0,
+            "end": 1774821600.0,
+            "covered_seconds": 82800,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": 2.5,
+        "complete": true
+      }
+    },
+    {
+      "id": "dst_autumn_25_hours",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1792879200.0,
+        "end": 1792969200.0,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1792879200.0,
+            "end": 1792969200.0,
+            "covered_seconds": 90000,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1792879200.0,
+            "end": 1792969200.0,
+            "covered_seconds": 90000,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1792879200.0,
+            "end": 1792969200.0,
+            "covered_seconds": 90000,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": 2.5,
+        "complete": true
+      }
+    },
+    {
+      "id": "partial_observed_day",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795955400,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795955400,
+            "covered_seconds": 5400,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795955400,
+            "covered_seconds": 5400,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795955400,
+            "covered_seconds": 5400,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": 2.5,
+        "complete": true
+      }
+    },
+    {
+      "id": "overflow",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 1e+308,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_import": {
+            "value": 1e+308,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "contradictory_balance"
+      }
+    },
+    {
+      "id": "receipt_time_not_physical",
+      "input": {
+        "schema": "hc.energy.balance.v1",
+        "unit": "kWh",
+        "start": 1795950000,
+        "end": 1795953600,
+        "topology": "grid_pv_no_storage",
+        "boundary_id": "site-ac",
+        "configuration_version": "c1",
+        "channels": {
+          "production": {
+            "value": 2,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "received"
+          },
+          "grid_import": {
+            "value": 1,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          },
+          "grid_export": {
+            "value": 0.5,
+            "unit": "kWh",
+            "start": 1795950000,
+            "end": 1795953600,
+            "covered_seconds": 3600,
+            "origin": "measured",
+            "boundary_id": "site-ac",
+            "configuration_version": "c1",
+            "time_basis": "physical"
+          }
+        }
+      },
+      "expected": {
+        "house_kwh": null,
+        "house_reason": "unverified_time"
+      }
+    }
+  ]
+}

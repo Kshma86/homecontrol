@@ -1,0 +1,85 @@
+"""Run explicitly selected offline checks; socket/process creation is forbidden.
+
+The report distinguishes selected pure tests from the unexecuted release gates.
+"""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+import unittest
+
+HERE = Path(__file__).resolve().parent
+
+
+def deny_live_io(event, args):
+    if event in ('socket.connect', 'socket.bind', 'socket.getaddrinfo', 'subprocess.Popen',
+                 'os.system', 'os.posix_spawn', 'os.posix_spawnp'):
+        raise RuntimeError('Offline verification forbids live I/O: ' + event)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    root = args.source.resolve()
+    if root.parent != Path('/tmp') or not (root / '.hc-energy-input.json').is_file():
+        parser.error('Use a restored DEV-02 workspace directly under /tmp')
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    if (output / 'offline-test-summary.json').exists():
+        parser.error('Use a new verification output directory')
+    sys.path[:0] = [str(root / 'scripts/tests'), str(root / 'scripts'),
+                   str(root / 'infra/backend/tests'), str(root / 'infra/backend'),
+                   str(root / 'apps/hc_ingest'), str(HERE)]
+    sys.addaudithook(deny_live_io)
+    profiles = {
+        'workspace_boundaries': ['test_workspace'],
+        'runner_and_staging': ['test_energy_dev_tools'],
+        'sample_contract': ['test_energy_sample_contract'],
+        'existing_energy_calculations': [
+            'test_energy_history_service.EnergyHistoryTest',
+            'test_energy_history_service.P1EnergyHistoryTest',
+            'test_energy_history_service.ReaderV2EnergyTest',
+            'test_electricity_saldo.SaldoCalculationTest',
+            'test_electricity_saldo.SaldoServiceTest',
+            'test_electricity_saldo.SparseSaldoTest',
+            'test_electricity_saldo.SaldoTrendTest',
+            'test_p1_sources.ContractTests', 'test_p1_reader_units.ReaderUnitTests',
+        ],
+    }
+    report = {'schema': 'hc.energy.offline-checks.v1',
+              'started_at': datetime.now(timezone.utc).isoformat(),
+              'python': sys.version, 'source': str(root), 'production_changed': False,
+              'io_guard': 'Python audit hook denies socket connect/bind/DNS and child processes',
+              'profiles': {}, 'not_run': [
+                  'Docker/DB round trips and migrations', 'HTTP/API tests requiring Flask',
+                  'frontend Node tests/build', 'full backend and other integration profiles',
+                  'live runtime inventory, deployment and physical acceptance',
+                  'DEV-06 physical energy balance reference scenarios']}
+    from hc_test_suite import flatten
+    for name, selected in profiles.items():
+        suite = unittest.defaultTestLoader.loadTestsFromNames(selected)
+        test_ids = [test.id() for test in flatten(suite)]
+        with (output / (name + '.log')).open('w') as log:
+            result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
+        entry = {'tests': result.testsRun, 'failures': len(result.failures),
+                 'errors': len(result.errors), 'skipped': len(result.skipped),
+                 'test_ids': test_ids, 'log': name + '.log'}
+        entry['ok'] = result.testsRun > 0 and result.wasSuccessful() and not result.skipped
+        report['profiles'][name] = entry
+        print(name, entry['tests'], entry['ok'], flush=True)
+    selection = json.loads((root / '.hc-energy-input.json').read_text())
+    import stage_hc_test_source
+    names = set(selection['files']) | set(stage_hc_test_source.EXTRA_INPUTS)
+    report['source_sha256'] = {n: hashlib.sha256((root / n).read_bytes()).hexdigest() for n in sorted(names)}
+    report['ok'] = all(p['ok'] for p in report['profiles'].values())
+    report['finished_at'] = datetime.now(timezone.utc).isoformat()
+    (output / 'offline-test-summary.json').write_text(json.dumps(report, indent=2) + '\n')
+    return 0 if report['ok'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

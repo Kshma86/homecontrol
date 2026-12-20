@@ -1,0 +1,12 @@
+{
+  "phase": "frontend_warning_fix_prepared_awaiting_operator_sudo_execution",
+  "frontend_tests": 567,
+  "backend_image_unchanged": true,
+  "image_config_and_all_76_dist_hashes_verified": true,
+  "full_root_preflight_complete": false,
+  "deployment_performed": false,
+  "production_changed": false,
+  "calculation_repair_already_live": true,
+  "scope": "daily_p1_grid_card_and_saldo_clock_notice",
+  "changed_frontend_runtime_files": 2
+}

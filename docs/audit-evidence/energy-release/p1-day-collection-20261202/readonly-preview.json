@@ -1,0 +1,314 @@
+{
+  "ok": true,
+  "plan": {
+    "plan": {
+      "schema": "hc.energy.p1.collection.plan.v1",
+      "algorithm": "completed-utc-day-collection-v1",
+      "source_id": "esp-p1-1",
+      "start": "2026-12-01T00:00:00Z",
+      "end": "2026-12-02T00:00:00Z",
+      "days": [
+        "2026-12-01T00:00:00Z"
+      ],
+      "max_days": 31,
+      "append_only": true,
+      "can_issue_energy_commands": false
+    },
+    "plan_sha256": "22462a2b67d7e7e884c28aafe723cd1f94809a1aacd5737ac117f1836dd82f47",
+    "production_changed": false
+  },
+  "report": {
+    "schema": "hc.energy.tariff.p1.day.v1",
+    "algorithm": "p1-receipt-end-owned-day-v1",
+    "source_id": "esp-p1-1",
+    "bucket_start": "2026-12-01T00:00:00Z",
+    "bucket_end": "2026-12-02T00:00:00Z",
+    "scan_start": "2026-11-30T23:54:00Z",
+    "input_sha256": "a9fcc56fddc739df4b1a937c1f85349d247629b2fed02ae0a9134725587c6570",
+    "rows_examined": 8587,
+    "issues": {
+      "context_or_continuity_boundary": 5,
+      "counter_observation_gap": 46,
+      "duplicate_receipt_time": 99
+    },
+    "segments": [
+      {
+        "start": "2026-12-01T00:14:32.951873Z",
+        "end": "2026-12-01T00:19:42.900495Z",
+        "import_kwh": "0.02",
+        "export_kwh": "0",
+        "left_import": "30112.495",
+        "right_import": "30112.515",
+        "left_export": "30921.054",
+        "right_export": "30921.054",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T01:44:32.832747Z",
+        "end": "2026-12-01T01:54:52.730325Z",
+        "import_kwh": "0.04",
+        "export_kwh": "0",
+        "left_import": "30112.856",
+        "right_import": "30112.896",
+        "left_export": "30921.054",
+        "right_export": "30921.054",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T02:29:32.779641Z",
+        "end": "2026-12-01T02:34:42.725782Z",
+        "import_kwh": "0.02",
+        "export_kwh": "0",
+        "left_import": "30113.023",
+        "right_import": "30113.043",
+        "left_export": "30921.054",
+        "right_export": "30921.054",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T06:59:32.434938Z",
+        "end": "2026-12-01T07:04:42.321775Z",
+        "import_kwh": "0.007",
+        "export_kwh": "0",
+        "left_import": "30114.146",
+        "right_import": "30114.153",
+        "left_export": "30921.054",
+        "right_export": "30921.054",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T07:14:32.409259Z",
+        "end": "2026-12-01T07:24:52.301634Z",
+        "import_kwh": "0.01",
+        "export_kwh": "0.008",
+        "left_import": "30114.175",
+        "right_import": "30114.185",
+        "left_export": "30921.054",
+        "right_export": "30921.062",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T07:29:32.405779Z",
+        "end": "2026-12-01T07:39:52.280566Z",
+        "import_kwh": "0.002",
+        "export_kwh": "0.015",
+        "left_import": "30114.187",
+        "right_import": "30114.189",
+        "left_export": "30921.067",
+        "right_export": "30921.082",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T09:14:32.266781Z",
+        "end": "2026-12-01T09:24:42.157423Z",
+        "import_kwh": "0",
+        "export_kwh": "0.154",
+        "left_import": "30114.282",
+        "right_import": "30114.282",
+        "left_export": "30921.677",
+        "right_export": "30921.831",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T09:29:32.253400Z",
+        "end": "2026-12-01T09:34:42.134654Z",
+        "import_kwh": "0",
+        "export_kwh": "0.075",
+        "left_import": "30114.282",
+        "right_import": "30114.282",
+        "left_export": "30921.912",
+        "right_export": "30921.987",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T10:14:55.020639Z",
+        "end": "2026-12-01T10:20:04.931633Z",
+        "import_kwh": "0",
+        "export_kwh": "0.041",
+        "left_import": "30114.282",
+        "right_import": "30114.282",
+        "left_export": "30922.396",
+        "right_export": "30922.437",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T10:29:55.031775Z",
+        "end": "2026-12-01T10:40:04.927976Z",
+        "import_kwh": "0",
+        "export_kwh": "0.105",
+        "left_import": "30114.283",
+        "right_import": "30114.283",
+        "left_export": "30922.53",
+        "right_export": "30922.635",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T10:44:55.027499Z",
+        "end": "2026-12-01T10:50:44.971860Z",
+        "import_kwh": "0.024",
+        "export_kwh": "0.053",
+        "left_import": "30114.283",
+        "right_import": "30114.307",
+        "left_export": "30922.685",
+        "right_export": "30922.738",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T11:14:55.001852Z",
+        "end": "2026-12-01T11:28:34.914728Z",
+        "import_kwh": "0.245",
+        "export_kwh": "0.225",
+        "left_import": "30114.345",
+        "right_import": "30114.59",
+        "left_export": "30923.019",
+        "right_export": "30923.244",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T11:29:55.072338Z",
+        "end": "2026-12-01T11:37:04.905375Z",
+        "import_kwh": "0.107",
+        "export_kwh": "0.202",
+        "left_import": "30114.612",
+        "right_import": "30114.719",
+        "left_export": "30923.278",
+        "right_export": "30923.48",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T12:14:54.982551Z",
+        "end": "2026-12-01T12:25:04.891485Z",
+        "import_kwh": "0",
+        "export_kwh": "0.429",
+        "left_import": "30114.726",
+        "right_import": "30114.726",
+        "left_export": "30923.943",
+        "right_export": "30924.372",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T12:29:55.009420Z",
+        "end": "2026-12-01T12:35:04.878836Z",
+        "import_kwh": "0",
+        "export_kwh": "0.205",
+        "left_import": "30114.726",
+        "right_import": "30114.726",
+        "left_export": "30924.526",
+        "right_export": "30924.731",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T13:06:04.877398Z",
+        "end": "2026-12-01T13:13:04.868659Z",
+        "import_kwh": "0.189",
+        "export_kwh": "0.051",
+        "left_import": "30114.77",
+        "right_import": "30114.959",
+        "left_export": "30925.662",
+        "right_export": "30925.713",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T13:29:55.018427Z",
+        "end": "2026-12-01T13:35:14.861709Z",
+        "import_kwh": "0.075",
+        "export_kwh": "0.02",
+        "left_import": "30115.225",
+        "right_import": "30115.3",
+        "left_export": "30925.791",
+        "right_export": "30925.811",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T14:06:34.840087Z",
+        "end": "2026-12-01T14:10:34.847862Z",
+        "import_kwh": "0.031",
+        "export_kwh": "0.053",
+        "left_import": "30115.679",
+        "right_import": "30115.71",
+        "left_export": "30926.025",
+        "right_export": "30926.078",
+        "context_sha256": "fab90f4b881b2b968d4e9d84ac53bef7ddf8cf691e007ced443f0b4e6874aa07"
+      },
+      {
+        "start": "2026-12-01T14:45:01.928232Z",
+        "end": "2026-12-01T14:50:11.831862Z",
+        "import_kwh": "0.102",
+        "export_kwh": "0",
+        "left_import": "30116.161",
+        "right_import": "30116.263",
+        "left_export": "30926.207",
+        "right_export": "30926.207",
+        "context_sha256": "dabfad14c9d1ba40f1768006b066f0c07338491ddbb9956e1c9a2aa7755c2c92"
+      },
+      {
+        "start": "2026-12-01T15:30:01.909578Z",
+        "end": "2026-12-01T15:40:11.809275Z",
+        "import_kwh": "0.222",
+        "export_kwh": "0",
+        "left_import": "30117.13",
+        "right_import": "30117.352",
+        "left_export": "30926.208",
+        "right_export": "30926.208",
+        "context_sha256": "dabfad14c9d1ba40f1768006b066f0c07338491ddbb9956e1c9a2aa7755c2c92"
+      },
+      {
+        "start": "2026-12-01T16:30:01.895613Z",
+        "end": "2026-12-01T16:35:11.784666Z",
+        "import_kwh": "0.159",
+        "export_kwh": "0",
+        "left_import": "30118.511",
+        "right_import": "30118.67",
+        "left_export": "30926.208",
+        "right_export": "30926.208",
+        "context_sha256": "dabfad14c9d1ba40f1768006b066f0c07338491ddbb9956e1c9a2aa7755c2c92"
+      },
+      {
+        "start": "2026-12-01T17:15:01.863715Z",
+        "end": "2026-12-01T17:20:01.863957Z",
+        "import_kwh": "0.114",
+        "export_kwh": "0",
+        "left_import": "30119.571",
+        "right_import": "30119.685",
+        "left_export": "30926.208",
+        "right_export": "30926.208",
+        "context_sha256": "dabfad14c9d1ba40f1768006b066f0c07338491ddbb9956e1c9a2aa7755c2c92"
+      },
+      {
+        "start": "2026-12-01T17:36:27.816103Z",
+        "end": "2026-12-01T17:41:31.834462Z",
+        "import_kwh": "0.306",
+        "export_kwh": "0",
+        "left_import": "30120.483",
+        "right_import": "30120.789",
+        "left_export": "30926.208",
+        "right_export": "30926.208",
+        "context_sha256": "dabfad14c9d1ba40f1768006b066f0c07338491ddbb9956e1c9a2aa7755c2c92"
+      },
+      {
+        "start": "2026-12-01T17:45:01.910137Z",
+        "end": "2026-12-01T17:55:11.757150Z",
+        "import_kwh": "0.453",
+        "export_kwh": "0",
+        "left_import": "30121.005",
+        "right_import": "30121.458",
+        "left_export": "30926.208",
+        "right_export": "30926.208",
+        "context_sha256": "dabfad14c9d1ba40f1768006b066f0c07338491ddbb9956e1c9a2aa7755c2c92"
+      },
+      {
+        "start": "2026-12-01T20:15:01.850060Z",
+        "end": "2026-12-01T20:25:21.698037Z",
+        "import_kwh": "0.084",
+        "export_kwh": "0",
+        "left_import": "30126.83",
+        "right_import": "30126.914",
+        "left_export": "30926.208",
+        "right_export": "30926.208",
+        "context_sha256": "dabfad14c9d1ba40f1768006b066f0c07338491ddbb9956e1c9a2aa7755c2c92"
+      }
+    ]
+  },
+  "artifact_sha256": "fb9b0304df026356040e049e770da336f6499c7d5b20f7fe8073c5b9d9c4ba23",
+  "production_changed": false
+}

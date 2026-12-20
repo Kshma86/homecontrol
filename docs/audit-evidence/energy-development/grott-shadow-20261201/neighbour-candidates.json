@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-01T13:02:01.581166+00:00",
+  "source": "existing_kernel_neighbour_cache_and_wireshark_manufacturer_list",
+  "arp_scan_performed": false,
+  "neighbour_rows_examined": 36,
+  "known_p1_excluded": true,
+  "possible_logger_candidates": [
+    {
+      "ip": "192.168.1.47",
+      "mac_prefix": "b8:d6:1a",
+      "registered_vendor": "Espressif Inc.",
+      "neighbour_state": [
+        "STALE"
+      ],
+      "device_identity_verified": false
+    }
+  ],
+  "logger_identified": false
+}

@@ -1,0 +1,46 @@
+{
+  "origin": "user_supplied_root_terminal",
+  "command": "sudo python3 -B /srv/docker/homecontrol/docs/audit-evidence/energy-release/p1-provenance-20261130/release.py deploy --accept-maintenance-window",
+  "package_seal_sha256": "3792171ae8de872d2e0d0dd86388cd4bd7d9bcb958ad57445b970e4e39caa27c",
+  "result": {
+    "ok": true,
+    "production_changed": true,
+    "schema_additive_retained_on_rollback": true,
+    "preflight": {
+      "ok": true,
+      "release": "p1-provenance-20261130",
+      "manifest_sha256": "508914ab55e6a0ec716a1da8e43d3c1c6388f5bc7971046fbeb4fbba6e778e9d",
+      "checked_at": 1796064757.5283718,
+      "scope": "full_preflight",
+      "release_ready": true,
+      "protected_env_resolved": true,
+      "can_deploy_now": true,
+      "quiet": {
+        "irrigation": 0,
+        "solar_pump": 0,
+        "scheduler": 0,
+        "power_sessions": 0
+      },
+      "database": {
+        "version": 16,
+        "provenance_absent": true,
+        "view_absent": true,
+        "parent_append_only": true,
+        "source": "esp-p1-1",
+        "samples": 97688,
+        "bytes": 110067712
+      },
+      "production_changed": false
+    },
+    "backup": {
+      "sha256": "cd97336a91e978b9894b1ab541c55ae77283b50a764336875a35d6469e5e737a",
+      "bytes": 12976872,
+      "scope": "hc.utility_p1_*"
+    },
+    "phase": "initial_acceptance_passed",
+    "p1_confirmations": 3,
+    "longer_observation_complete": false
+  },
+  "independent_verification": "post-deploy-verification.json",
+  "backup_file_independently_read": false
+}

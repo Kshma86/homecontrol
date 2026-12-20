@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "services": {
+    "backend": {
+      "image": "sha256:0e00ba87df031812731a8b26121b1643f31e6175ba7082d0dc96cea93bfc0c65",
+      "healthy": true,
+      "restarts": 0,
+      "files_verified": 176
+    },
+    "frontend": {
+      "image": "sha256:aca627a1f7be1aa9af4fdb6a98c71446fb08e40f7232c65cd735311dab223b5c",
+      "healthy": true,
+      "restarts": 0,
+      "files_verified": 77
+    }
+  },
+  "unrelated_unchanged": 14,
+  "compose_matches": true
+}

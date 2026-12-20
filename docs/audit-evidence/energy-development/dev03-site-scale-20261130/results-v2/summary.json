@@ -1,0 +1,189 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "clusters_sequential": true,
+  "source_isolation": {
+    "container_id": "bf509d3419eef4dc28acfe3b8da954e16d5eed3449c3d9bba61272d9c18f375a",
+    "network": "none",
+    "tmpfs_only": true,
+    "ports_published": false,
+    "production_mounts": false
+  },
+  "dump": {
+    "bytes": 48775520,
+    "sha256": "a108f30d3913386e7d03a0131a81357792f5990750d7ef07759e7cad831a4f82",
+    "seconds": 18.96
+  },
+  "restore_isolation": {
+    "container_id": "ad7f3ec35ff3821937f74a38106fe70be2fd15abf2ba60a05f54a28f56c87a6c",
+    "network": "none",
+    "tmpfs_only": true,
+    "ports_published": false,
+    "production_mounts": false
+  },
+  "restore_seconds": 28.02,
+  "lab_cleanup_verified": true,
+  "source": {
+    "ok": true,
+    "raw_rows": 1090086,
+    "annual_reference_hours": 8759,
+    "annual_reference_rollup_rows": 26277,
+    "actual_rebuild_rows": 30244,
+    "actual_rebuild_seconds": 157.213,
+    "actual_rebuild_house_kwh": 420.0,
+    "migration_lock_timeout_seconds": 5.001,
+    "migration_apply_seconds": 4.737,
+    "migration_reapply_seconds": 0.002,
+    "busy_raw_append_seconds": 0.0036,
+    "source_table_bytes": 2915844096,
+    "hour_table_bytes": 17866752,
+    "database_bytes": 2983173143,
+    "annual_reads": [
+      {
+        "window": "day",
+        "read_seconds": 0.714,
+        "state": "available",
+        "coverage_seconds": 82800.0,
+        "partial": true,
+        "house_kwh": 57.5,
+        "grid_balance_kwh": -11.5,
+        "queries": [
+          {
+            "returned_rows": 1,
+            "seconds": 0.0,
+            "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+          },
+          {
+            "returned_rows": 3028,
+            "seconds": 0.063,
+            "sql_sha256": "12a7115fff41ad3ac94000795c5974d155789a022fe7a42f914113861a747707"
+          }
+        ],
+        "physical_fixture_only": true
+      },
+      {
+        "window": "month",
+        "read_seconds": 1.284,
+        "state": "available",
+        "coverage_seconds": 2674800.0,
+        "partial": true,
+        "house_kwh": 1857.5,
+        "grid_balance_kwh": -371.5,
+        "queries": [
+          {
+            "returned_rows": 1,
+            "seconds": 0.0,
+            "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+          },
+          {
+            "returned_rows": 2229,
+            "seconds": 1.247,
+            "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+          }
+        ],
+        "physical_fixture_only": true
+      },
+      {
+        "window": "year",
+        "read_seconds": 1.296,
+        "state": "available",
+        "coverage_seconds": 31532400.0,
+        "partial": true,
+        "house_kwh": 21897.5,
+        "grid_balance_kwh": -4379.5,
+        "queries": [
+          {
+            "returned_rows": 1,
+            "seconds": 0.0,
+            "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+          },
+          {
+            "returned_rows": 26277,
+            "seconds": 0.835,
+            "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+          }
+        ],
+        "physical_fixture_only": true
+      }
+    ],
+    "weekly_read": {
+      "window": "year",
+      "read_seconds": 0.063,
+      "state": "available",
+      "coverage_seconds": 604800.0,
+      "partial": true,
+      "house_kwh": 420.0,
+      "grid_balance_kwh": -84.0,
+      "queries": [
+        {
+          "returned_rows": 1,
+          "seconds": 0.0,
+          "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+        },
+        {
+          "returned_rows": 504,
+          "seconds": 0.054,
+          "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+        }
+      ],
+      "physical_fixture_only": true
+    },
+    "million_row_application_rebuild_performed": false,
+    "production_changed": false
+  },
+  "restore": {
+    "ok": true,
+    "all_row_hashes_match": true,
+    "grants_match": true,
+    "indexes_match": true,
+    "hc_app_readers": [
+      {
+        "window": "year",
+        "read_seconds": 1.294,
+        "state": "available",
+        "coverage_seconds": 31532400.0,
+        "partial": true,
+        "house_kwh": 21897.5,
+        "grid_balance_kwh": -4379.5,
+        "queries": [
+          {
+            "returned_rows": 1,
+            "seconds": 0.001,
+            "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+          },
+          {
+            "returned_rows": 26277,
+            "seconds": 0.829,
+            "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+          }
+        ],
+        "physical_fixture_only": true
+      },
+      {
+        "window": "year",
+        "read_seconds": 0.023,
+        "state": "available",
+        "coverage_seconds": 604800.0,
+        "partial": true,
+        "house_kwh": 420.0,
+        "grid_balance_kwh": -84.0,
+        "queries": [
+          {
+            "returned_rows": 1,
+            "seconds": 0.0,
+            "sql_sha256": "bf7d50ffaf840fa6cec9fbb7f87c6d1d5883266a5d1cfd654bb16cec201533e0"
+          },
+          {
+            "returned_rows": 504,
+            "seconds": 0.014,
+            "sql_sha256": "718a875d75931a43b6ea9b90d94df72dbcad830e45f94179818959cb9194ef47"
+          }
+        ],
+        "physical_fixture_only": true
+      }
+    ],
+    "source_append_only": true,
+    "new_cluster_restore": true,
+    "production_changed": false
+  }
+}

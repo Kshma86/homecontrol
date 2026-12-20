@@ -1,0 +1,25 @@
+{
+  "schema": "hc.grott.capture.investigation.v1",
+  "stage": "existing_router_capture_not_found_topology_required",
+  "router_model_configured": "Archer BE550",
+  "router_hardware_firmware_version_verified": false,
+  "public_static_files_examined": 14,
+  "route_entries_parsed": 60,
+  "diagnostics_tools_found": [
+    "ping",
+    "traceroute"
+  ],
+  "packet_capture_or_port_mirror_found": false,
+  "hidden_features_ruled_out": false,
+  "router_capture_available_verified": false,
+  "existing_passive_capture_point_verified": false,
+  "logger_identity_verified": false,
+  "real_logger_records": 0,
+  "login_attempted": false,
+  "router_configuration_changed": false,
+  "logger_configuration_changed": false,
+  "capture_started": false,
+  "production_changed": false,
+  "cutover_allowed": false,
+  "missing_information": "Existing topology between BE550 and ISP modem/ONT: direct cable or intermediate switch/firewall."
+}

@@ -1,0 +1,9 @@
+{
+  "release_ready": true,
+  "protected_env_resolved": true,
+  "can_deploy_at_preflight": true,
+  "deployment_executed": false,
+  "production_changed": false,
+  "pending": "separate production deployment authorization and execution",
+  "receipt_manifest_verified": true
+}

@@ -1,0 +1,8 @@
+{
+  "checked": true,
+  "scope": "sudo_access_probe_only",
+  "sudo_noninteractive_available": false,
+  "reason": "sudo: a password is required",
+  "full_preflight_complete": false,
+  "production_changed": false
+}

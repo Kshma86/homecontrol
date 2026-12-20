@@ -1,0 +1,160 @@
+[
+  {
+    "synthetic": true,
+    "tariff": {
+      "schema": "hc.energy.tariff.snapshot.v1",
+      "contract_id": "synthetic-example-not-a-supplier-price",
+      "revision": 1,
+      "currency": "HUF",
+      "minor_units": 2,
+      "rounding": "half_up",
+      "settlement_mode": "gross_interval",
+      "start": "2026-12-01T00:00:00Z",
+      "end": "2026-12-02T00:00:00Z",
+      "rates": [
+        {
+          "rate_id": "all",
+          "start": "2026-12-01T00:00:00Z",
+          "end": "2026-12-02T00:00:00Z",
+          "import_per_kwh": "40",
+          "export_per_kwh": "10"
+        }
+      ],
+      "fixed_charge": "100",
+      "other_fees_complete": true
+    },
+    "energy": {
+      "schema": "hc.energy.tariff.input.v1",
+      "source_id": "synthetic-reference",
+      "source_revision": "fixture-v1",
+      "intervals": [
+        {
+          "start": "2026-12-01T00:00:00Z",
+          "end": "2026-12-02T00:00:00Z",
+          "import_kwh": "10",
+          "export_kwh": "2",
+          "quality": "measured"
+        }
+      ]
+    },
+    "result": {
+      "schema": "hc.energy.tariff.estimate.v1",
+      "model_version": "configured-electricity-v1",
+      "tariff_sha256": "c46face0a4c2cec9878350ebd5f9bed004ce99cd360f4961ee466601d3a9cea4",
+      "input_sha256": "3679f4f3623c5e5a7f2a31416ff70b2c0c3f363b8109c1569f03188f98ac4c27",
+      "contract_id": "synthetic-example-not-a-supplier-price",
+      "tariff_revision": 1,
+      "source_id": "synthetic-reference",
+      "source_revision": "fixture-v1",
+      "period": {
+        "start": "2026-12-01T00:00:00Z",
+        "end": "2026-12-02T00:00:00Z"
+      },
+      "currency": "HUF",
+      "settlement_mode": "gross_interval",
+      "rounding": "half_up",
+      "minor_units": 2,
+      "rounding_scope": "aggregate_amounts_not_per_interval",
+      "unrounded": {
+        "import_cost": "400",
+        "export_credit": "20",
+        "variable_net_cost": "380",
+        "fixed_charge": "100",
+        "model_total": "480"
+      },
+      "is_estimate": true,
+      "supplier_invoice": false,
+      "complete_within_declared_model": true,
+      "household_total_verified": false,
+      "energy_estimated": false,
+      "missing": [],
+      "intervals": 1,
+      "priced_intervals": 1,
+      "import_cost": "400.00",
+      "export_credit": "20.00",
+      "variable_net_cost": "380.00",
+      "known_interval_net_subtotal": "380.00",
+      "fixed_charge": "100.00",
+      "model_total": "480.00"
+    }
+  },
+  {
+    "synthetic": true,
+    "tariff": {
+      "schema": "hc.energy.tariff.snapshot.v1",
+      "contract_id": "synthetic-example-not-a-supplier-price",
+      "revision": 1,
+      "currency": "HUF",
+      "minor_units": 2,
+      "rounding": "half_up",
+      "settlement_mode": "net_period",
+      "start": "2026-12-01T00:00:00Z",
+      "end": "2026-12-02T00:00:00Z",
+      "rates": [
+        {
+          "rate_id": "all",
+          "start": "2026-12-01T00:00:00Z",
+          "end": "2026-12-02T00:00:00Z",
+          "import_per_kwh": "40",
+          "export_per_kwh": "10"
+        }
+      ],
+      "fixed_charge": "100",
+      "other_fees_complete": true
+    },
+    "energy": {
+      "schema": "hc.energy.tariff.input.v1",
+      "source_id": "synthetic-reference",
+      "source_revision": "fixture-v1",
+      "intervals": [
+        {
+          "start": "2026-12-01T00:00:00Z",
+          "end": "2026-12-02T00:00:00Z",
+          "import_kwh": "10",
+          "export_kwh": "2",
+          "quality": "measured"
+        }
+      ]
+    },
+    "result": {
+      "schema": "hc.energy.tariff.estimate.v1",
+      "model_version": "configured-electricity-v1",
+      "tariff_sha256": "d1ceba9f7c9622724334616d109aaac5dde4d494c6aff76c6279f3c0a4068991",
+      "input_sha256": "3679f4f3623c5e5a7f2a31416ff70b2c0c3f363b8109c1569f03188f98ac4c27",
+      "contract_id": "synthetic-example-not-a-supplier-price",
+      "tariff_revision": 1,
+      "source_id": "synthetic-reference",
+      "source_revision": "fixture-v1",
+      "period": {
+        "start": "2026-12-01T00:00:00Z",
+        "end": "2026-12-02T00:00:00Z"
+      },
+      "currency": "HUF",
+      "settlement_mode": "net_period",
+      "rounding": "half_up",
+      "minor_units": 2,
+      "rounding_scope": "aggregate_amounts_not_per_interval",
+      "unrounded": {
+        "import_cost": "320",
+        "export_credit": "0",
+        "variable_net_cost": "320",
+        "fixed_charge": "100",
+        "model_total": "420"
+      },
+      "is_estimate": true,
+      "supplier_invoice": false,
+      "complete_within_declared_model": true,
+      "household_total_verified": false,
+      "energy_estimated": false,
+      "missing": [],
+      "intervals": 1,
+      "priced_intervals": 1,
+      "import_cost": "320.00",
+      "export_credit": "0.00",
+      "variable_net_cost": "320.00",
+      "known_interval_net_subtotal": "320.00",
+      "fixed_charge": "100.00",
+      "model_total": "420.00"
+    }
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "artifact_checks_passed": true,
+  "manifest_sha256": "cc7cb6d64506a5f9432fa9970e0a0f4edf93db271f72e01f3635ef3392639f6c",
+  "protected_env_preflight_pending": true,
+  "production_changed": false,
+  "full_product_worker_lab": false
+}

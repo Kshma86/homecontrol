@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "sealed_package_files_verified": 98,
+  "original_workspace_application_sources_unchanged": 785,
+  "production_compose_matches_promoted_manifest": true,
+  "live_deploy_executed": true,
+  "post_deploy_runtime_passed": true,
+  "reader_http_passed": true,
+  "longer_observation_complete": false
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "hc.growatt.deployment.v1",
+  "started_at": "2026-11-30T13:36:03.729158+00:00",
+  "ok": true,
+  "production_changed": true,
+  "monitoring_complete": false,
+  "previous_image_id": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93",
+  "candidate_image_id": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+  "action": "deploy",
+  "full_preflight": {
+    "ok": true,
+    "scope": "full_preflight",
+    "protected_env_resolved": true,
+    "release_ready": true,
+    "production_changed": false
+  },
+  "before_target": {
+    "id": "76009905ada63978eb75adfa22f39add5402135e5da5575e88f53748408396c7",
+    "image": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93",
+    "status": "running",
+    "health": "healthy",
+    "started_at": "2026-11-13T12:01:34.014586996Z",
+    "restart_count": 0
+  },
+  "before_other_containers": {
+    "homecontrol-backend": {
+      "id": "834b1d47bbd3ec528c8693b5c6c3ef6c46ca820fc13413aef2088c9592fa1ecc",
+      "image": "sha256:10d45f0a284971b1cfbee15b91750e3383847c63f99a419eedc51f13d9d6fa05",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-11-29T13:12:23.711536229Z",
+      "restart_count": 0
+    },
+    "homecontrol-frontend": {
+      "id": "092685c48b7ef73804bc51ecc25eedc9ff54d8ce2635d91670bc5acce35ee8d5",
+      "image": "sha256:f4e29bbd80545f6bcc193759cab3683f5b6d321c55e7f92e91ec08cf77d56c91",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-11-28T20:09:55.19972351Z",
+      "restart_count": 0
+    },
+    "homecontrol-ingest": {
+      "id": "316ee8d3f2b8929c5c9f4396084a7ed0540573eed1623a5d9a4b92a3f8ba540a",
+      "image": "sha256:34c772f3c5446401b699170dc69d20f3daa94e60113591a7159bc85f558807c6",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-11-25T14:44:05.940691824Z",
+      "restart_count": 0
+    },
+    "homecontrol-mqtt": {
+      "id": "4adeea2724c6bf32110e84993ce20b3a8f91546f662c1d146398f9ab1c30398f",
+      "image": "sha256:888af343ab81912c1f4a88cda46c687a2ce607ed3732754c36d8b8879d17a8b4",
+      "status": "running",
+      "health": null,
+      "started_at": "2026-11-21T19:29:55.049728934Z",
+      "restart_count": 0
+    },
+    "homecontrol-xiaomi-x10": {
+      "id": "b5a174efdb162cf65da4f1077da1930585aff127d7d9cb674dc4269fc634aba4",
+      "image": "sha256:5f639a814c7462226fb40ded139d834afe228d0521a3e3ea7b6a12d3cdf978c8",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-11-27T13:19:20.967180438Z",
+      "restart_count": 0
+    },
+    "homecontrol-proxy": {
+      "id": "18288c5e2ff83d02ca1312de1e211429f9d22b2c89b0901e6b7cc1f6ba354a64",
+      "image": "sha256:d8175ab35f2f8abc06b9fb95a4c5ec094e68298b831422560c8f9e0961718d4c",
+      "status": "running",
+      "health": null,
+      "started_at": "2026-11-13T12:01:34.020835736Z",
+      "restart_count": 0
+    },
+    "homecontrol-tuya-poller": {
+      "id": "576522956a6dd83df1331643d0bab44154d425a9c6a0c9906da5baa097f7fcb8",
+      "image": "sha256:b207f58fb332f648fdac4a36aee716eb30a805833d88c368ee3a3d77f51ce948",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-11-13T12:01:34.045077795Z",
+      "restart_count": 0
+    },
+    "homecontrol-gree-climate": {
+      "id": "17f0f0a9fb7815f7bffcfeff8dd3c065e19a04edbc5a483d3cac9ffe603507a8",
+      "image": "sha256:b1bfd18e7d2ec86cfc356b6c5b4bc387ae3f7e2f3aaa373048e89753861d7372",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-11-13T12:01:34.036624308Z",
+      "restart_count": 0
+    },
+    "homecontrol-ai-server": {
+      "id": "290a181481e6525ccbc5a55577ba4ed14249035f1eee55a5e856cbc71e9d913a",
+      "image": "sha256:435b57e72ecc4237f41610662019d3c43a81fc0c5569d978a2555d545cfb3257",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-11-13T12:01:34.01290912Z",
+      "restart_count": 0
+    },
+    "homecontrol-mdns": {
+      "id": "9db709c93e78a7e251765222dbb5b8ce48b088b127487e7211bfa56bb14bdd22",
+      "image": "sha256:c4d332a22f652674428f790ad9b9ab9be3905b18cf56fcd6604f93a73421ce15",
+      "status": "running",
+      "health": null,
+      "started_at": "2026-11-13T12:01:34.011321826Z",
+      "restart_count": 0
+    },
+    "zigbee2mqtt": {
+      "id": "9229a900370c9e5b929444785aed494a9d61fb954c24b1af1e28249569b6ddbf",
+      "image": "sha256:215d23be0de496fe927ca75f298e306054da41914529cfe5d68a2a3b618e990e",
+      "status": "running",
+      "health": null,
+      "started_at": "2026-11-23T11:03:30.532646133Z",
+      "restart_count": 2
+    },
+    "homeassistant": {
+      "id": "215f77962313f9cda90b5c01af5402c4eabcfeabf5956e32bbbb17dd10e417a1",
+      "image": "sha256:422d416cb27deba90b680a044ee83f695a6bd9dfa219ab54e55eb86b94d590d0",
+      "status": "running",
+      "health": null,
+      "started_at": "2026-11-13T12:14:47.029662111Z",
+      "restart_count": 0
+    },
+    "homecontrol-pgbouncer": {
+      "id": "e333a0ea73d338c3560ce758bfdb22ea685dbdce27a9eaa76ae59ceffe6d9b24",
+      "image": "sha256:121f33add3b5a9281429bd0562ee014630bd2bbc9848072cd5db8c138cb33c20",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-11-13T12:01:33.987030286Z",
+      "restart_count": 0
+    },
+    "homecontrol-postgres": {
+      "id": "b76e7c94be1bf373f58c68b38e7a127fae5926055384254a1f5c4730179d2c92",
+      "image": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-11-13T12:01:34.044472127Z",
+      "restart_count": 0
+    },
+    "homecontrol-adminer": {
+      "id": "0ad15d9c2e815cc351746cdb9586cd90c75de018c563d1e6f52d5585e4b0b506",
+      "image": "sha256:19f38bc71f743beb2ad28bf31dfeb352deb19eb167692d250a66cda40b25de93",
+      "status": "exited",
+      "health": null,
+      "started_at": "2026-08-18T15:40:08.286113964Z",
+      "restart_count": 0
+    }
+  },
+  "phase": "deployed_initial_checks_passed",
+  "target": {
+    "id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+    "image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+    "status": "running",
+    "health": "healthy",
+    "started_at": "2026-11-30T13:36:05.271921283Z",
+    "restart_count": 0
+  },
+  "compose_sha256": "9c9ed95057b5643b3984c55312f96a001fd1c8a941b37d7d0fb0c50eaffbdd62",
+  "other_containers_unchanged": true,
+  "recorded_at": "2026-11-30T13:36:11.112665+00:00"
+}

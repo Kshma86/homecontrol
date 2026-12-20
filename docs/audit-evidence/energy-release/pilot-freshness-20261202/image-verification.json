@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "backend_sources": 173,
+  "changed_modules": [
+    "energy_manager.py",
+    "energy_pilot.py"
+  ],
+  "image_config_unchanged": true,
+  "base_layers_preserved": true,
+  "frontend_changed": false,
+  "database_changed": false,
+  "production_changed": false
+}

@@ -1,0 +1,242 @@
+{
+  "ok": true,
+  "result": {
+    "processed_samples": 30244,
+    "algorithm_version": 1,
+    "revision": "lab-scale-replay-r2"
+  },
+  "seconds": 123.0930077668745,
+  "sql": {
+    "other": {
+      "calls": 3,
+      "seconds": 0.001094725914299488
+    },
+    "raw_page": {
+      "calls": 32,
+      "seconds": 0.7225126377306879
+    },
+    "counter_read": {
+      "calls": 30244,
+      "seconds": 40.73755342094228
+    },
+    "counter_write": {
+      "calls": 30244,
+      "seconds": 60.33107018657029
+    },
+    "hour_write": {
+      "calls": 30241,
+      "seconds": 9.014986551599577
+    },
+    "marker": {
+      "calls": 31,
+      "seconds": 0.7865353540983051
+    }
+  },
+  "progress": [
+    {
+      "page": 1,
+      "seconds": 0.001,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.001094725914299488
+        }
+      }
+    },
+    {
+      "page": 6,
+      "seconds": 7.664,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.001094725914299488
+        },
+        "raw_page": {
+          "calls": 5,
+          "seconds": 0.11168717383407056
+        },
+        "counter_read": {
+          "calls": 5000,
+          "seconds": 1.7563653704710305
+        },
+        "counter_write": {
+          "calls": 5000,
+          "seconds": 2.4516938985325396
+        },
+        "hour_write": {
+          "calls": 4997,
+          "seconds": 1.4025789590086788
+        },
+        "marker": {
+          "calls": 5,
+          "seconds": 0.12259489204734564
+        }
+      }
+    },
+    {
+      "page": 11,
+      "seconds": 19.942,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.001094725914299488
+        },
+        "raw_page": {
+          "calls": 10,
+          "seconds": 0.21563494089059532
+        },
+        "counter_read": {
+          "calls": 10000,
+          "seconds": 5.358824853785336
+        },
+        "counter_write": {
+          "calls": 10000,
+          "seconds": 7.597726388135925
+        },
+        "hour_write": {
+          "calls": 9997,
+          "seconds": 2.8596924357116222
+        },
+        "marker": {
+          "calls": 10,
+          "seconds": 0.2502730539999902
+        }
+      }
+    },
+    {
+      "page": 16,
+      "seconds": 37.685,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.001094725914299488
+        },
+        "raw_page": {
+          "calls": 15,
+          "seconds": 0.3292035087943077
+        },
+        "counter_read": {
+          "calls": 15000,
+          "seconds": 11.061607767129317
+        },
+        "counter_write": {
+          "calls": 15000,
+          "seconds": 15.979639308294281
+        },
+        "hour_write": {
+          "calls": 14997,
+          "seconds": 4.359345622127876
+        },
+        "marker": {
+          "calls": 15,
+          "seconds": 0.3842565128579736
+        }
+      }
+    },
+    {
+      "page": 21,
+      "seconds": 60.28,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.001094725914299488
+        },
+        "raw_page": {
+          "calls": 20,
+          "seconds": 0.4397882781922817
+        },
+        "counter_read": {
+          "calls": 20000,
+          "seconds": 18.673100855667144
+        },
+        "counter_write": {
+          "calls": 20000,
+          "seconds": 27.298116827150807
+        },
+        "hour_write": {
+          "calls": 19997,
+          "seconds": 5.86268642754294
+        },
+        "marker": {
+          "calls": 20,
+          "seconds": 0.5181056708097458
+        }
+      }
+    },
+    {
+      "page": 26,
+      "seconds": 88.205,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.001094725914299488
+        },
+        "raw_page": {
+          "calls": 25,
+          "seconds": 0.5582829969935119
+        },
+        "counter_read": {
+          "calls": 25000,
+          "seconds": 28.368660286301747
+        },
+        "counter_write": {
+          "calls": 25000,
+          "seconds": 41.80355841619894
+        },
+        "hour_write": {
+          "calls": 24997,
+          "seconds": 7.3922600746154785
+        },
+        "marker": {
+          "calls": 25,
+          "seconds": 0.6520190173760056
+        }
+      }
+    },
+    {
+      "page": 31,
+      "seconds": 121.221,
+      "sql": {
+        "other": {
+          "calls": 3,
+          "seconds": 0.001094725914299488
+        },
+        "raw_page": {
+          "calls": 30,
+          "seconds": 0.6771695336792618
+        },
+        "counter_read": {
+          "calls": 30000,
+          "seconds": 40.08061838336289
+        },
+        "counter_write": {
+          "calls": 30000,
+          "seconds": 59.34614514419809
+        },
+        "hour_write": {
+          "calls": 29997,
+          "seconds": 8.936286577256396
+        },
+        "marker": {
+          "calls": 30,
+          "seconds": 0.7799725441727787
+        }
+      }
+    }
+  ],
+  "raw_unchanged": true,
+  "raw": {
+    "rows": 30244,
+    "sha256": "f2fdb07ef4f65a77ce1906861bfccd094e6492dd16b767a0180c202c702a10e0"
+  },
+  "counters": {
+    "rows": 3,
+    "sha256": "581efd9f3b63a41dbf06428f997ae0cf521e54ad2f8998b3b1749d01023b9ef9"
+  },
+  "hours": {
+    "rows": 504,
+    "sha256": "aa163955c8349bf582375667afc590cfe105147683ebb3fa7145aab6bc688d36"
+  },
+  "production_changed": false,
+  "weekly_fixture_only": true
+}

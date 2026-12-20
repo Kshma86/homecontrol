@@ -1,0 +1,8 @@
+{
+  "dump_path": "/tmp/hc-site-scale-lab-20261130/results-v2/synthetic-site.dump",
+  "synthetic_only": true,
+  "kept_outside_evidence_package": true,
+  "bytes": 48775520,
+  "sha256": "a108f30d3913386e7d03a0131a81357792f5990750d7ef07759e7cad831a4f82",
+  "seconds": 18.96
+}

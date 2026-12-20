@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "lab_only": true,
+  "real_sql": true,
+  "writer_is_not_owner": true,
+  "counts": [
+    "1|4|4",
+    "2|4|4",
+    "866|1|1",
+    "867|1|1"
+  ],
+  "lab_removed": true
+}

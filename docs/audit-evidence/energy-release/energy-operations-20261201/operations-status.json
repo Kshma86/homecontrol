@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-12-01T09:54:01.509798+00:00",
+  "points": {
+    "utility": {
+      "browser_acceptance_complete": true,
+      "desktop_and_mobile": true,
+      "post_clock_api_acceptance_passed": true,
+      "full_day_or_billing_boundary_observation_complete": false
+    },
+    "host_clock": {
+      "repaired": true,
+      "operator_root_receipt_received": true,
+      "independent_verification_passed": true,
+      "ntp_synchronized": true,
+      "application_containers_unchanged": true
+    },
+    "growatt": {
+      "next_day_operating_observation_passed": true,
+      "observed_publish_cycles": 1215,
+      "wall_timestamp_span_seconds": 72863.084343,
+      "zero_cycles": 0,
+      "fetch_errors": 0,
+      "restarts": 0,
+      "ha_values_advanced": true,
+      "physical_pv_time_verified": false
+    },
+    "site_balance": {
+      "configuration_draft_validated": true,
+      "fresh_p1_and_pv_packets_checked": true,
+      "activation_complete": false,
+      "site_enabled": false,
+      "configuration_applied": false,
+      "database_changed": false,
+      "blockers": [
+        "pv_measurement_time_and_origin_unverified",
+        "p1_meter_about_five_seconds_ahead_of_corrected_host",
+        "physical_boundary_and_common_coverage_not_verified"
+      ],
+      "logger_model": "ShineWiFi-X",
+      "logger_firmware_known": false,
+      "logger_local_ip_known": false,
+      "user_reported_last_update": "2026-12-01 10:48:42",
+      "last_update_is_not_a_firmware_version": true
+    }
+  }
+}

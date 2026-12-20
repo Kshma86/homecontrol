@@ -1,0 +1,9 @@
+{
+  "receipt_source": "user_server_terminal",
+  "release": "consumer-profiles-20261201",
+  "receipt": {
+    "ok": false,
+    "action": "deploy",
+    "error": "daily_saldo_missing"
+  }
+}

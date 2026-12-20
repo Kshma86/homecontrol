@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "live": true,
+  "injection": false,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/page-usage/event",
+      "allowed": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/power-wall/consumer-profiles/4/constraints",
+      "allowed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/energy-workbench/joint/simulate",
+      "allowed": true
+    }
+  ],
+  "viewports": [],
+  "error": "TypeError: Cannot read properties of undefined (reading 'status')\n    at /lab/browser.cjs:17:352"
+}

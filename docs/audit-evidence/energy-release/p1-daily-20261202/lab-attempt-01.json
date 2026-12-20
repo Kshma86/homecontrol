@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "phase": "fixture_coverage_assertion",
+  "reason": "Synthetic rows used full recording mode with 300s cadence; production quality guard correctly withheld segments because full mode permits 60s gaps.",
+  "resolution": "Use explicit checkpoint recording mode for the 300s synthetic fixture.",
+  "production_changed": false
+}

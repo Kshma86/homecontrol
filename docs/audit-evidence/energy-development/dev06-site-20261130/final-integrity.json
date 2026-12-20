@@ -1,0 +1,24 @@
+{
+  "audit_explicit_anchors_unique": true,
+  "new_document_links_exist": true,
+  "original_application_files_unchanged": 785,
+  "shared_source_inodes": 0,
+  "previous_package_checksums_valid": [
+    "dev02-04-20261129",
+    "dev04-adapters-20261129",
+    "dev05-pipeline-20261129",
+    "dev06-balance-20261130"
+  ],
+  "python_tests": 297,
+  "v8_tests": 95,
+  "site_payload_cases": 7,
+  "shared_balance_references": 38,
+  "registered_pg_modules": 19,
+  "site_pg_tests_prepared_not_run": 9,
+  "provenance_pg_tests_prepared_not_run": 13,
+  "site_http_tests_prepared_not_run": 3,
+  "site_render_tests_prepared_not_run": 3,
+  "candidate_files": 829,
+  "source_hashes_verified": true,
+  "production_application_files_changed": false
+}

@@ -1,0 +1,123 @@
+{
+  "ok": false,
+  "production_changed": false,
+  "containers": {
+    "mqtt": {
+      "id": "9ebae7963c645c1828eb50e70d01c77ede497d814845683b1b03f21819480ea2",
+      "image": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "backend": {
+      "id": "36133b4f64d261fd20c62ae4a473dbb575f19fed4c294aa6080f771b33f9d76c",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "ingest": {
+      "id": "e460c1e73cd9db78ce3166f284e9d32e2a50f0dc54d1b83a091e4fb7f4dc5097",
+      "image": "sha256:3c88a2928060bcd8e3e2412c7f368019b255769ddec347256d53c5fcbecf50d4",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    }
+  },
+  "baked_sources": {
+    "backend": {
+      "source_files_verified": 860,
+      "python": "3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]",
+      "driver_version": "3.2.1",
+      "flask_version": "3.1.3",
+      "legacy_app_absent": true
+    },
+    "ingest": {
+      "source_files_verified": 860,
+      "python": "3.11.16 (main, Sep 19 2026, 01:04:43) [GCC 14.2.0]",
+      "driver_version": "2.9.13",
+      "flask_version": null,
+      "legacy_app_absent": true
+    }
+  },
+  "database": {
+    "container_id": "2849ee13e38fe0eac829b2f3fe87fe60c1f29474ecc27380eff04db7ad9c5374",
+    "network": "none",
+    "ports_published": false,
+    "host_mounts": false,
+    "tmpfs_only": true,
+    "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+  },
+  "schema": {
+    "baseline": {
+      "action": "apply",
+      "version": "hc-r1-058-v1",
+      "state": "created",
+      "matched": true,
+      "applied": true,
+      "pending": false,
+      "fresh_install_allowed": true,
+      "differences": {}
+    },
+    "startup": {
+      "action": "apply",
+      "applied": [
+        "059",
+        "060",
+        "hc07-initial-v1"
+      ],
+      "pending": [],
+      "initial_seed_requested": true,
+      "ready": true,
+      "readiness_errors": {}
+    },
+    "privileges": {
+      "applied": true,
+      "pending": false,
+      "roles": [
+        "hc_app",
+        "hc_lab"
+      ],
+      "policy": "hc39-v1",
+      "granted_relations": 78,
+      "public_acl_existing_logins_preserved": [
+        "postgres"
+      ]
+    },
+    "synthetic_063_contact_prerequisite": true,
+    "migrations": [
+      "062_hc33_ingest_sample_identity.sql",
+      "063_radiator_monitor.sql",
+      "064_radiator_manual_commands.sql",
+      "065_utility_meters.sql",
+      "066_utility_electricity_dual.sql",
+      "067_irrigation_rain.sql",
+      "068_utility_p1_recording.sql",
+      "069_utility_p1_thinning.sql",
+      "070_utility_p1_source.sql",
+      "071_utility_p1_reader_units.sql",
+      "072_ice_bath_sensor.sql",
+      "073_retire_summer_kitchen_socket.sql",
+      "074_socket_history_policy.sql",
+      "075_power_wall_window.sql",
+      "076_play_christmas.sql",
+      "077_play_weekdays.sql",
+      "078_play_weekly_times.sql",
+      "079_energy_p1_provenance.sql",
+      "080_energy_site_ledger.sql",
+      "081_energy_site_hour_rollup.sql"
+    ],
+    "app_role": [
+      "hc_app",
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "error": "('acceptance_full.py', 'Traceback (most recent call last):\\n  File \"/lab/acceptance_full.py\", line 183, in <module>\\n    for name,callback in [(\\'fresh_probes\\',probes),(\\'bootstrap_and_workers\\',bootstrap),(\\'read_only_http_contract\\',routes),(\\'prospective_configuration\\',activate),(\\'mqtt_p1_to_db_to_http\\',p1),(\\'mqtt_ha_pv_remains_unknown\\',growatt),(\\'raw_and_aggregate_http\\',history),(\\'mqtt_simulation_provenance\\',simulation),(\\'malformed_packet_recovery\\',malformed),(\\'synthetic_positive_power\\',good_power),(\\'bad_latest_no_fallback\\',bad_latest),(\\'concurrent_http_reads\\',concurrent_reads)]:check(name,callback)\\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^\\n  File \"/lab/acceptance_full.py\", line 47, in check\\n    before=http_count;start=time.monotonic();value=callback()\\n                                                   ^^^^^^^^^^\\n  File \"/lab/acceptance_full.py\", line 56, in probes\\n    status,body,_=request(\\'/health/ready\\');assert status==503 and body.get(\\'reason\\')==\\'starting\\',body\\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: {\\'bootstrap_ready\\': False, \\'missing_workers\\': [\\'climate-monitor\\', \\'combustion-safety\\', \\'irrigation-safety\\', \\'mower-monitor\\', \\'mqtt-monitor\\', \\'openweather-poll\\', \\'p1-monitor\\', \\'peripheral-health\\', \\'peripheral-monitor\\', \\'power-wall-guard\\', \\'scheduler\\', \\'summary-refresh\\', \\'x10-monitor\\'], \\'ok\\': False, \\'stopping\\': False, \\'unready_workers\\': []}\\n', '{\"ok\": false, \"checks\": [], \"http_requests\": 2, \"evidence\": {}, \"production_changed\": false}\\n')",
+  "cleanup_verified": true
+}

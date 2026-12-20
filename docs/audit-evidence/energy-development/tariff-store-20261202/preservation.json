@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "previous_evidence_verified": {
+    "tariff-model-20261202": 13,
+    "consumer-constraints-20261202": 150,
+    "consumer-constraints-20261202-full-preflight": 3,
+    "consumer-constraints-20261202-execution": 4,
+    "consumer-constraints-20261202-ui-acceptance": 14
+  },
+  "calculator_files_unchanged": 2,
+  "production_changed": false
+}

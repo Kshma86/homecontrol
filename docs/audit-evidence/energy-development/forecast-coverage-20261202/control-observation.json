@@ -1,0 +1,13 @@
+{
+  "running": [
+    {
+      "name": "Nyestriasztó",
+      "entity_id": 120,
+      "planned_end_at": "2026-12-02T23:37:06.372345+01:00"
+    }
+  ],
+  "pilot_channel": {
+    "enabled": false,
+    "manual_value": false
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "hc.installation.profile.v3",
+  "installation_id": "6e6c11f5-19b0-4ba1-bb3f-a642eef2a114",
+  "timezone": "UTC",
+  "grid_meter": {
+    "adapter_key": "ada-1",
+    "source_id": "esp-p1-1"
+  },
+  "production": {
+    "platform": "growatt",
+    "topic_base": "house-b/solar",
+    "label": "Growatt termel\u00e9s"
+  },
+  "power_scales": [],
+  "process_bindings": {
+    "combustion_extractor": null,
+    "combustion_indicator": null,
+    "combustion_co_sensor": null,
+    "combustion_smoke_sensor": null,
+    "irrigation_soil_moisture": null,
+    "marten_power_socket": null,
+    "marten_motion_sensor": null,
+    "climate_extra_fan_socket": null,
+    "climate_power_meter": null,
+    "ai_node_power_plug": null,
+    "hc_server_power_meter": null
+  },
+  "transports": {
+    "p1": {
+      "adapter_key": "ada-1",
+      "sources": {
+        "esp-p1-1": {
+          "kind": "hc_reader",
+          "label": "HC P1 Reader",
+          "topic": "house-b/p1/telemetry",
+          "device_id": "meter-b",
+          "diagnostics_topic": "house-b/p1/diag",
+          "availability_topic": "house-b/p1/availability"
+        }
+      }
+    },
+    "growatt": {
+      "base_topic": "house-b/solar",
+      "entity_map": {
+        "output_power_w": "sensor.second_house_power",
+        "lifetime_energy_kwh": "sensor.second_house_total"
+      }
+    }
+  },
+  "energy": {
+    "monitor": {
+      "revision": "other-estimate-v1",
+      "boundary_id": "other-house",
+      "topology": "grid_pv_no_storage",
+      "estimate_accepted": true,
+      "p1_source_id": "esp-p1-1",
+      "pv_counter_key": "lifetime_energy_kwh"
+    },
+    "physical_site": null
+  }
+}

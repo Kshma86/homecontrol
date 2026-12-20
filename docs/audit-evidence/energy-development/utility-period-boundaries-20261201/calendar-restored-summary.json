@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "deployed_modules_hash_verified": 3,
+  "network": "none",
+  "production_changed": false
+}

@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "report": {
+    "schema": "hc.energy.recommendation.observation.v1",
+    "entity_id": 123,
+    "generated_at": "2026-12-03T10:59:24.164705+00:00",
+    "recommendation_sha256": "60ffb90d9b36ade431bce9809023669579138485208b1d1d08a1c29c62da3030",
+    "period": {
+      "start": "2026-12-03T10:15:00+00:00",
+      "end": "2026-12-03T10:45:00+00:00"
+    },
+    "period_complete": true,
+    "expected_task_energy_kwh": 0.064,
+    "channels": [
+      {
+        "metric_key": "energy_kwh",
+        "basis": "device_counter",
+        "estimated": false,
+        "state": "no_data",
+        "known_energy_kwh": null,
+        "covered_seconds": 0.0,
+        "coverage_ratio": 0.0,
+        "rows": 0,
+        "issues": [],
+        "physical_time_verified": false,
+        "causal_savings_verified": false
+      },
+      {
+        "metric_key": "energy_calc_kwh",
+        "basis": "hc_power_integration",
+        "estimated": true,
+        "state": "no_data",
+        "known_energy_kwh": null,
+        "covered_seconds": 0.0,
+        "coverage_ratio": 0.0,
+        "rows": 0,
+        "issues": [],
+        "physical_time_verified": false,
+        "causal_savings_verified": false
+      },
+      {
+        "metric_key": "power_w_integrated_kwh",
+        "basis": "saved_power_samples",
+        "estimated": true,
+        "state": "partial",
+        "known_energy_kwh": 0.06516018990705555,
+        "covered_seconds": 1788.183802,
+        "coverage_ratio": 0.9934354455555555,
+        "rows": 116,
+        "issues": [],
+        "physical_time_verified": false,
+        "causal_savings_verified": false
+      }
+    ],
+    "task_execution_verified": false,
+    "actual_savings_kwh": null,
+    "actual_savings_huf": null,
+    "can_issue_energy_commands": false,
+    "read_only": true
+  },
+  "production_changed": false,
+  "route_not_yet_deployed": true,
+  "code_executed_in_separate_process_memory": true
+}

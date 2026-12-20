@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "checks_changed_production": false,
+  "runtime": {
+    "backend": {
+      "Id": "3b5e42e61c72f74983f7b1cda5865587bf788f4d90452fb05009393488b7224d",
+      "Image": "sha256:687df9775b69ae0233aa5fc68fc95f3400957acc7571fa29a5c89c49a163f1e4",
+      "RestartCount": 0
+    },
+    "frontend": {
+      "Id": "4898ed60b2120145159c9a00a8ac945f4f4886e3357a8285ddc0374f51e286fc",
+      "Image": "sha256:9c50d573981ab68daa4e23f6ccab027d3f768087e2426dd4597051dfa21a7c6f",
+      "RestartCount": 0
+    }
+  },
+  "utility": {
+    "daily_balance_kwh": -1.62,
+    "annual_balance_available": true,
+    "annual_reason": "A k\u00e9t \u00f3ra\u00e1ll\u00e1s elt\u00e9r\u0151 id\u0151pontb\u00f3l sz\u00e1rmazik; az egyenleg k\u00f6zel\u00edt\u0151 \u00e9rt\u00e9k.",
+    "phase_covered_seconds": 35959.581,
+    "phase_valid_samples": 3517,
+    "grid_known_buckets": [
+      10,
+      10
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "clock_estimated_samples": 0,
+    "consumer_profiles": {
+      "total": 19,
+      "measurement_only": 2,
+      "switch_candidates": 17,
+      "energy_control_approved": 0
+    }
+  },
+  "unrelated_containers_unchanged": 14,
+  "backend_source_hashes_verified": 146
+}

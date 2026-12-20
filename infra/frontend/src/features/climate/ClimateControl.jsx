@@ -12,6 +12,7 @@ import { climateDraftFromState } from "./climateState";
 import { dayLabels } from "../scheduler/schedulerOptions";
 import { powerWallMetricText, PowerWallPowerMetric, powerWallValue, switchOn } from "../powerWall/powerWallCommon";
 import { tuyaValueText } from "../tuya/tuyaMetrics";
+import "./climateLayout.css";
 
 export default function ClimateControl({ setToast }) {
   const [draft, setDraft] = useState(() => climateDraftFromState(null));
@@ -123,9 +124,9 @@ export default function ClimateControl({ setToast }) {
 
       <WindowGuardPanel guard={state?.window_guard} setToast={setToast} refresh={loadClimate} />
 
-      <section className="grid two climate-grid">
+      <section className="grid two climate-grid climate-controls-grid">
         <div className="climate-stack">
-          <article className="panel">
+          <article className="panel climate-quick-control">
             <div className="panel-head">
               <h2>Quick Control</h2>
               <span>{busy ? `sending ${busy}` : "direct Gree API"}</span>
@@ -251,7 +252,7 @@ export default function ClimateControl({ setToast }) {
           <ClimatePowerWallPlug setToast={setToast} />
         </div>
 
-        <article className="panel">
+        <article className="panel climate-device-state">
           <div className="panel-head">
             <h2>Device State</h2>
             <span>{state?.updated_at || "-"}</span>

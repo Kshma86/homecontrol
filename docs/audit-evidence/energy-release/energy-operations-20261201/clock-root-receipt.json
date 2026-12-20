@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "phase": "clock_synchronized",
+  "preflight": {
+    "ok": true,
+    "quiet": {
+      "irrigation": 0,
+      "solar_pump": 0,
+      "scheduler": 0,
+      "power_sessions": 0
+    },
+    "ntp_sources": [
+      {
+        "server": "ntp.ubuntu.com",
+        "ok": true,
+        "offset_seconds": 22.824565529823303,
+        "roundtrip_seconds": 0.04586148262023926,
+        "stratum": 2
+      },
+      {
+        "server": "time.cloudflare.com",
+        "ok": true,
+        "offset_seconds": 22.828752279281616,
+        "roundtrip_seconds": 0.027385711669921875,
+        "stratum": 3
+      }
+    ],
+    "estimated_forward_correction_seconds": 22.82665890455246,
+    "production_changed": false
+  },
+  "verification": {
+    "ok": true,
+    "ntp_synchronized": true,
+    "ntp_sources": [
+      {
+        "server": "ntp.ubuntu.com",
+        "ok": true,
+        "offset_seconds": -0.0004094839096069336,
+        "roundtrip_seconds": 0.12627148628234863,
+        "stratum": 2
+      },
+      {
+        "server": "time.cloudflare.com",
+        "ok": true,
+        "offset_seconds": 0.0037331581115722656,
+        "roundtrip_seconds": 0.023537158966064453,
+        "stratum": 3
+      }
+    ],
+    "containers_unchanged": true,
+    "compose_unchanged": true,
+    "checks_changed_production": false
+  },
+  "production_changed": true,
+  "application_restarted": false,
+  "network_configuration_changed": false,
+  "host_clock_may_have_stepped": true
+}

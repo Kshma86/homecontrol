@@ -1,0 +1,114 @@
+{
+  "ok": true,
+  "release": "tariff-costs-20261202",
+  "manifest_sha256": "cc7cb6d64506a5f9432fa9970e0a0f4edf93db271f72e01f3635ef3392639f6c",
+  "scope": "full_preflight",
+  "release_ready": true,
+  "artifact_checks_passed": true,
+  "protected_env_resolved": true,
+  "can_deploy_now": true,
+  "quiet": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 0
+  },
+  "database": {
+    "version": 16,
+    "tables": [
+      {
+        "name": "energy_tariff_cost_result",
+        "present": false,
+        "owner_not_runtime": null,
+        "columns": null,
+        "constraints": null,
+        "indexes": null,
+        "triggers": null,
+        "runtime_select": null,
+        "runtime_insert": null,
+        "runtime_mutate": null,
+        "public_revoked": true
+      },
+      {
+        "name": "energy_tariff_p1_day",
+        "present": false,
+        "owner_not_runtime": null,
+        "columns": null,
+        "constraints": null,
+        "indexes": null,
+        "triggers": null,
+        "runtime_select": null,
+        "runtime_insert": null,
+        "runtime_mutate": null,
+        "public_revoked": true
+      },
+      {
+        "name": "energy_tariff_snapshot",
+        "present": false,
+        "owner_not_runtime": null,
+        "columns": null,
+        "constraints": null,
+        "indexes": null,
+        "triggers": null,
+        "runtime_select": null,
+        "runtime_insert": null,
+        "runtime_mutate": null,
+        "public_revoked": true
+      }
+    ],
+    "functions": [
+      {
+        "name": "energy_tariff_cost_result_immutable",
+        "present": false,
+        "not_definer": null,
+        "owner_not_runtime": null,
+        "public_revoked": true,
+        "body_sha256": null
+      },
+      {
+        "name": "energy_tariff_p1_day_immutable",
+        "present": false,
+        "not_definer": null,
+        "owner_not_runtime": null,
+        "public_revoked": true,
+        "body_sha256": null
+      },
+      {
+        "name": "energy_tariff_snapshot_immutable",
+        "present": false,
+        "not_definer": null,
+        "owner_not_runtime": null,
+        "public_revoked": true,
+        "body_sha256": null
+      }
+    ]
+  },
+  "utility": {
+    "daily_balance_kwh": 4.802,
+    "annual_balance_available": true,
+    "annual_reason": "A két óraállás eltérő időpontból származik; az egyenleg közelítő érték.",
+    "phase_covered_seconds": 61439.438,
+    "phase_valid_samples": 6085,
+    "grid_known_buckets": [
+      18,
+      17
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "clock_estimated_samples": 0,
+    "consumer_profiles": {
+      "total": 20,
+      "measurement_only": 2,
+      "switch_candidates": 18,
+      "energy_control_approved": 0
+    }
+  },
+  "checked_at": 1796227458.22121,
+  "production_changed": false,
+  "operator_mode": "legacy_shared",
+  "individual_attribution": false,
+  "device_control_enabled": false
+}

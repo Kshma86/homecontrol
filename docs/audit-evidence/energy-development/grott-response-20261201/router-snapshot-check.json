@@ -1,0 +1,125 @@
+{
+  "checked_at": "2026-12-01T14:28:49.549232+00:00",
+  "source": "existing_hc_network_debug_snapshot_all_queries",
+  "matches": [],
+  "query_states": [
+    {
+      "context": "router:capabilities",
+      "state": "ok",
+      "error_code": null
+    },
+    {
+      "context": "router:firmware",
+      "state": "error",
+      "error_code": "response_error"
+    },
+    {
+      "context": "router:status",
+      "state": "error",
+      "error_code": "response_error"
+    },
+    {
+      "context": "router:ipv4",
+      "state": "error",
+      "error_code": "response_error"
+    },
+    {
+      "context": "router:ipv6",
+      "state": "error",
+      "error_code": "response_error"
+    },
+    {
+      "context": "router:mesh_nodes",
+      "state": "partial_error",
+      "error_code": null
+    },
+    {
+      "context": "router:mesh_clients",
+      "state": "partial_error",
+      "error_code": null
+    },
+    {
+      "context": "router:ports",
+      "state": "error",
+      "error_code": "response_error"
+    },
+    {
+      "context": "router:dhcp_leases",
+      "state": "error",
+      "error_code": "response_error"
+    },
+    {
+      "context": "router:extender_leases",
+      "state": "unsupported",
+      "error_code": null
+    },
+    {
+      "context": "router:backhaul",
+      "state": "unsupported",
+      "error_code": null
+    },
+    {
+      "context": "router:system_log",
+      "state": "error",
+      "error_code": "response_error"
+    },
+    {
+      "context": "living:firmware",
+      "state": "ok",
+      "error_code": null
+    },
+    {
+      "context": "living:status",
+      "state": "ok",
+      "error_code": null
+    },
+    {
+      "context": "living:ipv4",
+      "state": "ok",
+      "error_code": null
+    },
+    {
+      "context": "living:ipv6",
+      "state": "unsupported",
+      "error_code": null
+    },
+    {
+      "context": "living:mesh_nodes",
+      "state": "unsupported",
+      "error_code": null
+    },
+    {
+      "context": "living:mesh_clients",
+      "state": "unsupported",
+      "error_code": null
+    },
+    {
+      "context": "living:ports",
+      "state": "unsupported",
+      "error_code": null
+    },
+    {
+      "context": "living:dhcp_leases",
+      "state": "unsupported",
+      "error_code": null
+    },
+    {
+      "context": "living:extender_leases",
+      "state": "ok",
+      "error_code": null
+    },
+    {
+      "context": "living:backhaul",
+      "state": "unsupported",
+      "error_code": null
+    },
+    {
+      "context": "living:system_log",
+      "state": "unsupported",
+      "error_code": null
+    }
+  ],
+  "router_modified": false,
+  "credentials_exported": false,
+  "state_schema_verified": true
+}

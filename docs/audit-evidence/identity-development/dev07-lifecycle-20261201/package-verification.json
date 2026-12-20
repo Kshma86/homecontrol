@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "candidate_and_restored_manifests_equal": true,
+  "candidate_and_restored_tests_equal": true,
+  "source_count": 884,
+  "restored_separate_inodes": true,
+  "prior_sealed_packages_verified": {
+    "docs/audit-evidence/identity-development/dev07-session-gate-20261201": 23,
+    "docs/audit-evidence/identity-development/dev07-foundation-20261201": 23,
+    "docs/audit-evidence/energy-development/utility-period-boundaries-20261201": 21,
+    "docs/audit-evidence/energy-development/grott-shadow-20261201": 38,
+    "docs/audit-evidence/energy-development/grott-response-20261201": 12,
+    "docs/audit-evidence/energy-development/grott-capture-investigation-20261201": 12,
+    "docs/audit-evidence/energy-development/grott-topology-20261201": 3,
+    "docs/audit-evidence/energy-release/estimated-balance-20261201": 36,
+    "docs/audit-evidence/energy-release/estimated-balance-20261201-acceptance": 14,
+    "docs/audit-evidence/identity-development/dev07-login-20261201": 25
+  },
+  "prior_sealed_files_verified": 207,
+  "no_full_product_auth_acceptance_claimed": true,
+  "source_rebase_required": true,
+  "production_changed_by_this_unit": false
+}

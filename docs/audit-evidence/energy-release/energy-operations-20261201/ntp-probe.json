@@ -1,0 +1,26 @@
+[
+  {
+    "server": "139.78.100.163",
+    "clock_changed": false,
+    "ok": false,
+    "error_type": "TimeoutError"
+  },
+  {
+    "server": "ntp.ubuntu.com",
+    "clock_changed": false,
+    "ok": true,
+    "offset_seconds": 22.81677746772766,
+    "roundtrip_seconds": 0.040663719177246094,
+    "stratum": 2,
+    "checked_at_epoch": 1796117724.8279538
+  },
+  {
+    "server": "time.cloudflare.com",
+    "clock_changed": false,
+    "ok": true,
+    "offset_seconds": 22.82020854949951,
+    "roundtrip_seconds": 0.021410465240478516,
+    "stratum": 3,
+    "checked_at_epoch": 1796117724.7871618
+  }
+]

@@ -1,0 +1,375 @@
+--- a/apps/hc_ingest/energy_site_aggregation.py
++++ b/apps/hc_ingest/energy_site_aggregation.py
+@@ -8,6 +8,17 @@
+ 
+ ALGORITHM_VERSION = 1
+ AGGREGATION_LOCK = 721950081
++
++
++class AggregationBusy(RuntimeError):
++    """Another transaction owns the derived-rollup maintenance lock."""
++
++
++def try_aggregation_lock(cur):
++    """Never wait for a replay; the caller can retain unprocessed raw evidence."""
++    require_transaction(cur)
++    cur.execute('select pg_try_advisory_xact_lock(%s)',(AGGREGATION_LOCK,))
++    return cur.fetchone()[0]
+ 
+ 
+ def split_edge_hours(edge):
+@@ -48,8 +59,8 @@
+ 
+ 
+ def aggregation_lock(cur):
+-    require_transaction(cur)
+-    cur.execute('select pg_advisory_xact_lock(%s)',(AGGREGATION_LOCK,))
++    if not try_aggregation_lock(cur):
++        raise AggregationBusy('Energy rollup is busy; retry the rebuild in a new transaction')
+ 
+ 
+ def aggregate_sample(cur, config, sample_id, raw):
+--- a/apps/hc_ingest/energy_site_storage.py
++++ b/apps/hc_ingest/energy_site_storage.py
+@@ -13,9 +13,14 @@
+     require_transaction(cur)
+     configuration = SiteConfiguration.parse(configuration.document)
+     doc = configuration.document
++    busy = False
+     if aggregate:
+-        from energy_site_aggregation import aggregation_lock, aggregate_sample
+-        aggregation_lock(cur)
++        from energy_site_aggregation import try_aggregation_lock, aggregate_sample
++        # A long operator replay must not hold up the MQTT consumer. Preserve
++        # the entire packet as raw evidence with NULL processing markers when
++        # busy. Readers already reject incomplete streams until ordered replay.
++        aggregate = try_aggregation_lock(cur)
++        busy = not aggregate
+     result = []
+     for sample in samples:
+         if not isinstance(sample, EnergySample) or sample.configuration_version != doc['revision'] or sample.topology != doc['topology']:
+@@ -28,6 +33,18 @@
+         record = sample.as_dict()
+         serialized = json.dumps(record, sort_keys=True, separators=(',', ':'), allow_nan=False)
+         sample_id = str(uuid5(NAMESPACE_URL, 'hc.energy.site.sample.v1\0'+configuration.digest+'\0'+serialized))
++        if busy:
++            # Rebuild updates processing markers and holds those row locks until
++            # commit. An INSERT conflict on an exact retry could otherwise wait
++            # for that unrelated marker update. Immutable evidence can be checked
++            # with a plain MVCC read instead; never mark it processed here.
++            cur.execute('select sample from hc.energy_site_sample where sample_id=%s::uuid', (sample_id,))
++            old = cur.fetchone()
++            if old is not None:
++                if old[0] != record:
++                    raise ProvenanceConflict('Existing site sample differs')
++                result.append(sample_id)
++                continue
+         marker_column = ',rollup_version' if aggregate else ''
+         marker_value = ',1' if aggregate else ''
+         cur.execute('''insert into hc.energy_site_sample
+--- a/docs/energy-site-aggregation-v1.md
++++ b/docs/energy-site-aggregation-v1.md
+@@ -14,7 +14,9 @@
+ 
+ ## Tranzakció és régi író
+ 
+-A `store_site_samples(..., aggregate=True)` a szülőminta beszúrása előtt tranzakciós advisory lockot szerez. A szülő és `rollup_version=1` jelölője, a cursor és az órás növekmény együtt commitol vagy együtt gördül vissza. Pontos duplicate retry nem lépteti megint az összesítőt. Az app a forrás-JSON-t és a feldolgozási jelölőt utólag nem UPDATE-elheti, nem törölhet. A derived cursor/hour táblákra SELECT/INSERT/UPDATE joga van; DELETE csak az operátori visszaépítésben szükséges.
++A `store_site_samples(..., aggregate=True)` a szülőminta beszúrása előtt nem várakozó `pg_try_advisory_xact_lock` hívással próbál tranzakciós advisory lockot szerezni. Ha sikerül, a szülő és `rollup_version=1` jelölője, a cursor és az órás növekmény együtt commitol vagy együtt gördül vissza. Pontos duplicate retry nem lépteti megint az összesítőt. Az app a forrás-JSON-t és a feldolgozási jelölőt utólag nem UPDATE-elheti, nem törölhet. A derived cursor/hour táblákra SELECT/INSERT/UPDATE joga van; DELETE csak az operátori visszaépítésben szükséges.
++
++Ha a zárolást másik író vagy operátori újraszámolás tartja, a teljes csomag eredeti normalizált mintái ugyanabban a tranzakcióban, NULL rollup-jelölővel mentődnek. Cursor/órás növekmény ilyenkor nem íródik. Az ismert, pontos retry immutable JSON-ját egyszerű MVCC-olvasás ellenőrzi, ezért a visszaépítés folyamatban lévő jelölőfrissítésére sem vár INSERT-konfliktus miatt; eltérő bizonyíték továbbra is hiba. Nem keletkezik hamis processed jelölő vagy dupla energia. A havi/éves olvasó a meglévő feldolgozatlan-sor kapuval hiányosnak jelzi az érintett csatornát, rendezett operátori visszaépítésig. A friss fogadott minta és az utólagos aggregáció így külön megőrzött állapot. Ez az aggregációs advisory várakozást és az ismert retry/jelölő-konfliktust szünteti meg; nem általános SQL-zármentesség vagy adatvesztésmentes broker-SLA.
+ 
+ A régi író a nullable jelölőt kihagyhatja, a régi sorok NULL értékűek maradnak. Ezt egy részleges index őrzi; a történeti olvasó egyetlen SQL-snapshotban nézi a feldolgozatlan sorokat, a dirty állapotot és az órákat. Nem olvassa be újra az éves nyers mintasort. Feldolgozatlan előzmény mellett az érintett csatorna `aggregate_incomplete`, korábbi óraszámai nem használhatók. Más, ép csatornákból a hálózat külön elérhető maradhat.
+ 
+@@ -22,7 +24,9 @@
+ 
+ ## Visszaépítés
+ 
+-A `rebuild_site_rollups` a derived táblákat cseréli, az eredeti minták JSON-ját és konfigurációját nem változtatja meg. Rendezett keyset-lapozást használ, legfeljebb 5000 soros batch és explicit teljes sorbudget mellett. Az összes oldal és jelölőfrissítés egy tranzakció; budget/SQL-hiba esetén az előző derived állapot rollbackkel megtartható. Ismételt visszaépítés ugyanazt az energiát és azonos szakaszazonosítókat adja. A teljes művelet hosszú tranzakció lehet: idő/lock/kapacitás átvétele szükséges, nem automatikus termelési job.
++A `rebuild_site_rollups` foglalt advisory lock esetén még bármilyen derived törlés előtt `AggregationBusy` hibával visszatér; új tranzakcióban, később indítható újra. Nem vár a live íróra vagy másik visszaépítésre. A derived táblákat cseréli, az eredeti minták JSON-ját és konfigurációját nem változtatja meg. Rendezett keyset-lapozást használ, legfeljebb 5000 soros batch és explicit teljes sorbudget mellett. Az összes oldal és jelölőfrissítés egy tranzakció; budget/SQL-hiba esetén az előző derived állapot rollbackkel megtartható. Ismételt visszaépítés ugyanazt az energiát és azonos szakaszazonosítókat adja. A teljes művelet hosszú tranzakció lehet: idő/lock/kapacitás átvétele szükséges, nem automatikus termelési job.
++
++A zárolás nem blokkolja a fenti fallback-írót. Egy visszaépítés lapozási kurzora mögé ezalatt érkező késői minta megmarad NULL jelölővel: a művelet nem állíthatja teljesnek azt a csatornát. Újabb rendezett visszaépítés szükséges. Ha az első visszaépítés budget/SQL-hiba miatt rollbackel, a másik tranzakcióban már commitolt nyers minta megmarad; a korábbi derived adatok állnak vissza.
+ 
+ A `scripts/rebuild_energy_site_rollups.py --config <site.json>` alapból csak JSON-tervet ír ki, adatbázist nem ér el. A `--apply-test-database` kizárólag `ENERGY_SITE_AGGREGATE_TEST_POSTGRES=1` és a dedikált `127.0.0.1/hc_energy_site_aggregate_test` DSN mellett működhet. Query-stringes hostfelülírás és más namespace tiltott. Az apply ág 5 s lock- és 60 s SQL-timeoutot használ; valódi éles visszaépítési CLI/ütemezés nincs engedélyezve ezzel. A generikus rebuild-függvény későbbi operátori kiadási műveletbe emelése külön, igazolt eljárást igényel.
+ 
+--- a/infra/backend/energy_site_aggregation.py
++++ b/infra/backend/energy_site_aggregation.py
+@@ -8,6 +8,17 @@
+ 
+ ALGORITHM_VERSION = 1
+ AGGREGATION_LOCK = 721950081
++
++
++class AggregationBusy(RuntimeError):
++    """Another transaction owns the derived-rollup maintenance lock."""
++
++
++def try_aggregation_lock(cur):
++    """Never wait for a replay; the caller can retain unprocessed raw evidence."""
++    require_transaction(cur)
++    cur.execute('select pg_try_advisory_xact_lock(%s)',(AGGREGATION_LOCK,))
++    return cur.fetchone()[0]
+ 
+ 
+ def split_edge_hours(edge):
+@@ -48,8 +59,8 @@
+ 
+ 
+ def aggregation_lock(cur):
+-    require_transaction(cur)
+-    cur.execute('select pg_advisory_xact_lock(%s)',(AGGREGATION_LOCK,))
++    if not try_aggregation_lock(cur):
++        raise AggregationBusy('Energy rollup is busy; retry the rebuild in a new transaction')
+ 
+ 
+ def aggregate_sample(cur, config, sample_id, raw):
+--- a/infra/backend/energy_site_storage.py
++++ b/infra/backend/energy_site_storage.py
+@@ -13,9 +13,14 @@
+     require_transaction(cur)
+     configuration = SiteConfiguration.parse(configuration.document)
+     doc = configuration.document
++    busy = False
+     if aggregate:
+-        from energy_site_aggregation import aggregation_lock, aggregate_sample
+-        aggregation_lock(cur)
++        from energy_site_aggregation import try_aggregation_lock, aggregate_sample
++        # A long operator replay must not hold up the MQTT consumer. Preserve
++        # the entire packet as raw evidence with NULL processing markers when
++        # busy. Readers already reject incomplete streams until ordered replay.
++        aggregate = try_aggregation_lock(cur)
++        busy = not aggregate
+     result = []
+     for sample in samples:
+         if not isinstance(sample, EnergySample) or sample.configuration_version != doc['revision'] or sample.topology != doc['topology']:
+@@ -28,6 +33,18 @@
+         record = sample.as_dict()
+         serialized = json.dumps(record, sort_keys=True, separators=(',', ':'), allow_nan=False)
+         sample_id = str(uuid5(NAMESPACE_URL, 'hc.energy.site.sample.v1\0'+configuration.digest+'\0'+serialized))
++        if busy:
++            # Rebuild updates processing markers and holds those row locks until
++            # commit. An INSERT conflict on an exact retry could otherwise wait
++            # for that unrelated marker update. Immutable evidence can be checked
++            # with a plain MVCC read instead; never mark it processed here.
++            cur.execute('select sample from hc.energy_site_sample where sample_id=%s::uuid', (sample_id,))
++            old = cur.fetchone()
++            if old is not None:
++                if old[0] != record:
++                    raise ProvenanceConflict('Existing site sample differs')
++                result.append(sample_id)
++                continue
+         marker_column = ',rollup_version' if aggregate else ''
+         marker_value = ',1' if aggregate else ''
+         cur.execute('''insert into hc.energy_site_sample
+--- a/infra/backend/tests/test_energy_site_aggregate_postgres.py
++++ b/infra/backend/tests/test_energy_site_aggregate_postgres.py
+@@ -1,5 +1,6 @@
+ """Opt-in real SQL acceptance for a dedicated disposable aggregation DB only."""
+ import copy
++from contextlib import contextmanager
+ from datetime import timedelta
+ from decimal import Decimal
+ import os
+@@ -10,7 +11,7 @@
+ from energy_sample_contract import EnergySample
+ from energy_site_contract import SiteConfiguration
+ from energy_site_storage import store_site_samples
+-from energy_site_aggregation import rebuild_site_rollups
++from energy_site_aggregation import rebuild_site_rollups, AggregationBusy, AGGREGATION_LOCK
+ from energy_site_service import EnergySiteService
+ from tests.test_energy_site import FIXTURE,point
+ 
+@@ -56,6 +57,119 @@
+                 cur.execute(sql,params);return cur.fetchall()
+         return EnergySiteService(fetch,enabled=True,aggregation_enabled=True,now=lambda:self.activation+timedelta(hours=2)).build(window='year')
+ 
++    @contextmanager
++    def held_rollup_lock(self):
++        with self.psycopg.connect(self.dsn,autocommit=True) as holder:
++            with holder.transaction():
++                holder.execute('select pg_advisory_xact_lock(%s)',(AGGREGATION_LOCK,))
++                yield
++
++    def late_writer_cursor(self,cur):
++        case=self
++        class ConcurrentCursor:
++            injected=False
++            def __getattr__(self,name):return getattr(cur,name)
++            def execute(self,sql,params=None):
++                self.raw_query=sql.startswith('select sample_id,received_at,sample')
++                return cur.execute(sql,params)
++            def fetchall(self):
++                rows=cur.fetchall()
++                if self.raw_query and rows and not self.injected:
++                    self.injected=True
++                    # The rebuild still owns its transaction/advisory lock.
++                    # Commit a late raw sample from a different connection after
++                    # the replay page was read, before its cursor advances.
++                    with case.psycopg.connect(case.dsn) as writer:
++                        writer.execute("set local statement_timeout='1s';set local role hc_app")
++                        with writer.cursor() as other:
++                            store_site_samples(other,case.config,[case.sample('grid_import',30,'.5')],aggregate=True)
++                return rows
++        return ConcurrentCursor()
++
++    def test_busy_aggregate_preserves_app_packet_without_waiting(self):
++        self.conn.execute("set statement_timeout='1s';set role hc_app")
++        samples=[self.sample(role,0,0) for role in ('production','grid_import','grid_export')]
++        with self.held_rollup_lock():self.append(samples)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample where rollup_version is null').fetchone()[0],3)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_counter_rollup').fetchone()[0],0)
++        self.assertEqual(self.result()['state'],'aggregate_incomplete')
++
++    def test_busy_retry_does_not_clear_pending_marker_and_rebuild_recovers(self):
++        self.conn.execute("set statement_timeout='1s'")
++        samples=[self.sample('grid_import',0,0),self.sample('grid_import',60,1)]
++        with self.held_rollup_lock():self.append(samples)
++        before=self.conn.execute('select sample_id,sample from hc.energy_site_sample order by sample_id').fetchall()
++        self.append(samples)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample where rollup_version is null').fetchone()[0],2)
++        self.assertEqual(self.result()['state'],'aggregate_incomplete')
++        with self.conn.transaction(),self.conn.cursor() as cur:rebuild_site_rollups(cur,self.config,batch_size=1)
++        self.assertEqual(self.conn.execute('select sample_id,sample from hc.energy_site_sample order by sample_id').fetchall(),before)
++        self.assertEqual(self.conn.execute('select energy_kwh,coverage_seconds from hc.energy_site_hour_rollup').fetchone(),(1,60))
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample where rollup_version is null').fetchone()[0],0)
++
++    def test_busy_exact_retry_does_not_wait_for_rebuild_marker_row_lock(self):
++        samples=[self.sample('grid_import',0,0),self.sample('grid_import',60,1)]
++        self.append(samples);self.conn.execute("set statement_timeout='1s';set role hc_app")
++        with self.psycopg.connect(self.dsn,autocommit=True) as holder:
++            with holder.transaction():
++                holder.execute('select pg_advisory_xact_lock(%s)',(AGGREGATION_LOCK,))
++                holder.execute('update hc.energy_site_sample set rollup_version=rollup_version')
++                self.append(samples)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample').fetchone()[0],2)
++        self.assertEqual(self.conn.execute('select energy_kwh,coverage_seconds from hc.energy_site_hour_rollup').fetchone(),(1,60))
++
++    def test_busy_rebuild_preserves_existing_rollups_and_raw_evidence(self):
++        self.append([self.sample('grid_import',0,0),self.sample('grid_import',60,1)])
++        before=self.conn.execute('select row_to_json(h) from hc.energy_site_hour_rollup h').fetchall()
++        self.conn.execute("set statement_timeout='1s'")
++        with self.held_rollup_lock(),self.assertRaises(AggregationBusy),self.conn.transaction(),self.conn.cursor() as cur:
++            rebuild_site_rollups(cur,self.config)
++        self.assertEqual(self.conn.execute('select row_to_json(h) from hc.energy_site_hour_rollup h').fetchall(),before)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample').fetchone()[0],2)
++
++    def test_failed_busy_packet_rolls_back_every_raw_sample(self):
++        self.conn.execute("""create function hc.reject_contention_test() returns trigger language plpgsql as $$
++          begin if new.metric='active_export_energy_total' then raise exception 'synthetic rejected packet'; end if; return new; end $$;
++          create trigger reject_contention_test before insert on hc.energy_site_sample for each row execute function hc.reject_contention_test()""")
++        try:
++            self.conn.execute("set statement_timeout='1s'")
++            samples=[self.sample('grid_import',0,0),self.sample('grid_export',0,0)]
++            with self.held_rollup_lock(),self.assertRaises(self.psycopg.errors.RaiseException):self.append(samples)
++            self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample').fetchone()[0],0)
++        finally:self.conn.execute('drop trigger reject_contention_test on hc.energy_site_sample;drop function hc.reject_contention_test()')
++
++    def test_pending_late_writer_during_rebuild_is_visible_until_next_replay(self):
++        self.append([self.sample('grid_import',0,0),self.sample('grid_import',60,1)])
++        with self.conn.transaction(),self.conn.cursor() as cur:
++            wrapped=self.late_writer_cursor(cur);rebuild_site_rollups(wrapped,self.config,batch_size=2)
++            self.assertTrue(wrapped.injected)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample where rollup_version is null').fetchone()[0],1)
++        self.assertEqual(self.result()['state'],'aggregate_incomplete')
++        self.assertIsNone(self.result()['grid']['balance']['grid_balance_kwh'])
++        with self.conn.transaction(),self.conn.cursor() as cur:rebuild_site_rollups(cur,self.config)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample where rollup_version is null').fetchone()[0],0)
++        self.assertEqual(self.conn.execute('select energy_kwh,coverage_seconds from hc.energy_site_hour_rollup').fetchone(),(1,60))
++
++    def test_failed_rebuild_does_not_erase_concurrently_committed_raw_sample(self):
++        self.append([self.sample('grid_import',0,0),self.sample('grid_import',60,1)])
++        before=self.conn.execute('select row_to_json(h) from hc.energy_site_hour_rollup h').fetchall()
++        with self.assertRaises(ValueError),self.conn.transaction(),self.conn.cursor() as cur:
++            rebuild_site_rollups(self.late_writer_cursor(cur),self.config,batch_size=2,max_rows=1)
++        self.assertEqual(self.conn.execute('select row_to_json(h) from hc.energy_site_hour_rollup h').fetchall(),before)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample').fetchone()[0],3)
++        self.assertEqual(self.conn.execute('select count(*) from hc.energy_site_sample where rollup_version is null').fetchone()[0],1)
++        self.assertEqual(self.result()['state'],'aggregate_incomplete')
++
++    def test_aggregate_lock_is_released_when_rebuild_transaction_rolls_back(self):
++        self.append([self.sample('grid_import',0,0),self.sample('grid_import',60,1)])
++        with self.assertRaises(ValueError),self.conn.transaction(),self.conn.cursor() as cur:
++            rebuild_site_rollups(cur,self.config,batch_size=1,max_rows=1)
++        with self.psycopg.connect(self.dsn,autocommit=True) as other:
++            other.execute("set statement_timeout='1s'")
++            with other.transaction(),other.cursor() as cur:
++                store_site_samples(cur,self.config,[self.sample('grid_import',120,2)],aggregate=True)
++            self.assertEqual(other.execute('select count(*) from hc.energy_site_sample where rollup_version is null').fetchone()[0],0)
++
+     def test_full_sql_path_reads_complete_hours_and_preserves_ratios(self):
+         self.full_hour();result=self.result()
+         self.assertAlmostEqual(result['house']['balance']['house_kwh'],2.5)
+--- a/infra/backend/tests/test_energy_site_aggregation.py
++++ b/infra/backend/tests/test_energy_site_aggregation.py
+@@ -11,7 +11,7 @@
+ from zoneinfo import ZoneInfo
+ 
+ from energy_counter import advance_counter, empty_counter_state
+-from energy_site_aggregation import split_edge_hours, merge_hour, aggregate_sample, rebuild_site_rollups
++from energy_site_aggregation import split_edge_hours, merge_hour, aggregate_sample, rebuild_site_rollups, AggregationBusy
+ from energy_site_storage import store_site_samples, EnergySiteRecorder
+ from energy_sample_contract import EnergySample, utc
+ from energy_site_contract import SiteConfiguration
+@@ -222,21 +222,23 @@
+ 
+ class AggregateCursor:
+     """SQL boundary fake with transactional snapshots; no SQL execution claim."""
+-    def __init__(self,fail=None):
++    def __init__(self,fail=None,lock_available=True):
+         self.records={};self.versions={};self.states={};self.hours={};self.answer=None;self.status=0;self.snapshot=None;self.events=[];self.fail=fail
+         self.connection=SimpleNamespace(get_transaction_status=lambda:self.status)
++        self.lock_available=lock_available
+     def execute(self,sql,params=None):
+         self.events.append((sql,params));self.answer=None
+         if sql=='BEGIN':self.snapshot=copy.deepcopy((self.records,self.versions,self.states,self.hours));self.status=2
+         elif sql=='ROLLBACK':self.records,self.versions,self.states,self.hours=self.snapshot;self.status=0
+         elif sql=='COMMIT':self.status=0
+         elif 'select configuration,configuration_sha256' in sql:self.answer=(configuration().document,configuration().digest)
+-        elif sql.startswith('select pg_advisory_xact_lock'):pass
++        elif sql.startswith('select pg_try_advisory_xact_lock'):self.answer=(self.lock_available,)
+         elif sql.startswith('insert into hc.energy_site_sample'):
+             sid=params[0]
+             if sid not in self.records:
+                 self.records[sid]=json.loads(params[-1]);self.versions[sid]=1 if 'rollup_version' in sql else None;self.answer=(sid,)
+-        elif sql.startswith('select sample from hc.energy_site_sample'):self.answer=(self.records[params[0]],)
++        elif sql.startswith('select sample from hc.energy_site_sample'):
++            self.answer=(self.records[params[0]],) if params[0] in self.records else None
+         elif sql.startswith('select cursor_state,last_received_at'):self.answer=self.states.get(tuple(params))
+         elif sql.startswith('insert into hc.energy_site_hour_rollup'):
+             if self.fail=='hour':raise RuntimeError('injected hour failure')
+@@ -264,6 +266,36 @@
+     def append(self,cur,raw,aggregate=True):
+         return store_site_samples(cur,configuration(),[EnergySample(**raw)],aggregate=aggregate)
+ 
++    def test_busy_rollup_keeps_the_whole_packet_unprocessed(self):
++        cur=AggregateCursor(lock_available=False);cur.execute('BEGIN')
++        samples=[EnergySample(**point(role,0,1)) for role in ('production','grid_import','grid_export')]
++        ids=store_site_samples(cur,configuration(),samples,aggregate=True);cur.execute('COMMIT')
++        self.assertEqual(len(ids),3);self.assertEqual(len(cur.records),3)
++        self.assertEqual(set(cur.versions.values()),{None});self.assertEqual(cur.states,{})
++        self.assertEqual(cur.hours,{})
++
++    def test_busy_retry_cannot_mark_an_unprocessed_sample_complete(self):
++        cur=AggregateCursor(lock_available=False);cur.execute('BEGIN')
++        self.append(cur,point('grid_import',0,0));cur.lock_available=True
++        self.append(cur,point('grid_import',0,0))
++        self.assertEqual(len(cur.records),1);self.assertEqual(set(cur.versions.values()),{None})
++        self.assertEqual(cur.states,{})
++
++    def test_busy_rebuild_refuses_before_changing_existing_derived_state(self):
++        cur=AggregateCursor();cur.execute('BEGIN')
++        for raw in [point('grid_import',0,0),point('grid_import',60,1)]:self.append(cur,raw)
++        before=copy.deepcopy((cur.records,cur.versions,cur.states,cur.hours));cur.lock_available=False
++        with self.assertRaises(AggregationBusy):rebuild_site_rollups(cur,configuration())
++        self.assertEqual((cur.records,cur.versions,cur.states,cur.hours),before)
++
++    def test_rebuild_after_busy_packet_recovers_without_rewriting_raw_samples(self):
++        cur=AggregateCursor(lock_available=False);cur.execute('BEGIN')
++        for raw in [point('grid_import',0,0),point('grid_import',60,1)]:self.append(cur,raw)
++        before=copy.deepcopy(cur.records);cur.lock_available=True
++        rebuild_site_rollups(cur,configuration(),batch_size=1)
++        self.assertEqual(cur.records,before);self.assertEqual(set(cur.versions.values()),{1})
++        self.assertEqual(next(iter(cur.hours.values()))['energy_kwh'],1)
++
+     def test_new_parent_and_rollup_commit_in_one_transaction(self):
+         cur=AggregateCursor();cur.execute('BEGIN')
+         for raw in [point('grid_import',0,0),point('grid_import',60,1)]:self.append(cur,raw)

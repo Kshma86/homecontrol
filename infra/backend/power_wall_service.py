@@ -1,3 +1,4 @@
+from play_schedule import desired_state
 import json
 import math
 import random
@@ -5,6 +6,7 @@ import time
 import threading
 from functools import wraps
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from typing import Any, Callable, Dict, Optional
 from deployment_policy import entity_blocked, MESSAGE as RESTRICTION_MESSAGE
 
@@ -13,6 +15,14 @@ def serialize_climate_switch(method):
     @wraps(method)
     def wrapped(self, *args, **kwargs):
         with (self.climate_fan_coordinator.locked() if self.climate_fan_coordinator is not None else self._climate_switch_lock):
+            return method(self, *args, **kwargs)
+    return wrapped
+
+
+def serialize_power_schedule(method):
+    @wraps(method)
+    def wrapped(self, *args, **kwargs):
+        with self._scheduler_lock:
             return method(self, *args, **kwargs)
     return wrapped
 
@@ -35,6 +45,7 @@ class PowerWallService:
         cached_api_payload: Callable[..., Any] = None,
         climate_fan_coordinator=None,
     ):
+        self._scheduler_lock = threading.RLock()
         self._climate_switch_lock = threading.RLock()
         self.climate_fan_coordinator = climate_fan_coordinator
         self.fetch_all = fetch_all
@@ -328,6 +339,10 @@ class PowerWallService:
               d.ext_id,
               p.status,
               s.v_bool as switch_bool,
+              wp.scheduler_mode,
+              lights.weekdays as scheduler_weekdays,
+              lights.weekly_schedule, lights.manual_value, lights.manual_until,
+              wp.last_action_at,
               wp.scheduler_window_start,
               wp.scheduler_window_end,
               wp.scheduler_min_on_minutes,
@@ -341,6 +356,7 @@ class PowerWallService:
               active.planned_end_at,
               active.actual_start_at
             from hc.power_wall_policy wp
+            left join hc.play_light_channel lights on lights.entity_id = wp.entity_id
             join hc.entity e on e.id = wp.entity_id
             join hc.device d on d.id = e.device_id
             left join hc.entity_presence p on p.entity_id = e.id
@@ -362,14 +378,48 @@ class PowerWallService:
             """
         )
 
+    def is_scheduled_window(self, row, now):
+        if row.get('weekly_schedule') is not None:
+            return desired_state(row, now)
+        start, end = row['scheduler_window_start'], row['scheduler_window_end']
+        day = now.weekday()
+        # An overnight window belongs to its switch-on day, including Sunday.
+        if start > end and now.time() < end:
+            day = (day - 1) % 7
+        days = row.get('scheduler_weekdays')
+        return (days is None or day in days) and self.is_time_in_window(now.time(), start, end)
+
+    def window_scheduler_tick(self, row, now, desired):
+        # Reconcile after outages/restarts, but wait for online switch telemetry.
+        if row.get("status") != "online" or not isinstance(row.get("switch_bool"), bool):
+            return
+        if row["switch_bool"] == desired:
+            return
+        last_action = row.get("last_action_at")
+        if last_action and (now - last_action).total_seconds() < self.guard_repeat_seconds:
+            return
+        ok, message, _, _ = self.publish_switch(row, desired, "homecontrol-power-wall-window")
+        self.execute_one(
+            """update hc.power_wall_policy
+               set last_action_at = now(), last_action = %s, last_error = %s,
+                   updated_at = now() where entity_id = %s returning entity_id""",
+            ("schedule_on" if desired else "schedule_off", None if ok else message, row["entity_id"]),
+        )
+        self.api_cache_delete_prefix("power_wall_state")
+
+    @serialize_power_schedule
     def scheduler_tick(self):
         self.ensure_schema()
-        now = datetime.now().astimezone()
+        now = datetime.now(ZoneInfo("Europe/Budapest"))
         for row in self.scheduler_rows():
             online = (row.get("status") or "unknown") == "online"
             in_window = self.is_time_in_window(now.time(), row["scheduler_window_start"], row["scheduler_window_end"])
             switch_on = row.get("switch_bool") is True
             session_status = row.get("session_status")
+
+            if row.get("scheduler_mode") == "window":
+                self.window_scheduler_tick(row, now, self.is_scheduled_window(row, now))
+                continue
 
             if not in_window:
                 if switch_on:
@@ -730,6 +780,7 @@ class PowerWallService:
               coalesce(wp.auto_climate_delay_minutes, 0) as auto_climate_delay_minutes,
               wp.auto_climate_on_at,
               coalesce(wp.scheduler_enabled, false) as scheduler_enabled,
+              coalesce(wp.scheduler_mode, 'random') as scheduler_mode,
               to_char(coalesce(wp.scheduler_window_start, '20:00'::time), 'HH24:MI') as scheduler_window_start,
               to_char(coalesce(wp.scheduler_window_end, '06:00'::time), 'HH24:MI') as scheduler_window_end,
               coalesce(wp.scheduler_min_on_minutes, 12) as scheduler_min_on_minutes,
@@ -1056,13 +1107,19 @@ class PowerWallService:
         self.api_cache_delete_prefix("power_wall_state")
         return row, policy
 
+    @serialize_power_schedule
     def set_scheduler_policy(self, entity_id: Any, data: Dict[str, Any]):
         self.ensure_schema()
         enabled = self.bool_from_request_value(data.get("enabled"))
         if enabled is None:
             raise ValueError("enabled must be true/false")
+        mode = data.get("mode", "random")
+        if mode not in ("random", "window"):
+            raise ValueError("Unknown scheduler mode")
         window_start = self.parse_hhmm(data.get("window_start"), "20:00")
         window_end = self.parse_hhmm(data.get("window_end"), "06:00")
+        if mode == "window" and window_start == window_end:
+            raise ValueError("A be- és kikapcsolási idő legyen különböző.")
         min_on = self.int_range_value(data.get("min_on_minutes"), 12, 1, 1440)
         max_on = self.int_range_value(data.get("max_on_minutes"), 35, 1, 1440)
         min_off = self.int_range_value(data.get("min_off_minutes"), 20, 1, 1440)
@@ -1082,6 +1139,7 @@ class PowerWallService:
               entity_id,
               always_on,
               scheduler_enabled,
+              scheduler_mode,
               scheduler_window_start,
               scheduler_window_end,
               scheduler_min_on_minutes,
@@ -1091,10 +1149,11 @@ class PowerWallService:
               scheduler_jitter_minutes,
               updated_at
             )
-            values (%s, false, %s, %s, %s, %s, %s, %s, %s, %s, now())
+            values (%s, false, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
             on conflict (entity_id) do update set
               always_on = case when excluded.scheduler_enabled then false else hc.power_wall_policy.always_on end,
               scheduler_enabled = excluded.scheduler_enabled,
+              scheduler_mode = excluded.scheduler_mode,
               scheduler_window_start = excluded.scheduler_window_start,
               scheduler_window_end = excluded.scheduler_window_end,
               scheduler_min_on_minutes = excluded.scheduler_min_on_minutes,
@@ -1105,17 +1164,17 @@ class PowerWallService:
               updated_at = now()
             returning *
             """,
-            (entity_id, enabled, window_start, window_end, min_on, max_on, min_off, max_off, jitter),
+            (entity_id, enabled, mode, window_start, window_end, min_on, max_on, min_off, max_off, jitter),
         )
-        if not enabled:
+        if not enabled or mode == "window":
             self.execute_one(
                 """
                 update hc.power_wall_schedule_session
                 set status = 'cancelled',
-                    error = 'scheduler disabled',
+                    error = 'scheduler policy changed',
                     updated_at = now()
                 where entity_id = %s
-                  and status = 'planned'
+                  and status in ('planned', 'running')
                 returning id
                 """,
                 (entity_id,),

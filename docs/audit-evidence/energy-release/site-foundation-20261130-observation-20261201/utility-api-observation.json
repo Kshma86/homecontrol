@@ -1,0 +1,514 @@
+{
+  "homecontrol-backend": {
+    "healthy": "healthy",
+    "restarts": 0,
+    "image": "sha256:08f15a897d4c87e2e2a8f7e3de8973c47fe1723bfd5f6147f893de4ca6f303a5"
+  },
+  "homecontrol-ingest": {
+    "healthy": "healthy",
+    "restarts": 0,
+    "image": "sha256:11489bfcfd9edacc557104393ed3670b0b159d64f60792e3665121953e93974b"
+  },
+  "homecontrol-frontend": {
+    "healthy": "healthy",
+    "restarts": 0,
+    "image": "sha256:3632f8016b1682e01a69d55a050caf8b1fd9dfc1427d067c417ae8594d5d06c9"
+  },
+  "routes": [
+    {
+      "path": "/api/utility",
+      "status": 200,
+      "seconds": 0.027,
+      "keys": [
+        "meters",
+        "ok",
+        "today"
+      ],
+      "state": {
+        "ok": true
+      },
+      "meters_count": 2
+    },
+    {
+      "path": "/api/utility/reminders",
+      "status": 200,
+      "seconds": 0.011,
+      "keys": [
+        "due",
+        "ok"
+      ],
+      "state": {
+        "ok": true
+      }
+    },
+    {
+      "path": "/api/utility/p1",
+      "status": 200,
+      "seconds": 0.012,
+      "keys": [
+        "device_availability",
+        "device_diagnostics",
+        "diagnostics_receipt_age_sec",
+        "error",
+        "live_history",
+        "meter_model",
+        "mqtt_connected",
+        "provenance",
+        "receipt_age_sec",
+        "received_at",
+        "retained",
+        "rows",
+        "source_freshness",
+        "source_id",
+        "source_label",
+        "source_selection",
+        "status",
+        "subscription",
+        "topic",
+        "transport"
+      ],
+      "state": {
+        "status": "received",
+        "error": "",
+        "received_at": "2026-12-01T08:36:52.210923+00:00",
+        "source_id": "esp-p1-1",
+        "source_label": "HC P1 Reader"
+      },
+      "rows_count": 72,
+      "row_statuses": {
+        "received": 43,
+        "missing": 29,
+        "invalid": 0
+      },
+      "live_history_keys": [
+        "after",
+        "epoch",
+        "max_samples",
+        "reset",
+        "samples",
+        "version",
+        "window_seconds"
+      ]
+    },
+    {
+      "path": "/api/utility/p1/source",
+      "status": 200,
+      "seconds": 0.01,
+      "keys": [
+        "automatic_fallback",
+        "revision",
+        "source_id",
+        "sources",
+        "updated_at"
+      ],
+      "state": {
+        "source_id": "esp-p1-1"
+      }
+    },
+    {
+      "path": "/api/utility/p1/recording",
+      "status": 200,
+      "seconds": 0.011,
+      "keys": [
+        "applied",
+        "applied_thinning_enabled",
+        "comparison",
+        "last_sample_at",
+        "ok",
+        "policy_version",
+        "quarter_boundaries_preserved",
+        "revision",
+        "rules",
+        "state_and_quality_changes_preserved",
+        "thinning_enabled",
+        "unlisted_fields",
+        "updated_at"
+      ],
+      "state": {
+        "ok": true,
+        "last_sample_at": "2026-12-01T09:36:52.209547+01:00"
+      }
+    },
+    {
+      "path": "/api/utility/p1/phases?period=24h&refresh=1",
+      "status": 200,
+      "seconds": 0.357,
+      "keys": [
+        "coverage_percent",
+        "covered_seconds",
+        "data_quality",
+        "end",
+        "generated_at",
+        "last_sample_at",
+        "max_gap_seconds",
+        "method",
+        "no_measurable_load",
+        "ok",
+        "period",
+        "phases",
+        "start",
+        "timezone",
+        "valid_samples"
+      ],
+      "state": {
+        "ok": true,
+        "generated_at": "2026-12-01T08:36:55.844135+00:00",
+        "last_sample_at": "2026-11-30T19:52:33.385194+01:00"
+      }
+    },
+    {
+      "path": "/api/utility/saldo?refresh=1",
+      "status": 200,
+      "seconds": 0.144,
+      "keys": [
+        "annual",
+        "available",
+        "billing_day",
+        "billing_end",
+        "billing_month",
+        "billing_start",
+        "daily",
+        "data_quality",
+        "days_to_turnover",
+        "formula",
+        "generated_at",
+        "last_sample_at",
+        "meter_id",
+        "meter_name",
+        "ok",
+        "timezone",
+        "trends"
+      ],
+      "state": {
+        "ok": true,
+        "available": true,
+        "generated_at": "2026-12-01T08:36:56.201409+00:00",
+        "last_sample_at": null
+      },
+      "period_states": {
+        "daily": {
+          "reason": "A mai napra még nincs érvényes P1-számlálópár.",
+          "partial": false,
+          "opening_source": null,
+          "balance_kwh": null
+        },
+        "annual": {
+          "reason": "Az utolsó tárolt P1-számlálópár hiányzik vagy érvénytelen.",
+          "partial": false,
+          "opening_source": null,
+          "balance_kwh": null
+        }
+      }
+    },
+    {
+      "path": "/api/context/solar",
+      "status": 200,
+      "seconds": 0.006,
+      "keys": [
+        "_context",
+        "charts",
+        "current",
+        "entity",
+        "ok",
+        "recent_measurements",
+        "state",
+        "state_rows",
+        "summary"
+      ],
+      "state": {
+        "ok": true
+      },
+      "solar_fields": {
+        "energy_today_kwh": {
+          "value": 0.600000023841858,
+          "updated_at": null,
+          "ts": "2026-12-01T09:33:05.759170+01:00",
+          "status": null
+        },
+        "output_power_w": {
+          "value": 755.4,
+          "updated_at": null,
+          "ts": "2026-12-01T09:33:05.759170+01:00",
+          "status": null
+        },
+        "plant_energy_today_kwh": {
+          "value": 0.5,
+          "updated_at": null,
+          "ts": "2026-12-01T09:30:05.760564+01:00",
+          "status": null
+        },
+        "plant_output_power_w": {
+          "value": 755.400024414062,
+          "updated_at": null,
+          "ts": "2026-12-01T09:35:05.756625+01:00",
+          "status": null
+        }
+      }
+    },
+    {
+      "path": "/api/power-wall/energy-history?window=day&refresh=1",
+      "status": 200,
+      "seconds": 0.246,
+      "keys": [
+        "balance",
+        "balance_input",
+        "bucket_seconds",
+        "counter_max_gap_seconds",
+        "current_hour",
+        "end",
+        "generated_at",
+        "hour_ends",
+        "hourly_allocation_estimated",
+        "hours",
+        "includes_current_hour",
+        "observed_until",
+        "ok",
+        "p1_max_gap_seconds",
+        "p1_thinned_max_gap_seconds",
+        "power_max_gap_seconds",
+        "scope",
+        "series",
+        "start",
+        "timezone",
+        "unit",
+        "window"
+      ],
+      "state": {
+        "ok": true,
+        "window": "day",
+        "generated_at": "2026-12-01T08:36:56.363539+00:00"
+      },
+      "balance": {
+        "complete": false,
+        "grid_balance_kwh": null,
+        "grid_reason": "missing_input",
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "schema": "hc.energy.balance.v1",
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null
+      },
+      "series": [
+        {
+          "id": "220",
+          "role": "production",
+          "method": "counter_difference",
+          "source_key": "plant_energy_today_kwh",
+          "total_kwh": 0.5,
+          "known_buckets": 10
+        },
+        {
+          "id": "p1-grid-import",
+          "role": "grid_import",
+          "method": "counter_difference",
+          "source_key": "active_import_energy_total",
+          "total_kwh": null,
+          "data_quality": {
+            "authentication_counts": {
+              "authenticated": 0,
+              "unauthenticated": 0,
+              "unknown": 3416
+            },
+            "excluded_samples": 3416,
+            "legacy_unknown_allowed": true,
+            "origin_counts": {
+              "estimated": 0,
+              "measured": 3416,
+              "simulated": 0,
+              "unknown": 0
+            },
+            "publisher_identity_verified": false,
+            "scope": "queried_rows_only",
+            "unknown_measurement_time_samples": 0,
+            "unknown_origin_present": false
+          },
+          "known_buckets": 0
+        },
+        {
+          "id": "p1-grid-export",
+          "role": "grid_export",
+          "method": "counter_difference",
+          "source_key": "active_export_energy_total",
+          "total_kwh": null,
+          "data_quality": {
+            "authentication_counts": {
+              "authenticated": 0,
+              "unauthenticated": 0,
+              "unknown": 3416
+            },
+            "excluded_samples": 3416,
+            "legacy_unknown_allowed": true,
+            "origin_counts": {
+              "estimated": 0,
+              "measured": 3416,
+              "simulated": 0,
+              "unknown": 0
+            },
+            "publisher_identity_verified": false,
+            "scope": "queried_rows_only",
+            "unknown_measurement_time_samples": 0,
+            "unknown_origin_present": false
+          },
+          "known_buckets": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/power-wall/energy-history?window=rolling&refresh=1",
+      "status": 200,
+      "seconds": 0.52,
+      "keys": [
+        "balance",
+        "balance_input",
+        "bucket_seconds",
+        "counter_max_gap_seconds",
+        "current_hour",
+        "end",
+        "generated_at",
+        "hour_ends",
+        "hourly_allocation_estimated",
+        "hours",
+        "includes_current_hour",
+        "observed_until",
+        "ok",
+        "p1_max_gap_seconds",
+        "p1_thinned_max_gap_seconds",
+        "power_max_gap_seconds",
+        "scope",
+        "series",
+        "start",
+        "timezone",
+        "unit",
+        "window"
+      ],
+      "state": {
+        "ok": true,
+        "window": "rolling",
+        "generated_at": "2026-12-01T08:36:56.607656+00:00"
+      },
+      "balance": {
+        "complete": false,
+        "grid_balance_kwh": null,
+        "grid_reason": "missing_input",
+        "house_kwh": null,
+        "house_reason": "missing_input",
+        "ratio_reason": "missing_input",
+        "schema": "hc.energy.balance.v1",
+        "self_consumption_kwh": null,
+        "self_consumption_ratio": null,
+        "self_sufficiency_ratio": null
+      },
+      "series": [
+        {
+          "id": "220",
+          "role": "production",
+          "method": "counter_difference",
+          "source_key": "plant_energy_today_kwh",
+          "total_kwh": 2.541655,
+          "known_buckets": 24
+        },
+        {
+          "id": "p1-grid-import",
+          "role": "grid_import",
+          "method": "counter_difference",
+          "source_key": "active_import_energy_total",
+          "total_kwh": 12.922,
+          "data_quality": {
+            "authentication_counts": {
+              "authenticated": 0,
+              "unauthenticated": 0,
+              "unknown": 8423
+            },
+            "excluded_samples": 4814,
+            "legacy_unknown_allowed": true,
+            "origin_counts": {
+              "estimated": 0,
+              "measured": 4814,
+              "simulated": 0,
+              "unknown": 3609
+            },
+            "publisher_identity_verified": false,
+            "scope": "queried_rows_only",
+            "unknown_measurement_time_samples": 0,
+            "unknown_origin_present": true
+          },
+          "known_buckets": 10
+        },
+        {
+          "id": "p1-grid-export",
+          "role": "grid_export",
+          "method": "counter_difference",
+          "source_key": "active_export_energy_total",
+          "total_kwh": 0.853,
+          "data_quality": {
+            "authentication_counts": {
+              "authenticated": 0,
+              "unauthenticated": 0,
+              "unknown": 8423
+            },
+            "excluded_samples": 4814,
+            "legacy_unknown_allowed": true,
+            "origin_counts": {
+              "estimated": 0,
+              "measured": 4814,
+              "simulated": 0,
+              "unknown": 3609
+            },
+            "publisher_identity_verified": false,
+            "scope": "queried_rows_only",
+            "unknown_measurement_time_samples": 0,
+            "unknown_origin_present": true
+          },
+          "known_buckets": 10
+        }
+      ]
+    },
+    {
+      "path": "/api/power-wall/energy-readiness",
+      "status": 200,
+      "seconds": 0.001,
+      "keys": [
+        "configuration",
+        "features",
+        "generated_at",
+        "ok",
+        "profile",
+        "schema",
+        "state",
+        "streams",
+        "summary"
+      ],
+      "state": {
+        "ok": true,
+        "state": "disabled",
+        "generated_at": "2026-12-01T08:36:57.117000+00:00"
+      }
+    },
+    {
+      "path": "/api/power-wall/energy-balance",
+      "status": 200,
+      "seconds": 0.001,
+      "keys": [
+        "allocation_estimated",
+        "configuration",
+        "generated_at",
+        "grid",
+        "house",
+        "ok",
+        "quality",
+        "requested",
+        "schema",
+        "state",
+        "window"
+      ],
+      "state": {
+        "ok": true,
+        "state": "disabled",
+        "window": "day",
+        "generated_at": "2026-12-01T08:36:57.118394+00:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "hc.energy.site.v1",
+  "revision": "hc-house-draft-20261201",
+  "effective_from": "2026-12-01T09:44:07.155607+00:00",
+  "boundary_id": "hc-house-ac",
+  "topology": "grid_pv_no_storage",
+  "sources": [
+    {
+      "source_id": "esp-p1-1",
+      "device_id": "esp-p1-1",
+      "adapter": "esp",
+      "topic": "homecontrol/tele/p1/esp-p1-1/telemetry",
+      "measurement_point": "grid-ac",
+      "data_path": "local",
+      "metrics": []
+    },
+    {
+      "source_id": "growatt-mod5000tl3-xh",
+      "device_id": "growatt-mod5000tl3-xh",
+      "adapter": "growatt",
+      "topic": "homecontrol/tele/growatt/cloud",
+      "measurement_point": "pv-ac",
+      "data_path": "cloud",
+      "metrics": [
+        {
+          "key": "lifetime_energy_kwh",
+          "entity_id": "sensor.pyl0chj016_lifetime_energy_output",
+          "metric": "pv_ac_energy_total",
+          "kind": "energy_counter",
+          "direction": "generation",
+          "unit": "kWh",
+          "measurement_point": "pv-ac",
+          "method": "ha_state"
+        },
+        {
+          "key": "output_power_w",
+          "entity_id": "sensor.pyl0chj016_output_power",
+          "metric": "pv_ac_output_power",
+          "kind": "power",
+          "direction": "generation",
+          "unit": "W",
+          "measurement_point": "pv-ac",
+          "method": "ha_state"
+        }
+      ]
+    }
+  ],
+  "channels": {
+    "production": {
+      "source_id": "growatt-mod5000tl3-xh",
+      "metric": "pv_ac_energy_total"
+    },
+    "grid_import": {
+      "source_id": "esp-p1-1",
+      "metric": "active_import_energy_total"
+    },
+    "grid_export": {
+      "source_id": "esp-p1-1",
+      "metric": "active_export_energy_total"
+    }
+  },
+  "power_channels": {
+    "production": {
+      "source_id": "growatt-mod5000tl3-xh",
+      "metric": "pv_ac_output_power"
+    },
+    "grid_import": {
+      "source_id": "esp-p1-1",
+      "metric": "instantaneous_power_import"
+    },
+    "grid_export": {
+      "source_id": "esp-p1-1",
+      "metric": "instantaneous_power_export"
+    }
+  }
+}

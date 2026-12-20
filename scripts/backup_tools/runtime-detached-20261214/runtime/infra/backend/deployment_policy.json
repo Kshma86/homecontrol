@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "profile": "ai-offline",
+  "blocked_entity_ids": [],
+  "blocked_command_topics": [],
+  "blocked_tuya_device_ids": [],
+  "backup_profile": "router-ftp",
+  "power_plug_detached": true
+}

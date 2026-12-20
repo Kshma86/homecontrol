@@ -6,6 +6,10 @@ import { findYardSensor, selectedProcessDevice } from "../../entityHelpers";
 import { climateFanOptions, climateModeOptions } from "../climate/climateOptions";
 import { climateDraftFromState } from "../climate/climateState";
 import { powerWallMetricText, PowerWallPowerMetric, powerWallValue, switchOn } from "../powerWall/powerWallCommon";
+import HomeEnergyFlow from "./HomeEnergyFlow";
+import BunkerGauge from "./BunkerGauge";
+import useBunkerSurface from "./useBunkerSurface";
+import "./homeQhd.css";
 import { solarMetricText, solarStateValue } from "../solar/solarMetrics";
 import { parseSegmentList, x10ModeOptions, x10SuctionOptions, x10WaterOptions } from "../x10/x10Options";
 import { roomCleanPlan, timeAfterMinutes, waitForX10CommandResult } from "../x10/x10Runtime";
@@ -1129,6 +1133,10 @@ function HomeSensorCard({ title, value, meta, unit, digits = 1, icon: Icon = Act
           </span>
         )}
       </div>
+      <div className="bunker-instrument-bank" aria-hidden="true">
+        <BunkerGauge value={number} min={unit === "C" ? -20 : unit === "hPa" ? 960 : 0} max={unit === "C" ? 50 : unit === "hPa" ? 1060 : 100} unit={unit} label={title} />
+        {secondary?.unit === "%" && <BunkerGauge value={secondaryNumber} unit="%" label={secondary.label} />}
+      </div>
       {chart || (secondary?.overlayChart ? (
         <HomeDualSparkline rows={secondary.rows || rows} primaryKey={valueKey} secondaryKey={secondary.valueKey} primaryDigits={digits} secondaryDigits={secondary.digits ?? 0} />
       ) : (
@@ -1187,6 +1195,12 @@ function HomeIrrigationFeedbackCard({ pilotState, pilotError = "", irrigation })
           <span>Soil</span>
           <strong>{soilValue === null ? "-" : unitValue(soilValue, "%", 0)}</strong>
         </div>
+      </div>
+      <div className="bunker-tank-assembly" aria-hidden="true">
+        <div className="bunker-tank-glass">
+          {tankLevel !== null && tankLevel !== undefined && Number.isFinite(Number(tankLevel)) && <i style={{ height: `${Math.max(0, Math.min(100, Number(tankLevel)))}%` }} />}
+        </div>
+        <div><span>Tank level</span><strong>{unitValue(tankLevel, "%", 0)}</strong><small>Soil {unitValue(soilValue, "%", 0)}</small></div>
       </div>
       <HomeSparkline rows={primaryRows} valueKey="soil_moisture" tone="green" digits={0} />
       <small>{footerMeta}</small>
@@ -1293,8 +1307,8 @@ function HomeWeatherPanel({ localSensors = [], openingSensors = [] }) {
               <strong>{roomDisplayName(room)}</strong>
               <OpeningSensorIcons sensors={openings} />
               {sensor?.samples?.length ? <InlineTempSparkline rows={sensor.samples} /> : <span className="home-inline-sparkline empty" aria-label="Nincs hőmérő görbe">-</span>}
-              <span>{unitValue(temp, "C", 1)}</span>
-              <small>{humidity === null ? dateText(sensor?.latest_ts) : `${unitValue(humidity, "%", 0)} | ${dateText(sensor?.latest_ts)}`}</small>
+              <span className="home-room-temperature">{unitValue(temp, "C", 1)}</span>
+              <small className="home-room-meta">{humidity === null ? dateText(sensor?.latest_ts) : `${unitValue(humidity, "%", 0)} | ${dateText(sensor?.latest_ts)}`}</small>
             </div>
           );
         })}
@@ -1392,6 +1406,7 @@ function HomeSolarPanel({ compact = false }) {
           <strong>{solarMetricText(powerNow, "system_power_w")}</strong>
           <small className="home-solar-updated">{error || dateText(updatedAt)}</small>
         </div>
+        <BunkerGauge value={powerNow === null ? null : powerNow / 1000} max={10} unit="kW" label="Solar output" />
         <HomeSparkline rows={productionRows} valueKey="avg_production_power_w" tone="yellow" type="line" digits={0} />
         <div className="home-compact-main-row home-solar-bottom-stats">
           <span>{solarMetricText(todayKwh, "energy_today_kwh")} | {solarMetricText(monthProduction, "energy_today_kwh")}</span>
@@ -1413,6 +1428,7 @@ function HomeSolarPanel({ compact = false }) {
         <strong>{solarMetricText(powerNow, "system_power_w")}</strong>
         <span>current production</span>
       </div>
+      <BunkerGauge value={powerNow === null ? null : powerNow / 1000} max={10} unit="kW" label="Solar output" />
       <HomeSparkline rows={productionRows} valueKey="avg_production_power_w" tone="yellow" type="line" digits={0} />
       <div className="home-solar-stats">
         <div>
@@ -1484,13 +1500,47 @@ function useHomeWeather() {
   return { weather, localSensors, openingSensors, coSensor: stats.co_sensor || null };
 }
 
-export function UserDashboard({ snapshot, reload, setToast, variant = "v1" }) {
+function HomeDesktopPanels({ irrigation, reload, setToast }) {
+  return (
+    <section className="user-dashboard home-desktop-panels" aria-label="Otthon vezérlés és energia">
+      <HomeEnergyFlow />
+      <UserX10QuickSchedule setToast={setToast} />
+      <UserClimateQuickControl setToast={setToast} />
+      <HomeSolarPanel />
+      <UserManualWatering irrigation={irrigation} reload={reload} setToast={setToast} />
+      <UserPowerWallDevice setToast={setToast} />
+    </section>
+  );
+}
+
+function BunkerMasthead({ systemStatus = [] }) {
+  const surfaceRef = useBunkerSurface();
+  return (
+    <div className="bunker-masthead" ref={surfaceRef}>
+      <div className="bunker-header-brand">
+        <span className="bunker-beacon" aria-hidden="true" />
+        <div className="bunker-nameplate"><svg className="bunker-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61 36 96 37 68 58 78 92 50 72 22 92 32 58 4 37 39 36Z" /></svg><div><strong>HomeControl</strong><small>Smart Home System</small></div></div>
+        <span className="bunker-beacon" aria-hidden="true" />
+      </div>
+      <div className="bunker-system-status" role="list" aria-label="System status">
+        {systemStatus.map(({ label, ok, detail }) => (
+          <span key={label} role="listitem" className={ok ? "online" : "offline"} title={detail || `${label}: ${ok ? "online" : "offline"}`} aria-label={`${label}: ${ok ? "online" : "offline"}`}>
+            <i aria-hidden="true" /><small>{label}</small>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function UserDashboard({ snapshot, reload, setToast, variant = "v1", systemStatus = [] }) {
   const { weather, localSensors, openingSensors, coSensor } = useHomeWeather();
   const isV2 = variant === "v2";
 
   if (isV2) {
     return (
       <V2Page className="home-v2">
+        <BunkerMasthead systemStatus={systemStatus} />
         <section className="home-hero-band home-v2-hero">
           <div>
             <span>HomeControl OS</span>
@@ -1506,17 +1556,11 @@ export function UserDashboard({ snapshot, reload, setToast, variant = "v1" }) {
         <UserStatusTiles irrigation={snapshot?.irrigation || {}} coSensor={coSensor} />
         <V2SectionGrid className="home-v2-layout">
           <div className="home-v2-main v2-span-8">
-            <section className="user-dashboard home-v2-controls">
-              <UserManualWatering irrigation={snapshot?.irrigation || {}} reload={reload} setToast={setToast} />
-              <UserX10QuickSchedule setToast={setToast} />
-              <UserClimateQuickControl setToast={setToast} />
-              <UserPowerWallDevice setToast={setToast} />
-            </section>
+            <HomeDesktopPanels irrigation={snapshot?.irrigation || {}} reload={reload} setToast={setToast} />
             <HomeSensorGrid irrigation={snapshot?.irrigation || {}} weather={weather} localSensors={localSensors} />
           </div>
           <aside className="home-v2-side v2-span-4">
             <HomeWeatherPanel localSensors={localSensors} openingSensors={openingSensors} />
-            <HomeSolarPanel />
           </aside>
         </V2SectionGrid>
       </V2Page>
@@ -1525,6 +1569,7 @@ export function UserDashboard({ snapshot, reload, setToast, variant = "v1" }) {
 
   return (
     <section className="home-shell">
+      <BunkerMasthead systemStatus={systemStatus} />
       <section className="home-hero-band">
         <div>
           <span>HomeControl OS</span>
@@ -1540,17 +1585,11 @@ export function UserDashboard({ snapshot, reload, setToast, variant = "v1" }) {
       <UserStatusTiles irrigation={snapshot?.irrigation || {}} coSensor={coSensor} />
       <section className="home-dashboard-layout">
         <div className="home-main-stack">
-          <section className="user-dashboard">
-            <UserManualWatering irrigation={snapshot?.irrigation || {}} reload={reload} setToast={setToast} />
-            <UserX10QuickSchedule setToast={setToast} />
-            <UserClimateQuickControl setToast={setToast} />
-            <UserPowerWallDevice setToast={setToast} />
-          </section>
+          <HomeDesktopPanels irrigation={snapshot?.irrigation || {}} reload={reload} setToast={setToast} />
           <HomeSensorGrid irrigation={snapshot?.irrigation || {}} weather={weather} localSensors={localSensors} />
         </div>
         <aside className="home-right-panel">
           <HomeWeatherPanel localSensors={localSensors} openingSensors={openingSensors} />
-          <HomeSolarPanel />
         </aside>
       </section>
     </section>
@@ -1677,7 +1716,7 @@ function DashboardStatusGrid({ statusCards, expandedUnit = "", onToggle }) {
   );
 }
 
-export function MobileDashboard({ snapshot, reload, setToast }) {
+export function MobileDashboard({ snapshot, reload, setToast, systemStatus = [] }) {
   const { weather, localSensors, openingSensors, coSensor } = useHomeWeather();
   const [expandedUnit, setExpandedUnit] = useState("");
   const { statusCards } = useDashboardUnitStatuses(snapshot);
@@ -1688,6 +1727,7 @@ export function MobileDashboard({ snapshot, reload, setToast }) {
 
   return (
     <section className="mobile-dashboard">
+      <BunkerMasthead systemStatus={systemStatus} />
       <DashboardStatusGrid statusCards={statusCards} expandedUnit={expandedUnit} onToggle={toggleUnit} />
 
       {expandedUnit && (
@@ -1707,6 +1747,7 @@ export function MobileDashboard({ snapshot, reload, setToast }) {
           <>
             <HomeSolarPanel compact />
             <HomeSecuPanel fallbackCo={coSensor} />
+            <HomeEnergyFlow />
           </>
         )}
       />
@@ -1718,7 +1759,7 @@ export function MobileDashboard({ snapshot, reload, setToast }) {
   );
 }
 
-export function TabletDashboard({ snapshot, reload, setToast, activeTab, setActiveTab, menuItems = [] }) {
+export function TabletDashboard({ snapshot, reload, setToast, activeTab, setActiveTab, menuItems = [], systemStatus = [] }) {
   const { weather, localSensors, openingSensors } = useHomeWeather();
   const [expandedUnit, setExpandedUnit] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1736,6 +1777,7 @@ export function TabletDashboard({ snapshot, reload, setToast, activeTab, setActi
 
   return (
     <section className="tablet-dashboard">
+      <BunkerMasthead systemStatus={systemStatus} />
       <section className="tablet-dashboard-top">
         <div className="tablet-clock-menu-wrap">
           <TabletClock menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((open) => !open)} />
@@ -1787,6 +1829,7 @@ export function TabletDashboard({ snapshot, reload, setToast, activeTab, setActi
         <div className="tablet-sensor-stack">
           <HomeSensorGrid irrigation={snapshot?.irrigation || {}} weather={weather} localSensors={localSensors} />
           <HomeSolarPanel />
+          <HomeEnergyFlow />
         </div>
         <aside className="tablet-thermo-stack">
           <HomeWeatherPanel localSensors={localSensors} openingSensors={openingSensors} />

@@ -1,0 +1,11 @@
+{
+  "cases": 38,
+  "fields_per_case": 10,
+  "ok": true,
+  "differences": [],
+  "fixture_sha256": "1352ea30074fe4a22311345510f620cfdd0e6fc99efc70c440932a25e03e3bd2",
+  "python_model_sha256": "8a2902b8e4d1d85cc1890ef00a0e36117e1ad2d6bb07bd0c4977854f4f7ba504",
+  "javascript_model_sha256": "426942cd9e9a53d95405ff32298e659527d82216e87319745e8bd0c42550ef59",
+  "site_service_serialized_pipeline_cases": 13,
+  "synthetic_physical_pv_reference": true
+}

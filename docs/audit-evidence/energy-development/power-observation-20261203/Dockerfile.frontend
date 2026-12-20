@@ -1,0 +1,2 @@
+FROM homecontrol-power-observation-base-frontend:20261203
+COPY frontend-final/dist/ /usr/share/nginx/html/

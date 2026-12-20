@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "tests": 63,
+  "new_regressions": 12,
+  "candidate_image": "sha256:a7991c8bd0012b7c74f42f69a65d748795b8a3993759b29381e4cb8e4f88c2a1",
+  "production_changed": false
+}

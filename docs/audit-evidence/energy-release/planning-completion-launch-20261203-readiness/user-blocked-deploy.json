@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "action": "deploy",
+  "error": "active_control_cycle",
+  "details": {
+    "irrigation": 0,
+    "solar_pump": 0,
+    "scheduler": 0,
+    "power_sessions": 0,
+    "energy_pilot": 1
+  },
+  "source": "user_terminal_result"
+}

@@ -1,0 +1,25 @@
+{
+  "production_changed": false,
+  "runtime": {
+    "homecontrol-backend": {
+      "same_container_id": true,
+      "same_image": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-ingest": {
+      "same_container_id": true,
+      "same_image": true,
+      "healthy": true,
+      "restart_count": 0
+    },
+    "homecontrol-frontend": {
+      "same_container_id": true,
+      "same_image": true,
+      "healthy": true,
+      "restart_count": 0
+    }
+  },
+  "growatt_runtime_recheck_performed": false,
+  "lab_cleanup_verified": true
+}

@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "backend_sources": 173,
+  "frontend_sources": 245,
+  "new_directory": "/tmp/hc-pilot-freshness-review-restored-20261202",
+  "all_backend_hashes_match": true,
+  "production_changed": false
+}

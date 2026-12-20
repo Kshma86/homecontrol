@@ -1,0 +1,15 @@
+{
+  "services": {
+    "backend": {
+      "image": "sha256:687df9775b69ae0233aa5fc68fc95f3400957acc7571fa29a5c89c49a163f1e4",
+      "environment": {
+        "LAB_DSN": "host=db dbname=constraints user=hc_app connect_timeout=3",
+        "PYTHONPATH": "/app:/lab",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    "frontend": {
+      "image": "sha256:9c50d573981ab68daa4e23f6ccab027d3f768087e2426dd4597051dfa21a7c6f"
+    }
+  }
+}

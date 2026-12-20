@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "production_changed": true,
+  "schema_additive_retained_on_rollback": true,
+  "preflight": {
+    "ok": true,
+    "release": "site-foundation-20261130",
+    "manifest_sha256": "5798bbcaf50c20dfe46fddf4df72287eb9964eb1f6bd86cbf08160510981b809",
+    "checked_at": 1796113668.862068,
+    "scope": "full_preflight",
+    "release_ready": true,
+    "protected_env_resolved": true,
+    "can_deploy_now": true,
+    "quiet": {
+      "irrigation": 0,
+      "solar_pump": 0,
+      "scheduler": 0,
+      "power_sessions": 0
+    },
+    "database": {
+      "version": 16,
+      "provenance_present": true,
+      "view_present": true,
+      "site_absent": true,
+      "parent_append_only": true,
+      "source": "esp-p1-1",
+      "samples": 102447,
+      "bytes": 114376704
+    },
+    "production_changed": false
+  },
+  "backup": {
+    "sha256": "f4d00f1bcc95986fab9782c0a1b69763818aa47411eed406c6334fd5f9f4a9e6",
+    "bytes": 13611090,
+    "scope": "hc.utility_p1_*"
+  },
+  "phase": "initial_acceptance_passed",
+  "p1_confirmations": 3,
+  "longer_observation_complete": false
+}

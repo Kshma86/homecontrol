@@ -1,0 +1,235 @@
+[
+  {
+    "entity_id": 3,
+    "name": "Konnektor",
+    "location": "Zöld szoba",
+    "domain_reservations": [],
+    "policy": {
+      "max_off_minutes": 90,
+      "max_on_minutes": 35,
+      "min_off_minutes": 20,
+      "min_on_minutes": 12,
+      "scheduler_mode": "random",
+      "window_end": "06:00",
+      "window_start": "20:00"
+    },
+    "draft_present": false,
+    "issues": [
+      "transition_not_bracketed"
+    ],
+    "observation": {
+      "domain_reservations": [],
+      "entity_id": 3,
+      "history_limit": 1001,
+      "history_rows_examined": 0,
+      "is_on": true,
+      "issues": [
+        "transition_not_bracketed"
+      ],
+      "last_changed_at": null,
+      "last_changed_earliest_at": null,
+      "manual_override_active": false,
+      "observed_at": "2026-12-03T10:17:48.016335+01:00",
+      "override_basis": "current_hc_play_light_channel",
+      "time_basis": "bracketed_received_switch_observations"
+    }
+  },
+  {
+    "entity_id": 7,
+    "name": "Konnektor",
+    "location": "Fehér szoba",
+    "domain_reservations": [],
+    "policy": {
+      "max_off_minutes": null,
+      "max_on_minutes": null,
+      "min_off_minutes": null,
+      "min_on_minutes": null,
+      "scheduler_mode": null,
+      "window_end": null,
+      "window_start": null
+    },
+    "draft_present": false,
+    "issues": [
+      "transition_not_bracketed"
+    ],
+    "observation": {
+      "domain_reservations": [],
+      "entity_id": 7,
+      "history_limit": 1001,
+      "history_rows_examined": 0,
+      "is_on": false,
+      "issues": [
+        "transition_not_bracketed"
+      ],
+      "last_changed_at": null,
+      "last_changed_earliest_at": null,
+      "manual_override_active": false,
+      "observed_at": "2026-12-03T10:18:12.689107+01:00",
+      "override_basis": "current_hc_play_light_channel",
+      "time_basis": "bracketed_received_switch_observations"
+    }
+  },
+  {
+    "entity_id": 8,
+    "name": "Konnektor",
+    "location": "Lila szoba",
+    "domain_reservations": [],
+    "policy": {
+      "max_off_minutes": null,
+      "max_on_minutes": null,
+      "min_off_minutes": null,
+      "min_on_minutes": null,
+      "scheduler_mode": null,
+      "window_end": null,
+      "window_start": null
+    },
+    "draft_present": false,
+    "issues": [
+      "transition_not_bracketed"
+    ],
+    "observation": {
+      "domain_reservations": [],
+      "entity_id": 8,
+      "history_limit": 1001,
+      "history_rows_examined": 0,
+      "is_on": true,
+      "issues": [
+        "transition_not_bracketed"
+      ],
+      "last_changed_at": null,
+      "last_changed_earliest_at": null,
+      "manual_override_active": false,
+      "observed_at": "2026-12-03T10:18:18.863678+01:00",
+      "override_basis": "current_hc_play_light_channel",
+      "time_basis": "bracketed_received_switch_observations"
+    }
+  },
+  {
+    "entity_id": 121,
+    "name": "Mosógép",
+    "location": "Fürdő",
+    "domain_reservations": [
+      "process:ai_node_power_plug"
+    ],
+    "policy": {
+      "max_off_minutes": 90,
+      "max_on_minutes": 35,
+      "min_off_minutes": 20,
+      "min_on_minutes": 12,
+      "scheduler_mode": "random",
+      "window_end": "06:00",
+      "window_start": "20:00"
+    },
+    "draft_present": false,
+    "issues": [
+      "presence_not_online",
+      "live_sample_unverified"
+    ],
+    "observation": null
+  },
+  {
+    "entity_id": 123,
+    "name": "PC",
+    "location": null,
+    "domain_reservations": [],
+    "policy": {
+      "max_off_minutes": null,
+      "max_on_minutes": null,
+      "min_off_minutes": null,
+      "min_on_minutes": null,
+      "scheduler_mode": null,
+      "window_end": null,
+      "window_start": null
+    },
+    "draft_present": false,
+    "issues": [
+      "transition_not_bracketed"
+    ],
+    "observation": {
+      "domain_reservations": [],
+      "entity_id": 123,
+      "history_limit": 1001,
+      "history_rows_examined": 0,
+      "is_on": true,
+      "issues": [
+        "transition_not_bracketed"
+      ],
+      "last_changed_at": null,
+      "last_changed_earliest_at": null,
+      "manual_override_active": false,
+      "observed_at": "2026-12-03T10:19:33.600819+01:00",
+      "override_basis": "current_hc_play_light_channel",
+      "time_basis": "bracketed_received_switch_observations"
+    }
+  },
+  {
+    "entity_id": 140,
+    "name": "Konnektor",
+    "location": "Pince",
+    "domain_reservations": [],
+    "policy": {
+      "max_off_minutes": null,
+      "max_on_minutes": null,
+      "min_off_minutes": null,
+      "min_on_minutes": null,
+      "scheduler_mode": null,
+      "window_end": null,
+      "window_start": null
+    },
+    "draft_present": false,
+    "issues": [
+      "transition_not_bracketed"
+    ],
+    "observation": {
+      "domain_reservations": [],
+      "entity_id": 140,
+      "history_limit": 1001,
+      "history_rows_examined": 0,
+      "is_on": false,
+      "issues": [
+        "transition_not_bracketed"
+      ],
+      "last_changed_at": null,
+      "last_changed_earliest_at": null,
+      "manual_override_active": false,
+      "observed_at": "2026-12-03T10:18:37.487361+01:00",
+      "override_basis": "current_hc_play_light_channel",
+      "time_basis": "bracketed_received_switch_observations"
+    }
+  },
+  {
+    "entity_id": 867,
+    "name": "Második fényfüzér",
+    "location": null,
+    "domain_reservations": [
+      "play:second"
+    ],
+    "policy": {
+      "max_off_minutes": 90,
+      "max_on_minutes": 35,
+      "min_off_minutes": 20,
+      "min_on_minutes": 12,
+      "scheduler_mode": "window",
+      "window_end": "23:00",
+      "window_start": "17:00"
+    },
+    "draft_present": false,
+    "issues": [],
+    "observation": {
+      "domain_reservations": [
+        "play:second"
+      ],
+      "entity_id": 867,
+      "history_limit": 1001,
+      "history_rows_examined": 22,
+      "is_on": false,
+      "issues": [],
+      "last_changed_at": "2026-12-03T09:00:39.118366+01:00",
+      "last_changed_earliest_at": "2026-12-03T09:00:29.469637+01:00",
+      "manual_override_active": true,
+      "observed_at": "2026-12-03T10:18:43.706074+01:00",
+      "override_basis": "current_hc_play_light_channel",
+      "time_basis": "bracketed_received_switch_observations"
+    }
+  }
+]

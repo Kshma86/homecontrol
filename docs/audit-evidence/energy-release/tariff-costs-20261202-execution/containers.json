@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "candidate_images_running": true,
+  "unrelated_containers_unchanged": 14,
+  "containers": {
+    "homecontrol-backend": {
+      "Id": "5b1ea7b80a4dc34d25c69e59913d0006965702054934776bdbe42027c1090a6c",
+      "Image": "sha256:45b265689ceddf0bc94bc8d46d17a7ff4a34984a28e77763241e8d96c219ace8",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T16:06:06.413720944Z",
+      "health": "healthy"
+    },
+    "homecontrol-frontend": {
+      "Id": "e8597a2b40e634de93bbf30fc2d08085ce3f08c16b7a3159fac2bec4c0e77e18",
+      "Image": "sha256:e844b125c8bebd85a7c3a4669cc5bd22c10dd24911d957ac40827d856d78d2f4",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T16:06:06.567680747Z",
+      "health": "healthy"
+    },
+    "homecontrol-shelly-meter": {
+      "Id": "041bd4e89fa5c459df4ea356228ebc3443673ea50064da5e579962b830d6764a",
+      "Image": "sha256:1849d4165c47416fa7449705707adf101dbc7f52eef1447dcf6ae680d4e85879",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-01T20:03:15.218582274Z",
+      "health": "healthy"
+    },
+    "homecontrol-ingest": {
+      "Id": "862b4aa31cdbce00a9e255f24e2d0ed9984a2b2776a95ccd83ee7b1b7e8e04b4",
+      "Image": "sha256:57ee424891f864c29a32fab710c9796a054d083b0bd6fb031efa971007ee9621",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-01T20:01:31.494433572Z",
+      "health": "healthy"
+    },
+    "homecontrol-ha-growatt-poller": {
+      "Id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+      "Image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-30T13:36:05.271921283Z",
+      "health": "healthy"
+    },
+    "homecontrol-mqtt": {
+      "Id": "4adeea2724c6bf32110e84993ce20b3a8f91546f662c1d146398f9ab1c30398f",
+      "Image": "sha256:888af343ab81912c1f4a88cda46c687a2ce607ed3732754c36d8b8879d17a8b4",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-21T19:29:55.049728934Z",
+      "health": null
+    },
+    "homecontrol-xiaomi-x10": {
+      "Id": "b5a174efdb162cf65da4f1077da1930585aff127d7d9cb674dc4269fc634aba4",
+      "Image": "sha256:5f639a814c7462226fb40ded139d834afe228d0521a3e3ea7b6a12d3cdf978c8",
+      "RestartCount": 1,
+      "StartedAt": "2026-12-02T11:25:54.341031046Z",
+      "health": "healthy"
+    },
+    "homecontrol-proxy": {
+      "Id": "18288c5e2ff83d02ca1312de1e211429f9d22b2c89b0901e6b7cc1f6ba354a64",
+      "Image": "sha256:d8175ab35f2f8abc06b9fb95a4c5ec094e68298b831422560c8f9e0961718d4c",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-13T12:01:34.020835736Z",
+      "health": null
+    },
+    "homecontrol-tuya-poller": {
+      "Id": "576522956a6dd83df1331643d0bab44154d425a9c6a0c9906da5baa097f7fcb8",
+      "Image": "sha256:b207f58fb332f648fdac4a36aee716eb30a805833d88c368ee3a3d77f51ce948",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-13T12:01:34.045077795Z",
+      "health": "healthy"
+    },
+    "homecontrol-gree-climate": {
+      "Id": "17f0f0a9fb7815f7bffcfeff8dd3c065e19a04edbc5a483d3cac9ffe603507a8",
+      "Image": "sha256:b1bfd18e7d2ec86cfc356b6c5b4bc387ae3f7e2f3aaa373048e89753861d7372",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-13T12:01:34.036624308Z",
+      "health": "healthy"
+    },
+    "homecontrol-ai-server": {
+      "Id": "290a181481e6525ccbc5a55577ba4ed14249035f1eee55a5e856cbc71e9d913a",
+      "Image": "sha256:435b57e72ecc4237f41610662019d3c43a81fc0c5569d978a2555d545cfb3257",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-13T12:01:34.01290912Z",
+      "health": "healthy"
+    },
+    "homecontrol-mdns": {
+      "Id": "9db709c93e78a7e251765222dbb5b8ce48b088b127487e7211bfa56bb14bdd22",
+      "Image": "sha256:c4d332a22f652674428f790ad9b9ab9be3905b18cf56fcd6604f93a73421ce15",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-13T12:01:34.011321826Z",
+      "health": null
+    },
+    "zigbee2mqtt": {
+      "Id": "9229a900370c9e5b929444785aed494a9d61fb954c24b1af1e28249569b6ddbf",
+      "Image": "sha256:215d23be0de496fe927ca75f298e306054da41914529cfe5d68a2a3b618e990e",
+      "RestartCount": 2,
+      "StartedAt": "2026-11-23T11:03:30.532646133Z",
+      "health": null
+    },
+    "homecontrol-pgbouncer": {
+      "Id": "e333a0ea73d338c3560ce758bfdb22ea685dbdce27a9eaa76ae59ceffe6d9b24",
+      "Image": "sha256:121f33add3b5a9281429bd0562ee014630bd2bbc9848072cd5db8c138cb33c20",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-13T12:01:33.987030286Z",
+      "health": "healthy"
+    },
+    "homecontrol-postgres": {
+      "Id": "b76e7c94be1bf373f58c68b38e7a127fae5926055384254a1f5c4730179d2c92",
+      "Image": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-13T12:01:34.044472127Z",
+      "health": "healthy"
+    },
+    "homecontrol-adminer": {
+      "Id": "0ad15d9c2e815cc351746cdb9586cd90c75de018c563d1e6f52d5585e4b0b506",
+      "Image": "sha256:19f38bc71f743beb2ad28bf31dfeb352deb19eb167692d250a66cda40b25de93",
+      "RestartCount": 0,
+      "StartedAt": "2026-08-18T15:40:08.286113964Z",
+      "health": null
+    }
+  }
+}

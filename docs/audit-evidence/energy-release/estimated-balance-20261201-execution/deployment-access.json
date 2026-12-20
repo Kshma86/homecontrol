@@ -1,0 +1,9 @@
+{
+  "authorized": true,
+  "attempt": "sudo -n python3 -B release.py deploy --accept-maintenance-window",
+  "exit_code": 1,
+  "error": "sudo_password_required",
+  "helper_started": false,
+  "production_changed": false,
+  "scope": "estimated-balance-20261201"
+}

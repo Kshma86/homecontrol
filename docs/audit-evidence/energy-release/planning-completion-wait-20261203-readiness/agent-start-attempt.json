@@ -1,0 +1,1 @@
+{"command":"sudo -n python3 -B /srv/docker/homecontrol/docs/audit-evidence/energy-release/planning-completion-wait-20261203/deploy.py deploy --accept-maintenance-window","exit_code":1,"error":"sudo: a password is required","waiter_started_by_agent":false,"new_off_sent":false,"deployment_started_by_agent":false}

@@ -1,0 +1,84 @@
+{
+  "started_at": "2026-11-30T13:55:32.210277+00:00",
+  "production_changed": false,
+  "profiles": {
+    "test_p1_source_postgres": {
+      "ok": true,
+      "returncode": 0,
+      "image_id": "sha256:737bf23df31fd1b3c29fe30a578e399e8a45ecf2f786eaf0bf8eb4313df33268",
+      "module": "test_p1_source_postgres",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_p1_source_postgres",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_p1_source_postgres.SourcePostgresTests.test_generated_data_is_stored_on_the_selected_normal_source",
+          "tests.test_p1_source_postgres.SourcePostgresTests.test_insert_failure_rolls_back_and_releases_source_lock",
+          "tests.test_p1_source_postgres.SourcePostgresTests.test_only_selected_source_is_stored_and_rollback_stays_available",
+          "tests.test_p1_source_postgres.SourcePostgresTests.test_selection_update_waits_for_the_recording_transaction"
+        ]
+      },
+      "isolation": {
+        "container_id": "61114fe4d57ec1538cdb3f92665343910fcc9eba97f0f38ceea7363b640d49b6",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:f992505e18f114c1e5102ac4dcf00f791b44462f6a423d899320f0bbf80e386f"
+      },
+      "client_invocation": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull",
+        "never",
+        "--label",
+        "hc.audit=energy-integration-20261130",
+        "--network",
+        "container:hc-energy-pg-ab1668b45828",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--user",
+        "1000:1000",
+        "--pids-limit",
+        "128",
+        "--memory",
+        "512m",
+        "--cpus",
+        "1",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=64m",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "P1_SOURCE_TEST_DSN=postgresql://postgres@127.0.0.1:5432/hc_p1_source_test",
+        "sha256:737bf23df31fd1b3c29fe30a578e399e8a45ecf2f786eaf0bf8eb4313df33268",
+        "python",
+        "-B",
+        "/src/scripts/hc_test_suite.py",
+        "postgres",
+        "--module",
+        "tests.test_p1_source_postgres"
+      ],
+      "production_changed": false
+    }
+  },
+  "source_profiles": {
+    "ingest": {
+      "source_files_verified": 860,
+      "python": "3.11.16 (main, Sep 19 2026, 01:04:43) [GCC 14.2.0]",
+      "driver_version": "2.9.13",
+      "flask_version": null,
+      "legacy_app_absent": true
+    }
+  },
+  "ok": true,
+  "finished_at": "2026-11-30T13:55:35.399365+00:00"
+}

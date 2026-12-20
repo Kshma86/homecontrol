@@ -1,0 +1,31 @@
+{
+  "schema": "hc.p1.preflight-env-fix.v1",
+  "production_changed": false,
+  "images_changed": false,
+  "compose_changed": false,
+  "previous_package_seal_sha256": "73b8a69472da6eba7405b8f5135194f12c1ef016021c0b23c5ace82139a12a88",
+  "changes": {
+    "release.py": {
+      "before_sha256": "7875ada508cfdeaddfd367adcd57a3df323b8309b5919a8991b777482fb32807",
+      "after_sha256": "a32624a9a26ccb7f7fc5b82ca6f9f695e7620573fc7f29e4cae1b8cb61ba99dc"
+    },
+    "test_release.py": {
+      "before_sha256": "0016b8ffa3da919350e8458ccf1782a3ab332c6b65fa1bd9ef905fac09ef13a8",
+      "after_sha256": "bcf72184b408c4238e423a68e9a52bd3bfc7fd657eea6f498658298535ed8183"
+    }
+  },
+  "reason": "Compose v5.7.0 config JSON serializes literal dollar signs as doubled dollar signs; Docker inspect contains actual values. Decode once before exact comparison. No values are ignored.",
+  "root_failure_origin": "user_supplied_root_terminal",
+  "root_failure_code": "resolved_environment_drift: backend",
+  "production_root_cause_confirmed": false,
+  "synthetic_reproduction_confirmed": true,
+  "helper_tests": 18,
+  "actual_compose_services_verified": [
+    "raw",
+    "normal",
+    "inline"
+  ],
+  "production_preflight_passed": false,
+  "release_ready": false,
+  "remaining": "Repeat full read-only root preflight against the corrected helper."
+}

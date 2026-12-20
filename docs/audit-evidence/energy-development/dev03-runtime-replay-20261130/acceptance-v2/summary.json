@@ -1,0 +1,494 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "containers": {
+    "mqtt": {
+      "id": "7719e401a888f7b672b969f234570e978995cc1339640c7df9485d27ab59325c",
+      "image": "sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "backend": {
+      "id": "fd3efbb812f036cd89f85f9faa906187ec881c9d72fe8a68d18c5235e025b800",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    },
+    "ingest": {
+      "id": "12a702c7cadb7677ad3d7a6162f4b1def52f04ed9ed029e31d0554536fd8033b",
+      "image": "sha256:3c88a2928060bcd8e3e2412c7f368019b255769ddec347256d53c5fcbecf50d4",
+      "read_only": true,
+      "network": "isolated database namespace",
+      "published_ports": false,
+      "source_mount": "own read-only laboratory scripts only"
+    }
+  },
+  "baked_sources": {
+    "backend": {
+      "source_files_verified": 860,
+      "python": "3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]",
+      "driver_version": "3.2.1",
+      "flask_version": "3.1.3",
+      "legacy_app_absent": true
+    },
+    "ingest": {
+      "source_files_verified": 860,
+      "python": "3.11.16 (main, Sep 19 2026, 01:04:43) [GCC 14.2.0]",
+      "driver_version": "2.9.13",
+      "flask_version": null,
+      "legacy_app_absent": true
+    }
+  },
+  "database": {
+    "container_id": "005d05a5ae5a02dfeeadf36402ed25e0b264e9e703df6456e1bdeae4e38f95d5",
+    "network": "none",
+    "ports_published": false,
+    "host_mounts": false,
+    "tmpfs_only": true,
+    "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+  },
+  "schema": {
+    "baseline": {
+      "action": "apply",
+      "version": "hc-r1-058-v1",
+      "state": "created",
+      "matched": true,
+      "applied": true,
+      "pending": false,
+      "fresh_install_allowed": true,
+      "differences": {}
+    },
+    "startup": {
+      "action": "apply",
+      "applied": [
+        "059",
+        "060",
+        "hc07-initial-v1"
+      ],
+      "pending": [],
+      "initial_seed_requested": true,
+      "ready": true,
+      "readiness_errors": {}
+    },
+    "privileges": {
+      "applied": true,
+      "pending": false,
+      "roles": [
+        "hc_app",
+        "hc_lab"
+      ],
+      "policy": "hc39-v1",
+      "granted_relations": 78,
+      "public_acl_existing_logins_preserved": [
+        "postgres"
+      ]
+    },
+    "synthetic_063_contact_prerequisite": true,
+    "migrations": [
+      "062_hc33_ingest_sample_identity.sql",
+      "063_radiator_monitor.sql",
+      "064_radiator_manual_commands.sql",
+      "065_utility_meters.sql",
+      "066_utility_electricity_dual.sql",
+      "067_irrigation_rain.sql",
+      "068_utility_p1_recording.sql",
+      "069_utility_p1_thinning.sql",
+      "070_utility_p1_source.sql",
+      "071_utility_p1_reader_units.sql",
+      "072_ice_bath_sensor.sql",
+      "073_retire_summer_kitchen_socket.sql",
+      "074_socket_history_policy.sql",
+      "075_power_wall_window.sql",
+      "076_play_christmas.sql",
+      "077_play_weekdays.sql",
+      "078_play_weekly_times.sql",
+      "079_energy_p1_provenance.sql",
+      "080_energy_site_ledger.sql",
+      "081_energy_site_hour_rollup.sql"
+    ],
+    "app_role": [
+      "hc_app",
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "acceptance": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "fresh_probes",
+        "ok": true,
+        "http_requests": 3,
+        "duration_seconds": 0.241
+      },
+      {
+        "name": "bootstrap_and_workers",
+        "ok": true,
+        "http_requests": 8,
+        "duration_seconds": 0.769
+      },
+      {
+        "name": "read_only_http_contract",
+        "ok": true,
+        "http_requests": 8,
+        "duration_seconds": 0.067
+      },
+      {
+        "name": "prospective_configuration",
+        "ok": true,
+        "http_requests": 21,
+        "duration_seconds": 2.018
+      },
+      {
+        "name": "mqtt_p1_to_db_to_http",
+        "ok": true,
+        "http_requests": 1,
+        "duration_seconds": 0.134
+      },
+      {
+        "name": "mqtt_ha_pv_remains_unknown",
+        "ok": true,
+        "http_requests": 2,
+        "duration_seconds": 0.057
+      },
+      {
+        "name": "raw_and_aggregate_http",
+        "ok": true,
+        "http_requests": 59,
+        "duration_seconds": 28.174
+      },
+      {
+        "name": "mqtt_simulation_provenance",
+        "ok": true,
+        "http_requests": 2,
+        "duration_seconds": 0.149
+      },
+      {
+        "name": "malformed_packet_recovery",
+        "ok": true,
+        "http_requests": 1,
+        "duration_seconds": 0.123
+      },
+      {
+        "name": "synthetic_positive_power",
+        "ok": true,
+        "http_requests": 2,
+        "duration_seconds": 0.04
+      },
+      {
+        "name": "bad_latest_no_fallback",
+        "ok": true,
+        "http_requests": 2,
+        "duration_seconds": 0.034
+      },
+      {
+        "name": "concurrent_http_reads",
+        "ok": true,
+        "http_requests": 25,
+        "duration_seconds": 0.365
+      }
+    ],
+    "check_count": 12,
+    "http_requests": 134,
+    "evidence": {
+      "fresh_probes": {
+        "live": true,
+        "ready_before_bootstrap": false
+      },
+      "bootstrap_and_workers": {
+        "workers": {
+          "bootstrap_ready": true,
+          "missing_workers": [],
+          "ok": true,
+          "stalled_or_dead_workers": []
+        },
+        "health": {
+          "db_ok": true,
+          "error": null,
+          "mqtt_ok": true,
+          "ok": true
+        }
+      },
+      "prospective_configuration": {
+        "configuration_sha256": "c820cb378099b59ab73f880e6b675b468c6c031188da96897924fe0db375c2c1",
+        "prospective_activation": true
+      },
+      "mqtt_p1_to_db_to_http": {
+        "provenance": [
+          [
+            "measured",
+            "unknown",
+            null
+          ]
+        ],
+        "stream_count": 4,
+        "publisher_identity_promoted": false
+      },
+      "mqtt_ha_pv_remains_unknown": {
+        "pv_streams": [
+          {
+            "binding": {
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_total",
+              "source_id": "lab-growatt"
+            },
+            "blockers": [
+              "unverified_origin",
+              "physical_time_unverified"
+            ],
+            "configured": true,
+            "evidence": {
+              "authentication": "unknown",
+              "crc_validated": null,
+              "invalid": false,
+              "max_age_seconds": 7200,
+              "measured_at": null,
+              "origin": "unknown",
+              "physical_age_seconds": null,
+              "receipt_age_seconds": 0.012466,
+              "received_at": "2026-11-30T20:01:05.244534+00:00",
+              "replayed": false,
+              "retained": false
+            },
+            "input_eligible": false,
+            "kind": "energy_counter",
+            "present": true,
+            "role": "production"
+          },
+          {
+            "binding": {
+              "device_id": "lab-inverter",
+              "measurement_point": "pv-ac",
+              "metric": "pv_power",
+              "source_id": "lab-growatt"
+            },
+            "blockers": [
+              "unverified_origin",
+              "physical_time_unverified"
+            ],
+            "configured": true,
+            "evidence": {
+              "authentication": "unknown",
+              "crc_validated": null,
+              "invalid": false,
+              "max_age_seconds": 40,
+              "measured_at": null,
+              "origin": "unknown",
+              "physical_age_seconds": null,
+              "receipt_age_seconds": 0.012466,
+              "received_at": "2026-11-30T20:01:05.244534+00:00",
+              "replayed": false,
+              "retained": false
+            },
+            "input_eligible": false,
+            "kind": "power",
+            "present": true,
+            "role": "production"
+          }
+        ],
+        "power_balance": {
+          "channel_reasons": {
+            "grid_export": null,
+            "grid_import": null,
+            "production": "unverified_origin"
+          },
+          "complete": false,
+          "grid_balance_w": -1200.0,
+          "grid_export_w": 0.0,
+          "grid_import_w": 1200.0,
+          "grid_measured_at": 1796068865.0,
+          "grid_reason": null,
+          "house_reason": "unverified_origin",
+          "house_w": null,
+          "measured_at": null,
+          "production_w": null,
+          "schema": "hc.energy.power.balance.v1"
+        },
+        "certified": false
+      },
+      "raw_and_aggregate_http": {
+        "month": {
+          "state": "insufficient_evidence",
+          "aggregation": {
+            "algorithm_version": 1,
+            "completed_until": "2026-11-30T20:00:00+00:00",
+            "current_hour_included": false,
+            "quality_scope": "processed_samples_in_current_revision",
+            "resolution_seconds": 3600,
+            "source": "hour_rollup",
+            "streams": {
+              "grid_export": {
+                "dirty": false,
+                "started": true,
+                "unprocessed": false
+              },
+              "grid_import": {
+                "dirty": false,
+                "started": true,
+                "unprocessed": false
+              },
+              "production": {
+                "dirty": false,
+                "started": true,
+                "unprocessed": false
+              }
+            }
+          }
+        },
+        "year": {
+          "state": "insufficient_evidence",
+          "aggregation": {
+            "algorithm_version": 1,
+            "completed_until": "2026-11-30T20:00:00+00:00",
+            "current_hour_included": false,
+            "quality_scope": "processed_samples_in_current_revision",
+            "resolution_seconds": 3600,
+            "source": "hour_rollup",
+            "streams": {
+              "grid_export": {
+                "dirty": false,
+                "started": true,
+                "unprocessed": false
+              },
+              "grid_import": {
+                "dirty": false,
+                "started": true,
+                "unprocessed": false
+              },
+              "production": {
+                "dirty": false,
+                "started": true,
+                "unprocessed": false
+              }
+            }
+          }
+        }
+      },
+      "mqtt_simulation_provenance": {
+        "origins": [
+          [
+            "measured",
+            1
+          ],
+          [
+            "simulated",
+            1
+          ]
+        ],
+        "simulated_inputs_rejected": true
+      },
+      "synthetic_positive_power": {
+        "scope": "synthetic normalized power via actual application-role writer, not real PV evidence",
+        "balance": {
+          "channel_reasons": {
+            "grid_export": null,
+            "grid_import": null,
+            "production": null
+          },
+          "complete": true,
+          "grid_balance_w": -400.0,
+          "grid_export_w": 0.0,
+          "grid_import_w": 400.0,
+          "grid_measured_at": 1796068893.747408,
+          "grid_reason": null,
+          "house_reason": null,
+          "house_w": 2800.0,
+          "measured_at": 1796068893.747408,
+          "production_w": 2400.0,
+          "schema": "hc.energy.power.balance.v1"
+        }
+      },
+      "bad_latest_no_fallback": {
+        "balance": {
+          "channel_reasons": {
+            "grid_export": null,
+            "grid_import": null,
+            "production": "unverified_origin"
+          },
+          "complete": false,
+          "grid_balance_w": -400.0,
+          "grid_export_w": 0.0,
+          "grid_import_w": 400.0,
+          "grid_measured_at": 1796068893.747408,
+          "grid_reason": null,
+          "house_reason": "unverified_origin",
+          "house_w": null,
+          "measured_at": null,
+          "production_w": null,
+          "schema": "hc.energy.power.balance.v1"
+        },
+        "old_good_not_reused": true
+      },
+      "concurrent_http_reads": {
+        "requests": 24,
+        "concurrency": 8,
+        "scope": "bounded smoke test, not capacity certification"
+      }
+    },
+    "production_changed": false
+  },
+  "shutdown": {
+    "backend": {
+      "ExitCode": 0,
+      "OOMKilled": false,
+      "Running": false
+    },
+    "ingest": {
+      "ExitCode": 0,
+      "OOMKilled": false,
+      "Running": false
+    }
+  },
+  "restart": {
+    "ok": true,
+    "ready": {
+      "bootstrap_ready": true,
+      "missing_workers": [],
+      "ok": true,
+      "stopping": false,
+      "unready_workers": []
+    },
+    "workers": {
+      "bootstrap_ready": true,
+      "missing_workers": [],
+      "ok": true,
+      "stalled_or_dead_workers": []
+    },
+    "bad_latest_not_reused_after_restart": true,
+    "six_energy_tables_unchanged": true,
+    "table_hashes": {
+      "energy_site_revision": {
+        "rows": 1,
+        "sha256": "ec065afb80ab842672fdb09bfe6b541347dc96f4eff5a598c4f9ccca12731c10"
+      },
+      "energy_site_sample": {
+        "rows": 18,
+        "sha256": "1816f91bc2841d5b69effa7212187d4681d4ee0bd61f8cee1e9f0686de2abe40"
+      },
+      "energy_site_counter_rollup": {
+        "rows": 3,
+        "sha256": "36f788f6f438bf41288650cb959cc368170d023281ddd1b3b4e203caded1e82a"
+      },
+      "energy_site_hour_rollup": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "utility_p1_sample": {
+        "rows": 3,
+        "sha256": "12be1270c5ab9c06fe0fe611efb44b30870f9cb7cd24c892c32ddcde66524647"
+      },
+      "utility_p1_provenance": {
+        "rows": 3,
+        "sha256": "a1001872f666bffdc0225206d9c33b3d997bdedc00e9436273b6fa6832c85801"
+      }
+    }
+  },
+  "cleanup_verified": false
+}

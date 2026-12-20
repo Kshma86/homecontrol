@@ -1,0 +1,17 @@
+{
+  "release": "pilot-freshness-20261202",
+  "artifact_checks_passed": true,
+  "manifest_sha256": "f049d4bdb62fc687d98392cf2590e15eb2de0baa25dc064923e9d10ce25705cb",
+  "checks": {
+    "core_image_tests": 63,
+    "critical_image_tests": 99,
+    "helper_tests": 30,
+    "backend_hashes": 173,
+    "real_pg_http_sql_cadence_lab": true
+  },
+  "database_migration": false,
+  "frontend_changed": false,
+  "production_changed": false,
+  "root_full_preflight_pending": true,
+  "physical_retest_pending": true
+}

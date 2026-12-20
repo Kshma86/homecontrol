@@ -1,0 +1,87 @@
+{
+  "checked_at": "2026-12-01T12:28:12.510Z",
+  "read_only": true,
+  "candidate_preview": false,
+  "response_injection": false,
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "estimate_visible": true,
+      "own_period_visible": true,
+      "strict_diagnostics_retained": true,
+      "legend_balance_unchanged": true,
+      "monitor_horizontal_overflow": false,
+      "page_horizontal_overflow": false,
+      "daily_p1_card": "Mai P1-szaldó · mért rész\n≈ +0,873 kWh\nPluszban · visszatáplálási többlet\nA P1-szaldó megfigyelt időszaka: 12. 01. 00:04 – 12. 01. 13:27.",
+      "phase_coverage": "Mért lefedettség: 99,95 % · 13 óra 27 perc közös, érvényes mérés. Utolsó mentett minta: 12. 01. 13:28.",
+      "house_card": "Ház becsült fogyasztása · közös részidőszak\n≈ 0,527 kWh\n12. 01. 12:29 – 12. 01. 13:23 · részleges"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "estimate_visible": true,
+      "own_period_visible": true,
+      "strict_diagnostics_retained": true,
+      "legend_balance_unchanged": true,
+      "monitor_horizontal_overflow": false,
+      "page_horizontal_overflow": false,
+      "daily_p1_card": "Mai P1-szaldó · mért rész\n≈ +0,873 kWh\nPluszban · visszatáplálási többlet\nA P1-szaldó megfigyelt időszaka: 12. 01. 00:04 – 12. 01. 13:27.",
+      "phase_coverage": "Mért lefedettség: 99,94 % · 13 óra 27 perc közös, érvényes mérés. Utolsó mentett minta: 12. 01. 13:28.",
+      "house_card": "Ház becsült fogyasztása · közös részidőszak\n≈ 0,527 kWh\n12. 01. 12:29 – 12. 01. 13:23 · részleges"
+    }
+  ],
+  "page_errors": [],
+  "http_errors": [
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    },
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    }
+  ],
+  "blocked_writes": [
+    {
+      "path": "/api/page-usage/event",
+      "method": "POST"
+    },
+    {
+      "path": "/api/page-usage/event",
+      "method": "POST"
+    }
+  ],
+  "api_gets": {
+    "/api/deployment/status": 2,
+    "/api/ai/status": 2,
+    "/api/admin/bootstrap": 2,
+    "/api/utility/reminders": 2,
+    "/api/utility": 2,
+    "/api/utility/p1/source": 2,
+    "/api/utility/p1": 2,
+    "/api/utility/p1/recording": 2,
+    "/api/power-wall/energy-balance": 2,
+    "/api/context/solar": 2,
+    "/api/utility/p1/phases": 2,
+    "/api/utility/saldo": 2,
+    "/api/power-wall/energy-history": 2,
+    "/api/power-wall/energy-monitor": 2
+  },
+  "unrelated_background_http_errors": [
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    },
+    {
+      "path": "/api/ai/status",
+      "status": 503
+    }
+  ],
+  "scoped_http_errors": [],
+  "ok": true
+}

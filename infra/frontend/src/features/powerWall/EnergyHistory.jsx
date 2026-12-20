@@ -25,6 +25,11 @@ export function EnergyHistoryChart({ data, loading = false, error = "", onRefres
   const totals = Object.fromEntries(lines.map(line => [line.key, sum(buckets, line.key)]));
   const houseConsumption = Object.values(totals).every(value => value !== null)
     ? totals.production + totals.grid_import - totals.grid_export : null;
+  const gridBalance = totals.grid_import !== null && totals.grid_export !== null
+    ? Number((totals.grid_export - totals.grid_import).toFixed(3)) : null;
+  const balanceState = gridBalance === null ? "missing" : gridBalance > 0 ? "positive" : gridBalance < 0 ? "negative" : "zero";
+  const balanceLabel = { positive: "Pluszban · visszatáplálási többlet", negative: "Mínuszban · vételezési többlet",
+    zero: "Kiegyenlített", missing: "Nincs elegendő P1-adat" }[balanceState];
   const series=data?.series || [];
   const colors=new Map(series.filter(s=>s.role==='consumption').map((s,i)=>[s.id,energyColors[i%energyColors.length]]));
   const width=1000,height=310,pad={left:54,right:18,top:22,bottom:42};
@@ -61,6 +66,11 @@ export function EnergyHistoryChart({ data, loading = false, error = "", onRefres
         </React.Fragment>)}
         <span className="energy-history-operator" aria-label="egyenlő">=</span>
         <span>{window === "day" ? "Ház mai fogyasztása" : "Ház fogyasztása"}<strong>{format(houseConsumption)}</strong></span>
+        <span className={`energy-history-balance energy-history-balance-${balanceState}`}>
+          {window === "day" ? "Mai hálózati egyenleg" : "Hálózati egyenleg · 24 óra"}
+          <strong>{gridBalance === null ? "Nincs adat" : `${gridBalance.toLocaleString("hu-HU", { maximumFractionDigits: 3, signDisplay: "exceptZero" })} kWh`}</strong>
+          <small>{balanceLabel}</small>
+        </span>
       </div>
       <div className="energy-history-scroll">
         <svg className="energy-history-svg" viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={0}
@@ -102,7 +112,7 @@ export function EnergyHistoryChart({ data, loading = false, error = "", onRefres
       <fieldset className="energy-history-legend"><legend>Mutatott fogyasztók, termelés és hálózati energia</legend>
         {series.map(s=><label key={s.id}><input type="checkbox" checked={!hidden.has(s.id)} onChange={()=>toggle(s.id)} /><i style={{background:energyLineColors[s.role]||colors.get(s.id)}} /><span>{s.label}</span><small>{format(s.total_kwh)}</small></label>)}
       </fieldset>
-      <p className="energy-history-footnote">Az oszlopok a kijelölt, külön mért fogyasztók összegét mutatják. A P1-görbék a hálózati vételezést és visszatáplálást jelzik a villanyóra számlálókülönbségeiből. Az órás bontás becsült; adatkimaradásnál megszakad a görbe. A satírozás hiányos fogyasztási adatot, az üres pont részleges órát jelöl. A *-gal jelölt oszlop az aktuális óra eddig mért energiája; 30 másodpercenként frissül.</p>
+      <p className="energy-history-footnote">Az oszlopok a kijelölt, külön mért fogyasztók összegét mutatják. A P1-görbék a hálózati vételezést és visszatáplálást jelzik a villanyóra számlálókülönbségeiből. A hálózati egyenleg visszatáplálás − vételezés: a plusz visszatáplálási, a mínusz vételezési többlet. Az összesítő a grafikon időszakának elérhető adataiból számol. Az órás bontás becsült; adatkimaradásnál megszakad a görbe. A satírozás hiányos fogyasztási adatot, az üres pont részleges órát jelöl. A *-gal jelölt oszlop az aktuális óra eddig mért energiája; 30 másodpercenként frissül.</p>
     </>}
   </section>;
 }

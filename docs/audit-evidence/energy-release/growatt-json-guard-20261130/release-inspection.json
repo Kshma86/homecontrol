@@ -1,0 +1,66 @@
+{
+  "checked_at_utc": "2026-11-30T13:19:59.377611+00:00",
+  "ok": true,
+  "compose_structure_only": {
+    "candidate.compose.json": {
+      "ok": true,
+      "only_changed_path": "services.homecontrol-ha-growatt-poller.image",
+      "image_id": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a"
+    },
+    "rollback.compose.json": {
+      "ok": true,
+      "only_changed_path": null,
+      "image_id": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93"
+    }
+  },
+  "protected_env_files_resolved": false,
+  "protected_env_resolution_blocker": "sudo requires an interactive password; no password requested or stored",
+  "image_config_fields_unchanged": [
+    "Cmd",
+    "Entrypoint",
+    "WorkingDir",
+    "User",
+    "Env",
+    "Healthcheck",
+    "ExposedPorts",
+    "Volumes",
+    "Labels",
+    "StopSignal",
+    "Shell"
+  ],
+  "exactly_one_added_layer": true,
+  "base_image_id": "sha256:5e6f122dab8e7b79ce169fc0dcc5806495977cce9a733a52e9232fa783ae2a93",
+  "candidate_image_id": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+  "candidate_size_bytes": 343278727,
+  "live_container_id": "76009905ada63978eb75adfa22f39add5402135e5da5575e88f53748408396c7",
+  "live_image_unchanged": true,
+  "live_started_at": "2026-11-13T12:01:34.014586996Z",
+  "restart_count": 0,
+  "live_health_status": "healthy",
+  "worker_health": {
+    "written_at": 1796044795.8984632,
+    "live": true,
+    "ready": true,
+    "mqtt_connected": true,
+    "configured": true
+  },
+  "recent_publishes": [
+    {
+      "logged_at": "2026-11-30T13:17:39.934689752Z",
+      "published": 26,
+      "configured": 27
+    },
+    {
+      "logged_at": "2026-11-30T13:18:39.934736373Z",
+      "published": 26,
+      "configured": 27
+    },
+    {
+      "logged_at": "2026-11-30T13:19:39.934663621Z",
+      "published": 26,
+      "configured": 27
+    }
+  ],
+  "recent_fetch_error_types": [],
+  "production_changed": false
+}

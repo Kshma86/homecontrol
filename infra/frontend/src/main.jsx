@@ -16,6 +16,7 @@ import {
   BookOpen,
   Bug,
   CalendarDays,
+  Sparkles,
   ClipboardList,
   Cpu,
   Database,
@@ -32,6 +33,7 @@ import {
   Zap,
 } from "lucide-react";
 import "./styles.css";
+import "./skins/bunker.css";
 import { loadLeaflet } from "./leafletLoader";
 import UtilityReminders from "./features/utility/UtilityReminders";
 
@@ -71,6 +73,7 @@ const PageUsageStatistics = lazyWithBuildRecovery("usage-stat", () => import("./
 const Backup = lazyWithBuildRecovery("backup", () => import("./features/backup/Backup"));
 const SchedulerHub = lazyWithBuildRecovery("scheduler", () => import("./features/scheduler/SchedulerHub"));
 const SolarDashboard = lazyWithBuildRecovery("solar", () => import("./features/solar/SolarDashboard"));
+const PlayTab = lazyWithBuildRecovery("play", () => import("./features/play/Play"));
 const PowerWall = lazyWithBuildRecovery("power-wall", () => import("./features/powerWall/PowerWall"));
 const TuyaPlayground = lazyWithBuildRecovery("tuya", () => import("./features/tuya/TuyaPlayground"));
 const XiaomiX10 = lazyWithBuildRecovery("x10", () => import("./features/x10/XiaomiX10"));
@@ -99,6 +102,7 @@ const navItems = [
   { id: "mower", label: "Mower", icon: Leaf, tone: "var(--tone-green)" },
   { id: "mower-legacy", label: "Mower Legacy", icon: Archive, tone: "var(--tone-amber)" },
   { id: "rtk-editor", label: "RTK Editor", icon: Map, tone: "var(--tone-cyan)" },
+  { id: "play", label: "Play", icon: Sparkles, tone: "var(--tone-amber)" },
   { id: "power-wall", label: "Power Wall", icon: Zap, tone: "var(--tone-amber)" },
   { id: "nyest-scheduler", label: "Marten Deterrent", icon: Bell, tone: "var(--tone-red)" },
   { id: "ai", label: "AI", icon: Bot, tone: "var(--tone-teal)" },
@@ -331,9 +335,10 @@ function App() {
   useEffect(() => {
     if (!["home", "irrigation"].includes(activeTab)) return undefined;
     refreshIrrigation();
+    const intervalMs = activeTab === "irrigation" ? 5000 : 10000;
     const id = window.setInterval(() => {
       if (document.visibilityState === "visible") refreshIrrigation();
-    }, 10000);
+    }, intervalMs);
     return () => window.clearInterval(id);
   }, [activeTab]);
 
@@ -372,6 +377,10 @@ function App() {
     ["Zigbee", snapshot?.devices?.some((device) => device.platform === "zigbee")],
     ["Tuya", snapshot?.devices?.some((device) => device.platform === "tuya")],
   ];
+
+  const dashboardSystemStatus = statusItems.map(([label, ok]) => ({
+    label, ok, detail: label === "AI Server" ? aiTopbarStatus.detail : label === "HC Online" ? error : "",
+  }));
 
   if (loading && !snapshot) {
     return (
@@ -446,17 +455,17 @@ function App() {
         <Suspense fallback={<section className="loading"><Activity size={22} /><span>Loading view...</span></section>}>
           {snapshot && activeTab === "home" && (
             <RenderErrorBoundary>
-              <UserDashboard snapshot={snapshot} reload={load} setToast={setToast} variant="v2" />
+              <UserDashboard systemStatus={dashboardSystemStatus} snapshot={snapshot} reload={load} setToast={setToast} variant="v2" />
             </RenderErrorBoundary>
           )}
           {snapshot && activeTab === "mobile-dashboard" && (
             <RenderErrorBoundary>
-              <MobileDashboard snapshot={snapshot} reload={load} setToast={setToast} />
+              <MobileDashboard systemStatus={dashboardSystemStatus} snapshot={snapshot} reload={load} setToast={setToast} />
             </RenderErrorBoundary>
           )}
           {snapshot && activeTab === "tablet-dashboard" && (
             <RenderErrorBoundary>
-              <TabletDashboard snapshot={snapshot} reload={load} setToast={setToast} activeTab={activeTab} setActiveTab={setActiveTab} menuItems={visibleNavItems} />
+              <TabletDashboard systemStatus={dashboardSystemStatus} snapshot={snapshot} reload={load} setToast={setToast} activeTab={activeTab} setActiveTab={setActiveTab} menuItems={visibleNavItems} />
             </RenderErrorBoundary>
           )}
           {snapshot && activeTab === "irrigation" && (
@@ -475,6 +484,9 @@ function App() {
                 <IrrigationStatistics />
               </V2AutoPage>
             </RenderErrorBoundary>
+          )}
+          {activeTab === "play" && (
+            <RenderErrorBoundary><PlayTab setToast={setToast} /></RenderErrorBoundary>
           )}
           {activeTab === "power-wall" && (
             <RenderErrorBoundary>

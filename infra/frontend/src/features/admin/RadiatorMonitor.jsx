@@ -27,9 +27,9 @@ export default function RadiatorMonitor() {
     ["Alacsony elemnél szelepállapot", "low_battery_valve_state"], ["Aktív heti program", "schedule_active_group"],
     ["Hibajelzés", "fault_status"], ["Kalibráció", "motor_travel_calibration_status"],
   ];
-  return <section className="panel" aria-label="Konyhai radiátor monitorozása">
+  return <section className="panel" aria-label="Radiátor monitorozása">
     <div className="panel-head">
-      <h2><Thermometer size={18} /> Konyhai radiátor</h2>
+      <h2><Thermometer size={18} /> {data?.thermostat?.name || "Radiátormonitor"}</h2>
       <span className="status-pill warn">Automatika: csak monitorozás</span>
       <button type="button" onClick={() => refresh()} disabled={loading} aria-label="Radiátormonitor frissítése"><RefreshCw size={15} /> Frissítés</button>
     </div>
@@ -39,17 +39,17 @@ export default function RadiatorMonitor() {
       <fieldset className="safety-settings-group"><legend>HC javasolt működés</legend>
         <strong className={`status-pill ${view.tone}`}>{view.label}</strong>
         <p>{view.reason}</p>
-        <p>Konyhai ablak: <strong>{view.windowLabel}</strong></p>
+        <p>{data?.window?.name || "Kiválasztott ablak"}: <strong>{view.windowLabel}</strong></p>
         <small>Ablakjelzés: {radiatorTime(data?.window?.ts)} · HC ellenőrzés: {radiatorTime(data?.checked_at)}</small>
       </fieldset>
       <fieldset className="safety-settings-group"><legend>Termosztát által közölt állapot</legend>
         <dl>{primary.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
-        <small>{data?.thermostat?.model || "SONOFF TRV-ZBT"} · {data?.thermostat?.ext_id || "0xa4c1385b77eef48c"}</small>
+        <small>{data?.thermostat?.model || "Nincs eszközadat"} · {data?.thermostat?.ext_id || "Nincs eszközazonosító"}</small>
       </fieldset>
     </div>
     {view.warnings.length > 0 && <ul>{view.warnings.map(w => <li key={w.code}>{w.message}</li>)}</ul>}
     {!data?.registered && <p>{data?.message || "A monitor első adatbetöltésére várunk."}</p>}
-    <p className="replace-note">A „fűtési igény” nem mért radiátorhőmérséklet. Az OFF mód fagyvédelmet tart fenn; a beépített ablakfelismerés nem azonos a konyhai nyitásérzékelővel.</p>
+    <p className="replace-note">A „fűtési igény” nem mért radiátorhőmérséklet. Az OFF mód fagyvédelmet tart fenn; a beépített ablakfelismerés nem azonos a kiválasztott nyitásérzékelővel.</p>
     <RadiatorManualControl state={data?.manual_control} available={!error && data?.ok === true && !data?.stale && data?.registered === true} refresh={refresh} />
     <details><summary>Működést befolyásoló beállítások és adatfrissesség</summary>
       <div className="table-wrap"><table><thead><tr><th>Beállítás</th><th>Közölt érték</th><th>Utoljára eltárolva</th></tr></thead>

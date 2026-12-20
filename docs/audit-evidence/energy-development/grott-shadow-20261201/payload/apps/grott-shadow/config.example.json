@@ -1,0 +1,13 @@
+{
+  "mode": "offline_shadow",
+  "no_cutover": true,
+  "logger_ip": null,
+  "binding": {
+    "profile": "T06NNNNXMOD",
+    "inverter_serial": "FILL_LOCAL",
+    "logger_serial": "FILL_LOCAL",
+    "timezone": "Europe/Budapest",
+    "unit_id": 1,
+    "max_ac_power_w": 6500
+  }
+}

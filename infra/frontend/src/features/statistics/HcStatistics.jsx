@@ -5,7 +5,7 @@ import { useOpeningSensors } from "../../useOpeningSensors";
 import { StatNormalizedMultiLineChart } from "../../chartPrimitives";
 import { Card, IconButton, Table } from "../../uiPrimitives";
 import { dateText, displayEntityName, metricNumber, timestampLabel, unitValue } from "../../formatters";
-import { SensorRangeSwitch, SensorSnapshotTable, roomDisplayName } from "../../houseSensors";
+import { SensorRangeSwitch, SensorSnapshotTable, SensorTemperature, isIceBathSensor, roomDisplayName } from "../../houseSensors";
 
 function openingStateText(contact) {
   if (contact === true) return "Closed";
@@ -83,6 +83,7 @@ export default function HcStatistics() {
   }
 
   const sensors = stats?.temp_humidity_sensors || [];
+  const chartSensors = sensors.slice().sort((a, b) => Number(isIceBathSensor(a)) - Number(isIceBathSensor(b)));
   const openingEvents = stats?.opening_events || [];
   const openingFilterOptions = {
     rooms: [...new Set(openingEvents.map((row) => roomDisplayName(row.location)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "hu")),
@@ -129,7 +130,7 @@ export default function HcStatistics() {
       </section>
 
       <section className="sensor-grid">
-        {sensors.map((sensor) => {
+        {chartSensors.map((sensor) => {
           const range = chartRanges[sensor.entity_id] || "24h";
           const chartSensor = sensorForRange(sensor, range);
           const rangeLabel = range.startsWith("custom:") ? `${range.slice("custom:".length)}h` : range;
@@ -138,7 +139,7 @@ export default function HcStatistics() {
               <div className="panel-head">
                 <div>
                   <h2>{displayEntityName(sensor.entity_name)}</h2>
-                  <span>{unitValue(sensor.latest_temperature, "C", 1)} | {unitValue(sensor.latest_humidity, "%", 0)} | {unitValue(sensor.latest_pressure_hpa, "hPa", 1)} | {unitValue(sensor.latest_absolute_humidity_g_m3, "g/m3", 1)} | {timestampLabel(sensor.latest_ts)}</span>
+                  <span><SensorTemperature sensor={sensor} /> | {unitValue(sensor.latest_humidity, "%", 0)} | {unitValue(sensor.latest_pressure_hpa, "hPa", 1)} | {unitValue(sensor.latest_absolute_humidity_g_m3, "g/m3", 1)} | {timestampLabel(sensor.latest_ts)}</span>
                 </div>
                 <SensorRangeSwitch
                   value={rangeLabel}
@@ -154,8 +155,11 @@ export default function HcStatistics() {
                 rows={chartSensor.samples}
                 height={190}
                 series={[
-                  { key: "temperature", label: "Temp", unit: "C", digits: 1, color: "red" },
-                  { key: "humidity", label: "RH", unit: "%", digits: 0, color: "blue" },
+                  ...(isIceBathSensor(sensor) ? [
+                    { key: "probe_temperature", label: "Water", unit: "C", digits: 1, color: "blue" },
+                    { key: "temperature", label: "Air", unit: "C", digits: 1, color: "red" },
+                  ] : [{ key: "temperature", label: "Temp", unit: "C", digits: 1, color: "red" }]),
+                  { key: "humidity", label: "RH", unit: "%", digits: 0, color: isIceBathSensor(sensor) ? "yellow" : "blue" },
                   { key: "pressure_hpa", label: "hPa", unit: "hPa", digits: 1, color: "yellow" },
                   { key: "absolute_humidity_g_m3", label: "Abs", unit: "g/m3", digits: 1, color: "green" },
                 ]}

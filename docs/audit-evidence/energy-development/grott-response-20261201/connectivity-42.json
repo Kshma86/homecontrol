@@ -1,0 +1,42 @@
+{
+  "schema": "hc.grott.candidate.connectivity.v1",
+  "started_at": "2026-12-01T14:31:12.682667+00:00",
+  "completed_at": "2026-12-01T14:31:13.808388+00:00",
+  "scope": "one_new_active_candidate_two_tcp_handshakes",
+  "attempts": [
+    {
+      "ip": "192.168.1.42",
+      "port": 80,
+      "application_bytes_sent": 0,
+      "status": "connection_refused",
+      "tcp_handshake_succeeded": false,
+      "errno": 111,
+      "elapsed_seconds": 1.122
+    },
+    {
+      "ip": "192.168.1.42",
+      "port": 5279,
+      "application_bytes_sent": 0,
+      "status": "connection_refused",
+      "tcp_handshake_succeeded": false,
+      "errno": 111,
+      "elapsed_seconds": 1.122
+    }
+  ],
+  "neighbours_after_probe": [
+    {
+      "ip": "192.168.1.42",
+      "mac_prefix": "48:3f:da",
+      "state": [
+        "REACHABLE"
+      ]
+    }
+  ],
+  "application_payload_sent": false,
+  "grott_protocol_exchange_performed": false,
+  "logger_identity_verified": false,
+  "logger_grott_compatibility_verified": false,
+  "configuration_changed": false,
+  "production_changed": false,
+  "cutover_allowed": false
+}

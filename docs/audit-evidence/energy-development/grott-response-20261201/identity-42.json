@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-01T14:31:37.079122+00:00",
+  "user_report": "192.168.1.42 currently active; another entry may be stale",
+  "neighbours": [
+    {
+      "ip": "192.168.1.42",
+      "mac_prefix": "48:3f:da",
+      "state": [
+        "REACHABLE"
+      ],
+      "mac_suffix_matches_user_hostname_ESP_6F61A7": true
+    }
+  ],
+  "manufacturer_source": "https://www.wireshark.org/download/automated/data/manuf",
+  "manufacturer_entries": [
+    "48:3F:DA         \tEspressif   \tEspressif Inc."
+  ],
+  "manufacturer_is_not_logger_identity": true,
+  "logger_identity_verified": false,
+  "configuration_changed": false
+}

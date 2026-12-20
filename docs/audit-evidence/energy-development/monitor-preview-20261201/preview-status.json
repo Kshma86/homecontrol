@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-01T10:09:10.083824+00:00",
+  "scope": "receipt_observation_balance_feasibility_only",
+  "candidate_parent_source_files_verified": 861,
+  "candidate_application_source_changes": 0,
+  "preview_uses_existing_production_reader_modules": true,
+  "initial_db_startup_options_rejected_by_pgbouncer": true,
+  "final_db_transaction_read_only": true,
+  "raw_samples_exported": false,
+  "production_changed": false,
+  "site_activated": false,
+  "deployable_release": false,
+  "user_scope_choice_pending": true,
+  "strict_physical_contract_changed": false,
+  "grott_work_started": false,
+  "host_ntp_synchronized": true
+}

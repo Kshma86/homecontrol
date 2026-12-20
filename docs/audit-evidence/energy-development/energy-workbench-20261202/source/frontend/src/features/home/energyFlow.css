@@ -1,0 +1,75 @@
+.home-energy-card {
+  --energy-solar: #a16808;
+  --energy-import: #087ba4;
+  --energy-export: #7954b1;
+  --energy-home: #16816c;
+  --energy-battery: #7954b1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  align-self: start;
+  border-color: color-mix(in srgb, var(--energy-solar) 25%, var(--line));
+}
+[data-theme="dark"] .home-energy-card { --energy-solar: #eab54c; --energy-import: #60bce1; --energy-export: #b996f2; --energy-home: #66c9b1; --energy-battery: #b996f2; }
+.energy-flow-heading, .energy-flow-title { display: flex; align-items: center; gap: 10px; }
+.energy-flow-heading { justify-content: space-between; padding-right: 42px; }
+.energy-flow-title { min-width: 0; }
+.energy-flow-title h2 { margin: 0; color: var(--text); font-size: 16px; line-height: 1.3; }
+.energy-flow-title .home-panel-icon { color: var(--energy-solar); background: color-mix(in srgb, var(--energy-solar) 12%, transparent); }
+.energy-flow-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+.energy-flow-status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+.energy-flow-status.is-ready::before { background: var(--energy-home); }
+.energy-flow-settings-button { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; padding: 0; color: var(--muted); border: 1px solid var(--line); background: transparent; border-radius: 9px; cursor: pointer; }
+.energy-flow-settings-button:hover, .energy-flow-settings-button[aria-expanded="true"] { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.energy-flow-settings-button:focus-visible, .energy-flow-overview:focus-visible { outline: 2px solid var(--energy-import); outline-offset: 3px; }
+.energy-flow-settings { padding: 12px; margin: 0 18px 18px; border: 1px solid var(--line); border-radius: 10px; }
+.energy-flow-settings label { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--text); }
+.energy-flow-settings input { accent-color: var(--energy-home); }
+.energy-flow-settings small { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.energy-flow-diagram { display: block; flex: none; width: 100%; height: auto; margin: 12px auto 6px; overflow: visible; max-width: 480px; }
+.energy-flow-solar { --flow-color: var(--energy-solar); }
+.energy-flow-import { --flow-color: var(--energy-import); }
+.energy-flow-export { --flow-color: var(--energy-export); }
+.energy-flow-home { --flow-color: var(--energy-home); }
+.energy-flow-battery { --flow-color: var(--energy-battery); }
+.energy-flow-track { fill: none; stroke: var(--line); stroke-width: 1.8; }
+.energy-flow-link.is-active .energy-flow-track { stroke: color-mix(in srgb, var(--flow-color) 52%, var(--line)); }
+.energy-flow-particle { fill: var(--flow-color); }
+.energy-flow-meter { --flow-color: var(--muted); }
+.energy-flow-current { fill: var(--text); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.energy-flow-phase { fill: var(--muted); font-size: 12px; font-weight: 500; }
+.energy-flow-node { color: var(--flow-color); }
+.energy-flow-node-ring { fill: var(--surface); stroke: var(--flow-color); stroke-width: 2.3; }
+.energy-flow-node text { text-anchor: middle; font-family: inherit; }
+.energy-flow-number, .energy-flow-grid-import, .energy-flow-grid-export { fill: var(--text); font-size: 18px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.energy-flow-grid-import { fill: var(--energy-import); font-size: 17px; }
+.energy-flow-grid-export { fill: var(--energy-export); font-size: 17px; }
+.energy-flow-subtitle { fill: var(--muted); font-size: 12px; }
+.energy-flow-label { fill: var(--text); font-size: 14px; font-weight: 650; }
+.energy-flow-node.is-unavailable { color: var(--muted); }
+.energy-flow-node.is-unavailable .energy-flow-node-ring { stroke: var(--line); stroke-dasharray: 4 4; }
+.energy-flow-node.is-unavailable .energy-flow-number { fill: var(--muted); }
+.energy-flow-daily { fill: var(--text); font-size: 14.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.energy-flow-overview { display: block; padding: 18px; border-radius: inherit; color: inherit; text-decoration: none; }
+.energy-flow-overview:focus-visible { outline-offset: -3px; }
+.energy-flow-overview:hover .energy-flow-label { fill: var(--accent); }
+.home-energy-card .energy-flow-diagram { margin-bottom: 0; }
+.tablet-dashboard .home-energy-card { padding: 0; }
+.mobile-dashboard .home-sensor-grid > .home-energy-card { grid-column: 1 / -1; aspect-ratio: auto; height: auto; padding: 0; }
+.home-desktop-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(270px, auto)); gap: 14px; min-width: 0; }
+.home-v2 .home-desktop-panels { gap: var(--v2-gap); }
+.home-desktop-panels > .home-side-card { align-self: stretch; height: auto; min-height: 0; }
+.home-desktop-panels > .home-energy-card { grid-column: 1; grid-row: 1 / span 2; }
+.home-desktop-panels > .home-panel-x10 { grid-column: 2; grid-row: 1; }
+.home-desktop-panels > .home-panel-climate { grid-column: 2; grid-row: 2; }
+.home-desktop-panels > .home-solar-card { grid-column: 1; grid-row: 3 / span 2; }
+.home-desktop-panels > .home-panel-water { grid-column: 2; grid-row: 3; }
+.home-desktop-panels > .home-panel-guard { grid-column: 2; grid-row: 4; }
+.home-desktop-panels .energy-flow-overview { display: flex; flex: 1; flex-direction: column; }
+.home-desktop-panels .energy-flow-diagram { margin-top: auto; margin-bottom: auto; }
+@media (max-width: 640px) {
+  .home-desktop-panels { grid-template-columns: 1fr; grid-template-rows: none; }
+  .home-desktop-panels > :is(.home-side-card, .user-control-panel) { grid-column: 1; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .energy-flow-particle { display: none; } }

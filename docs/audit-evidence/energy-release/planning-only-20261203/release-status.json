@@ -1,0 +1,19 @@
+{
+  "release": "planning-only-20261203",
+  "artifact_checks_passed": true,
+  "manifest_sha256": "929a8cacea4586b604d0ff90b3eba0c669bfe35f67abf07e688d399d6036ba6a",
+  "checks": {
+    "core_image_tests": 116,
+    "critical_image_tests": 99,
+    "frontend_tests": 698,
+    "helper_tests": 38,
+    "real_http_sql_browser_viewports": [
+      1440,
+      390
+    ],
+    "real_pc_readonly_trial": true,
+    "control_session_rejected": true
+  },
+  "production_changed": false,
+  "root_full_preflight_pending": true
+}

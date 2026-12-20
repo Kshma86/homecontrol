@@ -1,0 +1,82 @@
+--- candidate/mqtt_ingest_multi.py
++++ deployed/mqtt_ingest_multi.py
+@@ -17,7 +17,6 @@
+ from mqtt_flood_detector import FloodTransition, MqttFloodDetector
+ from measurement_batch import Measurement, MeasurementQueue
+ from irrigation_rain_ingest import persist_rain
+-from energy_site_storage import EnergySiteRecorder
+ from p1_ingest import SelectedP1Recorder
+ from p1_contract import TOPIC_SOURCE
+ 
+@@ -35,8 +34,6 @@
+ PG_DSN = f"host={PG_HOST} port={PG_PORT} dbname={PG_DB} user={PG_USER} password={PG_PASSWORD}"
+ 
+ MQTT_ROOT = "zigbee"
+-ENERGY_SITE_ENABLED = os.getenv('ENERGY_SITE_ENABLED', '').lower() in ('1','true','yes')
+-ENERGY_SITE_AGGREGATION_ENABLED = os.getenv('ENERGY_SITE_AGGREGATION_ENABLED', '').lower() in ('1','true','yes')
+ P1_RECORDING_ENABLED = os.getenv('P1_RECORDING_ENABLED', '').lower() in ('1', 'true', 'yes')
+ MQTT_SUBSCRIPTIONS = [
+     "zigbee/#",
+@@ -49,7 +46,7 @@
+     "homecontrol/xiaomi_x10/#",
+     "homecontrol/gree_climate/#",
+ ]
+-if P1_RECORDING_ENABLED or ENERGY_SITE_ENABLED:
++if P1_RECORDING_ENABLED:
+     MQTT_SUBSCRIPTIONS.extend(TOPIC_SOURCE)
+ 
+ OFFLINE_AFTER_MINUTES = 20
+@@ -1365,25 +1362,6 @@
+         row = cur.fetchone()
+         if not row or row[0] is not True:
+             raise RuntimeError('Ingest requires explicit HC-33 migration 062 before activation.')
+-        if ENERGY_SITE_AGGREGATION_ENABLED and not ENERGY_SITE_ENABLED:
+-            raise RuntimeError('Energy aggregation requires site recording.')
+-        if ENERGY_SITE_AGGREGATION_ENABLED:
+-            cur.execute("""select exists(select 1 from pg_attribute where attrelid='hc.energy_site_sample'::regclass
+-              and attname='rollup_version' and atttypid='int2'::regtype and not attisdropped)""")
+-            if cur.fetchone() != (True,):
+-                raise RuntimeError('Energy aggregation requires the explicit 081 processing marker.')
+-            for table in ('energy_site_counter_rollup','energy_site_hour_rollup'):
+-                cur.execute("select has_table_privilege(current_user,%s,'SELECT') and has_table_privilege(current_user,%s,'INSERT') and has_table_privilege(current_user,%s,'UPDATE') and not has_table_privilege(current_user,%s,'DELETE')",('hc.'+table,)*4)
+-                if cur.fetchone() != (True,):
+-                    raise RuntimeError('Energy aggregation requires migration 081 and derived-table privileges.')
+-        if ENERGY_SITE_ENABLED:
+-            cur.execute("""select has_table_privilege(current_user,'hc.energy_site_revision','SELECT')
+-              and not has_table_privilege(current_user,'hc.energy_site_revision','INSERT,UPDATE,DELETE')
+-              and has_table_privilege(current_user,'hc.energy_site_sample','SELECT')
+-              and has_table_privilege(current_user,'hc.energy_site_sample','INSERT')
+-              and not has_table_privilege(current_user,'hc.energy_site_sample','UPDATE,DELETE')""")
+-            if cur.fetchone() != (True,):
+-                raise RuntimeError('Energy site recording requires migration 080 and restricted append-only privileges.')
+         if P1_RECORDING_ENABLED:
+             cur.execute('''select exists(select 1 from hc.utility_p1_schema_version where version=1)
+               and has_table_privilege(current_user,'hc.utility_p1_sample','SELECT')
+@@ -1427,8 +1405,6 @@
+                         thinned_skipped=0, source_skipped=0,
+                         last_stored_at=None)
+     p1_recorder = SelectedP1Recorder()
+-    energy_recorder = EnergySiteRecorder(aggregate=ENERGY_SITE_AGGREGATION_ENABLED)
+-    energy_recording = dict(enabled=ENERGY_SITE_ENABLED,stored=0,retained_skipped=0,unconfigured=0,unrelated=0,invalid_skipped=0)
+ 
+     def close_db():
+         nonlocal conn, cur, contact_drops
+@@ -1569,9 +1545,6 @@
+     def process_message(msg):
+         tnow = msg.received_at
+         topic = msg.topic
+-        if ENERGY_SITE_ENABLED and (topic in TOPIC_SOURCE or topic == 'homecontrol/tele/growatt/cloud'):
+-            result = energy_recorder.persist(cur,topic,msg.payload,msg.retain,tnow)
+-            energy_recording[result] += 1
+         if topic in TOPIC_SOURCE:
+             if P1_RECORDING_ENABLED:
+                 # Dedicated admission before generic parsing/logging: the ADA
+@@ -1829,7 +1802,7 @@
+     def report_status():
+         status = worker.status()
+         status.update(process_start_ticks=process_start_ticks, measurements=pending_measurements.status(), mqtt_connected=mqtt_connected, contact_candidates_dropped=contact_drops,
+-                      p1_recording=dict(p1_recording), energy_site_recording=dict(energy_recording),
++                      p1_recording=dict(p1_recording),
+                       legacy_pending_measurements=len(pending_measurements),
+                       received_epoch=now())
+         try:

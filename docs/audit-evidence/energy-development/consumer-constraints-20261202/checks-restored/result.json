@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "database": "isolated PostgreSQL 16 tmpfs",
+  "tests": 34,
+  "skipped": 0,
+  "original_sources_verified": 785,
+  "application_containers_unchanged": true,
+  "before": {
+    "/homecontrol-frontend": {
+      "Id": "4898ed60b2120145159c9a00a8ac945f4f4886e3357a8285ddc0374f51e286fc",
+      "Image": "sha256:9c50d573981ab68daa4e23f6ccab027d3f768087e2426dd4597051dfa21a7c6f",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T08:58:02.423870815Z"
+    },
+    "/homecontrol-backend": {
+      "Id": "3b5e42e61c72f74983f7b1cda5865587bf788f4d90452fb05009393488b7224d",
+      "Image": "sha256:687df9775b69ae0233aa5fc68fc95f3400957acc7571fa29a5c89c49a163f1e4",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T08:58:02.247966903Z"
+    },
+    "/homecontrol-ingest": {
+      "Id": "862b4aa31cdbce00a9e255f24e2d0ed9984a2b2776a95ccd83ee7b1b7e8e04b4",
+      "Image": "sha256:57ee424891f864c29a32fab710c9796a054d083b0bd6fb031efa971007ee9621",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-01T20:01:31.494433572Z"
+    },
+    "/homecontrol-ha-growatt-poller": {
+      "Id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+      "Image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-30T13:36:05.271921283Z"
+    }
+  },
+  "after": {
+    "/homecontrol-frontend": {
+      "Id": "4898ed60b2120145159c9a00a8ac945f4f4886e3357a8285ddc0374f51e286fc",
+      "Image": "sha256:9c50d573981ab68daa4e23f6ccab027d3f768087e2426dd4597051dfa21a7c6f",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T08:58:02.423870815Z"
+    },
+    "/homecontrol-backend": {
+      "Id": "3b5e42e61c72f74983f7b1cda5865587bf788f4d90452fb05009393488b7224d",
+      "Image": "sha256:687df9775b69ae0233aa5fc68fc95f3400957acc7571fa29a5c89c49a163f1e4",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-02T08:58:02.247966903Z"
+    },
+    "/homecontrol-ingest": {
+      "Id": "862b4aa31cdbce00a9e255f24e2d0ed9984a2b2776a95ccd83ee7b1b7e8e04b4",
+      "Image": "sha256:57ee424891f864c29a32fab710c9796a054d083b0bd6fb031efa971007ee9621",
+      "RestartCount": 0,
+      "StartedAt": "2026-12-01T20:01:31.494433572Z"
+    },
+    "/homecontrol-ha-growatt-poller": {
+      "Id": "658a02387e882ebb11099e5242f157b019e32f6574d77d687fda02c0f9c74c7c",
+      "Image": "sha256:88fcb50d3677eb4d418552203daa61186d6c28ea0c0d4385403ea69f1d96a05a",
+      "RestartCount": 0,
+      "StartedAt": "2026-11-30T13:36:05.271921283Z"
+    }
+  },
+  "payload_sha256": {
+    "backend/energy_consumer_constraints.py": "d5ca79e247f79c87421d9914d9cbbdbdebd5e9a43a24dc0ec5b5ec5ffe0540cb",
+    "backend/tests/test_consumer_constraints.py": "88b2db57bb294b612e6a425d3598a40f3748afeb3d900ceb524c43f566178571",
+    "db/consumer_constraint_drafts.sql": "477cfc6532465e7a6ac33c0f55857450c61a2ba870dc415880e46f1356227175"
+  },
+  "lab_removed": true
+}

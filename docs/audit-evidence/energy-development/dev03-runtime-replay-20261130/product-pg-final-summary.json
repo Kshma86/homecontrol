@@ -1,0 +1,847 @@
+{
+  "ok": true,
+  "production_changed": false,
+  "mapping": {
+    "test_database_runtime_postgres": [
+      "HC15",
+      "hc15_runtime_test"
+    ],
+    "test_about_inventory_postgres": [
+      "HC48",
+      "hc48_inventory_test"
+    ],
+    "test_baseline_postgres": [
+      "HC38",
+      "hc38_schema_test"
+    ],
+    "test_combustion_safety_state_postgres": [
+      "HC06",
+      "hc06_state_test"
+    ],
+    "test_db_privileges_postgres": [
+      "HC39",
+      "hc39_privilege_test"
+    ],
+    "test_irrigation_admission_postgres": [
+      "HC04",
+      "hc04_admission_test"
+    ],
+    "test_irrigation_recovery_postgres": [
+      "HC03",
+      "hc03_recovery_test"
+    ],
+    "test_process_binding_postgres": [
+      "HC3536",
+      "hc3536_test"
+    ],
+    "test_scheduler_audit_postgres": [
+      "HC08",
+      "hc08_audit_test"
+    ],
+    "test_scheduler_feedback_postgres": [
+      "HC08",
+      "hc08_audit_test"
+    ],
+    "test_startup_schema_postgres": [
+      "HC07",
+      "hc07_schema_test"
+    ],
+    "test_p1_source_postgres": [
+      "P1_SOURCE",
+      "hc_p1_source_test"
+    ],
+    "test_utility_postgres": [
+      "UTILITY",
+      "hc_utility_test"
+    ],
+    "test_energy_provenance_postgres": [
+      "ENERGY_PROVENANCE",
+      "hc_energy_provenance_test"
+    ],
+    "test_energy_site_aggregate_postgres": [
+      "ENERGY_SITE_AGGREGATE",
+      "hc_energy_site_aggregate_test"
+    ],
+    "test_energy_site_postgres": [
+      "ENERGY_SITE",
+      "hc_energy_site_test"
+    ],
+    "test_mower_firmware_operations_postgres": [
+      "MOWER",
+      "hc_mower_test"
+    ],
+    "test_mower_parameters_postgres": [
+      "MOWER",
+      "hc_mower_test"
+    ],
+    "test_mower_firmware_postgres": [
+      "MOWER",
+      "hc_mower_test"
+    ],
+    "test_mower_firmware_sessions_postgres": [
+      "MOWER",
+      "hc_mower_test"
+    ]
+  },
+  "profiles": {
+    "test_about_inventory_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_about_inventory_postgres",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_about_inventory_postgres.AboutInventoryPostgresTest.test_counts_follow_device_entity_identity_despite_metric_fanout",
+          "tests.test_about_inventory_postgres.AboutInventoryPostgresTest.test_existing_active_filters_summaries_and_metric_counts_are_preserved",
+          "tests.test_about_inventory_postgres.AboutInventoryPostgresTest.test_ordering_uses_device_count_instead_of_number_of_metrics"
+        ]
+      },
+      "isolation": {
+        "container_id": "1c5ecf164041b58be70a6d667f26e1634eccefe67f16cd6716495ed7faaed801",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_baseline_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_baseline_postgres",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_baseline_then_explicit_migrations_and_optional_seed",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_changed_journal_refused",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_concurrent_installers_serialize_and_record_once",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_enums_sequences_uniqueness_and_foreign_keys",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_file_checksum_and_missing_file_refused_before_writes",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_full_catalog_and_no_business_rows_or_extensions",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_interrupted_sql_rolls_back_and_can_retry",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_outbox_defaults_and_delete_semantics_preserved",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_partial_schema_and_unrelated_database_refused",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_plan_and_verify_empty_are_read_only",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_presence_touch_stays_disabled_after_real_inserts",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_reference_mismatch_rolls_back_whole_install",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_replay_preserves_operator_data_and_sequence",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_state_update_validator_and_loose_unknown_metrics_preserved",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_touch_function_on_temp_fixture_without_enabling_original_triggers",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_trigger_drift_reported_without_automatic_repair",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_unversioned_schema_is_compared_but_never_adopted",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_updated_at_and_explicit_presence_refresh_contract",
+          "tests.test_baseline_postgres.BaselinePostgresTest.test_validated_value_types_and_ranges_on_both_ingest_tables"
+        ]
+      },
+      "isolation": {
+        "container_id": "39fdfb02d637b75cac18d91ea5fa3e24836cd2ec838841228d17f86209083c1f",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_combustion_safety_state_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_combustion_safety_state_postgres",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_acknowledgement_persists_across_service_restart",
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_alarm_latch_survives_new_python_process_with_clear_inputs",
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_failed_ack_transaction_rolls_back_without_clearing_memory",
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_initial_migration_is_conservative_and_rerun_preserves_ack_and_history",
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_latch_commit_precedes_actuation_and_read_requests_do_not_write",
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_lost_ack_commit_reply_is_not_reported_as_success",
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_lost_latch_commit_reply_does_not_lose_short_alarm",
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_missing_schema_does_not_create_ddl_on_get_or_clear_latch",
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_runtime_history_round_trips_without_modifying_config",
+          "tests.test_combustion_safety_state_postgres.CombustionSafetyStatePostgresTest.test_two_connections_cannot_clear_using_same_old_revision"
+        ]
+      },
+      "isolation": {
+        "container_id": "19646dad4df24884279c3d9191df7ca92e5c079439a13d2f74cb5155bdb6a9be",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_database_runtime_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_database_runtime_postgres",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_database_runtime_postgres.DatabaseRuntimePostgresTest.test_climate_payload_and_statuses_match_the_original_sql_in_one_transaction",
+          "tests.test_database_runtime_postgres.DatabaseRuntimePostgresTest.test_helpers_preserve_results_commits_and_exact_query_counter",
+          "tests.test_database_runtime_postgres.DatabaseRuntimePostgresTest.test_nested_transaction_preserves_savepoint_rollback_and_outer_commit",
+          "tests.test_database_runtime_postgres.DatabaseRuntimePostgresTest.test_raw_context_exception_rolls_back_and_closes_the_connection",
+          "tests.test_database_runtime_postgres.DatabaseRuntimePostgresTest.test_sql_failure_rolls_back_prior_statement_and_counts_one_attempt",
+          "tests.test_database_runtime_postgres.DatabaseRuntimePostgresTest.test_unrestricted_role_is_still_rejected_before_domain_sql",
+          "tests.test_database_runtime_postgres.DatabaseRuntimePostgresTest.test_v2_session_latest_day_source_and_missing_row_match_original_sql"
+        ]
+      },
+      "isolation": {
+        "container_id": "a6348e47f450a5f7dbfa6bb9d4b304344aa1eb1d0533eb17bc4add133f158463",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_db_privileges_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_db_privileges_postgres",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_01_role_attributes_and_no_memberships",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_02_plan_reapply_preserve_operator_configuration_and_trigger_state",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_03_reader_schema_preview_and_row_limit",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_04_privileged_catalog_read_denied",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_05_signaling_other_role_is_denied_and_target_survives",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_06_reader_cannot_assume_application_role",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_07_reader_database_acls_enforce_read_only_even_when_transaction_flag_is_off",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_08_app_sequence_dml_and_validation_triggers",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_09_app_cannot_do_schema_or_journal_or_role_administration",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_10_former_lazy_paths_only_validate_with_restricted_app",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_11_missing_schema_check_fails_without_repair_and_can_retry",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_12_admin_and_runtime_dsns_are_rejected_by_lab",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_13_privilege_drift_is_rejected_on_next_connection",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_14_timeout_rolls_back_and_next_connection_works",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_15_checksum_mismatch_is_refused_before_changes",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_16_public_read_grant_fails_closed",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_17_direct_column_grant_is_unsafe_and_failed_repair_is_atomic",
+          "tests.test_db_privileges_postgres.DatabasePrivilegePostgresTest.test_18_security_definer_access_is_rejected_before_user_query",
+          "tests.test_db_privileges_postgres.SqlLabIsolationTest.test_connection_error_does_not_expose_credentials",
+          "tests.test_db_privileges_postgres.SqlLabIsolationTest.test_http_endpoints_report_missing_reader_as_unavailable",
+          "tests.test_db_privileges_postgres.SqlLabIsolationTest.test_missing_reader_dsn_never_connects_or_falls_back"
+        ]
+      },
+      "isolation": {
+        "container_id": "598acf44c6603653661b5957cf797a9a15937585c7124a9e94d2d8ccc2aa41c7",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_energy_provenance_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_energy_provenance_postgres",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_actual_recorder_preserves_equal_value_time_with_distinct_origins",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_actual_thinning_checkpoint_carries_previous_packet_provenance",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_app_can_read_join_view_but_cannot_modify_it",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_app_role_can_append_but_cannot_update_or_delete_evidence",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_checkpoint_and_new_packet_both_rollback_when_evidence_write_fails",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_mixed_old_writer_rows_remain_visible_unknown_to_actual_history_query",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_old_ingest_parent_without_sidecar_reads_unknown_and_is_not_backfilled",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_orphan_sidecar_is_rejected",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_real_and_simulated_origin_survive_db_roundtrip_without_changed_value",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_real_view_rows_filter_simulation_without_a_magic_meter_name",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_retry_is_idempotent_and_conflicting_origin_cannot_overwrite",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_rollback_keeps_neither_parent_nor_sidecar",
+          "tests.test_energy_provenance_postgres.EnergyProvenancePostgresTests.test_single_statement_sidecar_failure_rolls_back_new_parent_on_autocommit"
+        ]
+      },
+      "isolation": {
+        "container_id": "18848b237b7336fedcf94c77119c0fe95760a01fcb6489a72e599f20d57b22c0",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_energy_site_aggregate_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_energy_site_aggregate_postgres",
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_aggregate_lock_is_released_when_rebuild_transaction_rolls_back",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_app_has_derived_update_but_no_source_marker_update_or_delete",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_busy_aggregate_preserves_app_packet_without_waiting",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_busy_exact_retry_does_not_wait_for_rebuild_marker_row_lock",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_busy_rebuild_preserves_existing_rollups_and_raw_evidence",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_busy_retry_does_not_clear_pending_marker_and_rebuild_recovers",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_dirty_pv_does_not_destroy_independent_grid_hour",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_failed_busy_packet_rolls_back_every_raw_sample",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_failed_rebuild_does_not_erase_concurrently_committed_raw_sample",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_final_cursor_write_failure_rolls_back_hours_markers_and_cursors",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_full_sql_path_reads_complete_hours_and_preserves_ratios",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_late_sample_requires_rebuild_and_does_not_add_overlap",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_migration_reapply_does_not_mark_old_rows_processed",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_old_writer_is_explicitly_incomplete_until_operator_rebuild",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_pending_late_writer_during_rebuild_is_visible_until_next_replay",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_pending_prefix_probe_runs_once_per_stream_not_per_hour",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_rebuild_budget_failure_rolls_back_previous_valid_rollups",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_rebuild_counter_sql_work_is_bounded_by_channels",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_rebuild_is_idempotent_and_keeps_source_json_unchanged",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_rebuild_matches_live_sql_exactly_across_pages_and_decimal_boundaries",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_reset_inside_hour_is_flagged_mixed_and_incomplete",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_retry_does_not_double_energy_or_coverage",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_rollup_permission_failure_rolls_back_parent_marker_and_cursor",
+          "tests.test_energy_site_aggregate_postgres.EnergySiteAggregatePostgresTests.test_unknown_origin_stays_unknown_and_never_materializes_energy"
+        ]
+      },
+      "isolation": {
+        "container_id": "03b1aba6ac918244d66becee0dd4fd5e464cd04b6e05cc943b1bc4f50f5f9c09",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_energy_site_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_energy_site_postgres",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_additive_migration_reapply_preserves_original_unknown_evidence",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_app_cannot_change_configuration_or_existing_evidence",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_configuration_foreign_key_prevents_orphan_or_wrong_digest",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_identity_columns_cannot_disagree_with_json",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_lab_can_read_but_not_append",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_packet_failure_rolls_back_every_sample",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_append_and_retry_under_app_role",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_power_future_received_row_does_not_replace_current_snapshot",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_power_lateral_reader_uses_app_role_and_kw_conversion",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_power_latest_bad_origin_cannot_fall_back_to_previous_good",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_power_new_revision_does_not_mix_previous_samples",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_readiness_bad_latest_pv_cannot_fall_back_to_prior_good",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_readiness_requires_only_existing_lab_select_permissions",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_readiness_six_probe_reader_has_no_physical_or_release_certification",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_shared_ha_snapshot_persists_both_physical_points_as_unknown",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_shared_snapshot_second_point_failure_rolls_back_first_point",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_storage_bad_latest_keeps_grid_but_cannot_use_old_battery_value",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_real_storage_five_role_reader_under_application_role",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_revision_cannot_be_backdated_or_activated_out_of_order",
+          "tests.test_energy_site_postgres.EnergySitePostgresTests.test_revision_is_immutable_even_for_operator"
+        ]
+      },
+      "isolation": {
+        "container_id": "57a0c19e50914b4e130ae05e2b69347b39e1e4598d5f1876af9109297e60587e",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_irrigation_admission_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_irrigation_admission_postgres",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_committed_starting_or_failed_stop_blocks_reservation",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_crash_after_reservation_does_not_authorize_second_start",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_existing_duplicate_rows_are_preserved_and_block_new_start",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_failed_commit_rolls_back_session_and_schedule_day_without_open",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_failed_open_retains_slot_until_recovery_reconciles",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_independent_service_instances_share_database_admission",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_insert_error_rolls_back_the_already_claimed_schedule_day",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_late_prepared_schedule_cannot_replay_after_first_session_closed",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_lock_timeout_fails_closed_and_next_attempt_can_reserve",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_lost_commit_reply_never_replays_open_and_recovery_can_close",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_manual_and_scheduler_only_advance_winning_schedule",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_no_admission_transaction_or_table_lock_survives_into_mqtt_wait",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_pending_physical_writer_is_seen_after_admission_lock_wait",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_physical_manual_observation_blocks_without_reclassification",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_physical_observations_can_coexist_without_becoming_hc_owners",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_physical_origin_is_rejected_by_repository",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_same_or_different_schedules_cannot_both_reserve",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_same_service_two_manual_requests_have_one_winner",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_schedule_eligibility_is_rechecked_after_preparation",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_start_final_commit_failure_leaves_recoverable_reservation",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_stop_between_committed_reservation_and_open_cancels_old_request",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_v2_effective_stop_uses_session_deadline_before_schedule_stop",
+          "tests.test_irrigation_admission_postgres.IrrigationAdmissionPostgresTest.test_v2_schedule_cannot_restart_after_close_and_service_restart"
+        ]
+      },
+      "isolation": {
+        "container_id": "6751fed081ecd59dad7016a640047116784a0ff7ff5db74ba3e23f4af234952f",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_irrigation_recovery_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_irrigation_recovery_postgres",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_claim_transaction_rollback_sends_no_command",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_failed_final_commit_preserves_uncertainty_and_budget",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_lost_claim_commit_reply_spends_slot_without_replay",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_manual_stop_of_starting_row_prevents_late_running_commit",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_manual_stop_preserves_retry_budget_and_can_settle_failed_stop",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_physical_manual_rows_are_unchanged",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_real_json_budget_and_backoff_survive_restarts",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_recovery_is_independent_of_schedule_day_and_season",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_runtime_grace_and_due_deadline_use_database_time",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_startup_orphan_is_closed_and_not_reported_as_completed_watering",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_stop_failed_blocks_new_manual_and_v2_starts",
+          "tests.test_irrigation_recovery_postgres.IrrigationRecoveryPostgresTest.test_two_recovery_connections_cannot_spend_the_same_claim"
+        ]
+      },
+      "isolation": {
+        "container_id": "d268459751dd1353b43180d2a25ba1cdb88b5c1dbacfb8c754e73b67deb74225",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_mower_firmware_operations_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_mower_firmware_operations_postgres",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_mower_firmware_operations_postgres.OperationsMigrationTest.test_migration_matches_historical_fixture",
+          "tests.test_mower_firmware_operations_postgres.OperationsPostgresTest.test_durable_intent_restart_cas_replay_and_one_send_per_action",
+          "tests.test_mower_firmware_operations_postgres.OperationsPostgresTest.test_exit_is_atomic_persisted_and_replay_cannot_close_other_session",
+          "tests.test_mower_firmware_operations_postgres.OperationsPostgresTest.test_no_finish_or_rejected_finish_cannot_close_and_unique_constraints_hold"
+        ]
+      },
+      "isolation": {
+        "container_id": "c3053cc1d483195cd8ad6e33e92c8a8d1507218e61bc75dc08cf8756b1f837d9",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_mower_firmware_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_mower_firmware_postgres",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_mower_firmware_postgres.MowerFirmwareMigrationTest.test_historical_schema_matches_migration",
+          "tests.test_mower_firmware_postgres.MowerFirmwarePostgresTest.test_exact_blobs_dedup_restart_replay_and_bounded_history",
+          "tests.test_mower_firmware_postgres.MowerFirmwarePostgresTest.test_global_quota_lock_blocks_other_connection_and_invalid_job_rolls_back_blob",
+          "tests.test_mower_firmware_postgres.MowerFirmwarePostgresTest.test_quota_checks_allow_replay_and_blob_dedup_but_not_new_artifact",
+          "tests.test_mower_firmware_postgres.MowerFirmwarePostgresTest.test_replay_conflicts_are_atomic"
+        ]
+      },
+      "isolation": {
+        "container_id": "d0d2654bc2952e8c74e61962586231ca2e3ef3e3e62f6dce406f3785333f976e",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_mower_firmware_sessions_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_mower_firmware_sessions_postgres",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_mower_firmware_sessions_postgres.MowerFirmwareSessionsMigrationTest.test_historical_schema_matches_migration",
+          "tests.test_mower_firmware_sessions_postgres.MowerFirmwareSessionsPostgresTest.test_admitted_id_is_durable_and_only_explicit_rejected_request_allows_new_intent",
+          "tests.test_mower_firmware_sessions_postgres.MowerFirmwareSessionsPostgresTest.test_conflicts_and_single_active_admission_are_atomic",
+          "tests.test_mower_firmware_sessions_postgres.MowerFirmwareSessionsPostgresTest.test_intent_restart_replay_unknown_and_compare_and_set_never_resend",
+          "tests.test_mower_firmware_sessions_postgres.MowerFirmwareSessionsPostgresTest.test_transaction_lock_excludes_other_admission_connection",
+          "tests.test_mower_firmware_sessions_postgres.MowerFirmwareSessionsPostgresTest.test_unique_index_and_constraints_cannot_make_a_second_active_or_unbound_admitted_row"
+        ]
+      },
+      "isolation": {
+        "container_id": "bf19dc80e783b94bb91bd7971d52578fe19bf4919006c25ffcdc368db854e00b",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_mower_parameters_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_mower_parameters_postgres",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_mower_parameters_postgres.MowerParametersMigrationTest.test_historical_fixture_matches_migration_exactly",
+          "tests.test_mower_parameters_postgres.MowerParametersPostgresTest.test_real_sql_cas_replay_history_and_multiple_rovers",
+          "tests.test_mower_parameters_postgres.MowerParametersPostgresTest.test_real_sql_conflicts_are_atomic_and_previous_version_survives",
+          "tests.test_mower_parameters_postgres.MowerParametersPostgresTest.test_transaction_scoped_lock_blocks_other_connection_during_cas"
+        ]
+      },
+      "isolation": {
+        "container_id": "cf5ec47e33634384b5e02e368d50225c1e1ab4feb90f19eac88425ed2a6c601f",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_p1_source_postgres": {
+      "ok": true,
+      "role": "ingest",
+      "image": "sha256:3c88a2928060bcd8e3e2412c7f368019b255769ddec347256d53c5fcbecf50d4",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_p1_source_postgres",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_p1_source_postgres.SourcePostgresTests.test_generated_data_is_stored_on_the_selected_normal_source",
+          "tests.test_p1_source_postgres.SourcePostgresTests.test_insert_failure_rolls_back_and_releases_source_lock",
+          "tests.test_p1_source_postgres.SourcePostgresTests.test_only_selected_source_is_stored_and_rollback_stays_available",
+          "tests.test_p1_source_postgres.SourcePostgresTests.test_selection_update_waits_for_the_recording_transaction"
+        ]
+      },
+      "isolation": {
+        "container_id": "bee4ac3136eebb9d8cd9974afe1d90af7f64381bacc78634edf81bc386a78045",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_process_binding_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_process_binding_postgres",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_a_b_a_cannot_restore_old_pending",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_a_pending_binding_b_off_tick_never_publishes_a_on",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_entity_deletion_null_does_not_look_unconfigured",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_failed_binding_transaction_rolls_back_binding_policy_and_intent",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_inactive_entity_device_and_disabled_metric_never_choose_b",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_invalid_candidate_rejected",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_lock_timeout_is_bounded_and_publishes_nothing",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_missing_binding_keeps_legacy_fallback",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_missing_legacy_fallback_stays_unavailable",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_new_target_has_own_delay_and_unrelated_jobs_survive",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_normalized_process_key_still_uses_atomic_climate_handover",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_off_before_binding_change_does_not_start_new_target",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_policy_disable_blocks_due_on",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_restart_old_a_pending_cannot_run_with_current_b",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_same_binding_preserves_valid_own_delay_and_repeated_on_does_not_extend",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_tick_publish_orders_before_concurrent_binding_and_off",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_tuya_tab_manual_off_cancels_the_same_fan_intent",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_uncommitted_binding_is_atomic_and_tick_waits_for_commit",
+          "tests.test_process_binding_postgres.ProcessBindingPostgresTest.test_zero_delay_and_manual_off_cancel_pending"
+        ]
+      },
+      "isolation": {
+        "container_id": "92dfc42fbacf8d67475441183755be73e39def02f2fe6bd34bc6ca79e48cbeb6",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_scheduler_audit_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_scheduler_audit_postgres",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_claim_commit_reply_lost_never_authorizes_publish",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_claim_update_failure_rolls_back_without_publishing",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_crash_after_claim_before_publish_is_not_replayed",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_crash_after_publish_before_result_is_not_replayed",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_daily_and_dst_repeated_local_minute_deduplication",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_diagnostic_snapshot_does_not_hold_audit_transaction",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_disabled_engine_prepares_shadow_only",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_domain_and_global_flags_rechecked_at_dispatch",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_duplicate_historical_plan_requires_reconciliation",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_expired_intent_is_blocked_instead_of_late_restart_publish",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_failure_after_every_insert_rolls_back_whole_chain_all_domains",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_historical_x10_recovery_cannot_be_marked_as_new_weekly_execution",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_independent_connections_prepare_one_chain",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_independent_dispatchers_publish_only_once",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_legacy_completed_execution_is_never_overwritten",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_legacy_partial_chains_recover_after_due_time_without_replay",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_missing_table_rolls_back_run_reservation",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_pending_committed_chain_survives_restart_and_dispatches_once",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_publisher_observes_committed_claim_outside_any_preparation_transaction",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_publisher_timeout_and_false_result_remain_unknown",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_repeat_uses_original_payload_and_cannot_change_intent",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_result_commit_reply_loss_keeps_final_record_without_replay",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_result_write_failure_cannot_trigger_second_publish",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_secondary_power_action_failure_is_uncertain_and_not_replayed",
+          "tests.test_scheduler_audit_postgres.SchedulerAuditPostgresTest.test_transaction_adapter_is_required"
+        ]
+      },
+      "isolation": {
+        "container_id": "f001b61aa4c0ce95599965c0a1861954cff0ac5c66517f3d1807977bd5f0aed5",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_scheduler_feedback_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_scheduler_feedback_postgres",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_active_robot_blocks_write_but_not_observation",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_bound_individual_audit_confirms_only_exact_matching_command",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_bridge_acceptance_does_not_confirm_robot_schedule",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_changed_desired_layout_creates_new_read_intent",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_climate_late_response_after_timeout_stays_unknown",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_climate_publish_only_sent_then_fresh_device_state_confirms",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_climate_restart_can_confirm_new_sample_without_republishing",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_climate_retained_matching_sample_and_ack_only_cannot_confirm",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_crash_after_committed_write_claim_does_not_repeat",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_disabled_domain_after_read_blocks_write",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_each_ledger_insert_failure_rolls_back_without_publish",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_fresh_matching_read_requires_no_schedule_write",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_lost_result_commit_leaves_claim_and_no_second_write",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_missing_feedback_and_restart_never_repeat_write",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_no_global_flag_no_mqtt_and_no_execution",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_old_retained_or_reconnected_matching_snapshot_never_confirms",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_read_claim_commit_ack_lost_means_no_io_and_no_retry",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_read_then_one_write_then_only_fresh_schedule_confirms",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_republication_after_write_with_pre_write_source_cannot_confirm",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_service_tick_uses_durable_weekly_delivery",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_transport_failure_is_unknown_and_not_replayed",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_two_independent_workers_read_and_write_once",
+          "tests.test_scheduler_feedback_postgres.FeedbackPostgresTest.test_write_claim_commit_ack_lost_means_no_io_and_no_retry"
+        ]
+      },
+      "isolation": {
+        "container_id": "08778ef7207f21a7262540718aed887e25efaa4942821b2e3a20bee1f6de90e3",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_startup_schema_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_startup_schema_postgres",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_checksum_or_unknown_journal_version_refuses_rewrite",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_column_type_drift_fails_without_repair",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_empty_database_requires_core_without_creating_it",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_explicit_operator_mode_change_can_complete_readiness",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_first_domain_install_explicit_seed_and_read_only_checks",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_initial_seed_refuses_existing_installation",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_interruption_rolls_back_schema_data_and_journal_then_resumes",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_legacy_capabilities_and_missing_note_status_migrate_once",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_lost_commit_reply_replay_uses_journal_without_reapplying",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_missing_configuration_is_not_recreated_by_checks_or_seed_replay",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_missing_index_fails_without_recreating_it",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_plan_has_no_ddl_or_dml",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_restart_and_upgrade_preserve_operator_changes_exactly",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_seed_is_once_only_even_after_operator_deletes_defaults",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_sql_file_tampering_is_detected_before_writes",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_two_migrators_serialize_and_apply_once",
+          "tests.test_startup_schema_postgres.StartupSchemaPostgresTest.test_unsupported_legacy_mode_and_historical_rules_are_never_converted"
+        ]
+      },
+      "isolation": {
+        "container_id": "d067cd8e8471d4a8c35d77a59f1e39a0716854c3bb264da41c3a3fea0e4412bc",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    },
+    "test_utility_postgres": {
+      "ok": true,
+      "role": "backend",
+      "image": "sha256:f25de95088f59cc2c4bbac3ec91a3685ff1fa62b34bd5602a22c610731d08cf1",
+      "result": {
+        "profile": "postgres",
+        "module": "tests.test_utility_postgres",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duplicate_imports_removed": 0,
+        "test_ids": [
+          "tests.test_utility_postgres.UtilityPostgresTest.test_app_role_cannot_create_schema_or_delete_meters",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_backfill_conflicts_roll_back_and_keep_original_reading",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_crud_reload_and_actual_serialized_api",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_dual_registers_saved_and_corrected_as_one_reading",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_dual_replacement_and_delete_validate_export_history",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_dual_settings_cannot_hide_saved_exports_or_apply_to_gas",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_gas_alert_clock_snapshot_and_persistent_saved_reading",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_invalid_bodies_and_cross_meter_updates",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_invalid_export_rolls_back_both_registers",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_legacy_history_keeps_missing_exports_unknown",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_meter_unit_immutable_after_reading_and_settings_persist",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_parallel_dual_writes_validate_both_registers",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_parallel_writes_validate_the_committed_neighbor",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_reminder_clears_only_when_current_cycle_is_read",
+          "tests.test_utility_postgres.UtilityPostgresTest.test_replacement_and_delete_do_not_corrupt_history"
+        ]
+      },
+      "isolation": {
+        "container_id": "5da4990ed760e695493679beabaac41536ed2be48086efd20d55477a9b360555",
+        "network": "none",
+        "ports_published": false,
+        "host_mounts": false,
+        "tmpfs_only": true,
+        "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+      }
+    }
+  },
+  "total_tests": 274,
+  "unique_test_ids": 274,
+  "module_count": 20,
+  "hc39_fixture_prerequisite": "075_power_wall_window.sql; historical HC39 fixture extended in laboratory only",
+  "initial_failure_retained": "product-pg-v1/test_db_privileges_postgres.log"
+}

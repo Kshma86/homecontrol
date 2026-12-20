@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "simulation": {
+    "actual_savings_huf": null,
+    "actual_savings_kwh": null,
+    "baseline": {
+      "additional_import_kwh": 0.06599999999999977,
+      "high_power_additional_import_kwh": 0.104,
+      "high_power_peak_additional_w": 200,
+      "load_kwh": 0.066,
+      "lost_export_kwh": 0,
+      "peak_additional_w": 128,
+      "runs": [
+        {
+          "end": "2026-12-04T17:00:00+00:00",
+          "entity_id": 4,
+          "start": "2026-12-04T15:00:00+00:00",
+          "uncertainty_w": 1,
+          "watts": 1
+        },
+        {
+          "end": "2026-12-03T20:15:00+00:00",
+          "entity_id": 123,
+          "start": "2026-12-03T19:45:00+00:00",
+          "uncertainty_w": 72,
+          "watts": 128
+        }
+      ]
+    },
+    "baseline_basis": "historical_net_grid_plus_two_future_runs_no_load_disaggregation",
+    "can_create_session": false,
+    "can_issue_energy_commands": false,
+    "consumers": [
+      {
+        "candidate_count": 1,
+        "context_sha256": "d2ea926cc7f390e45b1c9bb736c4c438d88ce6922b2617e35656b753fd4c7bdb",
+        "draft_sha256": "94dbf2d8e799a924974bd8b121410bcd604f8101cb8d53502b7ff0c136f9987d",
+        "entity_id": 4,
+        "name": "Konnektor",
+        "reasons": [
+          "same_required_run_compared",
+          "forecast_is_estimated",
+          "actual_savings_not_proven"
+        ],
+        "revision": 1,
+        "status": "ready"
+      },
+      {
+        "candidate_count": 52,
+        "context_sha256": "164dc579d4b9243ef2072ef7868b2bfff0cbd67643c2dcdcbad7d21b3af1e51c",
+        "draft_sha256": "7220a369770e52c9e4f07b6b21c18e66c64fea2b7916a8d3a458d0b35c0cc953",
+        "entity_id": 123,
+        "name": "PC",
+        "reasons": [
+          "same_required_run_compared",
+          "forecast_is_estimated",
+          "actual_savings_not_proven"
+        ],
+        "revision": 1,
+        "status": "ready"
+      }
+    ],
+    "device_state_required": false,
+    "entity_ids": [
+      4,
+      123
+    ],
+    "estimated": true,
+    "estimated_cost_difference": null,
+    "estimated_import_reduction_kwh": 0.06399999999999999,
+    "execution_eligible": false,
+    "existing_switch_policy_applied": false,
+    "forecast_sha256": "a3cd759aeaaa67cf965a768447f64f7c8e80e9ae8105a1407324b3d463334401",
+    "generated_at": "2026-12-03T19:37:17.763115+00:00",
+    "max_candidate_pairs": 9216,
+    "objective": "estimated_joint_additional_grid_import",
+    "physical_balance_verified": false,
+    "planning_only": true,
+    "reasons": [
+      "same_two_required_runs_compared",
+      "shared_export_counted_once",
+      "forecast_is_estimated",
+      "actual_savings_not_proven"
+    ],
+    "recommendation_sha256": "37ce45f6bc0e1fe622da333a65ee3ee010979612f1cffb536db484df3481ce29",
+    "recommended": {
+      "additional_import_kwh": 0.0019999999999997797,
+      "high_power_additional_import_kwh": 0.0040000000000000036,
+      "high_power_peak_additional_w": 200,
+      "load_kwh": 0.066,
+      "lost_export_kwh": 0.064,
+      "peak_additional_w": 128,
+      "runs": [
+        {
+          "end": "2026-12-04T17:00:00+00:00",
+          "entity_id": 4,
+          "start": "2026-12-04T15:00:00+00:00",
+          "uncertainty_w": 1,
+          "watts": 1
+        },
+        {
+          "end": "2026-12-04T08:30:00+00:00",
+          "entity_id": 123,
+          "start": "2026-12-04T08:00:00+00:00",
+          "uncertainty_w": 72,
+          "watts": 128
+        }
+      ]
+    },
+    "scenarios_checked": 52,
+    "schema": "hc.energy.joint.optimizer.v1",
+    "search": "exhaustive_two_consumers_utc_15minute_starts",
+    "status": "ready"
+  }
+}

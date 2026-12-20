@@ -1,0 +1,446 @@
+{
+  "ok": true,
+  "production_changed": true,
+  "database_changed": true,
+  "site_activation": false,
+  "schema_additive_retained_on_rollback": true,
+  "preflight": {
+    "ok": true,
+    "release": "tariff-costs-20261202",
+    "manifest_sha256": "cc7cb6d64506a5f9432fa9970e0a0f4edf93db271f72e01f3635ef3392639f6c",
+    "scope": "full_preflight",
+    "release_ready": true,
+    "artifact_checks_passed": true,
+    "protected_env_resolved": true,
+    "can_deploy_now": true,
+    "quiet": {
+      "irrigation": 0,
+      "solar_pump": 0,
+      "scheduler": 0,
+      "power_sessions": 0
+    },
+    "database": {
+      "version": 16,
+      "tables": [
+        {
+          "name": "energy_tariff_cost_result",
+          "present": false,
+          "owner_not_runtime": null,
+          "columns": null,
+          "constraints": null,
+          "indexes": null,
+          "triggers": null,
+          "runtime_select": null,
+          "runtime_insert": null,
+          "runtime_mutate": null,
+          "public_revoked": true
+        },
+        {
+          "name": "energy_tariff_p1_day",
+          "present": false,
+          "owner_not_runtime": null,
+          "columns": null,
+          "constraints": null,
+          "indexes": null,
+          "triggers": null,
+          "runtime_select": null,
+          "runtime_insert": null,
+          "runtime_mutate": null,
+          "public_revoked": true
+        },
+        {
+          "name": "energy_tariff_snapshot",
+          "present": false,
+          "owner_not_runtime": null,
+          "columns": null,
+          "constraints": null,
+          "indexes": null,
+          "triggers": null,
+          "runtime_select": null,
+          "runtime_insert": null,
+          "runtime_mutate": null,
+          "public_revoked": true
+        }
+      ],
+      "functions": [
+        {
+          "name": "energy_tariff_cost_result_immutable",
+          "present": false,
+          "not_definer": null,
+          "owner_not_runtime": null,
+          "public_revoked": true,
+          "body_sha256": null
+        },
+        {
+          "name": "energy_tariff_p1_day_immutable",
+          "present": false,
+          "not_definer": null,
+          "owner_not_runtime": null,
+          "public_revoked": true,
+          "body_sha256": null
+        },
+        {
+          "name": "energy_tariff_snapshot_immutable",
+          "present": false,
+          "not_definer": null,
+          "owner_not_runtime": null,
+          "public_revoked": true,
+          "body_sha256": null
+        }
+      ]
+    },
+    "utility": {
+      "daily_balance_kwh": 0,
+      "phase_covered_seconds": 20,
+      "phase_valid_samples": 3,
+      "grid_known_buckets": [
+        1,
+        1
+      ],
+      "site_states": [
+        "disabled",
+        "disabled",
+        "disabled"
+      ],
+      "consumer_profiles": {
+        "total": 4,
+        "measurement_only": 2,
+        "switch_candidates": 2,
+        "energy_control_approved": 0
+      },
+      "scope": "synthetic_utility_gate_only"
+    },
+    "checked_at": 1796226963.8964286,
+    "production_changed": false,
+    "operator_mode": "legacy_shared",
+    "individual_attribution": false,
+    "device_control_enabled": false
+  },
+  "backup": {
+    "scope": "compose_and_hc_schema_only_no_existing_data_changed",
+    "sha256": "dd060adf5fdeb1e896603c281da7c24357073b1229146d4227e27ce64cee63ae",
+    "bytes": 20609,
+    "compose_sha256": "a9e719b627a125a5d93dbafd25060b713081e3ef98b67bc7b249c2a5095787ca"
+  },
+  "phase": "semantic_acceptance_passed",
+  "database": {
+    "version": 16,
+    "tables": [
+      {
+        "name": "energy_tariff_cost_result",
+        "present": true,
+        "owner_not_runtime": true,
+        "columns": [
+          [
+            "contract_id",
+            "text",
+            true,
+            null
+          ],
+          [
+            "result_id",
+            "uuid",
+            true,
+            null
+          ],
+          [
+            "request_id",
+            "uuid",
+            true,
+            null
+          ],
+          [
+            "tariff_revision",
+            "integer",
+            true,
+            null
+          ],
+          [
+            "request_sha256",
+            "text",
+            true,
+            null
+          ],
+          [
+            "document_sha256",
+            "text",
+            true,
+            null
+          ],
+          [
+            "document",
+            "jsonb",
+            true,
+            null
+          ],
+          [
+            "actor",
+            "text",
+            true,
+            null
+          ],
+          [
+            "reason",
+            "text",
+            true,
+            null
+          ],
+          [
+            "created_at",
+            "timestamp with time zone",
+            true,
+            "clock_timestamp()"
+          ]
+        ],
+        "constraints": [
+          "CHECK ((document_sha256 ~ '^[0-9a-f]{64}$'::text))",
+          "CHECK ((((jsonb_typeof(document) = 'object'::text) AND ((document ->> 'schema'::text) = 'hc.energy.cost.archive.v1'::text) AND ((document ->> 'algorithm'::text) = 'p1-daily-net-cost-archive-v1'::text) AND ((((document -> 'preview'::text) -> 'snapshot_ref'::text) ->> 'contract_id'::text) = contract_id) AND ((((document -> 'preview'::text) -> 'snapshot_ref'::text) ->> 'revision'::text) = (tariff_revision)::text) AND (((document -> 'preview'::text) ->> 'mode'::text) = 'daily_artifacts'::text) AND (((document -> 'preview'::text) ->> 'can_issue_energy_commands'::text) = 'false'::text)) IS TRUE))",
+          "CHECK (((length(btrim(actor)) >= 1) AND (length(btrim(actor)) <= 160)))",
+          "CHECK (((length(btrim(reason)) >= 1) AND (length(btrim(reason)) <= 500)))",
+          "CHECK ((request_sha256 ~ '^[0-9a-f]{64}$'::text))",
+          "FOREIGN KEY (contract_id, tariff_revision) REFERENCES hc.energy_tariff_snapshot(contract_id, revision)",
+          "PRIMARY KEY (contract_id, result_id)",
+          "UNIQUE (contract_id, request_id)"
+        ],
+        "indexes": [
+          "CREATE INDEX energy_tariff_cost_result_history ON hc.energy_tariff_cost_result USING btree (contract_id, created_at, result_id)",
+          "CREATE UNIQUE INDEX energy_tariff_cost_result_contract_id_request_id_key ON hc.energy_tariff_cost_result USING btree (contract_id, request_id)",
+          "CREATE UNIQUE INDEX energy_tariff_cost_result_pkey ON hc.energy_tariff_cost_result USING btree (contract_id, result_id)"
+        ],
+        "triggers": [
+          [
+            "O",
+            58,
+            "CREATE TRIGGER energy_tariff_cost_result_immutable BEFORE DELETE OR UPDATE OR TRUNCATE ON hc.energy_tariff_cost_result FOR EACH STATEMENT EXECUTE FUNCTION hc.energy_tariff_cost_result_immutable()"
+          ]
+        ],
+        "runtime_select": true,
+        "runtime_insert": true,
+        "runtime_mutate": false,
+        "public_revoked": true
+      },
+      {
+        "name": "energy_tariff_p1_day",
+        "present": true,
+        "owner_not_runtime": true,
+        "columns": [
+          [
+            "source_id",
+            "text",
+            true,
+            null
+          ],
+          [
+            "bucket_start",
+            "timestamp with time zone",
+            true,
+            null
+          ],
+          [
+            "artifact_sha256",
+            "text",
+            true,
+            null
+          ],
+          [
+            "document",
+            "jsonb",
+            true,
+            null
+          ],
+          [
+            "created_at",
+            "timestamp with time zone",
+            true,
+            "clock_timestamp()"
+          ]
+        ],
+        "constraints": [
+          "CHECK ((artifact_sha256 ~ '^[0-9a-f]{64}$'::text))",
+          "CHECK ((((jsonb_typeof(document) = 'object'::text) AND ((document ->> 'schema'::text) = 'hc.energy.tariff.p1.day.v1'::text) AND ((document ->> 'algorithm'::text) = 'p1-receipt-end-owned-day-v1'::text) AND ((document ->> 'source_id'::text) = source_id) AND ((document ->> 'bucket_start'::text) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00:00Z$'::text) AND (((document ->> 'bucket_start'::text))::timestamp with time zone = bucket_start) AND (((document ->> 'bucket_end'::text))::timestamp with time zone = (bucket_start + '24:00:00'::interval)) AND (jsonb_typeof((document -> 'segments'::text)) = 'array'::text) AND (jsonb_array_length((document -> 'segments'::text)) <= 512)) IS TRUE))",
+          "CHECK ((source_id = ANY (ARRAY['ada-1'::text, 'esp-p1-1'::text])))",
+          "PRIMARY KEY (source_id, bucket_start, artifact_sha256)"
+        ],
+        "indexes": [
+          "CREATE UNIQUE INDEX energy_tariff_p1_day_pkey ON hc.energy_tariff_p1_day USING btree (source_id, bucket_start, artifact_sha256)"
+        ],
+        "triggers": [
+          [
+            "O",
+            58,
+            "CREATE TRIGGER energy_tariff_p1_day_immutable BEFORE DELETE OR UPDATE OR TRUNCATE ON hc.energy_tariff_p1_day FOR EACH STATEMENT EXECUTE FUNCTION hc.energy_tariff_p1_day_immutable()"
+          ]
+        ],
+        "runtime_select": true,
+        "runtime_insert": false,
+        "runtime_mutate": false,
+        "public_revoked": true
+      },
+      {
+        "name": "energy_tariff_snapshot",
+        "present": true,
+        "owner_not_runtime": true,
+        "columns": [
+          [
+            "contract_id",
+            "text",
+            true,
+            null
+          ],
+          [
+            "revision",
+            "integer",
+            true,
+            null
+          ],
+          [
+            "base_revision",
+            "integer",
+            true,
+            null
+          ],
+          [
+            "document",
+            "jsonb",
+            true,
+            null
+          ],
+          [
+            "document_sha256",
+            "text",
+            true,
+            null
+          ],
+          [
+            "period_start",
+            "timestamp with time zone",
+            true,
+            null
+          ],
+          [
+            "period_end",
+            "timestamp with time zone",
+            true,
+            null
+          ],
+          [
+            "actor",
+            "text",
+            true,
+            null
+          ],
+          [
+            "reason",
+            "text",
+            true,
+            null
+          ],
+          [
+            "request_id",
+            "uuid",
+            true,
+            null
+          ],
+          [
+            "created_at",
+            "timestamp with time zone",
+            true,
+            "clock_timestamp()"
+          ]
+        ],
+        "constraints": [
+          "CHECK ((base_revision = (revision - 1)))",
+          "CHECK ((document_sha256 ~ '^[0-9a-f]{64}$'::text))",
+          "CHECK ((((jsonb_typeof(document) = 'object'::text) AND ((document ->> 'schema'::text) = 'hc.energy.tariff.snapshot.v1'::text) AND (jsonb_typeof((document -> 'contract_id'::text)) = 'string'::text) AND ((document ->> 'contract_id'::text) = contract_id) AND (jsonb_typeof((document -> 'revision'::text)) = 'number'::text) AND ((document ->> 'revision'::text) = (revision)::text) AND ((document ->> 'start'::text) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{6})?Z$'::text) AND ((document ->> 'end'::text) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{6})?Z$'::text) AND (((document ->> 'start'::text))::timestamp with time zone = period_start) AND (((document ->> 'end'::text))::timestamp with time zone = period_end)) IS TRUE))",
+          "CHECK (((length(btrim(actor)) >= 1) AND (length(btrim(actor)) <= 160)))",
+          "CHECK (((length(btrim(contract_id)) >= 1) AND (length(btrim(contract_id)) <= 160)))",
+          "CHECK (((length(btrim(reason)) >= 1) AND (length(btrim(reason)) <= 500)))",
+          "CHECK ((period_end > period_start))",
+          "CHECK ((revision > 0))",
+          "PRIMARY KEY (contract_id, revision)",
+          "UNIQUE (contract_id, request_id)"
+        ],
+        "indexes": [
+          "CREATE INDEX energy_tariff_snapshot_period_idx ON hc.energy_tariff_snapshot USING btree (contract_id, period_start, period_end, revision)",
+          "CREATE UNIQUE INDEX energy_tariff_snapshot_contract_id_request_id_key ON hc.energy_tariff_snapshot USING btree (contract_id, request_id)",
+          "CREATE UNIQUE INDEX energy_tariff_snapshot_pkey ON hc.energy_tariff_snapshot USING btree (contract_id, revision)"
+        ],
+        "triggers": [
+          [
+            "O",
+            58,
+            "CREATE TRIGGER energy_tariff_snapshot_immutable BEFORE DELETE OR UPDATE OR TRUNCATE ON hc.energy_tariff_snapshot FOR EACH STATEMENT EXECUTE FUNCTION hc.energy_tariff_snapshot_immutable()"
+          ]
+        ],
+        "runtime_select": true,
+        "runtime_insert": true,
+        "runtime_mutate": false,
+        "public_revoked": true
+      }
+    ],
+    "functions": [
+      {
+        "name": "energy_tariff_cost_result_immutable",
+        "present": true,
+        "not_definer": true,
+        "owner_not_runtime": true,
+        "public_revoked": true,
+        "body_sha256": "e46d1eee277ce799937ea820d0b5f96ff55bd94a7567c981c137446afc886c9c"
+      },
+      {
+        "name": "energy_tariff_p1_day_immutable",
+        "present": true,
+        "not_definer": true,
+        "owner_not_runtime": true,
+        "public_revoked": true,
+        "body_sha256": "768714aa86280a9320fca6c5715c4e0f9bdd23aaaabd910cb0335e94f0d6b12f"
+      },
+      {
+        "name": "energy_tariff_snapshot_immutable",
+        "present": true,
+        "not_definer": true,
+        "owner_not_runtime": true,
+        "public_revoked": true,
+        "body_sha256": "febf5fba0dfb5d4b7a93c726dd6b6b3bd56447964c0ba0a2c7a7ddded3764845"
+      }
+    ]
+  },
+  "utility": {
+    "daily_balance_kwh": 0,
+    "phase_covered_seconds": 20,
+    "phase_valid_samples": 3,
+    "grid_known_buckets": [
+      1,
+      1
+    ],
+    "site_states": [
+      "disabled",
+      "disabled",
+      "disabled"
+    ],
+    "consumer_profiles": {
+      "total": 4,
+      "measurement_only": 2,
+      "switch_candidates": 2,
+      "energy_control_approved": 0
+    },
+    "scope": "synthetic_utility_gate_only"
+  },
+  "editor": {
+    "ok": true,
+    "profiles_checked": 4,
+    "drafts_present": 0,
+    "mode": "legacy_shared",
+    "individually_attributed": false,
+    "no_draft_written_by_probe": true
+  },
+  "tariff": {
+    "ok": true,
+    "available": true,
+    "archive_enabled": true,
+    "collection_enabled": false,
+    "no_tariff_or_archive_written": true,
+    "operator_mode": "legacy_shared"
+  },
+  "longer_observation_complete": false
+}

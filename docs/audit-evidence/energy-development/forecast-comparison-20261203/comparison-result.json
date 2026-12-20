@@ -1,0 +1,949 @@
+{
+  "schema": "hc.energy.forecast.comparison.v1",
+  "dataset_sha256": "34c744a42e1468c4c6358929d6730f3dc3ac5b56b8545fa5d08eba4c02d940a5",
+  "methods": [
+    "same_utc_hour_median_v1",
+    "same_utc_hour_mean_v1",
+    "same_utc_hour_last_v1",
+    "same_utc_hour_recency_weighted_v1"
+  ],
+  "results": {
+    "same_utc_hour_median_v1": {
+      "grid_import": {
+        "statistics": {
+          "matched_hours": 72,
+          "mae_kwh": 0.1780546875,
+          "rmse_kwh": 0.28553722007253884,
+          "bias_kwh": 0.01981321527777777,
+          "observed_sum_kwh": 50.502308,
+          "predicted_sum_kwh": 51.9288595,
+          "normalized_absolute_error": 0.2538485468822534,
+          "envelope_hit_ratio": 0.8888888888888888,
+          "mae_difference_vs_median_kwh": 0.0
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.19138697916666667,
+            "rmse_kwh": 0.295916069491436,
+            "bias_kwh": -0.020906104166666665,
+            "observed_sum_kwh": 17.834308,
+            "predicted_sum_kwh": 17.3325615,
+            "normalized_absolute_error": 0.2575534469854395,
+            "envelope_hit_ratio": 0.9166666666666666
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.16556012499999997,
+            "rmse_kwh": 0.2660291647154656,
+            "bias_kwh": 0.06850412499999999,
+            "observed_sum_kwh": 15.57,
+            "predicted_sum_kwh": 17.214099,
+            "normalized_absolute_error": 0.2551986512524084,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.17721695833333337,
+            "rmse_kwh": 0.29369486798000355,
+            "bias_kwh": 0.011841624999999996,
+            "observed_sum_kwh": 17.098,
+            "predicted_sum_kwh": 17.382199,
+            "normalized_absolute_error": 0.24875464966662772,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 72,
+          "mae_kwh": 0.1780546875,
+          "rmse_kwh": 0.28553722007253884,
+          "bias_kwh": 0.01981321527777777,
+          "observed_sum_kwh": 50.502308,
+          "predicted_sum_kwh": 51.9288595,
+          "normalized_absolute_error": 0.2538485468822534,
+          "envelope_hit_ratio": 0.8888888888888888
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "grid_export": {
+        "statistics": {
+          "matched_hours": 72,
+          "mae_kwh": 0.18146590972222224,
+          "rmse_kwh": 0.5362027687486959,
+          "bias_kwh": -0.1578967708333333,
+          "observed_sum_kwh": 17.315936,
+          "predicted_sum_kwh": 5.9473685000000005,
+          "normalized_absolute_error": 0.7545387959391857,
+          "envelope_hit_ratio": 0.8888888888888888,
+          "mae_difference_vs_median_kwh": 0.0
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.05495614583333334,
+            "rmse_kwh": 0.13862896187504287,
+            "bias_kwh": -0.013863729166666665,
+            "observed_sum_kwh": 1.903646,
+            "predicted_sum_kwh": 1.5709165,
+            "normalized_absolute_error": 0.692853345632539,
+            "envelope_hit_ratio": 0.9166666666666666
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.13919216666666664,
+            "rmse_kwh": 0.36285801891671987,
+            "bias_kwh": -0.13919216666666664,
+            "observed_sum_kwh": 5.01229,
+            "predicted_sum_kwh": 1.671678,
+            "normalized_absolute_error": 0.6664841818809366,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.3502494166666667,
+            "rmse_kwh": 0.8435972360543765,
+            "bias_kwh": -0.32063441666666664,
+            "observed_sum_kwh": 10.4,
+            "predicted_sum_kwh": 2.704774,
+            "normalized_absolute_error": 0.8082678846153847,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 22,
+          "mae_kwh": 0.5934695227272727,
+          "rmse_kwh": 0.970026442806897,
+          "bias_kwh": -0.5170810681818182,
+          "observed_sum_kwh": 17.30646,
+          "predicted_sum_kwh": 5.9306765,
+          "normalized_absolute_error": 0.7544194191070849,
+          "envelope_hit_ratio": 0.6363636363636364
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "production": {
+        "statistics": {
+          "matched_hours": 71,
+          "mae_kwh": 0.24427200704225352,
+          "rmse_kwh": 0.6570227920522578,
+          "bias_kwh": -0.21824265492957745,
+          "observed_sum_kwh": 27.383321,
+          "predicted_sum_kwh": 11.8880925,
+          "normalized_absolute_error": 0.633353145880297,
+          "envelope_hit_ratio": 0.8732394366197183,
+          "mae_difference_vs_median_kwh": 0.0
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 23,
+            "mae_kwh": 0.08547580434782609,
+            "rmse_kwh": 0.1885365420888931,
+            "bias_kwh": -0.036827456521739126,
+            "observed_sum_kwh": 3.908216,
+            "predicted_sum_kwh": 3.0611845,
+            "normalized_absolute_error": 0.5030283638365945,
+            "envelope_hit_ratio": 0.8695652173913043
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.20248941666666664,
+            "rmse_kwh": 0.47185338160033,
+            "bias_kwh": -0.20248941666666664,
+            "observed_sum_kwh": 8.630061,
+            "predicted_sum_kwh": 3.770315,
+            "normalized_absolute_error": 0.5631183835201165,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.43823429166666666,
+            "rmse_kwh": 1.0101186405561684,
+            "bias_kwh": -0.407852125,
+            "observed_sum_kwh": 14.845044,
+            "predicted_sum_kwh": 5.056593,
+            "normalized_absolute_error": 0.7084938919682556,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 24,
+          "mae_kwh": 0.7225052708333334,
+          "rmse_kwh": 1.1300662821270384,
+          "bias_kwh": -0.6455017708333334,
+          "observed_sum_kwh": 27.380135,
+          "predicted_sum_kwh": 11.8880925,
+          "normalized_absolute_error": 0.6333104822163952,
+          "envelope_hit_ratio": 0.625
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "household": {
+        "statistics": {
+          "matched_hours": 71,
+          "mae_kwh": 0.1485388169014084,
+          "rmse_kwh": 0.24519380535565888,
+          "bias_kwh": -0.03859214084507044,
+          "observed_sum_kwh": 60.338217,
+          "predicted_sum_kwh": 57.598175,
+          "normalized_absolute_error": 0.17478567522139407,
+          "envelope_hit_ratio": 0.9295774647887324,
+          "mae_difference_vs_median_kwh": 0.0
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 23,
+            "mae_kwh": 0.201379652173913,
+            "rmse_kwh": 0.3054074079439519,
+            "bias_kwh": -0.027533130434782623,
+            "observed_sum_kwh": 19.607402,
+            "predicted_sum_kwh": 18.97414,
+            "normalized_absolute_error": 0.2362236465596002,
+            "envelope_hit_ratio": 0.9130434782608695
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.11227929166666666,
+            "rmse_kwh": 0.1872730229436646,
+            "bias_kwh": -0.010072791666666688,
+            "observed_sum_kwh": 19.187771,
+            "predicted_sum_kwh": 18.946024,
+            "normalized_absolute_error": 0.14043856370810343,
+            "envelope_hit_ratio": 0.9583333333333334
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.13415920833333334,
+            "rmse_kwh": 0.2310769137068688,
+            "bias_kwh": -0.07770970833333335,
+            "observed_sum_kwh": 21.543044000000002,
+            "predicted_sum_kwh": 19.678011,
+            "normalized_absolute_error": 0.14945989062641285,
+            "envelope_hit_ratio": 0.9166666666666666
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 71,
+          "mae_kwh": 0.1485388169014084,
+          "rmse_kwh": 0.24519380535565888,
+          "bias_kwh": -0.03859214084507044,
+          "observed_sum_kwh": 60.338217,
+          "predicted_sum_kwh": 57.598175,
+          "normalized_absolute_error": 0.17478567522139407,
+          "envelope_hit_ratio": 0.9295774647887324
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      }
+    },
+    "same_utc_hour_mean_v1": {
+      "grid_import": {
+        "statistics": {
+          "matched_hours": 72,
+          "mae_kwh": 0.18770159027777777,
+          "rmse_kwh": 0.31755263061287375,
+          "bias_kwh": 0.03677484953703702,
+          "observed_sum_kwh": 50.502308,
+          "predicted_sum_kwh": 53.15009716666667,
+          "normalized_absolute_error": 0.26760191831232744,
+          "envelope_hit_ratio": 0.8888888888888888,
+          "mae_difference_vs_median_kwh": 0.009646902777777772
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.19569247916666666,
+            "rmse_kwh": 0.3441638050675779,
+            "bias_kwh": -0.004902381944444448,
+            "observed_sum_kwh": 17.834308,
+            "predicted_sum_kwh": 17.716650833333333,
+            "normalized_absolute_error": 0.263347448075922,
+            "envelope_hit_ratio": 0.9166666666666666
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.20846997222222222,
+            "rmse_kwh": 0.33553384252879603,
+            "bias_kwh": 0.09428249999999998,
+            "observed_sum_kwh": 15.57,
+            "predicted_sum_kwh": 17.83278,
+            "normalized_absolute_error": 0.32134099764504387,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.15894231944444448,
+            "rmse_kwh": 0.2673711566843667,
+            "bias_kwh": 0.020944430555555536,
+            "observed_sum_kwh": 17.098,
+            "predicted_sum_kwh": 17.600666333333333,
+            "normalized_absolute_error": 0.22310303349319616,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 72,
+          "mae_kwh": 0.18770159027777777,
+          "rmse_kwh": 0.31755263061287375,
+          "bias_kwh": 0.03677484953703702,
+          "observed_sum_kwh": 50.502308,
+          "predicted_sum_kwh": 53.15009716666667,
+          "normalized_absolute_error": 0.26760191831232744,
+          "envelope_hit_ratio": 0.8888888888888888
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "grid_export": {
+        "statistics": {
+          "matched_hours": 72,
+          "mae_kwh": 0.17439262268518518,
+          "rmse_kwh": 0.48613445307704467,
+          "bias_kwh": -0.11734887268518518,
+          "observed_sum_kwh": 17.315936,
+          "predicted_sum_kwh": 8.866817166666667,
+          "normalized_absolute_error": 0.7251279303257608,
+          "envelope_hit_ratio": 0.8888888888888888,
+          "mae_difference_vs_median_kwh": -0.0070732870370370515
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.08820897916666666,
+            "rmse_kwh": 0.21682870281938948,
+            "bias_kwh": 0.020649548611111113,
+            "observed_sum_kwh": 1.903646,
+            "predicted_sum_kwh": 2.3992351666666667,
+            "normalized_absolute_error": 1.1120846522935461,
+            "envelope_hit_ratio": 0.9166666666666666
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.14670684722222224,
+            "rmse_kwh": 0.3709587335032037,
+            "bias_kwh": -0.0963319861111111,
+            "observed_sum_kwh": 5.01229,
+            "predicted_sum_kwh": 2.7003223333333333,
+            "normalized_absolute_error": 0.702466204735427,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.28826204166666664,
+            "rmse_kwh": 0.7241236435008265,
+            "bias_kwh": -0.27636418055555556,
+            "observed_sum_kwh": 10.4,
+            "predicted_sum_kwh": 3.767259666666667,
+            "normalized_absolute_error": 0.6652200961538461,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 22,
+          "mae_kwh": 0.5692787045454545,
+          "rmse_kwh": 0.8794392734578591,
+          "bias_kwh": -0.3854207348484848,
+          "observed_sum_kwh": 17.30646,
+          "predicted_sum_kwh": 8.827203833333334,
+          "normalized_absolute_error": 0.7236680118291088,
+          "envelope_hit_ratio": 0.6363636363636364
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "production": {
+        "statistics": {
+          "matched_hours": 71,
+          "mae_kwh": 0.2345734295774648,
+          "rmse_kwh": 0.600396296797675,
+          "bias_kwh": -0.1709372981220657,
+          "observed_sum_kwh": 27.383321,
+          "predicted_sum_kwh": 15.246772833333333,
+          "normalized_absolute_error": 0.6082064881757768,
+          "envelope_hit_ratio": 0.8732394366197183,
+          "mae_difference_vs_median_kwh": -0.009698577464788721
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 23,
+            "mae_kwh": 0.1264475579710145,
+            "rmse_kwh": 0.259201330476101,
+            "bias_kwh": 0.015914702898550733,
+            "observed_sum_kwh": 3.908216,
+            "predicted_sum_kwh": 4.274254166666667,
+            "normalized_absolute_error": 0.7441486942721011,
+            "envelope_hit_ratio": 0.8695652173913043
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.20122619444444445,
+            "rmse_kwh": 0.4659848420526104,
+            "bias_kwh": -0.16508083333333334,
+            "observed_sum_kwh": 8.630061,
+            "predicted_sum_kwh": 4.668121,
+            "normalized_absolute_error": 0.5596053917424995,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.37154129166666666,
+            "rmse_kwh": 0.8859342550304646,
+            "bias_kwh": -0.35586026388888886,
+            "observed_sum_kwh": 14.845044,
+            "predicted_sum_kwh": 6.304397666666667,
+            "normalized_absolute_error": 0.6006712408531762,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 24,
+          "mae_kwh": 0.6937693958333333,
+          "rmse_kwh": 1.0326697673053105,
+          "bias_kwh": -0.5056010069444444,
+          "observed_sum_kwh": 27.380135,
+          "predicted_sum_kwh": 15.245710833333334,
+          "normalized_absolute_error": 0.608122111158327,
+          "envelope_hit_ratio": 0.625
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "household": {
+        "statistics": {
+          "matched_hours": 71,
+          "mae_kwh": 0.15793300938967134,
+          "rmse_kwh": 0.2708351185815426,
+          "bias_kwh": -0.011974483568075138,
+          "observed_sum_kwh": 60.338217,
+          "predicted_sum_kwh": 59.488028666666665,
+          "normalized_absolute_error": 0.18583982464491228,
+          "envelope_hit_ratio": 0.9295774647887324,
+          "mae_difference_vs_median_kwh": 0.009394192488262926
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 23,
+            "mae_kwh": 0.2146533768115942,
+            "rmse_kwh": 0.3458597269400394,
+            "bias_kwh": 1.6681159420271944e-05,
+            "observed_sum_kwh": 19.607402,
+            "predicted_sum_kwh": 19.607785666666665,
+            "normalized_absolute_error": 0.25179407586311875,
+            "envelope_hit_ratio": 0.9130434782608695
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.1628487638888889,
+            "rmse_kwh": 0.27000181529774697,
+            "bias_kwh": 0.022774486111111086,
+            "observed_sum_kwh": 19.187771,
+            "predicted_sum_kwh": 19.734358666666665,
+            "normalized_absolute_error": 0.20369069097881837,
+            "envelope_hit_ratio": 0.9583333333333334
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.09866023611111106,
+            "rmse_kwh": 0.1716474791756807,
+            "bias_kwh": -0.058214986111111124,
+            "observed_sum_kwh": 21.543044000000002,
+            "predicted_sum_kwh": 20.145884333333335,
+            "normalized_absolute_error": 0.1099123070382563,
+            "envelope_hit_ratio": 0.9166666666666666
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 71,
+          "mae_kwh": 0.15793300938967134,
+          "rmse_kwh": 0.2708351185815426,
+          "bias_kwh": -0.011974483568075138,
+          "observed_sum_kwh": 60.338217,
+          "predicted_sum_kwh": 59.488028666666665,
+          "normalized_absolute_error": 0.18583982464491228,
+          "envelope_hit_ratio": 0.9295774647887324
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      }
+    },
+    "same_utc_hour_last_v1": {
+      "grid_import": {
+        "statistics": {
+          "matched_hours": 72,
+          "mae_kwh": 0.17988740277777776,
+          "rmse_kwh": 0.32689216876043814,
+          "bias_kwh": 0.03193054166666666,
+          "observed_sum_kwh": 50.502308,
+          "predicted_sum_kwh": 52.801307,
+          "normalized_absolute_error": 0.25646140766477443,
+          "envelope_hit_ratio": 0.875,
+          "mae_difference_vs_median_kwh": 0.0018327152777777578
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.2181682083333333,
+            "rmse_kwh": 0.40862964297897547,
+            "bias_kwh": 0.06511212499999999,
+            "observed_sum_kwh": 17.834308,
+            "predicted_sum_kwh": 19.396999,
+            "normalized_absolute_error": 0.2935935052820664,
+            "envelope_hit_ratio": 0.9166666666666666
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.1655165833333333,
+            "rmse_kwh": 0.28954871544036703,
+            "bias_kwh": 0.09434616666666663,
+            "observed_sum_kwh": 15.57,
+            "predicted_sum_kwh": 17.834308,
+            "normalized_absolute_error": 0.25513153500321123,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.15597741666666667,
+            "rmse_kwh": 0.26411896231890786,
+            "bias_kwh": -0.06366666666666666,
+            "observed_sum_kwh": 17.098,
+            "predicted_sum_kwh": 15.57,
+            "normalized_absolute_error": 0.21894127968183413,
+            "envelope_hit_ratio": 0.8333333333333334
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 70,
+          "mae_kwh": 0.18451911428571424,
+          "rmse_kwh": 0.3315133022918645,
+          "bias_kwh": 0.03304919999999999,
+          "observed_sum_kwh": 50.452308,
+          "predicted_sum_kwh": 52.765752,
+          "normalized_absolute_error": 0.2560108449349829,
+          "envelope_hit_ratio": 0.8714285714285714
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "grid_export": {
+        "statistics": {
+          "matched_hours": 72,
+          "mae_kwh": 0.19849206944444445,
+          "rmse_kwh": 0.5449061898090171,
+          "bias_kwh": -0.0835684861111111,
+          "observed_sum_kwh": 17.315936,
+          "predicted_sum_kwh": 11.299005,
+          "normalized_absolute_error": 0.8253339005179968,
+          "envelope_hit_ratio": 0.8888888888888888,
+          "mae_difference_vs_median_kwh": 0.01702615972222221
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.19094508333333335,
+            "rmse_kwh": 0.5696197018899247,
+            "bias_kwh": 0.1033805,
+            "observed_sum_kwh": 1.903646,
+            "predicted_sum_kwh": 4.384778,
+            "normalized_absolute_error": 2.4073183774714417,
+            "envelope_hit_ratio": 0.9166666666666666
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.141858125,
+            "rmse_kwh": 0.3787597554380063,
+            "bias_kwh": -0.129556375,
+            "observed_sum_kwh": 5.01229,
+            "predicted_sum_kwh": 1.902937,
+            "normalized_absolute_error": 0.6792494049626019,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.262673,
+            "rmse_kwh": 0.650263569605369,
+            "bias_kwh": -0.2245295833333333,
+            "observed_sum_kwh": 10.4,
+            "predicted_sum_kwh": 5.01129,
+            "normalized_absolute_error": 0.6061684615384615,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 22,
+          "mae_kwh": 0.6492595454545455,
+          "rmse_kwh": 0.9857715875688445,
+          "bias_kwh": -0.2732369090909091,
+          "observed_sum_kwh": 17.30646,
+          "predicted_sum_kwh": 11.295247999999999,
+          "normalized_absolute_error": 0.8253397864150149,
+          "envelope_hit_ratio": 0.6363636363636364
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "production": {
+        "statistics": {
+          "matched_hours": 71,
+          "mae_kwh": 0.2538852394366197,
+          "rmse_kwh": 0.6258334910125067,
+          "bias_kwh": -0.1122016338028169,
+          "observed_sum_kwh": 27.383321,
+          "predicted_sum_kwh": 19.417005,
+          "normalized_absolute_error": 0.6582785192489984,
+          "envelope_hit_ratio": 0.8732394366197183,
+          "mae_difference_vs_median_kwh": 0.009613232394366206
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 23,
+            "mae_kwh": 0.22649478260869563,
+            "rmse_kwh": 0.6098856116799779,
+            "bias_kwh": 0.13570400000000002,
+            "observed_sum_kwh": 3.908216,
+            "predicted_sum_kwh": 7.029408,
+            "normalized_absolute_error": 1.3329304214506055,
+            "envelope_hit_ratio": 0.8695652173913043
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.22505895833333334,
+            "rmse_kwh": 0.5227723970102015,
+            "bias_kwh": -0.19925645833333336,
+            "observed_sum_kwh": 8.630061,
+            "predicted_sum_kwh": 3.847906,
+            "normalized_absolute_error": 0.6258837567892047,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.30896070833333333,
+            "rmse_kwh": 0.7272758127958574,
+            "bias_kwh": -0.26272304166666666,
+            "observed_sum_kwh": 14.845044,
+            "predicted_sum_kwh": 8.539691,
+            "normalized_absolute_error": 0.49949713857365463,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 24,
+          "mae_kwh": 0.7508116666666668,
+          "rmse_kwh": 1.076421083002682,
+          "bias_kwh": -0.3319298333333333,
+          "observed_sum_kwh": 27.380135,
+          "predicted_sum_kwh": 19.413819,
+          "normalized_absolute_error": 0.6581223942102551,
+          "envelope_hit_ratio": 0.625
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "household": {
+        "statistics": {
+          "matched_hours": 71,
+          "mae_kwh": 0.1747106478873239,
+          "rmse_kwh": 0.3301085586461042,
+          "bias_kwh": 0.0005791830985915394,
+          "observed_sum_kwh": 60.338217,
+          "predicted_sum_kwh": 60.379339,
+          "normalized_absolute_error": 0.2055820774418972,
+          "envelope_hit_ratio": 0.9295774647887324,
+          "mae_difference_vs_median_kwh": 0.026171830985915495
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 23,
+            "mae_kwh": 0.24209430434782608,
+            "rmse_kwh": 0.44469772241959354,
+            "bias_kwh": 0.08622543478260868,
+            "observed_sum_kwh": 19.607402,
+            "predicted_sum_kwh": 21.590587,
+            "normalized_absolute_error": 0.2839830080497151,
+            "envelope_hit_ratio": 0.9130434782608695
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.12926708333333328,
+            "rmse_kwh": 0.24321593503390487,
+            "bias_kwh": 0.020940833333333315,
+            "observed_sum_kwh": 19.187771,
+            "predicted_sum_kwh": 19.690351,
+            "normalized_absolute_error": 0.16168683689210167,
+            "envelope_hit_ratio": 0.9583333333333334
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.1555782083333333,
+            "rmse_kwh": 0.27148531498844464,
+            "bias_kwh": -0.10186012499999998,
+            "observed_sum_kwh": 21.543044000000002,
+            "predicted_sum_kwh": 19.098401,
+            "normalized_absolute_error": 0.17332169957040422,
+            "envelope_hit_ratio": 0.9166666666666666
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 71,
+          "mae_kwh": 0.1747106478873239,
+          "rmse_kwh": 0.3301085586461042,
+          "bias_kwh": 0.0005791830985915394,
+          "observed_sum_kwh": 60.338217,
+          "predicted_sum_kwh": 60.379339,
+          "normalized_absolute_error": 0.2055820774418972,
+          "envelope_hit_ratio": 0.9295774647887324
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      }
+    },
+    "same_utc_hour_recency_weighted_v1": {
+      "grid_import": {
+        "statistics": {
+          "matched_hours": 72,
+          "mae_kwh": 0.1705196435185185,
+          "rmse_kwh": 0.2939509028445731,
+          "bias_kwh": 0.035890634259259244,
+          "observed_sum_kwh": 50.502308,
+          "predicted_sum_kwh": 53.086433666666665,
+          "normalized_absolute_error": 0.2431060048450327,
+          "envelope_hit_ratio": 0.875,
+          "mae_difference_vs_median_kwh": -0.0075350439814814985
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.18593911111111106,
+            "rmse_kwh": 0.3320802608443881,
+            "bias_kwh": 0.008137500000000004,
+            "observed_sum_kwh": 17.834308,
+            "predicted_sum_kwh": 18.029608,
+            "normalized_absolute_error": 0.2502221373919675,
+            "envelope_hit_ratio": 0.9166666666666666
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.18213771527777778,
+            "rmse_kwh": 0.3045228090559896,
+            "bias_kwh": 0.1051711597222222,
+            "observed_sum_kwh": 15.57,
+            "predicted_sum_kwh": 18.094107833333332,
+            "normalized_absolute_error": 0.2807517769214301,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.14348210416666668,
+            "rmse_kwh": 0.23708639558522004,
+            "bias_kwh": -0.005636756944444467,
+            "observed_sum_kwh": 17.098,
+            "predicted_sum_kwh": 16.962717833333333,
+            "normalized_absolute_error": 0.2014019475962101,
+            "envelope_hit_ratio": 0.8333333333333334
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 72,
+          "mae_kwh": 0.1705196435185185,
+          "rmse_kwh": 0.2939509028445731,
+          "bias_kwh": 0.035890634259259244,
+          "observed_sum_kwh": 50.502308,
+          "predicted_sum_kwh": 53.086433666666665,
+          "normalized_absolute_error": 0.2431060048450327,
+          "envelope_hit_ratio": 0.875
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "grid_export": {
+        "statistics": {
+          "matched_hours": 72,
+          "mae_kwh": 0.1850144050925926,
+          "rmse_kwh": 0.5039680349738441,
+          "bias_kwh": -0.10816551157407407,
+          "observed_sum_kwh": 17.315936,
+          "predicted_sum_kwh": 9.528019166666667,
+          "normalized_absolute_error": 0.7692935089773182,
+          "envelope_hit_ratio": 0.8888888888888888,
+          "mae_difference_vs_median_kwh": 0.003548495370370358
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.11524201388888888,
+            "rmse_kwh": 0.30732217939222817,
+            "bias_kwh": 0.04322604166666666,
+            "observed_sum_kwh": 1.903646,
+            "predicted_sum_kwh": 2.941071,
+            "normalized_absolute_error": 1.4529005567911961,
+            "envelope_hit_ratio": 0.9166666666666666
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.1453083888888889,
+            "rmse_kwh": 0.37318003991519183,
+            "bias_kwh": -0.09569483333333333,
+            "observed_sum_kwh": 5.01229,
+            "predicted_sum_kwh": 2.715614,
+            "normalized_absolute_error": 0.6957700638497241,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.2944928125,
+            "rmse_kwh": 0.7268019514893312,
+            "bias_kwh": -0.27202774305555555,
+            "observed_sum_kwh": 10.4,
+            "predicted_sum_kwh": 3.8713341666666667,
+            "normalized_absolute_error": 0.679598798076923,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 22,
+          "mae_kwh": 0.6047578257575758,
+          "rmse_kwh": 0.9117102070419226,
+          "bias_kwh": -0.35464917424242426,
+          "observed_sum_kwh": 17.30646,
+          "predicted_sum_kwh": 9.504178166666666,
+          "normalized_absolute_error": 0.7687691282137806,
+          "envelope_hit_ratio": 0.6363636363636364
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "production": {
+        "statistics": {
+          "matched_hours": 71,
+          "mae_kwh": 0.2413055281690141,
+          "rmse_kwh": 0.6072767225449133,
+          "bias_kwh": -0.1549108943661972,
+          "observed_sum_kwh": 27.383321,
+          "predicted_sum_kwh": 16.3846475,
+          "normalized_absolute_error": 0.6256616025499611,
+          "envelope_hit_ratio": 0.8732394366197183,
+          "mae_difference_vs_median_kwh": -0.00296647887323942
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 23,
+            "mae_kwh": 0.14930952898550726,
+            "rmse_kwh": 0.33476263956764335,
+            "bias_kwh": 0.049219833333333345,
+            "observed_sum_kwh": 3.908216,
+            "predicted_sum_kwh": 5.040272166666667,
+            "normalized_absolute_error": 0.878692264364781,
+            "envelope_hit_ratio": 0.8695652173913043
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.2019610486111111,
+            "rmse_kwh": 0.4733535214327266,
+            "bias_kwh": -0.16399239583333333,
+            "observed_sum_kwh": 8.630061,
+            "predicted_sum_kwh": 4.6942435,
+            "normalized_absolute_error": 0.5616490041804649,
+            "envelope_hit_ratio": 0.875
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.3688128402777778,
+            "rmse_kwh": 0.8715095222816988,
+            "bias_kwh": -0.3414546736111111,
+            "observed_sum_kwh": 14.845044,
+            "predicted_sum_kwh": 6.650131833333333,
+            "normalized_absolute_error": 0.5962601503011151,
+            "envelope_hit_ratio": 0.875
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 24,
+          "mae_kwh": 0.7136630625000001,
+          "rmse_kwh": 1.04450394070667,
+          "bias_kwh": -0.45821168749999996,
+          "observed_sum_kwh": 27.380135,
+          "predicted_sum_kwh": 16.3830545,
+          "normalized_absolute_error": 0.6255598630174761,
+          "envelope_hit_ratio": 0.625
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      },
+      "household": {
+        "statistics": {
+          "matched_hours": 71,
+          "mae_kwh": 0.14693601643192486,
+          "rmse_kwh": 0.26096608502394664,
+          "bias_kwh": -0.008391927230046968,
+          "observed_sum_kwh": 60.338217,
+          "predicted_sum_kwh": 59.74239016666667,
+          "normalized_absolute_error": 0.17289965937619048,
+          "envelope_hit_ratio": 0.9295774647887324,
+          "mae_difference_vs_median_kwh": -0.0016028004694835507
+        },
+        "by_checkpoint": {
+          "2026-11-30T10:00:00+00:00": {
+            "matched_hours": 23,
+            "mae_kwh": 0.20045376811594198,
+            "rmse_kwh": 0.34289216074008927,
+            "bias_kwh": 0.017129666666666665,
+            "observed_sum_kwh": 19.607402,
+            "predicted_sum_kwh": 20.001384333333334,
+            "normalized_absolute_error": 0.23513756012482764,
+            "envelope_hit_ratio": 0.9130434782608695
+          },
+          "2026-12-01T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.1387921666666667,
+            "rmse_kwh": 0.23310519737499158,
+            "bias_kwh": 0.03349688888888886,
+            "observed_sum_kwh": 19.187771,
+            "predicted_sum_kwh": 19.991696333333334,
+            "normalized_absolute_error": 0.17360077937140275,
+            "envelope_hit_ratio": 0.9583333333333334
+          },
+          "2026-12-02T10:00:00+00:00": {
+            "matched_hours": 24,
+            "mae_kwh": 0.10379202083333333,
+            "rmse_kwh": 0.18562906024232284,
+            "bias_kwh": -0.07473893750000003,
+            "observed_sum_kwh": 21.543044000000002,
+            "predicted_sum_kwh": 19.7493095,
+            "normalized_absolute_error": 0.1156293650980799,
+            "envelope_hit_ratio": 0.9166666666666666
+          }
+        },
+        "active_hour_diagnostic": {
+          "matched_hours": 71,
+          "mae_kwh": 0.14693601643192486,
+          "rmse_kwh": 0.26096608502394664,
+          "bias_kwh": -0.008391927230046968,
+          "observed_sum_kwh": 60.338217,
+          "predicted_sum_kwh": 59.74239016666667,
+          "normalized_absolute_error": 0.17289965937619048,
+          "envelope_hit_ratio": 0.9295774647887324
+        },
+        "active_hour_threshold_kwh": 0.05,
+        "matching_basis": "exact_baseline_pairs_no_model_specific_exclusions"
+      }
+    }
+  },
+  "baseline_exclusions": {
+    "grid_import": {},
+    "grid_export": {},
+    "production": {
+      "observation_partial": 1
+    },
+    "household": {
+      "observation_partial": 1
+    }
+  },
+  "evaluation_kind": "retrospective_current_model_current_inventory",
+  "pre_registered_holdout": false,
+  "automatic_model_selection": false,
+  "recommended_production_method": null,
+  "prospective_validation_complete": false,
+  "can_issue_energy_commands": false,
+  "production_changed": false
+}

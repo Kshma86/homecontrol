@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-01T14:28:19.021182+00:00",
+  "target": "192.168.1.1:80",
+  "application_bytes_sent": 0,
+  "tcp_connected": true,
+  "candidate_routes": {
+    "192.168.1.47": "192.168.1.47 dev eno1 src 192.168.1.133 uid 1000 \n    cache",
+    "192.168.1.132": "192.168.1.132 dev eno1 src 192.168.1.133 uid 1000 \n    cache"
+  }
+}

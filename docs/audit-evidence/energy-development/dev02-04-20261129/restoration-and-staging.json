@@ -1,0 +1,17 @@
+{
+  "restored_matches_candidate": true,
+  "candidate_files": 792,
+  "deployed_files": 792,
+  "standard_files": 791,
+  "standard_policy_only_changes": [
+    "infra/backend/deployment_policy.json",
+    "infra/backend/deployment_policy.py"
+  ],
+  "symlinks": 0,
+  "production_inputs_unchanged": true,
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "host_imported_dependency_versions": {
+    "paho-mqtt": "2.1.0"
+  },
+  "environment_note": "Offline Python host checks only; this host is not the candidate dependency-locked Docker runtime."
+}

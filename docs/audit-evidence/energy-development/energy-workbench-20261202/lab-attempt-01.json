@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "phase": "post_stop_manual_state_restore",
+  "reason": "Saved original channel shared the mutable handover dictionary; OFF became null.",
+  "fix": "Deep-copy original channel before handover. Full SQL pilot regression repeated.",
+  "production_changed": false
+}

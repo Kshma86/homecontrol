@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "existing_blocking_bug_reproduced": true,
+  "sqlstate": "57014",
+  "guard_timeout_ms": 300,
+  "elapsed_seconds": 0.302,
+  "raw_samples_preserved": 0,
+  "production_changed": false,
+  "isolation": {
+    "container_id": "4968992ff1f0cfa7e8296cff39d7f11df6e23c64e2d32f9c72ba3839d780337b",
+    "network": "none",
+    "ports_published": false,
+    "host_mounts": false,
+    "tmpfs_only": true,
+    "image_id": "sha256:518afd764e2fde609ec89ad9873fef6143d754faeffd7b49a93101ccb9e76787"
+  }
+}

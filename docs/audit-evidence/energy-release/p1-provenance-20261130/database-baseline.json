@@ -1,0 +1,16 @@
+{
+  "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "database": "homecontrol",
+  "parent_estimated_rows": 99584,
+  "parent_bytes": 108445696,
+  "provenance_exists": false,
+  "view_exists": false,
+  "source": "esp-p1-1",
+  "thinning": true,
+  "parent_indexes": [
+    "ix_utility_p1_received",
+    "ix_utility_p1_source",
+    "utility_p1_sample_pkey"
+  ],
+  "parent_app_append_only": true
+}

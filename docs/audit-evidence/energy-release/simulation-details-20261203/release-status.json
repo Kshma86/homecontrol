@@ -1,0 +1,17 @@
+{
+  "release": "simulation-details-20261203",
+  "artifact_checks_passed": true,
+  "manifest_sha256": "7129b7f9159ad66004656f22f3043aecac79f677ceadd786d57aa8d88e42417f",
+  "checks": {
+    "frontend_tests": 694,
+    "helper_tests": 39,
+    "real_http_sql_browser_viewports": [
+      1440,
+      390
+    ],
+    "backend_unchanged": true,
+    "frontend_only_scope_checked": true
+  },
+  "production_changed": false,
+  "root_full_preflight_pending": true
+}

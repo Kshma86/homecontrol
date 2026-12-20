@@ -1,0 +1,18 @@
+{
+  "origin": "agent_read_only_host_queries",
+  "timezone": "Europe/Budapest",
+  "can_ntp": true,
+  "ntp_enabled": true,
+  "ntp_synchronized": false,
+  "local_rtc": false,
+  "systemd_timesyncd": {
+    "load_state": "loaded",
+    "active_state": "active",
+    "sub_state": "running",
+    "unit_file_state": "enabled",
+    "packet_count": 0,
+    "poll_interval": "34min 8s"
+  },
+  "absolute_clock_accuracy_established": false,
+  "clock_or_service_configuration_changed": false
+}

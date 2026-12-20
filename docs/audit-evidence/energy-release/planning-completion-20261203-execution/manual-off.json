@@ -1,0 +1,1 @@
+{"ok": true, "action": "authorized_play_manual_off", "entity_id": 867, "commands_sent": 1, "sent_at": "2026-12-03T20:14:28.545681+00:00", "confirmed_at": "2026-12-03T21:14:28.849439+01:00", "is_on": false, "manual_value": false, "enabled": false, "nonretained": true, "pc_on": true, "pc_draft_and_history_unchanged": true, "first_light_unchanged": true, "production_changed": true}

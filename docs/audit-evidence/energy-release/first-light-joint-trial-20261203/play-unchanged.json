@@ -1,0 +1,9 @@
+{
+  "channel_unchanged": true,
+  "policy_unchanged": true,
+  "database_role": {
+    "current_user": "hc_app"
+  },
+  "play_write": false,
+  "energy_commands_issued": false
+}

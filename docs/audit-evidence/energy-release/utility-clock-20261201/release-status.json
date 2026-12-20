@@ -1,0 +1,13 @@
+{
+  "artifact_checks_passed": true,
+  "release_ready": false,
+  "full_preflight_complete": false,
+  "phase": "awaiting_operator_root_deploy_with_fresh_preflight",
+  "backend_tests": 221,
+  "frontend_tests": 564,
+  "helper_tests": 8,
+  "real_data_window_verified": true,
+  "host_ntp_changed": false,
+  "site_activation_included": false,
+  "production_changed": false
+}

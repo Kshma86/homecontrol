@@ -1,0 +1,29 @@
+--- a/infra/docker-compose.yml
++++ b/infra/docker-compose.yml
+@@ -68,7 +68,7 @@
+         }
+       },
+       "entrypoint": null,
+-      "image": "sha256:0aa2819277b5ddffd98144c8ace4d66194aec9ea3df49b246bf4f92045db8c86",
++      "image": "sha256:08f15a897d4c87e2e2a8f7e3de8973c47fe1723bfd5f6147f893de4ca6f303a5",
+       "logging": {
+         "driver": "json-file",
+         "options": {
+@@ -207,7 +207,7 @@
+         }
+       },
+       "entrypoint": null,
+-      "image": "sha256:c110b2b1ff6d45c82feb01695ebe33fec47ee273bafce5d9eef824df2b3ef5ea",
++      "image": "sha256:3632f8016b1682e01a69d55a050caf8b1fd9dfc1427d067c417ae8594d5d06c9",
+       "logging": {
+         "driver": "json-file",
+         "options": {
+@@ -245,7 +245,7 @@
+         }
+       },
+       "entrypoint": null,
+-      "image": "sha256:017310dbdf5792f1c14df26ef078605e6104510418fdae810ebd4001700c3d89",
++      "image": "sha256:11489bfcfd9edacc557104393ed3670b0b159d64f60792e3665121953e93974b",
+       "logging": {
+         "driver": "json-file",
+         "options": {
